@@ -1,0 +1,140 @@
+# ReleaseGate
+
+**A release-to-manufacture control tower for long-lead electrical equipment.** It is built as a suite of MCP specialists for Kaya AI's procurement agent, Amber.
+
+> **Status: specification complete, code not started.** Building starts 3 December 2026. Round 1 closes on **6 December 2026 at 23:45 IST**.
+> If you are picking this repository up, read [Start here](#start-here) first.
+
+---
+
+## The question it answers
+
+Data center projects depend on long-lead gear such as switchgear, transformers, generators and UPS. For each package of that equipment, the buyer has to answer one question every day:
+
+> **Can I release this package to the factory today? If not, what exactly blocks it, who has to clear it, and how many days do I have left?**
+
+Getting this wrong is expensive:
+- **Releasing too early or wrongly** builds the wrong configuration. One example is a PO revised after the drawings were approved.
+- **Releasing too late** loses the factory slot and pushes energization back by months.
+
+ReleaseGate reads the project's own records:
+- PO revisions
+- submittals and stamped transmittals
+- review notes
+- the authority matrix and delegations
+- contract clauses
+- supplier quotes
+- the schedule
+
+From them it returns one of four decisions: **ready**, **ready_partial**, **blocked** or **needs_human**. Every reason is cited to a page, region or row. It also calculates the latest safe release date and ranks every package by urgency.
+
+## Challenge entry
+
+| | |
+|---|---|
+| Challenge | [The Dawn of Superintelligence · Kaya AI Grand Challenge](https://kaya-ai-grand-challenge.devpost.com/) (Edition 2) |
+| Track | **Track 03, Vertical Agents** (a suite of Amber specialists) |
+| Round 1 deadline | 6 December 2026, 23:45 IST. Top 10 are announced on 12 December. The live finale is in Mumbai on 17 December. |
+| Judging (Round 1) | Accuracy 40%, Customer value 30%, Trustworthiness 20%, Build quality 10%. Judges test with their own realistic inputs. |
+| Full brief | [`research/challenge_brief.md`](research/challenge_brief.md) |
+
+## What it includes
+
+| # | Specialist (MCP tool) | What it does |
+|---|---|---|
+| 1 | `ingest_documents` | Turns PDFs (native or scanned), emails, spreadsheets and P6 schedules into typed records, each field grounded to a page and region |
+| 2 | `resolve_controlling_records` | Works out which PO revision and which submittal revision control the package |
+| 3 | `match_configuration` | Compares the PO and the approved submittal on release-critical attributes |
+| 4 | `check_authority` | Checks that each approver had valid authority on the date they signed |
+| 5 | `track_review_notes` | Tracks open and closed "approved as noted" items, and which of them block release |
+| 6 | `check_release_readiness` | Gives the decision (ready / ready_partial / blocked / needs_human), with a rule-by-rule proof |
+| 7 | `compute_release_window` | Calculates the latest safe release date from the required-on-site date, lead time and its clock basis, transit and buffers |
+| 8 | `rank_release_priority` | Ranks every package by status, slack, float and cost of delay |
+| 9 | `draft_actions` (Round 2) | Drafts release letters, resubmittal requests and approval requests. It never sends them. |
+| 10 | `watch_changes` (Round 2) | Re-runs affected decisions when a new document arrives |
+
+Around the specialists:
+- a FastAPI and MCP gateway
+- background workers
+- Postgres with an append-only event log
+- a Next.js web app with a release board and click-to-evidence PDF highlights
+- connectors for Procore, ACC, email and P6
+- one-command Docker setup, a cloud demo URL and a private, air-gapped mode
+- an evaluation lab with independently written answer keys
+
+The full design is in **[`docs/SPEC.md`](docs/SPEC.md)**.
+
+## Start here
+
+Whoever continues this work, person or coding agent, should read in this order:
+
+1. **[`docs/SPEC.md`](docs/SPEC.md):** what the product is, everything it must understand, the rules, the algorithms, the architecture and the day-by-day build plan. It is the source of truth.
+2. **[`AGENTS.md`](AGENTS.md):** how to work in this repository. It covers non-negotiable rules, conventions, the definition of done and what never to do.
+3. **[`research/challenge_brief.md`](research/challenge_brief.md):** the official rules. Breaking a mandatory rule costs the entry.
+4. **[`IDEATION.md`](IDEATION.md)** and **[`research/`](research/):** why this idea was chosen, the competitors, and the independent reviews.
+
+**The next action** is Thursday 3 December in [the build plan](docs/SPEC.md#20-build-plan). It covers:
+- the repository scaffold
+- the `releasegate/1.0` schemas
+- synthetic project Alpha
+- the start of the independent answer keys
+- `ingest_documents` for native PDFs and spreadsheets
+
+## Running it (planned)
+
+These commands describe the target. They will work once the scaffold from the build plan exists.
+
+```bash
+cp .env.example .env              # add ANTHROPIC_API_KEY
+docker compose -f deploy/docker-compose.yml up
+```
+
+- Web app: <http://localhost:3000>
+- REST API and docs: <http://localhost:8000/docs>
+- MCP over streamable HTTP: `http://localhost:8001/mcp`
+- MCP over stdio, for Claude Desktop or Amber: `uv run releasegate-mcp`
+
+```bash
+uv sync
+uv run pytest
+uv run python -m eval.run --split heldout
+```
+
+## Models, cost and latency
+
+The brief requires measured numbers. This table is filled in from the first frozen evaluation run.
+
+| Step | Model | Cost per run | Latency p50 / p95 |
+|---|---|---|---|
+| Document classification | `claude-haiku-5-5` | measured on 5 Dec | measured on 5 Dec |
+| Field extraction | `claude-sonnet-5-5` | measured on 5 Dec | measured on 5 Dec |
+| Conflict adjudication (rare) | `claude-opus-5-5` | measured on 5 Dec | measured on 5 Dec |
+| Private mode | open-weight via Ollama or vLLM | measured in Round 2 | measured in Round 2 |
+
+## Data
+
+- All project data in this repository is **synthetic**, created by the team, and labeled `synthetic_data: true`.
+- No confidential client data is used.
+- Public references, such as contract clauses, are cited where they are used.
+- How the data is generated, and how the answer keys are kept independent, is documented in `docs/DATA.md`, which is written during the build.
+
+## Repository map
+
+```
+README.md            this file
+AGENTS.md            working rules for people and coding agents
+CLAUDE.md            points Claude Code to AGENTS.md
+IDEATION.md          research and idea selection history
+docs/SPEC.md         full product and build specification
+research/            official brief, independent reviews, competitor research
+```
+
+The planned code layout (`apps/`, `packages/`, `data/`, `eval/`, `deploy/`) is in [SPEC §12](docs/SPEC.md#12-repository-layout).
+
+## Open decisions for the team
+
+These must be settled before submission:
+- Division: Students or Professionals.
+- Names and affiliations of all 2–4 members.
+- A license for the code.
+- Who writes the independent answer keys. This must not be the person who writes the rules engine.
