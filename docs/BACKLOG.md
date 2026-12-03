@@ -144,7 +144,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): quote PDFs with lead-time ranges and each clock basis (ARO, after approval, after release, ambiguous) · `.eml` generator with threading, quoted replies and attachments · note closures, early-release authorizations and conflicting-date emails
   - Done when: the emails parse with the Python standard library, and each scenario type has at least three wording variants.
 
-- [ ] **RG-020 · Schedule artifacts**
+- [x] **RG-020 · Schedule artifacts**
   - Branch: `data/render-schedules` · Depends: RG-014
   - Commits (3): P6 XER writer for activities, relationships, calendars and required-on-site dates · MS Project XML writer · P&D log spreadsheet writer
   - Done when: the XER output opens with `xerparser`, and the float values match the generator's CPM calculation.
