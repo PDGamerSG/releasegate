@@ -78,4 +78,7 @@ def test_foundation_tables_exist_after_upgrade(pg_url: str) -> None:
         "calendars",
         "schedule_activities",
         "extractions",
+        "events",
+        "runs",
+        "verdicts",
     } <= tables

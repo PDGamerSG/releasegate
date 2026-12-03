@@ -27,6 +27,7 @@ from releasegate_core.db.procurement import (
     Transmittal,
 )
 from releasegate_core.db.tenancy import Membership, Organization, Package, Project, User
+from releasegate_core.db.verdicts import Run, Verdict
 
 __all__ = [
     "Addendum",
@@ -52,10 +53,12 @@ __all__ = [
     "Quote",
     "ReleaseAuthorization",
     "ReviewNote",
+    "Run",
     "ScheduleActivity",
     "Stamp",
     "Submittal",
     "SubmittalRevision",
     "Transmittal",
     "User",
+    "Verdict",
 ]
