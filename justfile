@@ -28,6 +28,10 @@ test *args:
 schemas:
     uv run python -m releasegate_core.schema_export
 
+# Apply database migrations (RG_DATABASE_URL)
+migrate *args='upgrade':
+    uv run python -m releasegate_core.db.migrate {{args}}
+
 # Start the whole stack locally
 up:
     docker compose -f deploy/docker-compose.yml up --build

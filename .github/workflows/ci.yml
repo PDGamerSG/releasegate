@@ -56,6 +56,19 @@ jobs:
   test:
     name: Test
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: releasegate
+          POSTGRES_PASSWORD: releasegate
+          POSTGRES_DB: releasegate
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U releasegate"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      RG_TEST_DATABASE_URL: postgresql+psycopg://releasegate:releasegate@localhost:5432/releasegate
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
