@@ -2,6 +2,7 @@
 
 from releasegate_core.db.base import Base
 from releasegate_core.db.documents import Document, DocumentPage, ProjectDocument
+from releasegate_core.db.events import Event
 from releasegate_core.db.extractions import Extraction
 from releasegate_core.db.governance import (
     Addendum,
@@ -26,6 +27,7 @@ from releasegate_core.db.procurement import (
     Transmittal,
 )
 from releasegate_core.db.tenancy import Membership, Organization, Package, Project, User
+from releasegate_core.db.verdicts import Run, Verdict
 
 __all__ = [
     "Addendum",
@@ -37,6 +39,7 @@ __all__ = [
     "Delegation",
     "Document",
     "DocumentPage",
+    "Event",
     "Extraction",
     "Membership",
     "NoteClosure",
@@ -50,10 +53,12 @@ __all__ = [
     "Quote",
     "ReleaseAuthorization",
     "ReviewNote",
+    "Run",
     "ScheduleActivity",
     "Stamp",
     "Submittal",
     "SubmittalRevision",
     "Transmittal",
     "User",
+    "Verdict",
 ]

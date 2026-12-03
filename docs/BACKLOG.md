@@ -95,7 +95,7 @@ Even if the cut order in [SPEC §20](SPEC.md#20-build-plan) is applied, Round 1 
   - Commits (3): procurement and submittal tables · authority, commercial and schedule tables · `extractions` table with value, unit, location and method columns
   - Done when: the tables match [SPEC §9](SPEC.md#9-data-model), and the migration round-trip test passes.
 
-- [ ] **RG-011 · Event store and versioned verdicts**
+- [x] **RG-011 · Event store and versioned verdicts**
   - Branch: `feat/db-events-verdicts` · Depends: RG-010
   - Commits (3): append-only `events` table, with a database trigger that rejects UPDATE and DELETE · `verdicts` and `runs` tables with an input snapshot hash · replay helper with tests
   - Done when: a test proves that events cannot be changed, and that replaying a stored snapshot reproduces the stored verdict.
