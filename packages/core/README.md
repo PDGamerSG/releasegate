@@ -37,3 +37,22 @@ Validation enforces the rules that can be checked from the envelope alone:
 | `synonyms` | Labels the attribute appears under in documents. A label may be shared only by attributes of different kinds, such as "main breaker" for frame and trip. |
 
 The loader rejects unknown modes and kinds, modes that cannot apply to a kind (for example `at_least` on text), and ambiguous labels. Projects can change which attributes are release-critical in their policy file.
+
+## Database
+
+SQLAlchemy 2 models live in `releasegate_core.db`, with Alembic migrations inside the package (`releasegate_core.db:migrations`).
+
+```bash
+just migrate                 # upgrade to head, using RG_DATABASE_URL
+just migrate downgrade base  # remove every table
+```
+
+Database tests run when `RG_TEST_DATABASE_URL` points at a Postgres 16 database (CI provides one as a service container). They check that every migration upgrades and downgrades cleanly, and that the migrations match the models exactly.
+
+| Table | Purpose |
+|---|---|
+| `organizations`, `users`, `memberships` | Tenancy and access roles |
+| `projects`, `packages` | Projects (with time zone and policy source) and their equipment packages |
+| `documents` | One row per distinct file, keyed by its content id (`doc_` + sha256 prefix) |
+| `project_documents` | Which project a document was uploaded to, under which file name |
+| `document_pages` | Page sizes, text layer and OCR flags |
