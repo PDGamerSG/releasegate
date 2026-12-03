@@ -134,7 +134,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (2): raster pipeline (DPI, skew, noise, blur, JPEG artifacts) · phone-photo perspective and handwritten-style initials and dates on stamps
   - Done when: each variant comes in three severities, and the most severe level is labeled so that it is expected to produce `needs_human`.
 
-- [ ] **RG-018 · Authority, delegation and contract documents**
+- [x] **RG-018 · Authority, delegation and contract documents**
   - Branch: `data/render-authority` · Depends: RG-014
   - Commits (2): authority matrix spreadsheet and delegation letters (PDF and email) · contract excerpt PDFs with precedence, shop drawing and early-release clauses
   - Done when: the documents cover expired, future-dated, out-of-scope and over-value delegations.

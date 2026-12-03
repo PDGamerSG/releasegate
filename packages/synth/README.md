@@ -62,3 +62,10 @@ Rendering is deterministic: reportlab's invariant mode fixes the creation date a
 Each variant comes in three severities. The generator label (`ScanLabel`) records the parameters and the expected outcome: `readable` for mild, `degraded` for moderate, and `needs_human` for severe, where no value read from the page should be trusted. Labels are generator output and are never visible to product code.
 
 `releasegate_synth.handwriting` draws initials, dates, revisions and tick marks as seeded vector strokes in neat, messy or scribbled styles. A `ReviewStamp` with `handwriting` set is filled in by hand, so its reviewer, date, revision and (on checkbox stamps) the chosen disposition have no text layer.
+
+## Authority, delegations, contracts and addenda
+
+- `documents.authority.AuthorityMatrix` lists who may approve which package types, for which actions, up to which value and between which dates. `render_authority_xlsx` writes it as a workbook with fixed timestamps.
+- `documents.authority.Delegation` hands a role's authority to another person for a stated scope and period. It renders as a signed letter (`render_delegation_pdf`) or an email (`render_delegation_eml`). `delegation_for_case` builds valid, expired (by default the day before the act), future-dated, out-of-scope and over-value delegations relative to the act they will be tested against.
+- `documents.contract` renders contract excerpts with precedence, shop drawing, deviation and early-release clauses in two wordings, and addenda that change requirements. Clauses that follow FAR 52.236-21 cite it.
+- `documents.office` writes deterministic office files: `normalize_zip` fixes zip timestamps in xlsx files, and `render_eml` writes RFC 5322 messages on `.example` addresses with an `X-Synthetic-Data: true` header and a synthetic footer.
