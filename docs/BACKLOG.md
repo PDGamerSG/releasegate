@@ -139,7 +139,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (2): authority matrix spreadsheet and delegation letters (PDF and email) · contract excerpt PDFs with precedence, shop drawing and early-release clauses
   - Done when: the documents cover expired, future-dated, out-of-scope and over-value delegations.
 
-- [ ] **RG-019 · Quotes and emails**
+- [x] **RG-019 · Quotes and emails**
   - Branch: `data/render-quotes-emails` · Depends: RG-014
   - Commits (3): quote PDFs with lead-time ranges and each clock basis (ARO, after approval, after release, ambiguous) · `.eml` generator with threading, quoted replies and attachments · note closures, early-release authorizations and conflicting-date emails
   - Done when: the emails parse with the Python standard library, and each scenario type has at least three wording variants.

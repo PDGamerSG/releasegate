@@ -9,9 +9,9 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Next
 
-1. RG-019 · Quotes and emails
-2. RG-020 · Schedule artifacts
-3. RG-021 · Scenario language
+1. RG-020 · Schedule artifacts
+2. RG-021 · Scenario language
+3. RG-022 · Project Alpha
 
 ## Blocked
 
@@ -31,7 +31,7 @@ This file is the memory between working sessions. Read it first in every session
 | Milestone | Items | Merged | Notes |
 |---|---|---|---|
 | M0 Foundation | 13 | 13 | Complete on 2026-12-03. |
-| M1 Synthetic data and answer keys | 13 | 5 | |
+| M1 Synthetic data and answer keys | 13 | 6 | |
 | M2 Document AI | 17 | 0 | |
 | M3 Decision engine | 12 | 0 | |
 | M4 Schedule and priority | 4 | 0 | |
@@ -69,3 +69,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-03 | RG-016 Submittal and transmittal renderer | #18 | 5 | Submittal model with layouts A (drawing set, title block) and B (product data), transmittals in two layouts, vector stamps for all five dispositions with stamp revision independent of sheet revision |
 | 2026-12-03 | RG-017 Degraded scan variants | #19 | 3 | flatbed and fax scans and phone photos in three severities (severe expects needs_human); handwritten initials, dates, revisions and ticks on stamps |
 | 2026-12-03 | RG-018 Authority, delegation and contract documents | #20 | 3 | authority matrix xlsx, delegation letters (PDF and email) for valid, expired, future-dated, out-of-scope and over-value cases, contract excerpts and addenda |
+| 2026-12-03 | RG-019 Quotes and emails | #21 | 4 | quotes with lead-time ranges and all clock bases in three wordings, threaded .eml with quoted replies and attachments, closure, early release and conflicting date emails |
