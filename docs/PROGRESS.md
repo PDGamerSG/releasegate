@@ -30,7 +30,7 @@ This file is the memory between working sessions. Read it first in every session
 
 | Milestone | Items | Merged | Notes |
 |---|---|---|---|
-| M0 Foundation | 13 | 12 | |
+| M0 Foundation | 13 | 13 | |
 | M1 Synthetic data and answer keys | 13 | 0 | |
 | M2 Document AI | 17 | 0 | |
 | M3 Decision engine | 12 | 0 | |
@@ -63,3 +63,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-03 | RG-010 Domain tables | #12 | 4 | procurement, submittal, authority, commercial, schedule and extraction tables (migrations 0003-0005) |
 | 2026-12-03 | RG-011 Event store and versioned verdicts | #13 | 4 | append-only events (trigger), runs, versioned verdicts with snapshot hash, replay helper |
 | 2026-12-03 | RG-012 Content-addressed object storage | #14 | 3 | sha256-addressed local and S3 stores, dedup verified against MinIO in CI |
+| 2026-12-03 | RG-013 Infrastructure services in Compose | #15 | 2 | compose with healthy Postgres 16, Redis, MinIO; just infra-up/down/test-infra |

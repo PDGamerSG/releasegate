@@ -32,6 +32,20 @@ schemas:
 migrate *args='upgrade':
     uv run python -m releasegate_core.db.migrate {{args}}
 
+# Start Postgres, Redis and MinIO and wait until they are healthy
+infra-up:
+    docker compose -f deploy/docker-compose.yml up -d --wait postgres redis minio
+
+# Stop the infrastructure services (data volumes are kept)
+infra-down:
+    docker compose -f deploy/docker-compose.yml down
+
+# Run the tests against the Compose infrastructure
+test-infra *args:
+    RG_TEST_DATABASE_URL=postgresql+psycopg://releasegate:releasegate@localhost:55432/releasegate \
+    RG_TEST_S3_ENDPOINT=http://localhost:59000 \
+    uv run pytest {{args}}
+
 # Start the whole stack locally
 up:
     docker compose -f deploy/docker-compose.yml up --build
