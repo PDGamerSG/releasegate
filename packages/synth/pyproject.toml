@@ -5,6 +5,9 @@ description = "Synthetic project data generator for ReleaseGate evaluation."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "numpy>=2.1",
+    "pillow>=11",
+    "pymupdf>=2.2",
     "releasegate-core",
     "reportlab>=5.1",
 ]

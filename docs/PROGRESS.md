@@ -9,9 +9,9 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Next
 
-1. RG-017 · Degraded scan variants
-2. RG-018 · Authority, delegation and contract documents
-3. RG-019 · Quotes and emails
+1. RG-018 · Authority, delegation and contract documents
+2. RG-019 · Quotes and emails
+3. RG-020 · Schedule artifacts
 
 ## Blocked
 
@@ -31,7 +31,7 @@ This file is the memory between working sessions. Read it first in every session
 | Milestone | Items | Merged | Notes |
 |---|---|---|---|
 | M0 Foundation | 13 | 13 | Complete on 2026-12-03. |
-| M1 Synthetic data and answer keys | 13 | 3 | |
+| M1 Synthetic data and answer keys | 13 | 4 | |
 | M2 Document AI | 17 | 0 | |
 | M3 Decision engine | 12 | 0 | |
 | M4 Schedule and priority | 4 | 0 | |
@@ -67,3 +67,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-03 | RG-014 Synthetic world registry | #16 | 5 | releasegate-synth package: registry models, deny-list of real companies, seeded world generator with pinned fingerprint; root test keeps product code away from the generator and answer keys |
 | 2026-12-03 | RG-015 Purchase order renderer | #17 | 4 | PurchaseOrder model, layouts A (Letter, sans) and B (A4, serif amendment), revision series with unsigned, hold, release and cancel steps; deterministic PDFs with text layers |
 | 2026-12-03 | RG-016 Submittal and transmittal renderer | #18 | 5 | Submittal model with layouts A (drawing set, title block) and B (product data), transmittals in two layouts, vector stamps for all five dispositions with stamp revision independent of sheet revision |
+| 2026-12-03 | RG-017 Degraded scan variants | #19 | 3 | flatbed and fax scans and phone photos in three severities (severe expects needs_human); handwritten initials, dates, revisions and ticks on stamps |
