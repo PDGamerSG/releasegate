@@ -120,6 +120,14 @@ uv sync
 just lint && just typecheck && just test
 ```
 
+Database and S3 tests need Postgres and MinIO. Start them with Docker and run the full suite:
+
+```bash
+just infra-up      # Postgres 16 on 55432, Redis on 56379, MinIO on 59000
+just test-infra    # every test, including database and object-storage tests
+just infra-down
+```
+
 ## Models, cost and latency
 
 The brief requires measured numbers. This table is filled in from the first frozen evaluation run.

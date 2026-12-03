@@ -105,7 +105,7 @@ Even if the cut order in [SPEC §20](SPEC.md#20-build-plan) is applied, Round 1 
   - Commits (2): storage interface with local and S3-compatible backends · sha256 addressing, deduplication and tests against MinIO
   - Done when: uploading the same bytes twice stores one object and returns the same ID.
 
-- [ ] **RG-013 · Infrastructure services in Compose**
+- [x] **RG-013 · Infrastructure services in Compose**
   - Branch: `build/compose-infra` · Depends: RG-001
   - Commits (2): `deploy/docker-compose.yml` with Postgres 16, Redis and MinIO, with health checks and named volumes · `just infra-up` and `just infra-down` recipes
   - Done when: `just infra-up` brings up all three services healthy, and the database tests run against them.
