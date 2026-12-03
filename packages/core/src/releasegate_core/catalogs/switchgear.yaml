@@ -1,0 +1,124 @@
+# Release-critical attributes for low- and medium-voltage switchgear lineups.
+# Ratings use at_least: a submittal rated higher than the PO requires is acceptable.
+# Configuration uses exact: the factory must build what was ordered.
+package_type: switchgear
+version: 1
+description: Metal-enclosed or metal-clad switchgear lineup (UL 1558 / UL 891 / IEEE C37.20)
+attributes:
+  - key: system_voltage
+    label: System voltage
+    kind: voltage_system
+    release_critical: true
+    synonyms: [voltage, rated voltage, service voltage, system, nominal voltage, voltage rating]
+  - key: phase_wire
+    label: Phases and wires
+    kind: phase_wire
+    release_critical: true
+    synonyms: [phase wire, phases, phase and wire, system type]
+  - key: frequency
+    label: Frequency
+    kind: frequency
+    release_critical: true
+    synonyms: [hz, rated frequency]
+  - key: main_bus_ampacity
+    label: Main bus ampacity
+    kind: current
+    release_critical: true
+    synonyms: [main bus, bus rating, bus ampacity, horizontal bus, main bus rating, bus]
+  - key: bus_material
+    label: Bus material
+    kind: material
+    release_critical: true
+    synonyms: [bus conductor, bus bar material, busbar material, main bus material]
+  - key: main_breaker_frame
+    label: Main breaker frame
+    kind: breaker_frame
+    release_critical: true
+    synonyms: [main breaker, main, main device, main circuit breaker, main breaker frame size]
+  - key: main_breaker_trip
+    label: Main breaker trip
+    kind: breaker_trip
+    release_critical: true
+    synonyms: [main breaker, main, main device, main circuit breaker, main breaker trip rating, main trip]
+  - key: breaker_type
+    label: Breaker type
+    kind: enum
+    release_critical: true
+    synonyms: [breaker mounting, breaker construction, circuit breaker type, mounting]
+    enum_values:
+      drawout: [draw-out, draw out, withdrawable, drawout air circuit breaker]
+      fixed: [fixed mounted, stationary, fixed mount]
+  - key: interrupting_rating
+    label: Interrupting rating
+    kind: interrupting
+    mode: at_least
+    release_critical: true
+    synonyms: [kaic, aic, interrupting, aic rating, breaker interrupting rating, interrupting capacity]
+  - key: sccr
+    label: Short-circuit current rating
+    kind: sccr
+    mode: at_least
+    release_critical: true
+    synonyms: [sccr, short circuit current rating, assembly sccr, assembly rating]
+  - key: bus_bracing
+    label: Bus bracing
+    kind: withstand
+    mode: at_least
+    release_critical: true
+    synonyms: [bracing, bus withstand, short time withstand, withstand rating]
+  - key: number_of_sections
+    label: Number of sections
+    kind: integer
+    release_critical: true
+    synonyms: [sections, section count, vertical sections, number of vertical sections, qty sections]
+  - key: section_layout
+    label: Section layout
+    kind: text
+    release_critical: true
+    synonyms: [layout, lineup, section arrangement, arrangement, lineup arrangement]
+  - key: enclosure
+    label: Enclosure
+    kind: nema
+    release_critical: true
+    synonyms: [enclosure type, nema rating, nema type, enclosure rating]
+  - key: ul_standard
+    label: UL listing
+    kind: standards
+    mode: set_equal
+    release_critical: true
+    synonyms: [ul, listing, ul listing standard, standard, certification, ul standard]
+  - key: metering
+    label: Metering
+    kind: text
+    release_critical: true
+    synonyms: [meter, power meter, metering package, revenue metering]
+  - key: controls
+    label: Controls
+    kind: text
+    release_critical: true
+    synonyms: [control power, control scheme, controls option, control voltage]
+  - key: finish
+    label: Finish
+    kind: text
+    release_critical: true
+    synonyms: [paint, paint finish, color, finish color]
+  - key: nameplate
+    label: Nameplate
+    kind: text
+    release_critical: false
+    synonyms: [nameplates, nameplate engraving, labels, tagging]
+  - key: ship_to
+    label: Ship to
+    kind: text
+    release_critical: false
+    synonyms: [delivery address, ship to address, delivery location, deliver to]
+  - key: spare_parts
+    label: Spare parts
+    kind: text
+    release_critical: false
+    synonyms: [spares, spare parts kit, spare fuses]
+  - key: documentation
+    label: Documentation
+    kind: text
+    release_critical: false
+    synonyms: [o&m manuals, om manuals, manuals, record drawings, documentation copies]

@@ -1,0 +1,74 @@
+# Release-critical attributes for automatic transfer switches.
+package_type: ats
+version: 1
+description: Automatic transfer switch, open or closed transition, with optional bypass
+attributes:
+  - key: ampacity
+    label: Ampacity
+    kind: current
+    release_critical: true
+    synonyms: [amperage, current rating, switch rating, rating, ampere rating]
+  - key: system_voltage
+    label: System voltage
+    kind: voltage_system
+    release_critical: true
+    synonyms: [voltage, rated voltage]
+  - key: poles
+    label: Poles
+    kind: integer
+    release_critical: true
+    synonyms: [number of poles, pole count, switched poles]
+  - key: transition_type
+    label: Transition type
+    kind: enum
+    release_critical: true
+    synonyms: [transition, transfer type, operation]
+    enum_values:
+      open: [open transition, break before make]
+      closed: [closed transition, make before break]
+      delayed: [delayed transition, programmed transition, open delayed]
+  - key: bypass_isolation
+    label: Bypass isolation
+    kind: enum
+    release_critical: true
+    synonyms: [bypass, bypass isolation switch]
+    enum_values:
+      with_bypass: ['yes', included, bypass isolation, with bypass]
+      without_bypass: ['no', none, not included, without bypass]
+  - key: withstand_rating
+    label: Withstand and closing rating
+    kind: withstand
+    mode: at_least
+    release_critical: true
+    synonyms: [wcr, withstand, withstand closing rating, short time rating]
+  - key: enclosure
+    label: Enclosure
+    kind: nema
+    release_critical: true
+    synonyms: [enclosure type, nema rating, nema type]
+  - key: ul_standard
+    label: UL listing
+    kind: standards
+    mode: set_equal
+    release_critical: true
+    synonyms: [ul, listing, standard, ul standard, certification]
+  - key: controls
+    label: Controller
+    kind: text
+    release_critical: true
+    synonyms: [controller, control, controls]
+  - key: finish
+    label: Finish
+    kind: text
+    release_critical: true
+    synonyms: [paint, color]
+  - key: nameplate
+    label: Nameplate
+    kind: text
+    release_critical: false
+    synonyms: [nameplates, labels, tagging]
+  - key: ship_to
+    label: Ship to
+    kind: text
+    release_critical: false
+    synonyms: [delivery address, delivery location, deliver to]

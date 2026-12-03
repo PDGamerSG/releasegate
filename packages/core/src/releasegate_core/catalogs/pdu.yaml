@@ -1,0 +1,70 @@
+# Release-critical attributes for power distribution units.
+package_type: pdu
+version: 1
+description: Floor-mounted power distribution unit with transformer and panelboards
+attributes:
+  - key: kva_rating
+    label: kVA rating
+    kind: apparent_power
+    release_critical: true
+    synonyms: [kva, rating, transformer rating, capacity]
+  - key: input_voltage
+    label: Input voltage
+    kind: voltage_system
+    release_critical: true
+    synonyms: [input, primary voltage, primary]
+  - key: output_voltage
+    label: Output voltage
+    kind: voltage_system
+    release_critical: true
+    synonyms: [output, secondary voltage, secondary]
+  - key: impedance
+    label: Transformer impedance
+    kind: percent
+    mode: tolerance
+    tolerance:
+      relative_percent: 7.5
+    release_critical: true
+    synonyms: [impedance, z, '%z']
+  - key: panelboard_count
+    label: Number of panelboards
+    kind: integer
+    release_critical: true
+    synonyms: [panelboards, panels, qty panelboards, distribution panels]
+  - key: interrupting_rating
+    label: Interrupting rating
+    kind: interrupting
+    mode: at_least
+    release_critical: true
+    synonyms: [kaic, aic, interrupting, panelboard aic]
+  - key: monitoring
+    label: Monitoring
+    kind: text
+    release_critical: true
+    synonyms: [branch circuit monitoring, bcms, metering, power monitoring]
+  - key: enclosure
+    label: Enclosure
+    kind: nema
+    release_critical: true
+    synonyms: [enclosure type, nema rating, nema type]
+  - key: ul_standard
+    label: UL listing
+    kind: standards
+    mode: set_equal
+    release_critical: true
+    synonyms: [ul, listing, standard, ul standard, certification]
+  - key: finish
+    label: Finish
+    kind: text
+    release_critical: true
+    synonyms: [paint, color]
+  - key: nameplate
+    label: Nameplate
+    kind: text
+    release_critical: false
+    synonyms: [nameplates, labels, tagging]
+  - key: ship_to
+    label: Ship to
+    kind: text
+    release_critical: false
+    synonyms: [delivery address, delivery location, deliver to]

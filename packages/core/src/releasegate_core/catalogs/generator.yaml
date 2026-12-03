@@ -1,0 +1,95 @@
+# Release-critical attributes for standby and prime-power generator sets.
+package_type: generator
+version: 1
+description: Engine-generator set with enclosure and fuel system
+attributes:
+  - key: kw_rating
+    label: kW rating
+    kind: real_power
+    release_critical: true
+    synonyms: [kw, power rating, ekw, rated output, output rating]
+  - key: kva_rating
+    label: kVA rating
+    kind: apparent_power
+    release_critical: true
+    synonyms: [kva, apparent power rating]
+  - key: rating_type
+    label: Rating type
+    kind: enum
+    release_critical: true
+    synonyms: [duty, duty rating, application rating, service rating]
+    enum_values:
+      standby: [emergency standby, esp, standby power]
+      prime: [prime power, prp]
+      continuous: [continuous power, cop, base load]
+      mission_critical: [data center continuous, dcc, mission critical standby]
+  - key: system_voltage
+    label: Output voltage
+    kind: voltage_system
+    release_critical: true
+    synonyms: [voltage, system voltage, generator voltage, rated voltage]
+  - key: phase_wire
+    label: Phases and wires
+    kind: phase_wire
+    release_critical: true
+    synonyms: [phases, phase wire, system type]
+  - key: frequency
+    label: Frequency
+    kind: frequency
+    release_critical: true
+    synonyms: [hz, rated frequency]
+  - key: fuel
+    label: Fuel
+    kind: enum
+    release_critical: true
+    synonyms: [fuel type, fuel system]
+    enum_values:
+      diesel: [diesel fuel, ulsd, no 2 diesel, '#2 diesel']
+      natural_gas: [natural gas, ng, pipeline gas]
+      bi_fuel: [bi-fuel, dual fuel]
+  - key: emissions_tier
+    label: Emissions tier
+    kind: text
+    release_critical: true
+    synonyms: [emissions, epa tier, emissions certification, epa emissions]
+  - key: enclosure
+    label: Enclosure
+    kind: text
+    release_critical: true
+    synonyms: [enclosure type, sound attenuation, housing, weather enclosure]
+  - key: fuel_tank
+    label: Fuel tank
+    kind: text
+    release_critical: true
+    synonyms: [sub-base tank, tank, tank capacity, belly tank, runtime tank]
+  - key: main_breaker_frame
+    label: Generator breaker frame
+    kind: breaker_frame
+    release_critical: true
+    synonyms: [generator breaker, output breaker, main breaker]
+  - key: main_breaker_trip
+    label: Generator breaker trip
+    kind: breaker_trip
+    release_critical: true
+    synonyms: [generator breaker, output breaker, main breaker]
+  - key: ul_standard
+    label: UL listing
+    kind: standards
+    mode: set_equal
+    release_critical: true
+    synonyms: [ul, listing, standard, ul standard, certification]
+  - key: finish
+    label: Finish
+    kind: text
+    release_critical: true
+    synonyms: [paint, color]
+  - key: nameplate
+    label: Nameplate
+    kind: text
+    release_critical: false
+    synonyms: [nameplates, labels, tagging]
+  - key: ship_to
+    label: Ship to
+    kind: text
+    release_critical: false
+    synonyms: [delivery address, delivery location, deliver to]
