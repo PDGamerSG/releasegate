@@ -1,13 +1,17 @@
 import pytest
 from sqlalchemy import String, select
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 from releasegate_core.db.base import NAMING_CONVENTION, Base
 from releasegate_core.db.session import make_engine, session_scope
 from releasegate_core.settings import CoreSettings
 
 
-class _Probe(Base):
+class _ProbeBase(DeclarativeBase):
+    """Separate metadata so the probe table never leaks into the real schema."""
+
+
+class _Probe(_ProbeBase):
     __tablename__ = "probe_for_session_tests"
     id: Mapped[str] = mapped_column(String, primary_key=True)
 
