@@ -30,7 +30,7 @@ This file is the memory between working sessions. Read it first in every session
 
 | Milestone | Items | Merged | Notes |
 |---|---|---|---|
-| M0 Foundation | 13 | 1 | |
+| M0 Foundation | 13 | 2 | |
 | M1 Synthetic data and answer keys | 13 | 0 | |
 | M2 Document AI | 17 | 0 | |
 | M3 Decision engine | 12 | 0 | |
@@ -52,3 +52,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-03 | (handover) | #1 | 6 | Build guide, backlog, expansion ideas, progress log, ADRs, attribution guard |
 | 2026-12-03 | (handover) | `docs/handoff` | 2 | HANDOFF.md with state, first actions, permissions and kickoff prompt |
 | 2026-12-03 | RG-001 Workspace scaffold | #3 | 4 | uv workspace with 8 members, smoke test, justfile |
+| 2026-12-03 | RG-002 Continuous integration | #4 | 4 | ruff, pyright strict for packages, CI lint/type/test required on main |
