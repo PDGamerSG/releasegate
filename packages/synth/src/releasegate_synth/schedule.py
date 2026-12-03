@@ -76,6 +76,23 @@ class Relationship(_Model):
     kind: Literal["FS"] = "FS"
 
 
+PACKAGE_STEP_CODES = ("SUB", "REV", "REL", "MFG", "SHP", "ROS", "INS")
+
+
+class PackagePlan(_Model):
+    """One long-lead package's path from submittal to installation."""
+
+    tag: Annotated[str, Field(pattern=r"^[A-Z][A-Z0-9-]*$")]
+    description: Annotated[str, Field(min_length=1)]
+    ros_date: date
+    lead_time_days: Annotated[int, Field(ge=1, le=1000)]
+    """Working days from release to manufacture until the package ships."""
+    submittal_days: Annotated[int, Field(ge=1)] = 15
+    review_days: Annotated[int, Field(ge=1)] = 10
+    transit_days: Annotated[int, Field(ge=1)] = 5
+    install_days: Annotated[int, Field(ge=1)] = 10
+
+
 class Schedule(_Model):
     synthetic: Literal[True] = True
     project_code: Annotated[str, Field(pattern=r"^[A-Z][A-Z0-9]*$")]
@@ -87,6 +104,8 @@ class Schedule(_Model):
     """Exported for reference, for example the factory calendar."""
     activities: Annotated[list[Activity], Field(min_length=1)]
     relationships: list[Relationship] = Field(default_factory=list[Relationship])
+    packages: tuple[PackagePlan, ...] = ()
+    """The long-lead packages whose step activities the schedule contains."""
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
@@ -100,6 +119,11 @@ class Schedule(_Model):
         ids = [self.calendar.id, *(c.id for c in self.other_calendars)]
         if len(set(ids)) != len(ids):
             raise ValueError("duplicate calendar ids")
+        for plan in self.packages:
+            missing = [f"{plan.tag}-{step}" for step in PACKAGE_STEP_CODES]
+            missing = [code for code in missing if code not in known]
+            if missing:
+                raise ValueError(f"package {plan.tag} is missing activities {missing}")
         try:
             self.order()
         except graphlib.CycleError as exc:
@@ -271,20 +295,6 @@ def dated(schedule: Schedule, results: dict[str, CpmResult]) -> dict[str, DatedR
     return out
 
 
-class PackagePlan(_Model):
-    """One long-lead package's path from submittal to installation."""
-
-    tag: Annotated[str, Field(pattern=r"^[A-Z][A-Z0-9-]*$")]
-    description: Annotated[str, Field(min_length=1)]
-    ros_date: date
-    lead_time_days: Annotated[int, Field(ge=1, le=1000)]
-    """Working days from release to manufacture until the package ships."""
-    submittal_days: Annotated[int, Field(ge=1)] = 15
-    review_days: Annotated[int, Field(ge=1)] = 10
-    transit_days: Annotated[int, Field(ge=1)] = 5
-    install_days: Annotated[int, Field(ge=1)] = 10
-
-
 PACKAGE_STEPS: tuple[tuple[str, str, str], ...] = (
     ("SUB", "Prepare and submit shop drawings", "Procurement"),
     ("REV", "Engineer review of shop drawings", "Procurement"),
@@ -366,4 +376,5 @@ def package_schedule(
         other_calendars=other_calendars,
         activities=activities,
         relationships=relationships,
+        packages=tuple(packages),
     )
