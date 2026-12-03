@@ -68,4 +68,13 @@ def test_foundation_tables_exist_after_upgrade(pg_url: str) -> None:
         "stamps",
         "review_notes",
         "note_closures",
+        "authority_entries",
+        "delegations",
+        "contract_clauses",
+        "addenda",
+        "release_authorizations",
+        "commercial_status",
+        "quotes",
+        "calendars",
+        "schedule_activities",
     } <= tables
