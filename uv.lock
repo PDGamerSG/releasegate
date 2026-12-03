@@ -12,6 +12,7 @@ members = [
     "releasegate-mcp",
     "releasegate-rules",
     "releasegate-schedule",
+    "releasegate-synth",
     "releasegate-worker",
 ]
 
@@ -490,6 +491,7 @@ dependencies = [
     { name = "releasegate-mcp" },
     { name = "releasegate-rules" },
     { name = "releasegate-schedule" },
+    { name = "releasegate-synth" },
     { name = "releasegate-worker" },
 ]
 
@@ -513,6 +515,7 @@ requires-dist = [
     { name = "releasegate-mcp", editable = "apps/mcp" },
     { name = "releasegate-rules", editable = "packages/rules" },
     { name = "releasegate-schedule", editable = "packages/schedule" },
+    { name = "releasegate-synth", editable = "packages/synth" },
     { name = "releasegate-worker", editable = "apps/worker" },
 ]
 
@@ -583,6 +586,17 @@ source = { editable = "packages/rules" }
 name = "releasegate-schedule"
 version = "0.1.0"
 source = { editable = "packages/schedule" }
+
+[[package]]
+name = "releasegate-synth"
+version = "0.1.0"
+source = { editable = "packages/synth" }
+dependencies = [
+    { name = "releasegate-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "releasegate-core", editable = "packages/core" }]
 
 [[package]]
 name = "releasegate-worker"

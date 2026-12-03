@@ -4,14 +4,14 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Now
 
-- **In progress:** M0 Foundation
+- **In progress:** M1 Synthetic data and answer keys
 - **Branch:** one branch per backlog item, as named in `BACKLOG.md`
 
 ## Next
 
-1. RG-002 · Continuous integration
-2. RG-003 · Developer hygiene
-3. RG-004 · Core identifiers and enums
+1. RG-015 · Purchase order renderer
+2. RG-016 · Submittal and transmittal renderer
+3. RG-017 · Degraded scan variants
 
 ## Blocked
 
@@ -30,8 +30,8 @@ This file is the memory between working sessions. Read it first in every session
 
 | Milestone | Items | Merged | Notes |
 |---|---|---|---|
-| M0 Foundation | 13 | 13 | |
-| M1 Synthetic data and answer keys | 13 | 0 | |
+| M0 Foundation | 13 | 13 | Complete on 2026-12-03. |
+| M1 Synthetic data and answer keys | 13 | 1 | |
 | M2 Document AI | 17 | 0 | |
 | M3 Decision engine | 12 | 0 | |
 | M4 Schedule and priority | 4 | 0 | |
@@ -64,3 +64,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-03 | RG-011 Event store and versioned verdicts | #13 | 4 | append-only events (trigger), runs, versioned verdicts with snapshot hash, replay helper |
 | 2026-12-03 | RG-012 Content-addressed object storage | #14 | 3 | sha256-addressed local and S3 stores, dedup verified against MinIO in CI |
 | 2026-12-03 | RG-013 Infrastructure services in Compose | #15 | 2 | compose with healthy Postgres 16, Redis, MinIO; just infra-up/down/test-infra |
+| 2026-12-03 | RG-014 Synthetic world registry | #16 | 5 | releasegate-synth package: registry models, deny-list of real companies, seeded world generator with pinned fingerprint; root test keeps product code away from the generator and answer keys |

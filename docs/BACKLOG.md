@@ -114,7 +114,7 @@ Even if the cut order in [SPEC §20](SPEC.md#20-build-plan) is applied, Round 1 
 
 All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#18-data-and-evaluation-lab).
 
-- [ ] **RG-014 · Synthetic world registry**
+- [x] **RG-014 · Synthetic world registry**
   - Branch: `data/synthetic-registry` · Depends: RG-004
   - Commits (3): registry models for fictional vendors, people (role plus a fictional name) and projects · generators with a deny-list check against real manufacturer and contractor names · deterministic seeds with tests
   - Done when: every entity has `synthetic: true`, the same seed gives the same world, and no name matches the deny-list.
