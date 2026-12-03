@@ -16,6 +16,7 @@ from releasegate_synth.documents.po import (
     PurchaseOrder,
     RevisionEntry,
 )
+from releasegate_synth.documents.submittal import Sheet, Submittal, SubmittalRevisionEntry
 from releasegate_synth.presets import PACKAGE_TITLES, preset
 from releasegate_synth.registry import World
 from releasegate_synth.world import generate_world
@@ -104,3 +105,49 @@ def make_order(
     }
     fields.update(overrides)
     return PurchaseOrder(**fields)
+
+
+def make_submittal(
+    world: World,
+    package_type: PackageType = PackageType.SWITCHGEAR,
+    *,
+    revision: str = "A",
+    **overrides: Any,
+) -> Submittal:
+    project = world.project("ALPHA")
+    vendor = world.manufacturers()[0]
+    values = [AttributeValue(key=k, value=v) for k, v in preset(package_type).items()]
+    half = len(values) // 2
+    issued = date(2026, 7, 14)
+    fields: dict[str, Any] = {
+        "number": "26 23 00-003",
+        "revision": revision,
+        "issued": issued,
+        "project_code": project.code,
+        "project_name": project.name,
+        "site": project.site,
+        "contractor": world.organization(project.contractor_id),
+        "vendor": vendor,
+        "vendor_contact": world.people_at(vendor.id)[0],
+        "package_tag": "SWGR-A",
+        "package_type": package_type,
+        "package_title": PACKAGE_TITLES[package_type],
+        "po_number": "PO-ALPHA-1001",
+        "spec_section": "26 23 00",
+        "sheets": [
+            Sheet(number="E-101", title="Ratings and general data", attributes=values[:half]),
+            Sheet(
+                number="E-102",
+                title="Construction and options",
+                attributes=values[half:],
+                notes=("All dimensions are in millimetres.",),
+            ),
+        ],
+        "history": [
+            SubmittalRevisionEntry(
+                revision=revision, issued=issued, description="Issued for review"
+            )
+        ],
+    }
+    fields.update(overrides)
+    return Submittal(**fields)
