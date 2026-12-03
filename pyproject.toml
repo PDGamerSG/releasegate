@@ -20,6 +20,7 @@ dependencies = [
 dev = [
     "hypothesis>=6.120",
     "pre-commit>=4.0",
+    "pymupdf>=2.2",
     "pyright>=1.1.390",
     "pytest>=8.3",
     "ruff>=0.8",
@@ -47,6 +48,10 @@ members = ["packages/*", "apps/*"]
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib -q"
 testpaths = ["tests", "packages", "apps"]
+filterwarnings = [
+    # PyMuPDF's SWIG bindings trigger this on import; it is not ours to fix.
+    "ignore:builtin type .* has no __module__ attribute:DeprecationWarning",
+]
 
 [tool.ruff]
 line-length = 100
