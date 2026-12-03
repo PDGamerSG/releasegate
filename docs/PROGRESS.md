@@ -4,21 +4,22 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Now
 
-- **In progress:** nothing yet. Building has not started.
-- **Branch:** none
+- **In progress:** M0 Foundation
+- **Branch:** one branch per backlog item, as named in `BACKLOG.md`
 
 ## Next
 
-1. First-session setup from [BUILD_GUIDE §4](BUILD_GUIDE.md#4-first-session-setup).
-2. RG-001 · Workspace scaffold
-3. RG-002 · Continuous integration, and RG-003 · Developer hygiene
+1. RG-002 · Continuous integration
+2. RG-003 · Developer hygiene
+3. RG-004 · Core identifiers and enums
 
 ## Blocked
 
-- Nothing yet.
+- Live model extraction and live evaluation runs need an `ANTHROPIC_API_KEY` in a local `.env`. It was requested on 2026-12-03 and not yet provided. Everything else runs offline from recorded responses, so building continues.
 
 ## Open questions for the owner
 
+- Please provide an `ANTHROPIC_API_KEY` for the local `.env` (never committed).
 - Division: Students or Professionals?
 - Names and affiliations of all team members, for the Devpost submission.
 - License for the code.
@@ -29,7 +30,7 @@ This file is the memory between working sessions. Read it first in every session
 
 | Milestone | Items | Merged | Notes |
 |---|---|---|---|
-| M0 Foundation | 13 | 0 | |
+| M0 Foundation | 13 | 1 | |
 | M1 Synthetic data and answer keys | 13 | 0 | |
 | M2 Document AI | 17 | 0 | |
 | M3 Decision engine | 12 | 0 | |
@@ -50,3 +51,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-02 | (setup) | direct push | 1 | Specification, research and agent rules |
 | 2026-12-03 | (handover) | #1 | 6 | Build guide, backlog, expansion ideas, progress log, ADRs, attribution guard |
 | 2026-12-03 | (handover) | `docs/handoff` | 2 | HANDOFF.md with state, first actions, permissions and kickoff prompt |
+| 2026-12-03 | RG-001 Workspace scaffold | #3 | 4 | uv workspace with 8 members, smoke test, justfile |

@@ -42,7 +42,7 @@ Even if the cut order in [SPEC §20](SPEC.md#20-build-plan) is applied, Round 1 
 
 ## M0 · Foundation (Thu 3 Dec)
 
-- [ ] **RG-001 · Workspace scaffold**
+- [x] **RG-001 · Workspace scaffold**
   - Branch: `chore/workspace-scaffold` · Depends: none
   - Commits (3): root `pyproject.toml` with uv workspace members · empty `packages/*` and `apps/*` Python packages, each with a README stating its purpose · `justfile` with `lint`, `typecheck`, `test`, `up` recipes
   - Builds: the layout from [SPEC §12](SPEC.md#12-repository-layout), with Python 3.12 pinned in `.python-version`.
