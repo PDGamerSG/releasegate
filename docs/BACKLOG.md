@@ -85,7 +85,7 @@ Even if the cut order in [SPEC §20](SPEC.md#20-build-plan) is applied, Round 1 
   - Builds: blocking-note rules, required approver roles per package type, commercial prerequisites, buffers, transit defaults, the calendar, and whether "For Record Only" permits release.
   - Done when: the three example policies load, and an invalid policy gives a readable error.
 
-- [ ] **RG-009 · Database foundation**
+- [x] **RG-009 · Database foundation**
   - Branch: `feat/db-foundation` · Depends: RG-001
   - Commits (3): SQLAlchemy 2 base, session handling and settings · Alembic setup with the first migration · tables for `organizations`, `users`, `memberships`, `projects`, `packages`, `documents` and `document_pages`
   - Done when: the migration upgrades and downgrades cleanly against Postgres 16 in CI (service container).
