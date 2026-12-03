@@ -25,6 +25,7 @@ dev = [
     "pytest>=8.3",
     "ruff>=0.8",
     "types-boto3[s3]>=1.35",
+    "types-openpyxl>=3.1.5.20261122",
     "types-pyyaml>=6.0",
 ]
 
