@@ -14,12 +14,15 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from pathlib import Path
 from typing import Annotated, Literal, Self
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, field_validator, model_validator
 
-from releasegate_core.enums import DocType, PackageType, Role, WeekType
+from releasegate_core.enums import DocType, EvidenceKind, PackageType, Role, WeekType
+from releasegate_core.evidence import Evidence
+from releasegate_core.yaml_loader import YamlLoadError, load_yaml_model_with_lines
 
 POLICY_SCHEMA = "releasegate-policy/1"
 
@@ -186,6 +189,7 @@ class Policy(BaseModel):
     """Contract order of precedence, highest first."""
     source: str | None = None
     """Where the policy was loaded from, used when citing it."""
+    _lines: dict[str, int] = PrivateAttr(default_factory=dict[str, int])
 
     @field_validator("timezone")
     @classmethod
@@ -206,3 +210,33 @@ class Policy(BaseModel):
     @property
     def zone(self) -> ZoneInfo:
         return ZoneInfo(self.timezone)
+
+    def cite(self, path: str, quote: str, *, assumption: bool = False) -> Evidence:
+        """Evidence pointing at one policy setting, such as ``window.site_buffer_days``.
+
+        ``assumption=True`` marks a default used because the documents are silent.
+        """
+        line = self._lines.get(path)
+        origin = self.source or f"policy:{self.project_id}"
+        location = f"{origin}:{line}" if line is not None else origin
+        return Evidence(
+            kind=EvidenceKind.ASSUMPTION if assumption else EvidenceKind.POLICY,
+            source=f"{location} {path}",
+            quote=quote,
+        )
+
+
+class PolicyError(ValueError):
+    """Raised when a policy file cannot be loaded. The message names file and line."""
+
+
+def load_policy(path: Path, *, relative_to: Path | None = None) -> Policy:
+    """Load a policy YAML file. Errors name the file and the offending line."""
+    try:
+        policy, index = load_yaml_model_with_lines(path, Policy)
+    except YamlLoadError as exc:
+        raise PolicyError(str(exc)) from exc
+    shown = path.relative_to(relative_to) if relative_to is not None else path
+    loaded = policy.model_copy(update={"source": shown.as_posix()})
+    loaded._lines = index.dotted()  # pyright: ignore[reportPrivateUsage]
+    return loaded
