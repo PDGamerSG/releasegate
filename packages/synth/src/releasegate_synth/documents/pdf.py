@@ -21,7 +21,15 @@ from reportlab.lib.pagesizes import A4, LETTER
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfgen.canvas import Canvas
-from reportlab.platypus import Flowable, Paragraph, SimpleDocTemplate, Table, TableStyle
+from reportlab.platypus import (
+    BaseDocTemplate,
+    Flowable,
+    Frame,
+    PageTemplate,
+    Paragraph,
+    Table,
+    TableStyle,
+)
 
 SYNTHETIC_NOTICE = (
     "SYNTHETIC DOCUMENT generated for ReleaseGate evaluation. All names are fictional."
@@ -57,6 +65,7 @@ def text(value: str) -> str:
 class Styles:
     fonts: Fonts
     base_size: float = 9.0
+    table_align: Literal["LEFT", "CENTER", "RIGHT"] = "CENTER"
 
     def style(
         self,
@@ -119,7 +128,9 @@ class Styles:
             [Paragraph(text(v), head if header and r == 0 else cell) for v in row]
             for r, row in enumerate(rows)
         ]
-        table = Table(data, colWidths=list(widths), repeatRows=1 if header else 0)
+        table = Table(
+            data, colWidths=list(widths), repeatRows=1 if header else 0, hAlign=self.table_align
+        )
         commands: list[Any] = [
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("LEFTPADDING", (0, 0), (-1, -1), 3),
@@ -134,6 +145,7 @@ class Styles:
 
 
 type PageDecorator = Callable[[Canvas, int], None]
+"""Draws on top of a finished page, given the canvas and the 1-based page number."""
 
 
 def render_pdf(
@@ -146,16 +158,24 @@ def render_pdf(
     fonts: Fonts = HELVETICA,
     decorate: PageDecorator | None = None,
     margins_mm: float = 18,
+    bottom_mm: float | None = None,
+    top_mm: float | None = None,
 ) -> bytes:
-    """Lay out ``story`` and return the PDF bytes. Same input, same bytes."""
+    """Lay out ``story`` and return the PDF bytes. Same input, same bytes.
+
+    ``decorate`` runs after each page's content, so stamps and watermarks sit on top.
+    ``bottom_mm`` and ``top_mm`` reserve space for a title block or a header band.
+    """
     buffer = io.BytesIO()
-    doc = SimpleDocTemplate(
+    bottom = (bottom_mm if bottom_mm is not None else margins_mm + 6) * mm
+    top = (top_mm if top_mm is not None else margins_mm) * mm
+    doc = BaseDocTemplate(
         buffer,
         pagesize=page_size,
         leftMargin=margins_mm * mm,
         rightMargin=margins_mm * mm,
-        topMargin=margins_mm * mm,
-        bottomMargin=(margins_mm + 6) * mm,
+        topMargin=top,
+        bottomMargin=bottom,
         title=title,
         author=author,
         subject=subject,
@@ -163,19 +183,36 @@ def render_pdf(
         keywords="synthetic, ReleaseGate",
         invariant=1,
     )
+    width, height = page_size
+    frame = Frame(
+        margins_mm * mm,
+        bottom,
+        width - 2 * margins_mm * mm,
+        height - top - bottom,
+        leftPadding=0,
+        rightPadding=0,
+        topPadding=0,
+        bottomPadding=0,
+    )
 
-    def on_page(canvas: Canvas, document: SimpleDocTemplate) -> None:
+    def footer(canvas: Canvas, document: BaseDocTemplate) -> None:
         canvas.saveState()
-        width, _ = page_size
         canvas.setFont(fonts.italic, 7)
         canvas.setFillColor(colors.HexColor("#555555"))
-        canvas.drawString(margins_mm * mm, 10 * mm, SYNTHETIC_NOTICE)
-        canvas.drawRightString(width - margins_mm * mm, 10 * mm, f"Page {document.page}")
+        canvas.drawString(margins_mm * mm, 8 * mm, SYNTHETIC_NOTICE)
+        canvas.drawRightString(width - margins_mm * mm, 8 * mm, f"Page {document.page}")
         canvas.restoreState()
-        if decorate is not None:
-            decorate(canvas, document.page)
 
-    doc.build(list(story), onFirstPage=on_page, onLaterPages=on_page)
+    def on_page_end(canvas: Canvas, document: BaseDocTemplate) -> None:
+        if decorate is not None:
+            canvas.saveState()
+            decorate(canvas, document.page)
+            canvas.restoreState()
+
+    doc.addPageTemplates(
+        [PageTemplate(id="page", frames=[frame], onPage=footer, onPageEnd=on_page_end)]
+    )
+    doc.build(list(story))
     return buffer.getvalue()
 
 

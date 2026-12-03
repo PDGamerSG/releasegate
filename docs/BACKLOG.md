@@ -124,7 +124,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): PO PDF layout A (header, revision block, line table, change log) · PO layout B, in a different vendor style · revision series generator (executed and unsigned revisions, holds, cancellations)
   - Done when: rendered PDFs have a real text layer, and every attribute value in the scenario appears on the page.
 
-- [ ] **RG-016 · Submittal and transmittal renderer**
+- [x] **RG-016 · Submittal and transmittal renderer**
   - Branch: `data/render-submittal` · Depends: RG-014, RG-007
   - Commits (3): submittal sheets with attribute tables and revision letters · transmittal cover sheets · vector review stamps for all five dispositions, with reviewer, role, date and revision
   - Done when: every disposition and revision combination renders, including a stamp whose revision differs from the sheet's revision.
