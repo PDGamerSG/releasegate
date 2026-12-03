@@ -79,7 +79,7 @@ Even if the cut order in [SPEC §20](SPEC.md#20-build-plan) is applied, Round 1 
   - Builds: one comparison mode per attribute (`exact`, `at_least`, `at_most`, `set_equal`, `tolerance`), and a flag marking whether the attribute is release-critical.
   - Done when: every attribute named in [SPEC §4](SPEC.md#4-domain-knowledge-the-product-understands) is in a catalog, and the loader rejects unknown modes.
 
-- [ ] **RG-008 · Project policy schema**
+- [x] **RG-008 · Project policy schema**
   - Branch: `feat/core-policy` · Depends: RG-004
   - Commits (3): Pydantic policy model · YAML loader whose errors name the file and line · example policies for Alpha, Beta and Gamma under `policies/`
   - Builds: blocking-note rules, required approver roles per package type, commercial prerequisites, buffers, transit defaults, the calendar, and whether "For Record Only" permits release.
