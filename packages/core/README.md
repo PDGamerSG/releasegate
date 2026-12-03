@@ -24,3 +24,16 @@ Validation enforces the rules that can be checked from the envelope alone:
 `releasegate_core.units` parses quantities into exact `Decimal` values in base units (A, V, VA, W, %, Hz, weeks, days), so "65 kA" equals "65000 A". Unknown or missing units raise `UnitError`. Weeks and days are not converted here, because a week is five working days or seven calendar days depending on the quote; the schedule engine decides.
 
 `releasegate_core.notation` finds equipment notation in free text: breaker frame and trip (`4000AF/3200AT`), interrupting rating (kAIC), SCCR and bus withstand as **separate** fields, voltage systems (`480Y/277V`), phases and wires (`3PH 4W`), NEMA enclosure types, UL standards, conductor material, impedance and winding configuration. A bare "65 kA" is not read as any rating, and two different values for the same thing raise `AmbiguousNotationError`.
+
+## Attribute catalogs
+
+`releasegate_core.catalog` loads one YAML catalog per equipment type from [`src/releasegate_core/catalogs/`](src/releasegate_core/catalogs/): switchgear, switchboard, transformer, generator, UPS, PDU and ATS. Each attribute declares:
+
+| Field | Meaning |
+|---|---|
+| `kind` | How the raw text is read: `current`, `voltage_system`, `breaker_frame`, `interrupting`, `sccr`, `standards`, `enum`, `text` and others |
+| `mode` | `exact`, `at_least` (ratings), `at_most`, `set_equal` (listings) or `tolerance` (impedance) |
+| `release_critical` | Whether a difference between the PO and the approved submittal blocks release (R5) |
+| `synonyms` | Labels the attribute appears under in documents. A label may be shared only by attributes of different kinds, such as "main breaker" for frame and trip. |
+
+The loader rejects unknown modes and kinds, modes that cannot apply to a kind (for example `at_least` on text), and ambiguous labels. Projects can change which attributes are release-critical in their policy file.
