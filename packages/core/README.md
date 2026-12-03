@@ -18,3 +18,9 @@ Validation enforces the rules that can be checked from the envelope alone:
 | `blocked` and `needs_human` must carry a hand-off | Hand-offs are precise (principle 5) |
 | A readiness verdict of `ready` or `ready_partial` needs R1 to R10 all passing | A false `ready` is the worst error (principle 2) |
 | `as_of` must be timezone-aware, and `run_id` a `run_` ULID | Replayable, ordered runs |
+
+## Units and electrical notation
+
+`releasegate_core.units` parses quantities into exact `Decimal` values in base units (A, V, VA, W, %, Hz, weeks, days), so "65 kA" equals "65000 A". Unknown or missing units raise `UnitError`. Weeks and days are not converted here, because a week is five working days or seven calendar days depending on the quote; the schedule engine decides.
+
+`releasegate_core.notation` finds equipment notation in free text: breaker frame and trip (`4000AF/3200AT`), interrupting rating (kAIC), SCCR and bus withstand as **separate** fields, voltage systems (`480Y/277V`), phases and wires (`3PH 4W`), NEMA enclosure types, UL standards, conductor material, impedance and winding configuration. A bare "65 kA" is not read as any rating, and two different values for the same thing raise `AmbiguousNotationError`.

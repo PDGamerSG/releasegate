@@ -68,7 +68,7 @@ Even if the cut order in [SPEC §20](SPEC.md#20-build-plan) is applied, Round 1 
   - Commits (3): `Evidence`, `Finding`, `Handoff`, `ModelUsage` and `Envelope` Pydantic models · JSON Schema export script with committed schemas under `packages/core/schemas/` · golden tests, including the SPEC §8 example
   - Done when: the SPEC §8 example validates. A finding without evidence fails validation unless its status is `unresolved`. CI fails if committed schemas are stale.
 
-- [ ] **RG-006 · Units and electrical notation**
+- [x] **RG-006 · Units and electrical notation**
   - Branch: `feat/core-units` · Depends: RG-001
   - Commits (3): quantity parser for A, kA, V, kV, kVA, MVA, %, Hz, weeks and days · electrical notation parser for forms such as `4000AF/4000AT`, `65 kAIC`, `480Y/277V`, `3PH 4W` and `NEMA 3R` · property tests (round trips and unit equivalence)
   - Done when: more than 100 table-driven cases pass. `kAIC` (device) and `SCCR` (assembly) parse into different fields. Unknown units raise an error and are never guessed.
