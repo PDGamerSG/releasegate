@@ -1,0 +1,46 @@
+# Architecture decision records
+
+Every design choice that the spec does not settle gets a short record here. Records keep later sessions from undoing a decision by accident, and they show judges how the product was reasoned about.
+
+## Rules
+
+- Name files `NNNN-short-title.md`, numbered in order. Never renumber or delete a record.
+- To change a decision, write a new record that supersedes the old one, and set the old one's status to `Superseded by NNNN`.
+- Add the record in the same pull request as the code that depends on it.
+
+## Template
+
+```markdown
+# NNNN · Title
+
+- Status: Proposed | Accepted | Superseded by NNNN
+- Date: YYYY-MM-DD
+- Backlog items: RG-...
+
+## Context
+
+What problem or question forced a decision. Facts only.
+
+## Decision
+
+What we chose, stated in one or two sentences.
+
+## Options considered
+
+- Option A: why rejected
+- Option B: why rejected
+
+## Consequences
+
+What becomes easier, what becomes harder, and the effect on accuracy and trust.
+
+## Evaluation
+
+The cases or measurements that will show the decision was right, or wrong.
+```
+
+## Index
+
+| Number | Title | Status |
+|---|---|---|
+| [0001](0001-core-architecture.md) | Core architecture: models read, code decides | Accepted |

@@ -1,5 +1,10 @@
 # Claude Code instructions
 
-All working rules for this repository are in [AGENTS.md](AGENTS.md), and the full product specification is in [docs/SPEC.md](docs/SPEC.md). Read both before making changes.
+All working rules for this repository are in [AGENTS.md](AGENTS.md). Before making changes, read:
+- the full product specification in [docs/SPEC.md](docs/SPEC.md)
+- how to build it in [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md)
+- the feature backlog in [docs/BACKLOG.md](docs/BACKLOG.md)
+
+At the start of every session, read [docs/PROGRESS.md](docs/PROGRESS.md) to find where work stopped. Build one backlog item per pull request, in small commits, with no AI attribution anywhere.
 
 @AGENTS.md

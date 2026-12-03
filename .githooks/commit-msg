@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Blocks commits whose message credits an AI tool.
+# Enable once per clone: git config core.hooksPath .githooks
+exec "$(git rev-parse --show-toplevel)/scripts/check_attribution.sh" message "$1"

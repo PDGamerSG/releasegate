@@ -1,0 +1,51 @@
+# Progress log
+
+This file is the memory between working sessions. Read it first in every session. Update it in every pull request, and at the end of every session. The rules for it are in [BUILD_GUIDE §13](BUILD_GUIDE.md#13-progress-and-handover).
+
+## Now
+
+- **In progress:** nothing yet. Building has not started.
+- **Branch:** none
+
+## Next
+
+1. First-session setup from [BUILD_GUIDE §4](BUILD_GUIDE.md#4-first-session-setup).
+2. RG-001 · Workspace scaffold
+3. RG-002 · Continuous integration, and RG-003 · Developer hygiene
+
+## Blocked
+
+- Nothing yet.
+
+## Open questions for the owner
+
+- Division: Students or Professionals?
+- Names and affiliations of all team members, for the Devpost submission.
+- License for the code.
+- Who writes the held-out answer keys (RG-025)? It must not be whoever writes the rules code.
+- Which cloud hosts to use (Fly.io, Render or Cloud Run, plus Vercel, Neon and R2), and who owns those accounts.
+
+## Status by milestone
+
+| Milestone | Items | Merged | Notes |
+|---|---|---|---|
+| M0 Foundation | 13 | 0 | |
+| M1 Synthetic data and answer keys | 13 | 0 | |
+| M2 Document AI | 17 | 0 | |
+| M3 Decision engine | 12 | 0 | |
+| M4 Schedule and priority | 4 | 0 | |
+| M5 Platform | 10 | 0 | |
+| M6 Web app | 12 | 0 | |
+| M7 Evaluation lab | 7 | 0 | |
+| M8 Deployment and security | 5 | 0 | |
+| M9 Submission | 5 | 0 | |
+| R2 Round 2 | 22 | 0 | |
+
+## Merged pull requests
+
+Add one line per merged pull request, newest at the bottom.
+
+| Date (IST) | Item | Pull request | Commits | Notes |
+|---|---|---|---|---|
+| 2026-12-02 | (setup) | direct push | 1 | Specification, research and agent rules |
+| 2026-12-03 | (handover) | `docs/build-handbook` | 6 | Build guide, backlog, expansion ideas, progress log, ADRs, attribution guard |
