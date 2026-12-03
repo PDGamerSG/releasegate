@@ -35,3 +35,16 @@ uv run python -m releasegate_synth.world --seed 20261206 > world.json
 Rendering is deterministic: reportlab's invariant mode fixes the creation date and document id, so the same order gives the same bytes and the same sha256. Every page carries the footer "SYNTHETIC DOCUMENT generated for ReleaseGate evaluation. All names are fictional." and the PDF metadata keywords include "synthetic".
 
 `releasegate_synth.presets` holds typical attribute values for each package type, which scenarios start from.
+
+## Submittals, transmittals and review stamps
+
+`releasegate_synth.documents.submittal.Submittal` is one revision of a shop drawing or product data package. Its sheets carry attribute values as printed, and revisions may be letters (A, B, C) or numbers (0, 1, 2). `submittal_render.render_submittal(submittal, layout, stamp)` draws it:
+
+| Layout | Style |
+|---|---|
+| A | Landscape shop drawing set: border, a title block on every page naming the sheet, submittal and revision, a cover with sheet index, deviation statement and revision history, and a front elevation sketch |
+| B | Portrait product data package under a vendor header band, with a box reserved for the reviewer's stamp |
+
+`transmittal.Transmittal` is a cover sheet listing what was sent, by whom, to whom, when, why, and the reviewer's action on returned items. Layout A is a letter of transmittal form with tick boxes, and layout B is an A4 memo.
+
+`stamp.ReviewStamp` is a vector review stamp naming the firm, disposition, reviewer, role, date, submittal number and the revision it applies to. That revision may differ from the sheet's revision, which is how scenarios test that a stamp is only valid for the revision it names. Checkbox stamps list all five dispositions with one ticked, and single stamps print only the chosen wording. Every wording in `stamp.WORDINGS` parses back to its disposition with `Disposition.parse`.
