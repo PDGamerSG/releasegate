@@ -7,11 +7,15 @@ one ``random.Random(seed)``, so the same seed always gives the same world.
 
 from __future__ import annotations
 
+import argparse
 import random
+import sys
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 
 from releasegate_core.enums import Role
+from releasegate_core.snapshot import snapshot_hash
 from releasegate_synth.denylist import is_real
 from releasegate_synth.registry import (
     SYNTHETIC_TLD,
@@ -309,3 +313,28 @@ def generate_world(seed: int = DEFAULT_SEED, manufacturers: int = 8) -> World:
         people=builder.people,
         projects=projects,
     )
+
+
+def world_fingerprint(world: World) -> str:
+    """sha256 of the world's canonical JSON. Equal fingerprints mean identical worlds."""
+    return snapshot_hash(world)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Print the synthetic world for a seed as JSON.")
+    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    parser.add_argument("--manufacturers", type=int, default=8)
+    parser.add_argument("--out", type=Path, help="write to this file instead of stdout")
+    args = parser.parse_args(argv)
+    world = generate_world(args.seed, args.manufacturers)
+    text = world.model_dump_json(indent=2) + "\n"
+    if args.out is None:
+        sys.stdout.write(text)
+    else:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(text, encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
