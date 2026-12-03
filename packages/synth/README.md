@@ -69,3 +69,11 @@ Each variant comes in three severities. The generator label (`ScanLabel`) record
 - `documents.authority.Delegation` hands a role's authority to another person for a stated scope and period. It renders as a signed letter (`render_delegation_pdf`) or an email (`render_delegation_eml`). `delegation_for_case` builds valid, expired (by default the day before the act), future-dated, out-of-scope and over-value delegations relative to the act they will be tested against.
 - `documents.contract` renders contract excerpts with precedence, shop drawing, deviation and early-release clauses in two wordings, and addenda that change requirements. Clauses that follow FAR 52.236-21 cite it.
 - `documents.office` writes deterministic office files: `normalize_zip` fixes zip timestamps in xlsx files, and `render_eml` writes RFC 5322 messages on `.example` addresses with an `X-Synthetic-Data: true` header and a synthetic footer.
+
+## Quotes and emails
+
+- `documents.quote.Quote` renders supplier quotations (layout A: form with a commercial terms table; layout B: A4 letter). Its `LeadTime` has a range, a clock basis (receipt of order, drawing approval, release to manufacture, or unstated) and a week type, each with three wordings, for example "38-44 calendar weeks ARO" or "Estimated 38 to 44 wks". Transit time can be stated or left silent.
+- `documents.emails.build_thread` links messages into a thread with `Re:` subjects, `In-Reply-To` and `References` headers, quoted previous messages and attachments.
+- `documents.scenario_emails` writes note closures (and notes discussed but not closed), early release authorizations with a scope and validity window, and emails that state a submittal return date, each in three wordings.
+
+Every message parses with the standard library `email` package, uses `.example` addresses, and carries `X-Synthetic-Data: true`.
