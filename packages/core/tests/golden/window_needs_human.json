@@ -1,0 +1,49 @@
+{
+  "schema": "releasegate/1.0",
+  "tool": "compute_release_window",
+  "run_id": "run_01JE5Q6Z0000000000000000AB",
+  "as_of": "2026-12-04T10:00:00+05:30",
+  "project_id": "ALPHA",
+  "package_id": "XFMR-2",
+  "synthetic_data": true,
+  "status": "needs_human",
+  "confidence": 0.62,
+  "confidence_basis": [
+    "grounded_all_fields",
+    "basis_unstated"
+  ],
+  "summary": "The quote gives 30-34 weeks but does not say when the lead-time clock starts.",
+  "findings": [
+    {
+      "rule": "WINDOW.clock_basis",
+      "status": "unresolved",
+      "detail": "Lead-time clock basis is not stated",
+      "code": "basis_unstated",
+      "evidence": [
+        {
+          "doc_id": "quote-xfmr-2",
+          "sha256": "cb612d13e637db73973414cdaf694beb1e1b54efa2d7bcf3898f49fb1881165d",
+          "page": 1,
+          "bbox": [
+            72,
+            400,
+            400,
+            414
+          ],
+          "quote": "Lead time: 30-34 weeks"
+        }
+      ]
+    }
+  ],
+  "handoff": {
+    "role": "supplier",
+    "reason": "Lead-time clock basis is not stated",
+    "evidence_needed": "Written confirmation of the lead-time clock basis",
+    "question": "Does the 30-34 week lead time run from receipt of order, from drawing approval, or from release to manufacture, and are these calendar or working weeks?"
+  },
+  "result": {
+    "latest_release": null
+  },
+  "model_usage": [],
+  "timing_ms": 3
+}

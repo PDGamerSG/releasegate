@@ -30,7 +30,7 @@ This file is the memory between working sessions. Read it first in every session
 
 | Milestone | Items | Merged | Notes |
 |---|---|---|---|
-| M0 Foundation | 13 | 4 | |
+| M0 Foundation | 13 | 5 | |
 | M1 Synthetic data and answer keys | 13 | 0 | |
 | M2 Document AI | 17 | 0 | |
 | M3 Decision engine | 12 | 0 | |
@@ -55,3 +55,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-03 | RG-002 Continuous integration | #4 | 4 | ruff, pyright strict for packages, CI lint/type/test required on main |
 | 2026-12-03 | RG-003 Developer hygiene | #5 | 3 | pre-commit (whitespace, large files, gitleaks), editorconfig, .env.example |
 | 2026-12-03 | RG-004 Core identifiers and enums | #6 | 3 | enums from SPEC §5-§8, Disposition.parse, ULID and content ids |
+| 2026-12-03 | RG-005 Evidence and envelope models (`releasegate/1.0`) | #7 | 4 | Evidence, Finding, Handoff, ModelUsage, Envelope; committed JSON Schemas; SPEC §8 golden |

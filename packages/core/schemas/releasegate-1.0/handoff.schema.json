@@ -1,0 +1,84 @@
+{
+  "$defs": {
+    "Role": {
+      "description": "Project role that owns an action or an approval. Used in hand-offs.",
+      "enum": [
+        "buyer",
+        "procurement_manager",
+        "project_engineer",
+        "engineer_of_record",
+        "project_manager",
+        "owner_representative",
+        "supplier",
+        "contracts_manager",
+        "document_controller",
+        "scheduler"
+      ],
+      "title": "Role",
+      "type": "string"
+    }
+  },
+  "$id": "https://github.com/PDGamerSG/releasegate/schemas/releasegate/1.0/handoff.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Who must act, why, and exactly what evidence would settle the question.",
+  "properties": {
+    "due_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Due Date"
+    },
+    "evidence_needed": {
+      "minLength": 1,
+      "title": "Evidence Needed",
+      "type": "string"
+    },
+    "question": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Question"
+    },
+    "reason": {
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "role": {
+      "$ref": "#/$defs/Role"
+    },
+    "rule": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rule"
+    }
+  },
+  "required": [
+    "role",
+    "reason",
+    "evidence_needed"
+  ],
+  "title": "Handoff",
+  "type": "object"
+}

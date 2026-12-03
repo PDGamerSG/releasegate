@@ -1,0 +1,242 @@
+{
+  "$defs": {
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "One citation.\n\nFor ``document`` evidence, ``doc_id`` and ``sha256`` are required, plus at least one\nlocation: ``page`` (with an optional ``bbox``), ``row`` (spreadsheets), or\n``locator`` (for example ``body`` of an email). ``assumption`` and ``policy``\nevidence must name their ``source``.",
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bbox"
+        },
+        "column": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column"
+        },
+        "doc_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doc Id"
+        },
+        "kind": {
+          "$ref": "#/$defs/EvidenceKind",
+          "default": "document"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locator"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExtractionMethod"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "row": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Row"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "sheet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sheet"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "quote"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "EvidenceKind": {
+      "description": "What a piece of evidence points at.",
+      "enum": [
+        "document",
+        "assumption",
+        "policy",
+        "input"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "ExtractionMethod": {
+      "description": "How a value was read from its source. Drives confidence (SPEC \u00a76).",
+      "enum": [
+        "native_text",
+        "ocr",
+        "vision",
+        "spreadsheet",
+        "email",
+        "schedule",
+        "structured_input",
+        "manual"
+      ],
+      "title": "ExtractionMethod",
+      "type": "string"
+    },
+    "RuleStatus": {
+      "description": "Outcome of one release rule or one checker finding.",
+      "enum": [
+        "pass",
+        "fail",
+        "unresolved"
+      ],
+      "title": "RuleStatus",
+      "type": "string"
+    }
+  },
+  "$id": "https://github.com/PDGamerSG/releasegate/schemas/releasegate/1.0/finding.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One rule or check outcome with its evidence.\n\n``pass`` and ``fail`` must cite at least one piece of evidence. Only ``unresolved``\nmay stand without it, because missing evidence is exactly what it reports.",
+  "properties": {
+    "code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Code"
+    },
+    "detail": {
+      "minLength": 1,
+      "title": "Detail",
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "rule": {
+      "minLength": 1,
+      "title": "Rule",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/RuleStatus"
+    }
+  },
+  "required": [
+    "rule",
+    "status",
+    "detail"
+  ],
+  "title": "Finding",
+  "type": "object"
+}

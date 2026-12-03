@@ -1,0 +1,66 @@
+{
+  "schema": "releasegate/1.0",
+  "tool": "check_release_readiness",
+  "run_id": "run_01JE5Q6Z0000000000000000AA",
+  "as_of": "2026-12-04T10:00:00+05:30",
+  "project_id": "ALPHA",
+  "package_id": "SWGR-A",
+  "synthetic_data": true,
+  "status": "blocked",
+  "confidence": 0.91,
+  "confidence_basis": [
+    "grounded_all_fields",
+    "native_text_layer",
+    "deterministic_rules"
+  ],
+  "summary": "PO Rev 3 changed breaker frames after Rev 2 submittal approval; re-approval required.",
+  "findings": [
+    {
+      "rule": "R5",
+      "status": "fail",
+      "detail": "Main breaker frame: PO Rev 3 = 4000 A; approved submittal Rev 2 = 3200 A",
+      "evidence": [
+        {
+          "doc_id": "po-alpha-swgr-a-r3",
+          "sha256": "cb612d13e637db73973414cdaf694beb1e1b54efa2d7bcf3898f49fb1881165d",
+          "page": 2,
+          "bbox": [
+            72,
+            310,
+            540,
+            328
+          ],
+          "quote": "Main breaker 4000AF/4000AT"
+        },
+        {
+          "doc_id": "sub-swgr-a-r2",
+          "sha256": "112352f0819bf05c08667b1164086aee15e83387a70d8dde5f0f96db41d81aa9",
+          "page": 5,
+          "bbox": [
+            96,
+            204,
+            380,
+            220
+          ],
+          "quote": "MAIN: 3200AF/3200AT"
+        }
+      ]
+    }
+  ],
+  "handoff": {
+    "role": "engineer_of_record",
+    "reason": "Configuration changed after approval",
+    "evidence_needed": "Approved resubmittal covering PO Rev 3 configuration"
+  },
+  "result": {},
+  "model_usage": [
+    {
+      "model": "claude-sonnet-5-5",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 0
+    }
+  ],
+  "timing_ms": 0
+}
