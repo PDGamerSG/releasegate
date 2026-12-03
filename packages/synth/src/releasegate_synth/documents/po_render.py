@@ -7,13 +7,21 @@ from datetime import date
 from decimal import Decimal
 
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_RIGHT
-from reportlab.lib.pagesizes import LETTER
+from reportlab.lib.enums import TA_CENTER, TA_RIGHT
+from reportlab.lib.pagesizes import A4, LETTER
 from reportlab.lib.units import mm
 from reportlab.pdfgen.canvas import Canvas
-from reportlab.platypus import Flowable, Spacer, Table
+from reportlab.platypus import Flowable, Spacer, Table, TableStyle
 
-from releasegate_synth.documents.pdf import HELVETICA, Styles, available_width, render_pdf
+from releasegate_core.catalog import load_catalog
+from releasegate_core.enums import PackageType
+from releasegate_synth.documents.pdf import (
+    HELVETICA,
+    TIMES,
+    Styles,
+    available_width,
+    render_pdf,
+)
 from releasegate_synth.documents.po import POLayout, POStatus, PurchaseOrder
 
 STATUS_WORDS: dict[POStatus, str] = {
@@ -189,8 +197,211 @@ def _stamp_status(order: PurchaseOrder) -> Callable[[Canvas, int], None] | None:
     return decorate
 
 
+# --- Layout B ---------------------------------------------------------------------------
+
+
+def long_date(day: date) -> str:
+    return f"{day:%B} {day.day}, {day.year}"
+
+
+def _b_label(order: PurchaseOrder, key: str) -> str:
+    """A synonym unique to this attribute, so layout B reads differently from layout A."""
+    catalog = load_catalog(order.package_type)
+    spec = catalog.get(key)
+    for synonym in spec.synonyms:
+        owners = catalog.match_label(synonym)
+        if len(synonym) > 4 and [o.key for o in owners] == [key]:
+            return _capitalize(synonym)
+    return spec.label
+
+
+ACRONYMS: dict[str, str] = {
+    "o&m": "O&M",
+    "om": "O&M",
+    "kva": "kVA",
+    "kw": "kW",
+    "ul": "UL",
+    "nema": "NEMA",
+    "hv": "HV",
+    "lv": "LV",
+    "aic": "AIC",
+    "kaic": "kAIC",
+    "sccr": "SCCR",
+    "wcr": "WCR",
+    "bcms": "BCMS",
+    "ups": "UPS",
+    "epa": "EPA",
+    "bil": "BIL",
+    "hz": "Hz",
+}
+
+
+def _capitalize(label: str) -> str:
+    words = [ACRONYMS.get(word, word) for word in label.split(" ")]
+    first = words[0]
+    words[0] = first if first in ACRONYMS.values() else first[0].upper() + first[1:]
+    return " ".join(words)
+
+
+def _b_data_rows(order: PurchaseOrder) -> list[list[str]]:
+    """Schedule A rows. A breaker's frame and trip share one row, as on many real forms."""
+    rows: list[list[str]] = []
+    keys = {a.key for a in order.attributes}
+    combine = {"main_breaker_frame", "main_breaker_trip"} <= keys and all(
+        order.attribute(k).label is None for k in ("main_breaker_frame", "main_breaker_trip")
+    )
+    for attribute in order.attributes:
+        if combine and attribute.key == "main_breaker_trip":
+            continue
+        if combine and attribute.key == "main_breaker_frame":
+            trip = order.attribute("main_breaker_trip")
+            rows.append(["Main circuit breaker", f"{attribute.value} / {trip.value}"])
+            continue
+        if attribute.label is not None or order.package_type is PackageType.OTHER:
+            label = order.label_for(attribute)
+        else:
+            label = _b_label(order, attribute.key)
+        rows.append([label, attribute.value])
+    return rows
+
+
+def _layout_b(order: PurchaseOrder) -> bytes:
+    styles = Styles(TIMES, base_size=10)
+    width = available_width(A4, margins_mm=20)
+    story: list[Flowable] = [
+        styles.para(order.buyer_org.name.upper(), size=13, bold=True, align=TA_CENTER),
+        styles.para(order.buyer_org.city, size=9, align=TA_CENTER, space_after=6),
+        styles.para(
+            "PURCHASE ORDER" if order.revision == 0 else "PURCHASE ORDER AMENDMENT",
+            size=12,
+            bold=True,
+            align=TA_CENTER,
+            space_after=8,
+        ),
+    ]
+    reference = (
+        f"Order No. {order.po_number}     Amendment No. {order.revision:02d}     "
+        f"Dated {long_date(order.issued)}"
+    )
+    story += [styles.para(reference, bold=True, align=TA_CENTER), Spacer(1, 4 * mm)]
+
+    notices = {
+        POStatus.UNSIGNED: "DRAFT - NOT EXECUTED BY BUYER",
+        POStatus.ON_HOLD: f"NOTICE OF HOLD. {order.status_reason}",
+        POStatus.CANCELLED: f"NOTICE OF CANCELLATION. {order.status_reason}",
+    }
+    if order.status in notices:
+        story += [
+            styles.para(notices[order.status], size=11, bold=True, align=TA_CENTER),
+            Spacer(1, 4 * mm),
+        ]
+
+    parties = [
+        ["Seller:", order.vendor.name],
+        ["Seller's representative:", f"{order.vendor_contact.name} ({order.vendor_contact.email})"],
+        ["Buyer's representative:", f"{order.buyer.name}, {order.buyer.title}"],
+        ["Project:", f"{order.project_name}, {order.site}"],
+        ["Equipment:", f"{order.package_tag}: {order.package_title}"],
+    ]
+    if order.required_on_site is not None:
+        parties.append(["Delivery required by:", long_date(order.required_on_site)])
+    if order.ofci:
+        parties.append(["Supply basis:", "Owner furnished, installed by contractor (OFCI)"])
+    story += [_plain_table(styles, parties, [width * 0.3, width * 0.7]), Spacer(1, 5 * mm)]
+
+    if order.revision > 0:
+        story.append(
+            styles.para(
+                f"This Amendment No. {order.revision:02d} modifies the Order as follows:",
+                space_after=3,
+            )
+        )
+        changes = order.change_summary or [order.history[-1].description]
+        story += [styles.para(f"({n}) {change}") for n, change in enumerate(changes, start=1)]
+        story.append(Spacer(1, 5 * mm))
+
+    story.append(styles.para("SCHEDULE A - EQUIPMENT DATA", bold=True, space_after=3))
+    story += [
+        _plain_table(styles, _b_data_rows(order), [width * 0.35, width * 0.65], rules=True),
+        Spacer(1, 5 * mm),
+    ]
+
+    story.append(styles.para("SCHEDULE B - PRICE", bold=True, space_after=3))
+    prices = [["Item", "Description", "Quantity", "Amount"]] + [
+        [
+            f"{line.line:02d}",
+            line.description,
+            f"{quantity(line.quantity)} {line.unit}",
+            money(line.extended, order.currency),
+        ]
+        for line in order.lines
+    ]
+    prices.append(["", "Total order value", "", money(order.total, order.currency)])
+    story += [
+        styles.grid_table(prices, [width * 0.1, width * 0.5, width * 0.15, width * 0.25]),
+        Spacer(1, 5 * mm),
+    ]
+
+    story.append(styles.para("AMENDMENT RECORD", bold=True, space_after=3))
+    record = [
+        [
+            f"Amendment {entry.revision:02d}",
+            long_date(entry.issued),
+            entry.description,
+            STATUS_WORDS[entry.status],
+        ]
+        for entry in order.history
+    ]
+    story += [
+        _plain_table(
+            styles, record, [width * 0.17, width * 0.2, width * 0.45, width * 0.18], rules=True
+        ),
+        Spacer(1, 5 * mm),
+    ]
+
+    story.append(styles.para("GENERAL CONDITIONS", bold=True, space_after=3))
+    story += [styles.para(f"{n}. {term}", size=9) for n, term in enumerate(order.terms, start=1)]
+    story.append(Spacer(1, 8 * mm))
+
+    story.append(styles.para("ACCEPTED AND AGREED FOR BUYER", bold=True, space_after=3))
+    if order.signed_by is not None and order.signed_on is not None:
+        signature = [
+            ["By:", f"/s/ {order.signed_by.name}"],
+            ["Title:", order.signed_by.title],
+            ["Date:", long_date(order.signed_on)],
+        ]
+    else:
+        signature = [
+            ["By:", "____________________ (unsigned draft)"],
+            ["Title:", ""],
+            ["Date:", ""],
+        ]
+    story.append(_plain_table(styles, signature, [width * 0.12, width * 0.6]))
+
+    return render_pdf(
+        story,
+        title=f"Order {order.po_number} Amendment {order.revision:02d}",
+        author=order.buyer_org.name,
+        subject=f"Synthetic purchase order amendment for {order.package_tag}",
+        page_size=A4,
+        fonts=TIMES,
+        margins_mm=20,
+    )
+
+
+def _plain_table(
+    styles: Styles, rows: list[list[str]], widths: list[float], *, rules: bool = False
+) -> Table:
+    """Borderless label and value rows, optionally with thin rules between them."""
+    table = styles.grid_table(rows, widths, header=False, grid=False)
+    if rules:
+        table.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -1), 0.25, colors.grey)]))
+    return table
+
+
 RENDERERS: dict[POLayout, Callable[[PurchaseOrder], bytes]] = {
     POLayout.A: _layout_a,
+    POLayout.B: _layout_b,
 }
 
 

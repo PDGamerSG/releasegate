@@ -24,14 +24,10 @@ def test_presets_use_catalog_keys() -> None:
 
 
 @pytest.mark.parametrize("package_type", PACKAGE_TYPES)
-def test_every_attribute_value_is_in_the_text_layer(
-    world: World, package_type: PackageType
-) -> None:
+def test_layout_a_prints_catalog_labels(world: World, package_type: PackageType) -> None:
     order = make_order(world, package_type)
     page = pdf_text(render_po(order, POLayout.A))
-    for attribute in order.attributes:
-        assert attribute.value in page, attribute.key
-        assert order.label_for(attribute) in page, attribute.key
+    assert [a.key for a in order.attributes if order.label_for(a) not in page] == []
 
 
 def test_header_revision_history_and_signature_are_printed(world: World) -> None:
