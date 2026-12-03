@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 
 from releasegate_synth.schedule import (
-    WORKDAY_FINISH,
+    WORKDAY_START,
     CpmResult,
     DatedResult,
     Schedule,
@@ -188,16 +188,9 @@ def _p6_weekday(python_weekday: int) -> int:
 
 def calendar_data(calendar: ScheduleCalendar) -> str:
     """The ``clndr_data`` blob: weekly shifts and non-working exceptions."""
-    if calendar.hours_per_day % 2:
-        raise ValueError("hours per day must split into two equal shifts")
-    half = calendar.hours_per_day // 2
-    morning = (8, 8 + half)
-    afternoon = (morning[1] + 1, morning[1] + 1 + half)
-    if afternoon[1] > 24:
-        raise ValueError("shifts run past midnight")
-    shifts = (
-        f"(0||0(s|{morning[0]:02d}:00|f|{morning[1]:02d}:00)())"
-        f"(0||1(s|{afternoon[0]:02d}:00|f|{afternoon[1]:02d}:00)())"
+    shifts = "".join(
+        f"(0||{i}(s|{start:%H:%M}|f|{finish:%H:%M})())"
+        for i, (start, finish) in enumerate(calendar.shifts)
     )
     working = {_p6_weekday(day) for day in calendar.workdays}
     days = "".join(
@@ -251,7 +244,7 @@ def _task_row(
     calendar = schedule.calendar
     result: CpmResult = when.result
     duration = _hours(activity.duration_days, calendar)
-    created = stamp(datetime.combine(schedule.data_date, WORKDAY_FINISH))
+    created = stamp(datetime.combine(schedule.data_date, calendar.finish_time))
     row = {
         "task_id": task_id,
         "proj_id": PROJECT_ID,
@@ -288,7 +281,7 @@ def _task_row(
     }
     if activity.ros_date is not None:
         row["cstr_type"] = "CS_MEOB"
-        row["cstr_date"] = stamp(datetime.combine(activity.ros_date, WORKDAY_FINISH))
+        row["cstr_date"] = stamp(datetime.combine(activity.ros_date, calendar.finish_time))
     return row
 
 
@@ -300,8 +293,8 @@ def _critical_path(schedule: Schedule, results: dict[str, CpmResult]) -> set[str
 def xer_tables(schedule: Schedule) -> list[_Table]:
     results = compute_cpm(schedule)
     when = dated(schedule, results)
-    changed = datetime.combine(schedule.data_date, WORKDAY_FINISH)
-    data_moment = datetime.combine(schedule.data_date, WORKDAY_FINISH.replace(hour=8))
+    changed = datetime.combine(schedule.data_date, schedule.calendar.finish_time)
+    data_moment = datetime.combine(schedule.data_date, WORKDAY_START)
     finish = max(w.early_finish for w in when.values())
 
     calendars = _Table("CALENDAR", CALENDAR_FIELDS)

@@ -11,23 +11,17 @@ from xerparser import Xer  # pyright: ignore[reportMissingTypeStubs]
 from releasegate_synth.documents.xer import calendar_data, excel_serial, render_xer
 from releasegate_synth.schedule import (
     Activity,
-    PackagePlan,
     Relationship,
     Schedule,
-    ScheduleCalendar,
     WorkdayIndex,
     compute_cpm,
     dated,
-    package_schedule,
 )
 
-MONDAY = date(2026, 9, 7)
-CALENDAR = ScheduleCalendar(
-    id="1",
-    name="Project 5x8",
-    holidays=frozenset({date(2026, 11, 26), date(2026, 12, 25)}),
-)
-FACTORY = ScheduleCalendar(id="2", name="Factory 6x8", workdays=frozenset(range(6)))
+from .conftest import PROJECT_CALENDAR, SCHEDULE_START, sample_schedule
+
+MONDAY = SCHEDULE_START
+CALENDAR = PROJECT_CALENDAR
 
 
 def _read(schedule: Schedule) -> Any:
@@ -51,30 +45,6 @@ def _small(ros: date | None = None) -> Schedule:
             Relationship(predecessor="A", successor="C"),
             Relationship(predecessor="B", successor="D", lag_days=1),
             Relationship(predecessor="C", successor="D"),
-        ],
-    )
-
-
-def _alpha() -> Schedule:
-    return package_schedule(
-        project_code="ALPHA",
-        project_name="Synthetic Project Alpha",
-        data_date=MONDAY,
-        calendar=CALENDAR,
-        other_calendars=(FACTORY,),
-        packages=[
-            PackagePlan(
-                tag="SWGR-A",
-                description="480V switchgear",
-                ros_date=date(2027, 6, 30),
-                lead_time_days=150,
-            ),
-            PackagePlan(
-                tag="XFMR-1",
-                description="Pad-mounted transformer",
-                ros_date=date(2027, 3, 1),
-                lead_time_days=160,
-            ),
         ],
     )
 
@@ -149,7 +119,7 @@ def test_schedule_rejects_loops_and_dangling_links() -> None:
 
 
 def test_xer_opens_with_xerparser_and_float_matches_cpm() -> None:
-    schedule = _alpha()
+    schedule = sample_schedule()
     xer = _read(schedule)
     results = compute_cpm(schedule)
     tasks = {t.task_code: t for t in xer.tasks.values()}
@@ -163,7 +133,7 @@ def test_xer_opens_with_xerparser_and_float_matches_cpm() -> None:
 
 
 def test_xer_dates_match_the_generator() -> None:
-    schedule = _alpha()
+    schedule = sample_schedule()
     xer = _read(schedule)
     when = dated(schedule, compute_cpm(schedule))
     for task in xer.tasks.values():
@@ -175,7 +145,7 @@ def test_xer_dates_match_the_generator() -> None:
 
 
 def test_xer_carries_ros_dates_as_finish_on_or_before_constraints() -> None:
-    xer = _read(_alpha())
+    xer = _read(sample_schedule())
     tasks = {t.task_code: t for t in xer.tasks.values()}
     ros = tasks["SWGR-A-ROS"]
     assert ros.cstr_type == "CS_MEOB"
@@ -185,7 +155,7 @@ def test_xer_carries_ros_dates_as_finish_on_or_before_constraints() -> None:
 
 
 def test_xer_relationships_and_project() -> None:
-    schedule = _alpha()
+    schedule = sample_schedule()
     xer = _read(schedule)
     assert len(xer.relationships) == len(schedule.relationships)
     links = {
@@ -200,7 +170,7 @@ def test_xer_relationships_and_project() -> None:
 
 
 def test_xer_calendars_round_trip() -> None:
-    xer = _read(_alpha())
+    xer = _read(sample_schedule())
     calendars = {c.name: c for c in xer.calendars.values()}
     project = calendars["Project 5x8"]
     assert project.is_default
@@ -225,8 +195,8 @@ def test_calendar_blob_and_excel_serials() -> None:
 
 
 def test_xer_is_deterministic_and_cp1252() -> None:
-    first = render_xer(_alpha())
-    assert first == render_xer(_alpha())
+    first = render_xer(sample_schedule())
+    assert first == render_xer(sample_schedule())
     assert first.startswith(b"ERMHDR\t19.12\t2026-09-07\t")
     assert first.rstrip().endswith(b"%E")
 

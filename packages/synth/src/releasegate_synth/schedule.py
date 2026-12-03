@@ -21,6 +21,8 @@ from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+WORKDAY_START = time(8, 0)
+
 
 class _Model(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
@@ -32,10 +34,24 @@ class ScheduleCalendar(_Model):
     workdays: frozenset[Annotated[int, Field(ge=0, le=6)]] = frozenset({0, 1, 2, 3, 4})
     """Monday is 0."""
     holidays: frozenset[date] = frozenset()
-    hours_per_day: Annotated[int, Field(ge=1, le=24)] = 8
+    hours_per_day: Annotated[int, Field(ge=2, le=14, multiple_of=2)] = 8
+    """Worked as two equal shifts from 08:00 with a one-hour break between them."""
 
     def is_workday(self, day: date) -> bool:
         return day.weekday() in self.workdays and day not in self.holidays
+
+    @property
+    def shifts(self) -> tuple[tuple[time, time], tuple[time, time]]:
+        half = self.hours_per_day // 2
+        lunch = WORKDAY_START.hour + half
+        return (
+            (WORKDAY_START, time(lunch, 0)),
+            (time(lunch + 1, 0), time(lunch + 1 + half, 0)),
+        )
+
+    @property
+    def finish_time(self) -> time:
+        return self.shifts[1][1]
 
 
 class Activity(_Model):
@@ -157,17 +173,13 @@ class CpmResult:
         return self.total_float_days <= 0
 
 
-WORKDAY_START = time(8, 0)
-WORKDAY_FINISH = time(17, 0)
-
-
 @dataclass(frozen=True)
 class DatedResult:
     """CPM results as moments in time, the way scheduling tools print them.
 
-    Work starts at 08:00 and finishes at 17:00. A milestone sits at the end of the working
-    day before its index, so a delivery milestone whose late finish is its ROS date reads
-    "ROS date 17:00".
+    Work starts at 08:00 and finishes at the calendar's finish time (17:00 for an
+    eight-hour day). A milestone sits at the end of the working day before its index, so a
+    delivery milestone whose late finish is its ROS date reads "ROS date 17:00".
     """
 
     result: CpmResult
@@ -233,7 +245,7 @@ def dated(schedule: Schedule, results: dict[str, CpmResult]) -> dict[str, DatedR
         return datetime.combine(index.date_of(i), WORKDAY_START)
 
     def finish(exclusive: int) -> datetime:
-        return datetime.combine(index.date_of(exclusive - 1), WORKDAY_FINISH)
+        return datetime.combine(index.date_of(exclusive - 1), schedule.calendar.finish_time)
 
     def moment(i: int) -> datetime:
         return start(0) if i == 0 else finish(i)
