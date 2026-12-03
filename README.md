@@ -1,5 +1,8 @@
 # ReleaseGate
 
+[![ci](https://github.com/PDGamerSG/releasegate/actions/workflows/ci.yml/badge.svg)](https://github.com/PDGamerSG/releasegate/actions/workflows/ci.yml)
+[![attribution](https://github.com/PDGamerSG/releasegate/actions/workflows/attribution.yml/badge.svg)](https://github.com/PDGamerSG/releasegate/actions/workflows/attribution.yml)
+
 **A release-to-manufacture control tower for long-lead electrical equipment.** It is built as a suite of MCP specialists for Kaya AI's procurement agent, Amber.
 
 > **Status: specification complete, code not started.** Building starts 3 December 2026. Round 1 closes on **6 December 2026 at 23:45 IST**.
@@ -97,6 +100,24 @@ docker compose -f deploy/docker-compose.yml up
 uv sync
 uv run pytest
 uv run python -m eval.run --split heldout
+```
+
+## Checks
+
+Every pull request runs these checks in CI, and each one is required before merging:
+
+| Check | Command | What it enforces |
+|---|---|---|
+| Lint | `just lint` | `ruff check` and `ruff format --check` over the Python workspace |
+| Type check | `just typecheck` | `pyright`, strict for everything under `packages/` |
+| Test | `just test` | `pytest`, including property tests |
+| No AI attribution | `scripts/check_attribution.sh` | No commit, pull request text or added line credits an AI tool |
+
+Run the same checks locally before pushing:
+
+```bash
+uv sync
+just lint && just typecheck && just test
 ```
 
 ## Models, cost and latency

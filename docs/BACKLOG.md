@@ -48,7 +48,7 @@ Even if the cut order in [SPEC §20](SPEC.md#20-build-plan) is applied, Round 1 
   - Builds: the layout from [SPEC §12](SPEC.md#12-repository-layout), with Python 3.12 pinned in `.python-version`.
   - Done when: on a clean clone, `uv sync`, `uv run pytest` (one smoke test) and `ruff check` all pass.
 
-- [ ] **RG-002 · Continuous integration**
+- [x] **RG-002 · Continuous integration**
   - Branch: `ci/lint-type-test` · Depends: RG-001
   - Commits (3): ruff and pyright configuration (strict for `packages/`) · GitHub Actions workflow for lint, type check and test, with uv caching · CI badge and a "Checks" section in README
   - Done when: the workflow runs on every pull request and is required before merging.
