@@ -30,7 +30,7 @@ This file is the memory between working sessions. Read it first in every session
 
 | Milestone | Items | Merged | Notes |
 |---|---|---|---|
-| M0 Foundation | 13 | 7 | |
+| M0 Foundation | 13 | 8 | |
 | M1 Synthetic data and answer keys | 13 | 0 | |
 | M2 Document AI | 17 | 0 | |
 | M3 Decision engine | 12 | 0 | |
@@ -58,3 +58,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-03 | RG-005 Evidence and envelope models (`releasegate/1.0`) | #7 | 4 | Evidence, Finding, Handoff, ModelUsage, Envelope; committed JSON Schemas; SPEC §8 golden |
 | 2026-12-03 | RG-006 Units and electrical notation | #8 | 4 | quantity/range parser, electrical notation parsers, 150+ table cases, property tests |
 | 2026-12-03 | RG-007 Release-critical attribute catalog | #9 | 3 | catalog schema/loader; 7 YAML catalogs covering every SPEC §4.3 attribute |
+| 2026-12-03 | RG-008 Project policy schema | #10 | 4 | Policy model, YAML loader with file:line errors and line-cited policy evidence, 3 example policies |

@@ -1,0 +1,56 @@
+# Release policy for Project Beta.
+# SYNTHETIC: Beta is a fictional colocation expansion created for this repository.
+# It differs from Alpha on purpose: For Record Only permits release, a deposit is
+# required, the factory works a six-day week, and unstated quote weeks are read as
+# calendar weeks (cited as an assumption).
+schema: releasegate-policy/1
+project_id: BETA
+project_name: Project Beta, colocation hall expansion (synthetic)
+synthetic: true
+timezone: America/Phoenix
+
+notes:
+  categories:
+    blocking: [configuration, rating, safety, code]
+    non_blocking: [documentation, editorial, nameplate, dimensional]
+  closure_roles: [engineer_of_record, project_engineer]
+
+approvals:
+  required_roles: [engineer_of_record]
+  required_roles_by_type:
+    generator: [engineer_of_record, project_manager]
+  required_roles_ofci: [engineer_of_record, owner_representative]
+  for_record_only_permits_release: true
+
+commercial:
+  require_confirmed_price: true
+  require_deposit: true
+
+early_release:
+  allowed: true
+  authorized_roles: [owner_representative, project_manager]
+
+configuration:
+  critical_overrides:
+    switchboard:
+      finish: false
+
+window:
+  site_buffer_days: 10
+  default_transit_days: 5
+  review_cycle_days: 10
+  week_type_when_unstated: calendar
+  action_lead_days: 3
+  factory_calendar:
+    name: Beta factory (synthetic)
+    workdays: [0, 1, 2, 3, 4, 5]
+    holidays: [2026-12-25, 2027-01-01, 2027-07-05, 2027-09-06]
+  site_calendar:
+    name: Beta site (synthetic)
+    workdays: [0, 1, 2, 3, 4]
+    holidays: [2026-12-25, 2027-01-01]
+
+priority:
+  cost_of_delay_per_day_usd: 25000
+
+precedence: [contract, addendum, purchase_order, submittal]
