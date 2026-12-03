@@ -119,7 +119,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): registry models for fictional vendors, people (role plus a fictional name) and projects · generators with a deny-list check against real manufacturer and contractor names · deterministic seeds with tests
   - Done when: every entity has `synthetic: true`, the same seed gives the same world, and no name matches the deny-list.
 
-- [ ] **RG-015 · Purchase order renderer**
+- [x] **RG-015 · Purchase order renderer**
   - Branch: `data/render-po` · Depends: RG-014, RG-007
   - Commits (3): PO PDF layout A (header, revision block, line table, change log) · PO layout B, in a different vendor style · revision series generator (executed and unsigned revisions, holds, cancellations)
   - Done when: rendered PDFs have a real text layer, and every attribute value in the scenario appears on the page.
