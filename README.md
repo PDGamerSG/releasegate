@@ -66,7 +66,7 @@ The full design is in **[`docs/SPEC.md`](docs/SPEC.md)**.
 
 ## Start here
 
-Whoever continues this work, person or coding agent, should read in this order:
+Whoever continues this work, person or coding agent, should first read **[`HANDOFF.md`](HANDOFF.md)**. It covers the state of the repository, the first actions, the rules, and a kickoff prompt for a new Claude Code session. Then read in this order:
 
 1. **[`docs/SPEC.md`](docs/SPEC.md):** what the product is, everything it must understand, the rules, the algorithms, the architecture and the day-by-day build plan. It is the source of truth.
 2. **[`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md):** how to build it. It covers first-session setup, the one-item-one-pull-request loop, commit rules, the quality bar, and the rule against AI attribution.
@@ -121,6 +121,7 @@ The brief requires measured numbers. This table is filled in from the first froz
 
 ```
 README.md            this file
+HANDOFF.md           start here when taking over: state, first actions, kickoff prompt
 AGENTS.md            working rules for people and coding agents
 CLAUDE.md            points Claude Code to AGENTS.md
 IDEATION.md          research and idea selection history

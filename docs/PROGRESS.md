@@ -48,4 +48,5 @@ Add one line per merged pull request, newest at the bottom.
 | Date (IST) | Item | Pull request | Commits | Notes |
 |---|---|---|---|---|
 | 2026-12-02 | (setup) | direct push | 1 | Specification, research and agent rules |
-| 2026-12-03 | (handover) | `docs/build-handbook` | 6 | Build guide, backlog, expansion ideas, progress log, ADRs, attribution guard |
+| 2026-12-03 | (handover) | #1 | 6 | Build guide, backlog, expansion ideas, progress log, ADRs, attribution guard |
+| 2026-12-03 | (handover) | `docs/handoff` | 2 | HANDOFF.md with state, first actions, permissions and kickoff prompt |
