@@ -129,7 +129,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): submittal sheets with attribute tables and revision letters · transmittal cover sheets · vector review stamps for all five dispositions, with reviewer, role, date and revision
   - Done when: every disposition and revision combination renders, including a stamp whose revision differs from the sheet's revision.
 
-- [ ] **RG-017 · Degraded scan variants**
+- [x] **RG-017 · Degraded scan variants**
   - Branch: `data/render-scans` · Depends: RG-016
   - Commits (2): raster pipeline (DPI, skew, noise, blur, JPEG artifacts) · phone-photo perspective and handwritten-style initials and dates on stamps
   - Done when: each variant comes in three severities, and the most severe level is labeled so that it is expected to produce `needs_human`.

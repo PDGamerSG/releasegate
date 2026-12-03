@@ -48,3 +48,17 @@ Rendering is deterministic: reportlab's invariant mode fixes the creation date a
 `transmittal.Transmittal` is a cover sheet listing what was sent, by whom, to whom, when, why, and the reviewer's action on returned items. Layout A is a letter of transmittal form with tick boxes, and layout B is an A4 memo.
 
 `stamp.ReviewStamp` is a vector review stamp naming the firm, disposition, reviewer, role, date, submittal number and the revision it applies to. That revision may differ from the sheet's revision, which is how scenarios test that a stamp is only valid for the revision it names. Checkbox stamps list all five dispositions with one ticked, and single stamps print only the chosen wording. Every wording in `stamp.WORDINGS` parses back to its disposition with `Disposition.parse`.
+
+## Degraded scans, phone photos and handwriting
+
+`releasegate_synth.scans` turns a rendered PDF into the kinds of copies that arrive in practice, with the text layer removed:
+
+| Variant | Output | What changes |
+|---|---|---|
+| `scan_pdf(..., ScanKind.FLATBED, ...)` | image-only PDF | resolution, skew, blur, Gaussian noise, speckle, JPEG loss |
+| `scan_pdf(..., ScanKind.FAX, ...)` | image-only PDF | fax resolution, black and white, speckle |
+| `photograph(...)` | JPEG | perspective and rotation on a desk, uneven light, blur, noise, JPEG loss |
+
+Each variant comes in three severities. The generator label (`ScanLabel`) records the parameters and the expected outcome: `readable` for mild, `degraded` for moderate, and `needs_human` for severe, where no value read from the page should be trusted. Labels are generator output and are never visible to product code.
+
+`releasegate_synth.handwriting` draws initials, dates, revisions and tick marks as seeded vector strokes in neat, messy or scribbled styles. A `ReviewStamp` with `handwriting` set is filled in by hand, so its reviewer, date, revision and (on checkbox stamps) the chosen disposition have no text layer.
