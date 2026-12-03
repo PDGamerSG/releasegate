@@ -65,6 +65,7 @@ def text(value: str) -> str:
 class Styles:
     fonts: Fonts
     base_size: float = 9.0
+    table_align: Literal["LEFT", "CENTER", "RIGHT"] = "CENTER"
 
     def style(
         self,
@@ -127,7 +128,9 @@ class Styles:
             [Paragraph(text(v), head if header and r == 0 else cell) for v in row]
             for r, row in enumerate(rows)
         ]
-        table = Table(data, colWidths=list(widths), repeatRows=1 if header else 0)
+        table = Table(
+            data, colWidths=list(widths), repeatRows=1 if header else 0, hAlign=self.table_align
+        )
         commands: list[Any] = [
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("LEFTPADDING", (0, 0), (-1, -1), 3),

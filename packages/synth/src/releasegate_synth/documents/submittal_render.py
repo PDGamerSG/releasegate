@@ -20,7 +20,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import LETTER, landscape
 from reportlab.lib.units import mm
 from reportlab.pdfgen.canvas import Canvas
-from reportlab.platypus import Flowable, PageBreak, Spacer, TableStyle
+from reportlab.platypus import Flowable, PageBreak, Spacer, Table, TableStyle
 
 from releasegate_synth.documents.pdf import (
     HELVETICA,
@@ -28,6 +28,7 @@ from releasegate_synth.documents.pdf import (
     available_width,
     render_pdf,
 )
+from releasegate_synth.documents.stamp import STAMP_HEIGHT, STAMP_WIDTH, ReviewStamp, stamp_at
 from releasegate_synth.documents.submittal import Sheet, Submittal, SubmittalLayout
 
 type PageDrawer = Callable[[Canvas, int], None]
@@ -127,7 +128,7 @@ def _title_block(submittal: Submittal, tracker: _SheetTracker) -> PageDrawer:
 
 def _layout_a(submittal: Submittal, stamp: PageDrawer | None) -> bytes:
     page_size = landscape(LETTER)
-    styles = Styles(HELVETICA, base_size=8.5)
+    styles = Styles(HELVETICA, base_size=8.5, table_align="LEFT")
     width = available_width(page_size, margins_mm=14) - 130 * mm
     tracker = _SheetTracker()
     story: list[Flowable] = [
@@ -239,25 +240,48 @@ def _layout_b(submittal: Submittal, stamp: PageDrawer | None) -> bytes:
         if stamp is not None and page == 1:
             stamp(canvas, page)
 
-    story: list[Flowable] = [
-        styles.grid_table(
+    info_width = width - STAMP_WIDTH - 6 * mm
+    info = styles.grid_table(
+        [
+            ["Submittal", submittal.number],
+            ["Revision", submittal.revision],
+            ["Date", _short_date(submittal.issued)],
+            ["Reference PO", submittal.po_number or "-"],
+            ["Project", submittal.project_name],
+            ["Site", submittal.site],
+            ["Equipment", f"{submittal.package_tag}: {submittal.package_title}"],
+            ["Submitted to", submittal.contractor.name],
+            ["Contact", submittal.vendor_contact.email],
+        ],
+        [info_width * 0.3, info_width * 0.7],
+        header=False,
+    )
+    reserved = Table(
+        [[styles.para("Reserved for reviewer's stamp", size=7, italic=True)]],
+        colWidths=[STAMP_WIDTH],
+        rowHeights=[STAMP_HEIGHT],
+    )
+    reserved.setStyle(
+        TableStyle(
             [
-                ["Submittal", submittal.number, "Revision", submittal.revision],
-                ["Date", _short_date(submittal.issued), "Reference PO", submittal.po_number or "-"],
-                ["Project", submittal.project_name, "Site", submittal.site],
-                ["Equipment", f"{submittal.package_tag}: {submittal.package_title}", "", ""],
-                [
-                    "Submitted to",
-                    submittal.contractor.name,
-                    "Contact",
-                    submittal.vendor_contact.email,
-                ],
-            ],
-            [width * 0.14, width * 0.4, width * 0.14, width * 0.32],
-            header=False,
-        ),
-        Spacer(1, 5 * mm),
-    ]
+                ("BOX", (0, 0), (-1, -1), 0.4, colors.grey),
+                ("VALIGN", (0, 0), (-1, -1), "BOTTOM"),
+            ]
+        )
+    )
+    top = Table([[info, reserved]], colWidths=[info_width + 6 * mm, STAMP_WIDTH])
+    top.setStyle(
+        TableStyle(
+            [
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+            ]
+        )
+    )
+    story: list[Flowable] = [top, Spacer(1, 5 * mm)]
     for sheet in submittal.sheets:
         story.append(
             styles.para(
@@ -321,10 +345,25 @@ RENDERERS: dict[SubmittalLayout, Callable[[Submittal, PageDrawer | None], bytes]
 }
 
 
+STAMP_POSITIONS: dict[SubmittalLayout, tuple[float, float]] = {
+    SubmittalLayout.A: (
+        landscape(LETTER)[0] - 14 * mm - STAMP_WIDTH,
+        landscape(LETTER)[1] - 14 * mm - STAMP_HEIGHT,
+    ),
+    SubmittalLayout.B: (LETTER[0] - 16 * mm - STAMP_WIDTH, LETTER[1] - 30 * mm - STAMP_HEIGHT),
+}
+"""Where the reviewer puts the stamp on the first page: clear space, or the reserved box."""
+
+
 def render_submittal(
     submittal: Submittal,
     layout: SubmittalLayout = SubmittalLayout.A,
-    stamp: PageDrawer | None = None,
+    stamp: ReviewStamp | None = None,
 ) -> bytes:
-    """Render one submittal revision, optionally with a stamp drawn on its first page."""
-    return RENDERERS[layout](submittal, stamp)
+    """Render one submittal revision, optionally stamped on its first page.
+
+    The stamp may name a different revision than the submittal. That is deliberate: a
+    stamp is valid only for the revision it names.
+    """
+    drawer = None if stamp is None else stamp_at(stamp, *STAMP_POSITIONS[layout])
+    return RENDERERS[layout](submittal, drawer)
