@@ -1,0 +1,59 @@
+# Release policy for Project Alpha.
+# SYNTHETIC: Alpha is a fictional hyperscale data center campus created for this
+# repository. No real project, owner or supplier is described.
+schema: releasegate-policy/1
+project_id: ALPHA
+project_name: Project Alpha, 96 MW data center campus (synthetic)
+synthetic: true
+timezone: Asia/Kolkata
+
+notes:
+  categories:
+    blocking: [configuration, rating, dimensional, safety, coordination, code]
+    non_blocking: [documentation, editorial, nameplate]
+  blocking_keywords: [kaic, sccr, interrupting, ampacity, frame, trip, voltage, bus, section]
+  non_blocking_keywords: [typo, spelling, o&m, manual]
+  closure_roles: [engineer_of_record]
+
+approvals:
+  required_roles: [engineer_of_record]
+  required_roles_ofci: [engineer_of_record, owner_representative]
+  for_record_only_permits_release: false
+
+commercial:
+  require_confirmed_price: true
+  require_deposit: false
+
+early_release:
+  allowed: true
+  authorized_roles: [owner_representative]
+
+configuration:
+  critical_overrides: {}
+
+window:
+  site_buffer_days: 14        # receiving, inspection and setting time before ROS
+  default_transit_days: 10    # used only when a quote is silent; always an assumption
+  review_cycle_days: 14       # one EOR resubmittal review cycle
+  week_type_when_unstated: null
+  action_lead_days: 2
+  factory_calendar:
+    name: Alpha factory (synthetic)
+    workdays: [0, 1, 2, 3, 4]
+    holidays: [2026-12-25, 2027-01-01, 2027-01-26, 2027-05-31, 2027-07-05]
+  site_calendar:
+    name: Alpha site (synthetic)
+    workdays: [0, 1, 2, 3, 4, 5]
+    holidays: [2026-12-25, 2027-01-01, 2027-01-26]
+
+priority:
+  cost_of_delay_per_day_usd: 40000
+  by_package_usd:
+    SWGR-A: 120000
+    XFMR-2: 90000
+
+confidence:
+  min_ocr_confidence: 0.85
+  min_decision_confidence: 0.6
+
+precedence: [contract, addendum, purchase_order, submittal]
