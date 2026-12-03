@@ -100,7 +100,7 @@ Even if the cut order in [SPEC §20](SPEC.md#20-build-plan) is applied, Round 1 
   - Commits (3): append-only `events` table, with a database trigger that rejects UPDATE and DELETE · `verdicts` and `runs` tables with an input snapshot hash · replay helper with tests
   - Done when: a test proves that events cannot be changed, and that replaying a stored snapshot reproduces the stored verdict.
 
-- [ ] **RG-012 · Content-addressed object storage**
+- [x] **RG-012 · Content-addressed object storage**
   - Branch: `feat/core-object-store` · Depends: RG-001
   - Commits (2): storage interface with local and S3-compatible backends · sha256 addressing, deduplication and tests against MinIO
   - Done when: uploading the same bytes twice stores one object and returns the same ID.

@@ -72,3 +72,14 @@ Fact tables are append-only: a correction is a new row. Each fact names its sour
 - `runs` records each specialist call with its tokens, cost, latency and model usage.
 - `verdicts` are versioned per package and tool. Each stores its canonical input snapshot (`releasegate_core.snapshot`), the snapshot's sha256, the full envelope, the version it supersedes and the cause of the new version.
 - `releasegate_core.replay.replay` re-runs a decision on the stored snapshot and reports any difference, ignoring only the run id, timing and model usage. `verdict_store.replay_verdict` does the same for a stored verdict id.
+
+## Object storage
+
+`releasegate_core.storage` stores files by the sha256 of their bytes. `put()` returns the content id (`doc_` + digest prefix) and whether the object was new, so the same document uploaded under another name is stored once (SPEC §18 case 12). Reads verify the digest.
+
+| Backend | Setting | Notes |
+|---|---|---|
+| Local directory | `RG_STORAGE_BACKEND=local`, `RG_STORAGE_DIR` | Atomic writes under `ab/cd/<sha256>` |
+| S3-compatible (MinIO, S3, R2) | `RG_STORAGE_BACKEND=s3`, `RG_S3_*` | Path-style addressing, SHA-256 checksums on upload |
+
+S3 tests run against MinIO when `RG_TEST_S3_ENDPOINT` is set.
