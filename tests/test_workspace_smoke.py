@@ -13,6 +13,7 @@ MEMBERS = [
     "releasegate_api",
     "releasegate_mcp",
     "releasegate_worker",
+    "releasegate_synth",
 ]
 
 

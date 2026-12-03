@@ -13,6 +13,7 @@ dependencies = [
     "releasegate-api",
     "releasegate-mcp",
     "releasegate-worker",
+    "releasegate-synth",
 ]
 
 [dependency-groups]
@@ -38,6 +39,7 @@ releasegate-connectors = { workspace = true }
 releasegate-api = { workspace = true }
 releasegate-mcp = { workspace = true }
 releasegate-worker = { workspace = true }
+releasegate-synth = { workspace = true }
 
 [tool.uv.workspace]
 members = ["packages/*", "apps/*"]
@@ -77,6 +79,7 @@ known-first-party = [
     "releasegate_api",
     "releasegate_mcp",
     "releasegate_worker",
+    "releasegate_synth",
 ]
 
 [tool.pyright]
