@@ -58,7 +58,7 @@ Even if the cut order in [SPEC §20](SPEC.md#20-build-plan) is applied, Round 1 
   - Commits (2): pre-commit config (ruff, end-of-file, large-file guard, gitleaks) and `.editorconfig` · `.env.example` listing every setting, with comments
   - Done when: `pre-commit run --all-files` passes, and gitleaks finds nothing.
 
-- [ ] **RG-004 · Core identifiers and enums**
+- [x] **RG-004 · Core identifiers and enums**
   - Branch: `feat/core-enums` · Depends: RG-001
   - Commits (2): enums with docstrings for `DecisionStatus`, `RuleStatus`, `DocType`, `Disposition`, `Role`, `PackageType` and `ClockBasis` · ULID-based ID helpers (`run_`, `doc_`, `pkg_` prefixes) with tests
   - Done when: enum values match [SPEC §5–§8](SPEC.md#5-specialist-suite-mcp-tools) exactly. Tests cover parsing and serialization.
