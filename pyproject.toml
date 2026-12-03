@@ -4,7 +4,16 @@ version = "0.1.0"
 description = "Release-to-manufacture control tower for long-lead electrical equipment"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "releasegate-core",
+    "releasegate-docai",
+    "releasegate-rules",
+    "releasegate-schedule",
+    "releasegate-connectors",
+    "releasegate-api",
+    "releasegate-mcp",
+    "releasegate-worker",
+]
 
 [dependency-groups]
 dev = [
@@ -15,9 +24,19 @@ dev = [
 [tool.uv]
 package = false
 
+[tool.uv.sources]
+releasegate-core = { workspace = true }
+releasegate-docai = { workspace = true }
+releasegate-rules = { workspace = true }
+releasegate-schedule = { workspace = true }
+releasegate-connectors = { workspace = true }
+releasegate-api = { workspace = true }
+releasegate-mcp = { workspace = true }
+releasegate-worker = { workspace = true }
+
 [tool.uv.workspace]
 members = ["packages/*", "apps/*"]
 
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib -q"
-testpaths = ["packages", "apps"]
+testpaths = ["tests", "packages", "apps"]
