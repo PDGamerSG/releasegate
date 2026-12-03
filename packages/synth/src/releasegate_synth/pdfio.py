@@ -19,14 +19,16 @@ def page_count(pdf: bytes) -> int:
         return int(doc.page_count)
 
 
-def rasterize(pdf: bytes, dpi: int) -> list[Image.Image]:
-    """Render every page of a PDF to a greyscale image."""
+def rasterize(pdf: bytes, dpi: int, *, color: bool = False) -> list[Image.Image]:
+    """Render every page of a PDF to a greyscale (or RGB) image."""
     images: list[Image.Image] = []
+    space = pymupdf.csRGB if color else pymupdf.csGRAY
+    mode = "RGB" if color else "L"
     with pymupdf.open(stream=pdf, filetype="pdf") as doc:
         for page in doc:
-            pixmap = page.get_pixmap(dpi=dpi, colorspace=pymupdf.csGRAY, alpha=False)
+            pixmap = page.get_pixmap(dpi=dpi, colorspace=space, alpha=False)
             size = (int(pixmap.width), int(pixmap.height))
-            images.append(Image.frombytes("L", size, bytes(pixmap.samples)))
+            images.append(Image.frombytes(mode, size, bytes(pixmap.samples)))
     return images
 
 

@@ -12,6 +12,7 @@ parses back to its disposition with :meth:`Disposition.parse`; a test checks tha
 
 from __future__ import annotations
 
+import random
 from collections.abc import Callable
 from datetime import date
 from enum import StrEnum
@@ -24,6 +25,8 @@ from reportlab.lib.utils import simpleSplit  # pyright: ignore[reportUnknownVari
 from reportlab.pdfgen.canvas import Canvas
 
 from releasegate_core.enums import Disposition
+from releasegate_synth import handwriting
+from releasegate_synth.handwriting import Messiness
 from releasegate_synth.registry import SyntheticOrganization, SyntheticPerson
 
 
@@ -97,6 +100,10 @@ class ReviewStamp(BaseModel):
     rotation: Annotated[float, Field(ge=-10, le=10)] = 0
     comments_attached: bool = False
     disclaimer: str = DEFAULT_DISCLAIMER
+    handwriting: Messiness | None = None
+    """When set, the reviewer's initials, the date and the revision are written by hand,
+    and a checkbox stamp is ticked by hand. Handwriting has no text layer."""
+    handwriting_seed: int = 0
 
     @model_validator(mode="after")
     def _wording_matches(self) -> Self:
@@ -113,6 +120,11 @@ class ReviewStamp(BaseModel):
     @property
     def printed_role(self) -> str:
         return self.role_title or self.reviewer.title
+
+    @property
+    def handwritten_date(self) -> str:
+        day = self.reviewed_on
+        return f"{day.month}/{day.day}/{day.year % 100:02d}"
 
 
 def _date_text(stamp: ReviewStamp) -> str:
@@ -143,14 +155,20 @@ def draw_stamp(canvas: Canvas, stamp: ReviewStamp, x: float, y: float) -> None:
     canvas.drawCentredString(STAMP_WIDTH / 2, top - 3.6 * mm, "SHOP DRAWING REVIEW")
     cursor = top - 8 * mm
 
+    hand = random.Random(stamp.handwriting_seed)
     if stamp.style is StampStyle.CHECKBOX:
         canvas.setFont("Helvetica-Bold", 7.5)
         for disposition, legend in LEGEND.items():
             chosen = disposition is stamp.disposition
-            mark = "[X]" if chosen else "[ ]"
-            canvas.drawString(
-                5 * mm, cursor, f"{mark} {stamp.printed_wording if chosen else legend}"
-            )
+            wording = stamp.printed_wording if chosen else legend
+            if stamp.handwriting is None:
+                canvas.drawString(5 * mm, cursor, f"{'[X]' if chosen else '[ ]'} {wording}")
+            else:
+                canvas.drawString(5 * mm, cursor, f"[ ] {wording}")
+                if chosen:
+                    handwriting.tick(
+                        canvas, 4.6 * mm, cursor - 0.6 * mm, 3.6 * mm, hand, stamp.handwriting
+                    )
             cursor -= 3.6 * mm
     else:
         canvas.setLineWidth(1.2)
@@ -160,17 +178,20 @@ def draw_stamp(canvas: Canvas, stamp: ReviewStamp, x: float, y: float) -> None:
         cursor -= 11 * mm
 
     canvas.setFont("Helvetica", 7)
-    fields = [
-        f"Reviewed by: {stamp.reviewer.name}",
-        f"Role: {stamp.printed_role}",
-        f"Date: {_date_text(stamp)}",
-        f"Submittal No. {stamp.submittal_number}  Rev {stamp.revision}",
-    ]
-    if stamp.comments_attached:
-        fields.append("SEE ATTACHED REVIEW COMMENTS")
-    for line in fields:
-        canvas.drawString(5 * mm, cursor, line)
-        cursor -= 3.4 * mm
+    if stamp.handwriting is None:
+        fields = [
+            f"Reviewed by: {stamp.reviewer.name}",
+            f"Role: {stamp.printed_role}",
+            f"Date: {_date_text(stamp)}",
+            f"Submittal No. {stamp.submittal_number}  Rev {stamp.revision}",
+        ]
+        if stamp.comments_attached:
+            fields.append("SEE ATTACHED REVIEW COMMENTS")
+        for line in fields:
+            canvas.drawString(5 * mm, cursor, line)
+            cursor -= 3.4 * mm
+    else:
+        cursor = _handwritten_fields(canvas, stamp, cursor, hand, stamp.handwriting)
 
     canvas.setFont("Helvetica", 4.6)
     for line in _wrap(stamp.disclaimer, "Helvetica", 4.6, STAMP_WIDTH - 10 * mm):
@@ -179,6 +200,30 @@ def draw_stamp(canvas: Canvas, stamp: ReviewStamp, x: float, y: float) -> None:
         canvas.drawString(5 * mm, cursor, line)
         cursor -= 2.2 * mm
     canvas.restoreState()
+
+
+def _handwritten_fields(
+    canvas: Canvas, stamp: ReviewStamp, cursor: float, hand: random.Random, style: Messiness
+) -> float:
+    """Typed field labels with handwritten initials, date and revision."""
+    size = 3.2 * mm
+    line_height = 4.4 * mm
+    rows: list[tuple[str, str | None]] = [
+        ("By:", handwriting.initials(stamp.reviewer.name)),
+        (f"Role: {stamp.printed_role}", None),
+        ("Date:", stamp.handwritten_date),
+        (f"Submittal No. {stamp.submittal_number}  Rev", stamp.revision),
+    ]
+    for label, written in rows:
+        canvas.drawString(5 * mm, cursor, label)
+        if written is not None:
+            start = 5 * mm + canvas.stringWidth(label, "Helvetica", 7) + 2 * mm
+            handwriting.write(canvas, written, start, cursor - 0.5 * mm, size, hand, style)
+        cursor -= line_height
+    if stamp.comments_attached:
+        canvas.drawString(5 * mm, cursor, "SEE ATTACHED REVIEW COMMENTS")
+        cursor -= 3.4 * mm
+    return cursor
 
 
 def _wrap(text: str, font: str, size: float, width: float) -> list[str]:
