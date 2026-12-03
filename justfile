@@ -24,6 +24,10 @@ typecheck:
 test *args:
     uv run pytest {{args}}
 
+# Regenerate the committed JSON Schemas of the public contract
+schemas:
+    uv run python -m releasegate_core.schema_export
+
 # Start the whole stack locally
 up:
     docker compose -f deploy/docker-compose.yml up --build
