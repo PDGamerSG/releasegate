@@ -56,3 +56,12 @@ Database tests run when `RG_TEST_DATABASE_URL` points at a Postgres 16 database 
 | `documents` | One row per distinct file, keyed by its content id (`doc_` + sha256 prefix) |
 | `project_documents` | Which project a document was uploaded to, under which file name |
 | `document_pages` | Page sizes, text layer and OCR flags |
+| `purchase_orders`, `po_revisions`, `po_lines` | PO revisions with execution status and configuration attributes |
+| `submittals`, `submittal_revisions`, `transmittals`, `stamps` | Submittal revisions and the review stamps that apply to them |
+| `review_notes`, `note_closures` | Approved-as-noted notes, their blocking status and closure evidence |
+| `authority_entries`, `delegations`, `contract_clauses`, `addenda` | Who may approve what, and the contract terms that apply |
+| `release_authorizations`, `commercial_status`, `quotes` | Early-release scope, commercial prerequisites and lead-time quotes |
+| `calendars`, `schedule_activities` | Working calendars, ROS dates and float |
+| `extractions` | Every value read from a document, with its location, quote and method |
+
+Fact tables are append-only: a correction is a new row. Each fact names its source document and stores its evidence as JSONB. Unknown values (an unsigned-or-not PO revision, an unreadable disposition) are stored as `NULL`, never as a default.

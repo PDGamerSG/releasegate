@@ -2,16 +2,58 @@
 
 from releasegate_core.db.base import Base
 from releasegate_core.db.documents import Document, DocumentPage, ProjectDocument
+from releasegate_core.db.extractions import Extraction
+from releasegate_core.db.governance import (
+    Addendum,
+    AuthorityEntry,
+    Calendar,
+    CommercialStatus,
+    ContractClause,
+    Delegation,
+    Quote,
+    ReleaseAuthorization,
+    ScheduleActivity,
+)
+from releasegate_core.db.procurement import (
+    NoteClosure,
+    POLine,
+    PORevision,
+    PurchaseOrder,
+    ReviewNote,
+    Stamp,
+    Submittal,
+    SubmittalRevision,
+    Transmittal,
+)
 from releasegate_core.db.tenancy import Membership, Organization, Package, Project, User
 
 __all__ = [
+    "Addendum",
+    "AuthorityEntry",
     "Base",
+    "Calendar",
+    "CommercialStatus",
+    "ContractClause",
+    "Delegation",
     "Document",
     "DocumentPage",
+    "Extraction",
     "Membership",
+    "NoteClosure",
     "Organization",
+    "POLine",
+    "PORevision",
     "Package",
     "Project",
     "ProjectDocument",
+    "PurchaseOrder",
+    "Quote",
+    "ReleaseAuthorization",
+    "ReviewNote",
+    "ScheduleActivity",
+    "Stamp",
+    "Submittal",
+    "SubmittalRevision",
+    "Transmittal",
     "User",
 ]

@@ -90,7 +90,7 @@ Even if the cut order in [SPEC §20](SPEC.md#20-build-plan) is applied, Round 1 
   - Commits (3): SQLAlchemy 2 base, session handling and settings · Alembic setup with the first migration · tables for `organizations`, `users`, `memberships`, `projects`, `packages`, `documents` and `document_pages`
   - Done when: the migration upgrades and downgrades cleanly against Postgres 16 in CI (service container).
 
-- [ ] **RG-010 · Domain tables**
+- [x] **RG-010 · Domain tables**
   - Branch: `feat/db-domain-tables` · Depends: RG-009
   - Commits (3): procurement and submittal tables · authority, commercial and schedule tables · `extractions` table with value, unit, location and method columns
   - Done when: the tables match [SPEC §9](SPEC.md#9-data-model), and the migration round-trip test passes.

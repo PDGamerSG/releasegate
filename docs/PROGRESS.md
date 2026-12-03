@@ -30,7 +30,7 @@ This file is the memory between working sessions. Read it first in every session
 
 | Milestone | Items | Merged | Notes |
 |---|---|---|---|
-| M0 Foundation | 13 | 9 | |
+| M0 Foundation | 13 | 10 | |
 | M1 Synthetic data and answer keys | 13 | 0 | |
 | M2 Document AI | 17 | 0 | |
 | M3 Decision engine | 12 | 0 | |
@@ -60,3 +60,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-03 | RG-007 Release-critical attribute catalog | #9 | 3 | catalog schema/loader; 7 YAML catalogs covering every SPEC §4.3 attribute |
 | 2026-12-03 | RG-008 Project policy schema | #10 | 4 | Policy model, YAML loader with file:line errors and line-cited policy evidence, 3 example policies |
 | 2026-12-03 | RG-009 Database foundation | #11 | 4 | SQLAlchemy base/sessions/settings, Alembic in-package, tenancy+document tables, PG16 CI service |
+| 2026-12-03 | RG-010 Domain tables | #12 | 4 | procurement, submittal, authority, commercial, schedule and extraction tables (migrations 0003-0005) |
