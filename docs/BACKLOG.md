@@ -53,7 +53,7 @@ Even if the cut order in [SPEC §20](SPEC.md#20-build-plan) is applied, Round 1 
   - Commits (3): ruff and pyright configuration (strict for `packages/`) · GitHub Actions workflow for lint, type check and test, with uv caching · CI badge and a "Checks" section in README
   - Done when: the workflow runs on every pull request and is required before merging.
 
-- [ ] **RG-003 · Developer hygiene**
+- [x] **RG-003 · Developer hygiene**
   - Branch: `chore/dev-hygiene` · Depends: RG-001
   - Commits (2): pre-commit config (ruff, end-of-file, large-file guard, gitleaks) and `.editorconfig` · `.env.example` listing every setting, with comments
   - Done when: `pre-commit run --all-files` passes, and gitleaks finds nothing.
