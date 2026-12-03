@@ -63,7 +63,7 @@ Even if the cut order in [SPEC §20](SPEC.md#20-build-plan) is applied, Round 1 
   - Commits (2): enums with docstrings for `DecisionStatus`, `RuleStatus`, `DocType`, `Disposition`, `Role`, `PackageType` and `ClockBasis` · ULID-based ID helpers (`run_`, `doc_`, `pkg_` prefixes) with tests
   - Done when: enum values match [SPEC §5–§8](SPEC.md#5-specialist-suite-mcp-tools) exactly. Tests cover parsing and serialization.
 
-- [ ] **RG-005 · Evidence and envelope models (`releasegate/1.0`)**
+- [x] **RG-005 · Evidence and envelope models (`releasegate/1.0`)**
   - Branch: `feat/core-envelope` · Depends: RG-004
   - Commits (3): `Evidence`, `Finding`, `Handoff`, `ModelUsage` and `Envelope` Pydantic models · JSON Schema export script with committed schemas under `packages/core/schemas/` · golden tests, including the SPEC §8 example
   - Done when: the SPEC §8 example validates. A finding without evidence fails validation unless its status is `unresolved`. CI fails if committed schemas are stale.
