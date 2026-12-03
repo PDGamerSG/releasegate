@@ -9,9 +9,9 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Next
 
-1. RG-015 · Purchase order renderer
-2. RG-016 · Submittal and transmittal renderer
-3. RG-017 · Degraded scan variants
+1. RG-016 · Submittal and transmittal renderer
+2. RG-017 · Degraded scan variants
+3. RG-018 · Authority, delegation and contract documents
 
 ## Blocked
 
@@ -31,7 +31,7 @@ This file is the memory between working sessions. Read it first in every session
 | Milestone | Items | Merged | Notes |
 |---|---|---|---|
 | M0 Foundation | 13 | 13 | Complete on 2026-12-03. |
-| M1 Synthetic data and answer keys | 13 | 1 | |
+| M1 Synthetic data and answer keys | 13 | 2 | |
 | M2 Document AI | 17 | 0 | |
 | M3 Decision engine | 12 | 0 | |
 | M4 Schedule and priority | 4 | 0 | |
@@ -65,3 +65,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-03 | RG-012 Content-addressed object storage | #14 | 3 | sha256-addressed local and S3 stores, dedup verified against MinIO in CI |
 | 2026-12-03 | RG-013 Infrastructure services in Compose | #15 | 2 | compose with healthy Postgres 16, Redis, MinIO; just infra-up/down/test-infra |
 | 2026-12-03 | RG-014 Synthetic world registry | #16 | 5 | releasegate-synth package: registry models, deny-list of real companies, seeded world generator with pinned fingerprint; root test keeps product code away from the generator and answer keys |
+| 2026-12-03 | RG-015 Purchase order renderer | #17 | 4 | PurchaseOrder model, layouts A (Letter, sans) and B (A4, serif amendment), revision series with unsigned, hold, release and cancel steps; deterministic PDFs with text layers |
