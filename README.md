@@ -69,16 +69,15 @@ The full design is in **[`docs/SPEC.md`](docs/SPEC.md)**.
 Whoever continues this work, person or coding agent, should read in this order:
 
 1. **[`docs/SPEC.md`](docs/SPEC.md):** what the product is, everything it must understand, the rules, the algorithms, the architecture and the day-by-day build plan. It is the source of truth.
-2. **[`AGENTS.md`](AGENTS.md):** how to work in this repository. It covers non-negotiable rules, conventions, the definition of done and what never to do.
-3. **[`research/challenge_brief.md`](research/challenge_brief.md):** the official rules. Breaking a mandatory rule costs the entry.
-4. **[`IDEATION.md`](IDEATION.md)** and **[`research/`](research/):** why this idea was chosen, the competitors, and the independent reviews.
+2. **[`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md):** how to build it. It covers first-session setup, the one-item-one-pull-request loop, commit rules, the quality bar, and the rule against AI attribution.
+3. **[`docs/BACKLOG.md`](docs/BACKLOG.md):** every feature as a numbered pull request, in build order: 98 items and about 250 commits for Round 1, then 22 more for Round 2.
+4. **[`docs/PROGRESS.md`](docs/PROGRESS.md):** where the last session stopped. Read it at the start of every session.
+5. **[`AGENTS.md`](AGENTS.md):** product principles and what never to do.
+6. **[`docs/EXPANSION.md`](docs/EXPANSION.md):** how to grow the product after the core is built, with 20 ranked ideas.
+7. **[`research/challenge_brief.md`](research/challenge_brief.md):** the official rules. Breaking a mandatory rule costs the entry.
+8. **[`IDEATION.md`](IDEATION.md)** and **[`research/`](research/):** why this idea was chosen, the competitors, and the independent reviews.
 
-**The next action** is Thursday 3 December in [the build plan](docs/SPEC.md#20-build-plan). It covers:
-- the repository scaffold
-- the `releasegate/1.0` schemas
-- synthetic project Alpha
-- the start of the independent answer keys
-- `ingest_documents` for native PDFs and spreadsheets
+**The next action** is the first-session setup in [BUILD_GUIDE §4](docs/BUILD_GUIDE.md#4-first-session-setup), followed by backlog item **RG-001 · Workspace scaffold**.
 
 ## Running it (planned)
 
@@ -126,7 +125,16 @@ AGENTS.md            working rules for people and coding agents
 CLAUDE.md            points Claude Code to AGENTS.md
 IDEATION.md          research and idea selection history
 docs/SPEC.md         full product and build specification
+docs/BUILD_GUIDE.md  how to build: pull request loop, commits, quality bar
+docs/BACKLOG.md      every feature as a numbered pull request
+docs/PROGRESS.md     where work stopped; updated every pull request
+docs/EXPANSION.md    how to grow the product, with ranked ideas
+docs/decisions/      architecture decision records
 research/            official brief, independent reviews, competitor research
+scripts/             repository tooling (attribution check)
+.githooks/           commit-msg hook (enable with git config core.hooksPath .githooks)
+.github/             pull request template and CI workflows
+.claude/settings.json  Claude Code project settings (attribution off)
 ```
 
 The planned code layout (`apps/`, `packages/`, `data/`, `eval/`, `deploy/`) is in [SPEC §12](docs/SPEC.md#12-repository-layout).

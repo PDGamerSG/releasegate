@@ -4,6 +4,12 @@ These instructions are for anyone writing code here, whether a person or a codin
 
 ## 1. Orientation
 
+- **Documents to read, in order:**
+  1. [`docs/SPEC.md`](docs/SPEC.md): what to build.
+  2. [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md): how to build it, covering the pull request loop, commit rules, the quality bar and the no-attribution rule.
+  3. [`docs/BACKLOG.md`](docs/BACKLOG.md): every feature as a numbered pull request, in order.
+  4. [`docs/PROGRESS.md`](docs/PROGRESS.md): where the last session stopped. Read it at the start of every session.
+  5. [`docs/EXPANSION.md`](docs/EXPANSION.md): how to grow the product once the core is built.
 - **[`docs/SPEC.md`](docs/SPEC.md) is the source of truth.** Read it in full before writing code. If your change conflicts with the spec, either follow the spec or update the spec in the same change and say why in the commit message. Never let them drift apart silently.
 - **The deadline is fixed.** Round 1 closes on **6 December 2026 at 23:45 IST**. Plan to submit by 20:00 IST. Work follows the day plan in [SPEC §20](docs/SPEC.md#20-build-plan). Finish the current day's items before starting later ones.
 - **Do not start a later item while an earlier item is broken.** If time runs short, cut features in the order given in SPEC §20. Never cut these:
@@ -70,9 +76,13 @@ A specialist (MCP tool) is done when **all** of the following are true:
 
 ## 6. Git workflow
 
-- `main` must always build and pass its tests. Work on short-lived branches named after the change, for example `feat/rules-r5-config-match`.
-- Keep pull requests small, one specialist or one concern each. Describe the behavior change and the evaluation result.
-- Use Conventional Commits: `feat:`, `fix:`, `test:`, `docs:`, `chore:`, `eval:`.
+The full rules are in [BUILD_GUIDE §5–§7](docs/BUILD_GUIDE.md#5-the-work-loop-one-backlog-item--one-pull-request). In short:
+
+- **One backlog item makes one pull request.** Use the branch name given in [`docs/BACKLOG.md`](docs/BACKLOG.md). `main` must always build and pass its tests.
+- **Small, real commits.** Each commit does one logical thing and passes the tests on its own. The owner wants more than 150 commits on `main`, and the backlog plans about 250 for Round 1. Never pad the count with empty, whitespace-only or churn commits.
+- **Conventional Commits with a scope,** for example `feat(rules): add R5 configuration match rule`.
+- **Merge with a merge commit** (`gh pr merge --merge --delete-branch`). Never squash, because squashing collapses the commit history.
+- **No AI attribution anywhere.** That means no `Co-Authored-By` trailers for AI tools, no "Generated with" lines in pull requests, and no AI credits in code comments. [`.claude/settings.json`](.claude/settings.json), the commit hook in `.githooks/` and the `attribution` CI workflow enforce this. Run `git config core.hooksPath .githooks` once per clone.
 - Never force-push to `main`. Never commit generated data larger than 10 MB. Put large artifacts in object storage or a release asset.
 
 ## 7. Things to never do
@@ -84,12 +94,17 @@ A specialist (MCP tool) is done when **all** of the following are true:
 - Commit API keys, `.env` files, real client documents, or personal data.
 - Edit frozen answer keys or tune on the held-out split.
 - Change the `releasegate/1.0` envelope without a schema version bump.
+- Credit an AI tool in a commit, pull request, comment or file.
+- Squash-merge a pull request, or batch several backlog items into one pull request.
+- Tick a backlog item that is only partly done.
 
 ## 8. Where things live
 
 | Path | Contents |
 |---|---|
 | `docs/SPEC.md` | Product and build specification |
+| `docs/BUILD_GUIDE.md`, `docs/BACKLOG.md`, `docs/PROGRESS.md`, `docs/EXPANSION.md` | How to build, what to build next, where work stopped, and how to grow |
+| `docs/decisions/` | Architecture decision records |
 | `research/` | Official brief and the research behind the idea. Read only; do not edit except to add new research. |
 | `apps/api`, `apps/mcp`, `apps/worker`, `apps/web` | Services (planned) |
 | `packages/core`, `docai`, `rules`, `schedule`, `connectors` | Domain libraries (planned) |
