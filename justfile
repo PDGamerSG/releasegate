@@ -12,6 +12,10 @@ fmt:
     uv run ruff format .
     uv run ruff check --fix .
 
+# Run hygiene hooks: whitespace, large files, YAML/TOML, private keys, gitleaks
+hygiene:
+    uv run pre-commit run --all-files
+
 # Type-check the Python workspace
 typecheck:
     uv run pyright
