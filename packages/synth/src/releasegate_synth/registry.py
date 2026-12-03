@@ -10,13 +10,23 @@ from __future__ import annotations
 from enum import StrEnum
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
 
 from releasegate_core.enums import Role
+from releasegate_synth.denylist import assert_not_real
 
 SYNTHETIC_TLD = ".example"
 
 Slug = Annotated[str, Field(pattern=r"^[a-z][a-z0-9-]*$")]
+
+
+def _fictional(value: str) -> str:
+    assert_not_real(value)
+    return value
+
+
+FictionalName = Annotated[str, Field(min_length=3), AfterValidator(_fictional)]
+"""A name checked against the deny-list of real companies."""
 
 
 class OrgKind(StrEnum):
@@ -35,27 +45,29 @@ class _Synthetic(BaseModel):
 
 class SyntheticOrganization(_Synthetic):
     id: Slug
-    name: Annotated[str, Field(min_length=3)]
+    name: FictionalName
     kind: OrgKind
-    domain: Annotated[str, Field(pattern=r"^[a-z0-9-]+\.example$")]
-    city: Annotated[str, Field(min_length=1)]
+    domain: Annotated[str, Field(pattern=r"^[a-z0-9-]+\.example$"), AfterValidator(_fictional)]
+    city: FictionalName
 
 
 class SyntheticPerson(_Synthetic):
     id: Slug
-    name: Annotated[str, Field(min_length=3)]
+    name: FictionalName
     role: Role
     title: Annotated[str, Field(min_length=1)]
     organization_id: Slug
-    email: Annotated[str, Field(pattern=r"^[a-z0-9.]+@[a-z0-9-]+\.example$")]
+    email: Annotated[
+        str, Field(pattern=r"^[a-z0-9.]+@[a-z0-9-]+\.example$"), AfterValidator(_fictional)
+    ]
 
 
 class SyntheticProject(_Synthetic):
     id: Slug
     code: Annotated[str, Field(pattern=r"^[A-Z][A-Z0-9]*$")]
     """Matches the ``project_id`` of the project's policy file."""
-    name: Annotated[str, Field(min_length=1)]
-    site: Annotated[str, Field(min_length=1)]
+    name: FictionalName
+    site: FictionalName
     owner_id: Slug
     contractor_id: Slug
     engineer_id: Slug
