@@ -2,6 +2,7 @@
 
 from releasegate_core.db.base import Base
 from releasegate_core.db.documents import Document, DocumentPage, ProjectDocument
+from releasegate_core.db.extractions import Extraction
 from releasegate_core.db.governance import (
     Addendum,
     AuthorityEntry,
@@ -36,6 +37,7 @@ __all__ = [
     "Delegation",
     "Document",
     "DocumentPage",
+    "Extraction",
     "Membership",
     "NoteClosure",
     "Organization",
