@@ -1,0 +1,150 @@
+# Handoff: build ReleaseGate
+
+**For:** the Claude Code session (or person) taking over this project.
+**Handed over:** 3 December 2026.
+**Repository:** <https://github.com/PDGamerSG/releasegate>.
+
+You have no access to the conversation that produced this repository. Everything you need is in the repository itself. This file tells you where to start.
+
+---
+
+## 1. Your mission
+
+Build **ReleaseGate**, a release-to-manufacture control tower for long-lead electrical equipment, as an entry in Track 03 of the Kaya AI Grand Challenge (Edition 2). In one line, it tells a buyer whether a switchgear, transformer or similar package can be released to the factory today. If not, it says:
+- what blocks the release
+- who has to clear it
+- how many days are left
+
+Each answer is cited to the source documents.
+
+Build it **completely and properly**:
+- Work through every item in [`docs/BACKLOG.md`](docs/BACKLOG.md).
+- Each item becomes its own pull request, made of small, real commits.
+- Once the planned scope is done, keep expanding the product using [`docs/EXPANSION.md`](docs/EXPANSION.md).
+
+| Deadline | Date and time (IST) |
+|---|---|
+| Round 1 submission | **Sunday 6 December 2026, 23:45**. Aim to have everything ready by **20:00**. |
+| Top 10 announced | 12 December 2026 |
+| Live finale, Mumbai | 17 December 2026 |
+
+## 2. State of the repository at handoff
+
+| Area | State |
+|---|---|
+| Product specification | Complete: [`docs/SPEC.md`](docs/SPEC.md) |
+| Build process, backlog, expansion, progress log | Complete: [`docs/`](docs/) |
+| Application code | **None yet.** Start at RG-001. |
+| CI | Only the `attribution` workflow. Lint, type and test CI arrive in RG-002. |
+| Commits on `main` | 11 (1 setup, 8 documentation and tooling, 2 merges) |
+| Pull requests | #1 (build documents) and #2 (this handoff), both merged with merge commits |
+| Secrets, cloud accounts | None configured |
+
+**Why this idea was chosen.** Independent reviews scored about 16 candidate ideas against the official judging weights:
+- Accuracy 40%
+- Customer value 30%
+- Trust 20%
+- Build quality 10%
+
+This design was projected at 9.17/10, the only one above 9. Its strength is that decisions come from explicit records and deterministic rules, with honest hand-offs when evidence is missing. Keep that strength. The reasoning is in [`IDEATION.md`](IDEATION.md) and [`research/blind_rescore.md`](research/blind_rescore.md).
+
+## 3. Read these before writing code
+
+1. [`docs/SPEC.md`](docs/SPEC.md): what to build. It is the source of truth.
+2. [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md): how to build it, covering the pull request loop, commit rules, quality bar and no-attribution rule.
+3. [`AGENTS.md`](AGENTS.md): product principles and what never to do.
+4. [`docs/BACKLOG.md`](docs/BACKLOG.md): all 120 planned pull requests, in order.
+5. [`docs/PROGRESS.md`](docs/PROGRESS.md): where work stopped. Read it at the start of **every** session.
+6. [`research/challenge_brief.md`](research/challenge_brief.md): the official challenge rules.
+
+## 4. First actions, in order
+
+1. Clone the repository and check that `git`, `gh`, `uv` (Python 3.12), `pnpm` (Node 22) and Docker are available.
+2. Make sure commits are authored by the human owner, never by "Claude":
+   ```bash
+   git config user.name
+   git config user.email
+   ```
+3. Turn on the commit hook that blocks AI attribution:
+   ```bash
+   git config core.hooksPath .githooks
+   ```
+4. Turn off squash merging, so every pull request keeps its commits. If the repository has moved to another GitHub account, replace `PDGamerSG/releasegate` with the new location.
+   ```bash
+   gh api -X PATCH repos/PDGamerSG/releasegate -F allow_merge_commit=true -F allow_squash_merge=false -F allow_rebase_merge=true -F delete_branch_on_merge=true
+   ```
+5. Create the milestones and labels listed in [BUILD_GUIDE §4](docs/BUILD_GUIDE.md#4-first-session-setup).
+6. Ask the owner for an `ANTHROPIC_API_KEY`, to go in a local `.env`. Never commit it. Unit tests use recorded responses and do not need the key. Live extraction and the evaluation runs do.
+7. Start **RG-001 · Workspace scaffold**, and follow the work loop in [BUILD_GUIDE §5](docs/BUILD_GUIDE.md#5-the-work-loop-one-backlog-item--one-pull-request).
+
+## 5. Rules that must never be broken
+
+These are summaries. The full text is in the linked documents.
+
+1. **One backlog item makes one pull request.** Each pull request has small, real commits that each pass the tests. Merge with a merge commit (`gh pr merge --merge --delete-branch`), never squash. The owner wants **more than 150 commits** on `main`. The backlog plans about 250 for Round 1. Never pad the count with empty, whitespace-only or churn commits.
+2. **No AI attribution anywhere.** This rules out:
+   - `Co-Authored-By` trailers naming Claude or Anthropic
+   - "Generated with …" lines that credit an AI tool
+   - AI credits in code comments, pull request text or release notes
+
+   [`.claude/settings.json`](.claude/settings.json), the commit hook and the `attribution` CI workflow enforce this. Do not weaken them.
+3. **Models read, code decides.** Language models only classify, extract and explain. Rules, dates, units and ranking are deterministic, tested code.
+4. **A false `ready` is the worst error.** When evidence is missing or unclear, the answer is `needs_human`, never `ready`.
+5. **Cite everything, and fabricate nothing.** Every finding carries its document, page, region and a verbatim quote. All data is synthetic and labeled as synthetic.
+6. **Keep the evaluation honest.** Held-out answer keys are frozen and written by someone who does not write the rules code. Never tune on the held-out split. Publish the first run, misses included.
+7. **Do it properly.** Write tests first for rules and date maths, use strict typing, and update docs in the same pull request. No stubs presented as finished features. See [BUILD_GUIDE §8](docs/BUILD_GUIDE.md#8-quality-bar-done-properly).
+
+## 6. What you may do without asking, and what needs the owner
+
+**You may do these on your own:**
+- create branches, commits and pull requests
+- merge your own pull requests once CI passes and the self-review checklist is met
+- create GitHub labels and milestones
+- add ADRs and new backlog items
+- choose libraries within the stack in [SPEC §11](docs/SPEC.md#11-technology-stack)
+
+**Ask the owner first, and record the question in [`docs/PROGRESS.md`](docs/PROGRESS.md) under "Open questions":**
+- API keys and secrets
+- creating cloud accounts or paid services (Fly.io, Render, Vercel, Neon, R2)
+- anything that costs money
+- submitting on Devpost, or anything published outside the repository
+- team names and affiliations, the division (Students or Professionals) and the code license
+- rewriting `main` history, force-pushing, or deleting the repository or its branches
+
+While you wait for an answer, keep building items that do not depend on it.
+
+## 7. Known gaps at handoff
+
+- The first commit on `main` (`31ffe6c`) still carries an AI co-author trailer from before the no-attribution rule. Fixing it needs a history rewrite and force-push, which only the owner can approve. Do not rewrite history unless the owner asks.
+- Squash merging may still be enabled until step 4 of §4 is run.
+- `docs/ARCHITECTURE.md`, `docs/DATA.md`, `docs/EVAL.md` and `docs/SUBMISSION.md` do not exist yet. Backlog items RG-095, RG-026, RG-086 and RG-096 create them.
+- The README's run commands describe the planned setup. They start working as M0 and M8 are merged.
+
+## 8. How to keep the owner informed
+
+- Add one line to [`docs/PROGRESS.md`](docs/PROGRESS.md) for every merged pull request. Update its **Now**, **Next**, **Blocked** and **Open questions** sections at the end of each session.
+- At the end of each milestone, write a short summary on the milestone's last pull request: what was built, the evaluation numbers, and what was cut, if anything.
+- Report honestly. If something is partly done, leave it unticked and say what is missing.
+
+## 9. Kickoff prompt
+
+The owner can paste this into a new Claude Code session to start the work:
+
+```text
+You are taking over the ReleaseGate project at https://github.com/PDGamerSG/releasegate.
+Clone it, then read HANDOFF.md and follow it exactly, including the documents it lists.
+Build every item in docs/BACKLOG.md in order: one pull request per item, small real commits
+that each pass the tests, merge commits only (never squash), and no AI attribution in any
+commit, pull request, comment or file. Do it properly: tests first, strict typing, docs
+updated in the same pull request. Start with the first-session setup in HANDOFF.md section 4,
+then RG-001. Keep docs/PROGRESS.md current. Ask me only about the items HANDOFF.md section 6
+says need the owner, and keep building other items while you wait.
+The Round 1 deadline is 6 December 2026, 23:45 IST.
+```
+
+For every later session, this shorter prompt is enough:
+
+```text
+Continue building ReleaseGate. Read docs/PROGRESS.md, then take the next backlog item
+and follow docs/BUILD_GUIDE.md.
+```
