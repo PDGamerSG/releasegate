@@ -1,0 +1,85 @@
+# Release-critical attributes for uninterruptible power supply systems.
+package_type: ups
+version: 1
+description: Static UPS system with modules and battery plant
+attributes:
+  - key: kva_rating
+    label: kVA rating
+    kind: apparent_power
+    release_critical: true
+    synonyms: [kva, rating, system rating, capacity]
+  - key: kw_rating
+    label: kW rating
+    kind: real_power
+    release_critical: true
+    synonyms: [kw, real power rating, output kw]
+  - key: input_voltage
+    label: Input voltage
+    kind: voltage_system
+    release_critical: true
+    synonyms: [input, rectifier input, input rating]
+  - key: output_voltage
+    label: Output voltage
+    kind: voltage_system
+    release_critical: true
+    synonyms: [output, inverter output, output rating]
+  - key: frequency
+    label: Frequency
+    kind: frequency
+    release_critical: true
+    synonyms: [hz, rated frequency]
+  - key: topology
+    label: Topology
+    kind: enum
+    release_critical: true
+    synonyms: [ups topology, conversion type, technology]
+    enum_values:
+      double_conversion: [double conversion, online double conversion, vfi]
+      line_interactive: [line interactive, vi]
+      multi_mode: [multi-mode, eco mode capable, ecomode]
+  - key: module_count
+    label: Number of modules
+    kind: integer
+    release_critical: true
+    synonyms: [modules, power modules, qty modules, module quantity]
+  - key: battery_type
+    label: Battery type
+    kind: enum
+    release_critical: true
+    synonyms: [battery, battery chemistry, energy storage]
+    enum_values:
+      vrla: [valve regulated lead acid, vrla lead acid, sealed lead acid]
+      wet_cell: [flooded lead acid, vented lead acid, wet cell]
+      lithium_ion: [li-ion, lithium, lithium-ion, lfp, lithium iron phosphate]
+  - key: battery_runtime
+    label: Battery runtime
+    kind: text
+    release_critical: true
+    synonyms: [runtime, backup time, autonomy, battery autonomy]
+  - key: interrupting_rating
+    label: Interrupting rating
+    kind: interrupting
+    mode: at_least
+    release_critical: true
+    synonyms: [kaic, aic, interrupting]
+  - key: ul_standard
+    label: UL listing
+    kind: standards
+    mode: set_equal
+    release_critical: true
+    synonyms: [ul, listing, standard, ul standard, certification]
+  - key: finish
+    label: Finish
+    kind: text
+    release_critical: true
+    synonyms: [paint, color]
+  - key: nameplate
+    label: Nameplate
+    kind: text
+    release_critical: false
+    synonyms: [nameplates, labels, tagging]
+  - key: ship_to
+    label: Ship to
+    kind: text
+    release_critical: false
+    synonyms: [delivery address, delivery location, deliver to]

@@ -1,0 +1,105 @@
+# Release-critical attributes for power and distribution transformers.
+# Impedance uses the +/-7.5% relative tolerance of IEEE C57.12.00 for two-winding units.
+package_type: transformer
+version: 1
+description: Liquid-filled or dry-type power or distribution transformer
+attributes:
+  - key: kva_rating
+    label: kVA rating
+    kind: apparent_power
+    release_critical: true
+    synonyms: [kva, rating, power rating, base rating, capacity, transformer rating]
+  - key: primary_voltage
+    label: Primary voltage
+    kind: voltage_system
+    release_critical: true
+    synonyms: [primary, hv, high voltage, hv winding, primary winding voltage]
+  - key: secondary_voltage
+    label: Secondary voltage
+    kind: voltage_system
+    release_critical: true
+    synonyms: [secondary, lv, low voltage, lv winding, secondary winding voltage]
+  - key: winding_configuration
+    label: Winding configuration
+    kind: winding
+    release_critical: true
+    synonyms: [winding, connection, vector group, windings, winding connection]
+  - key: impedance
+    label: Impedance
+    kind: percent
+    mode: tolerance
+    tolerance:
+      relative_percent: 7.5
+    release_critical: true
+    synonyms: [z, '%z', percent impedance, impedance voltage]
+  - key: frequency
+    label: Frequency
+    kind: frequency
+    release_critical: true
+    synonyms: [hz, rated frequency]
+  - key: transformer_type
+    label: Transformer type
+    kind: enum
+    release_critical: true
+    synonyms: [type, construction, insulation type]
+    enum_values:
+      liquid_filled: [liquid filled, liquid-immersed, oil filled, oil-filled, mineral oil, natural ester, fr3]
+      dry_type: [dry type, dry, ventilated dry type, vpi]
+      cast_coil: [cast coil, cast resin, epoxy cast]
+  - key: cooling_class
+    label: Cooling class
+    kind: text
+    release_critical: true
+    synonyms: [cooling, cooling type, onan, kna]
+  - key: winding_material
+    label: Winding material
+    kind: material
+    release_critical: true
+    synonyms: [conductor, conductor material, winding conductor]
+  - key: temperature_rise
+    label: Temperature rise
+    kind: text
+    release_critical: true
+    synonyms: [temp rise, average winding rise, winding rise]
+  - key: bil
+    label: BIL
+    kind: voltage
+    mode: at_least
+    release_critical: true
+    synonyms: [basic impulse level, hv bil, impulse level]
+  - key: taps
+    label: Taps
+    kind: text
+    release_critical: true
+    synonyms: [tap changer, taps hv, de-energized taps, nltc, fcan fcbn]
+  - key: enclosure
+    label: Enclosure
+    kind: nema
+    release_critical: true
+    synonyms: [enclosure type, nema rating, nema type]
+  - key: ul_standard
+    label: UL listing
+    kind: standards
+    mode: set_equal
+    release_critical: true
+    synonyms: [ul, listing, standard, ul standard, certification]
+  - key: finish
+    label: Finish
+    kind: text
+    release_critical: true
+    synonyms: [paint, color, paint finish]
+  - key: nameplate
+    label: Nameplate
+    kind: text
+    release_critical: false
+    synonyms: [nameplates, labels, tagging]
+  - key: ship_to
+    label: Ship to
+    kind: text
+    release_critical: false
+    synonyms: [delivery address, delivery location, deliver to]
+  - key: documentation
+    label: Documentation
+    kind: text
+    release_critical: false
+    synonyms: [o&m manuals, manuals, test reports copies]
