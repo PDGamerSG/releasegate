@@ -30,7 +30,7 @@ This file is the memory between working sessions. Read it first in every session
 
 | Milestone | Items | Merged | Notes |
 |---|---|---|---|
-| M0 Foundation | 13 | 10 | |
+| M0 Foundation | 13 | 11 | |
 | M1 Synthetic data and answer keys | 13 | 0 | |
 | M2 Document AI | 17 | 0 | |
 | M3 Decision engine | 12 | 0 | |
@@ -61,3 +61,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-03 | RG-008 Project policy schema | #10 | 4 | Policy model, YAML loader with file:line errors and line-cited policy evidence, 3 example policies |
 | 2026-12-03 | RG-009 Database foundation | #11 | 4 | SQLAlchemy base/sessions/settings, Alembic in-package, tenancy+document tables, PG16 CI service |
 | 2026-12-03 | RG-010 Domain tables | #12 | 4 | procurement, submittal, authority, commercial, schedule and extraction tables (migrations 0003-0005) |
+| 2026-12-03 | RG-011 Event store and versioned verdicts | #13 | 4 | append-only events (trigger), runs, versioned verdicts with snapshot hash, replay helper |

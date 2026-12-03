@@ -65,3 +65,10 @@ Database tests run when `RG_TEST_DATABASE_URL` points at a Postgres 16 database 
 | `extractions` | Every value read from a document, with its location, quote and method |
 
 Fact tables are append-only: a correction is a new row. Each fact names its source document and stores its evidence as JSONB. Unknown values (an unsigned-or-not PO revision, an unreadable disposition) are stored as `NULL`, never as a default.
+
+## Events, verdicts and replay
+
+- `events` is append-only. A database trigger rejects `UPDATE`, `DELETE` and `TRUNCATE`, so history cannot be rewritten.
+- `runs` records each specialist call with its tokens, cost, latency and model usage.
+- `verdicts` are versioned per package and tool. Each stores its canonical input snapshot (`releasegate_core.snapshot`), the snapshot's sha256, the full envelope, the version it supersedes and the cause of the new version.
+- `releasegate_core.replay.replay` re-runs a decision on the stored snapshot and reports any difference, ignoring only the run id, timing and model usage. `verdict_store.replay_verdict` does the same for a stored verdict id.
