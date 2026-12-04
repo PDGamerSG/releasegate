@@ -12,6 +12,7 @@ dependencies = [
     "pymupdf>=2.2",
     "pyyaml>=6.0",
     "releasegate-core",
+    "python-oxmsg>=0.0.2",
 ]
 
 [build-system]

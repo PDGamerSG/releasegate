@@ -62,6 +62,18 @@ Typed reads return a `Grounded[T]` citing the cell, an `ExtractionIssue` naming 
 | `read_date` | date cells, ISO dates, `16/03/2026`, `16 Mar 2026`, `March 16, 2026` | day and month could swap (`03/04/2026`), not a calendar date |
 | `read_bool` | Y/N, yes/no, true/false, x, a tick | anything else; blank is `None`, never `False` |
 
+## Email (`releasegate_docai.mail`)
+
+`parse_mail(data, file_name=..., doc_id=...)` reads an `.eml` (standard library parser) or an Outlook `.msg` (python-oxmsg) into a `MailMessage`; `parse_eml` and `parse_msg` read one format each. Named `mail` so it never shadows the standard library's `email`.
+
+- **Headers.** Message id, `In-Reply-To`, `References`, subject, sender, `To` and `Cc` are decoded from RFC 2047 and unfolded. `headers` keeps the cited header values verbatim, so a citation can quote them with the locator `header:<name>`. An `.msg` that crossed SMTP is read from the internet headers it kept, so both formats give the same fields; otherwise its MAPI properties are used under the same names.
+- **Dates.** `sent` keeps the UTC offset it was written with. A date with no zone, the `-0000` unknown-zone marker or a zone name that is not defined (`IST` could be India, Israel or Ireland) leaves `sent` empty with an issue, because a guessed zone can reorder a thread or move a delegation window.
+- **New text only.** `body.new_spans` are the character ranges the message wrote itself. Quoted `>` lines, reply and forward headers (`On ... wrote:`, `-----Original Message-----`, an Outlook `From:`/`Sent:` block) and everything after a signature delimiter are outside them. `body.in_new_text(start, end)` checks a citation range. HTML-only bodies are converted to text with `<blockquote>` content marked by `>`, so the same rule applies. On all 46 synthetic emails no new span contains quoted text.
+- **Attachments.** Each `MailAttachment` keeps its bytes, sha256 and `parent_doc_id`; the ingestion pipeline (RG-043) routes it like any other file. An attached message (`message/rfc822`, `.eml` or `.msg`) is parsed too, with `parent_id` set, up to five levels deep; deeper nesting is an issue.
+- **Threads.** `build_threads(messages)` joins messages by `In-Reply-To` and `References`. A message with no known parent joins by subject only when its subject says it is a reply (`Re:`, `FW:`, `AW:`, `[EXTERNAL]` tags ignored) and exactly one thread has that subject. A reply always follows its parent; otherwise messages run in UTC send order. An undated message and a reply dated before its parent are reported as issues.
+
+Unreadable values are `None` with an `ExtractionIssue`, never a guess.
+
 ## Tables (`releasegate_docai.tables`)
 
 `extract_tables(pdf_bytes, pages=None)` returns every table as a `Table` of `TableCell`s on the page model (ADR 0002). Ruled tables come from PyMuPDF's grid of drawn rules; borderless ones are rebuilt from the words by column alignment, which also works on OCR pages. Each cell holds the page's own words, so `table.evidence(cell, doc_id=..., sha256=...)` cites the exact printed text with the box around it.
