@@ -68,7 +68,9 @@ Every value an extractor proposes, from a parser or a model, passes through the 
 
 ```python
 source = SourcePages(doc_id, sha256, pages)
-result = ground(Decimal(4000), "4000 A", source, "main_bus_ampacity", unit="A", near="Main bus ampacity")
+result = ground(
+    Decimal(4000), "4000 A", source, "main_bus_ampacity", unit="A", near="Main bus ampacity"
+)
 # Grounded[Decimal] citing the printed words, or ExtractionIssue(reason="not_grounded")
 ```
 
