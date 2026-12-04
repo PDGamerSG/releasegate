@@ -186,7 +186,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (2): page and word model with bounding boxes in PDF points · PyMuPDF extraction with page images cached by hash
   - Done when: words and their bounding boxes on rendered Alpha documents match the renderer's known positions to within 2 points.
 
-- [ ] **RG-028 · Model client**
+- [x] **RG-028 · Model client**
   - Branch: `feat/docai-llm-client` · Depends: RG-005
   - Commits (3): Anthropic client wrapper with a model router, timeouts, retries with backoff, and structured output through tool use · usage, cost and latency metering into `ModelUsage`, using a configurable price table · record-and-replay cassettes, so tests never call the live API
   - Done when: tests run offline from cassettes, and every call produces a `ModelUsage` record.
