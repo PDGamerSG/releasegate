@@ -43,7 +43,7 @@ export function Hero() {
     /* eslint-enable react-hooks/set-state-in-effect */
     // On wide screens the lineup sits to the right of the copy.
     const wide = window.matchMedia("(min-width: 1024px)");
-    const onWide = () => setShift(wide.matches ? 0.19 : 0);
+    const onWide = () => setShift(wide.matches ? 0.215 : 0);
     onWide();
     wide.addEventListener("change", onWide);
     const io = new IntersectionObserver(([entry]) => setActive(entry.isIntersecting), { threshold: 0 });
@@ -93,15 +93,15 @@ export function Hero() {
   );
 
   return (
-    <section ref={root} className="relative isolate overflow-hidden bg-[#14171a] text-paper md:min-h-[100svh]">
+    <section ref={root} className="relative isolate overflow-hidden bg-[#14171a] text-paper lg:min-h-[100svh]">
       {/* The scene. Full-bleed behind the copy on wide screens, a stage above it on narrow ones. */}
-      <div className="relative h-[58svh] min-h-[340px] md:absolute md:inset-0 md:h-auto">
+      <div className="relative h-[58svh] min-h-[340px] lg:absolute lg:inset-0 lg:h-auto">
         <div className={`absolute inset-0 transition-opacity duration-[1400ms] ease-gate ${ready ? "opacity-100" : "opacity-0"}`}>
           {canRender && (
             <LineupScene progress={progress} reduced={reduced} active={active} placeCallout={placeCallout} shift={shift} onReady={onReady} />
           )}
         </div>
-        <div ref={callout} data-on="false" className="lineup-callout pointer-events-none absolute left-0 top-0 max-md:hidden" aria-hidden>
+        <div ref={callout} data-on="false" className="lineup-callout pointer-events-none absolute left-0 top-0 max-lg:hidden" aria-hidden>
           <span className="lineup-callout-line" />
           <span className="lineup-callout-text">
             <span className="lineup-callout-title">Main breaker 52-M</span>
@@ -114,21 +114,21 @@ export function Hero() {
           </span>
         </div>
         {/* Blend the stage into the copy below it on narrow screens. */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#14171a] to-transparent md:hidden" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#14171a] to-transparent lg:hidden" />
       </div>
       {/* Keep the copy readable where it sits over the scene. */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[58%] bg-gradient-to-r from-[#14171a] via-[#14171a]/75 to-transparent md:block" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-switchroom to-transparent md:block" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[58%] bg-gradient-to-r from-[#14171a] via-[#14171a]/75 to-transparent lg:block" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-switchroom to-transparent lg:block" />
 
-      <div data-hero-copy className="relative mx-auto flex max-w-[1400px] flex-col px-5 pb-16 md:min-h-[100svh] md:justify-end md:px-10 md:pb-24 md:pt-28">
-        <div className="max-w-[40rem] lg:max-w-[44%]">
+      <div data-hero-copy className="relative mx-auto flex max-w-[1400px] flex-col px-5 pb-16 md:px-10 lg:min-h-[100svh] lg:justify-end lg:pb-24 lg:pt-28">
+        <div className="max-w-[40rem] lg:max-w-[42%]">
           <p data-hero-meta className="mb-5 text-[14px] text-ansi61">
             Project Alpha, a synthetic 96 MW campus. Board as of 7 December 2026.
           </p>
-          <h1 data-hero-question className="type-display text-[clamp(2.5rem,4.3vw,4.9rem)]">
-            Can SWGR-A go to the factory today?
+          <h1 data-hero-question className="type-display text-[clamp(2.5rem,4.3vw,4.15rem)]">
+            Can <span className="whitespace-nowrap">SWGR-A</span> go to the factory today?
           </h1>
-          <p data-hero-answer className="mt-7 max-w-[34rem] text-[clamp(1.05rem,1.35vw,1.25rem)] leading-[1.5] text-paper/85">
+          <p data-hero-answer className="mt-7 max-w-[30rem] text-[clamp(1.05rem,1.35vw,1.25rem)] leading-[1.5] text-paper/85">
             <strong className="font-semibold text-[#ff8a87]">No.</strong> PO Rev 3 raised the main bus and main breaker to 4000&nbsp;A after Rev&nbsp;B of the drawings was approved at 3200&nbsp;A. The Engineer of Record must approve a resubmittal, and the release window closes in 9&nbsp;days.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
