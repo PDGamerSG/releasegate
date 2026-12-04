@@ -9,9 +9,9 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Next
 
-1. RG-030 · Document classifier
-2. RG-031 · Table extraction
-3. RG-032 · Spreadsheet ingestion
+1. RG-031 · Table extraction
+2. RG-032 · Spreadsheet ingestion
+3. RG-033 · Email ingestion
 
 ## Blocked
 
@@ -32,7 +32,7 @@ This file is the memory between working sessions. Read it first in every session
 |---|---|---|---|
 | M0 Foundation | 13 | 13 | Complete on 2026-12-03. |
 | M1 Synthetic data and answer keys | 13 | 13 | Complete on 2026-12-04. Six projects (Alpha, Beta, Gamma and the case catalog Delta, Epsilon, Zeta), 444 files, labels kept apart, and the key, split and freeze tooling. No answer keys are written yet. |
-| M2 Document AI | 17 | 3 | |
+| M2 Document AI | 17 | 4 | |
 | M3 Decision engine | 12 | 0 | |
 | M4 Schedule and priority | 4 | 0 | |
 | M5 Platform | 10 | 0 | |
@@ -81,3 +81,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-04 | RG-027 Page model and native PDF text | #30 | 3 | Page and word model in PDF points (top-left origin) with lines grouped by vertical overlap; PyMuPDF text layer; page PNGs cached by sha256, page and dpi. |
 | 2026-12-04 | RG-028 Model client | #31 | 4 | ModelClient in packages/docai/llm: task router from RG_MODEL_* settings, JSON-schema structured output via output_config.format (forced tool_choice is rejected by current Sonnet and Opus), SDK timeout and retries, ModelUsage metering with a configurable price table, sha256-keyed record-and-replay cassettes; all tests use a fake transport. |
 | 2026-12-04 | RG-029 Prompt registry | #33 | 3 | Prompts as packages/docai/prompts/<id>.md with YAML front matter (id, version, task, description, effort, max_tokens); prompts.lock holds the sha256 of every released version; check fails on an edit without a version bump (a test runs it, so CI fails); ModelClient.call requires a registered Prompt and records its id, version and hash. |
+| 2026-12-04 | RG-030 Document classifier | #34 | 4 | Classifier in releasegate_docai.classify: schedules by format, weighted heading and vocabulary cues with evidence-based confidence, email kept as email unless authorization or delegation cues are decisive, Haiku fallback kept only when its quote is grounded. Dev and calibration: 323/323 readable documents right, 0 wrong, 15 scans and photos unknown until OCR (RG-038). |

@@ -196,7 +196,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (2): versioned prompt files under `packages/docai/prompts/`, with metadata · prompt hash recorded on every call, plus a check that a changed prompt has a new version
   - Done when: editing a prompt without bumping its version fails CI.
 
-- [ ] **RG-030 · Document classifier**
+- [x] **RG-030 · Document classifier**
   - Branch: `feat/docai-classifier` · Depends: RG-027, RG-029
   - Commits (3): heuristic classifier using title, header and keyword cues · Haiku fallback for low-confidence cases · evaluation on all synthetic document types
   - Done when: 98% or more of synthetic documents with readable text are classified correctly, none is given a wrong type, and anything with low confidence (including scans and photos before OCR) is returned as `unknown`, never forced into a type.
