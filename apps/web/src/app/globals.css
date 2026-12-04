@@ -221,6 +221,78 @@
     height: 9px;
   }
 
+  /* Buttons press in, and the primary one carries a pilot lamp that lights when armed. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 160ms var(--ease-gate),
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-paper {
+    background: var(--paper);
+    color: var(--switchroom);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 1px 2px rgb(0 0 0 / 0.25),
+      0 8px 20px -10px rgb(0 0 0 / 0.5);
+  }
+
+  .btn-paper:hover {
+    background: #fff;
+  }
+
+  .btn-ghost {
+    border: 1px solid rgb(255 255 255 / 0.18);
+    background: rgb(255 255 255 / 0.03);
+    color: var(--paper);
+  }
+
+  .btn-ghost:hover {
+    border-color: rgb(255 255 255 / 0.5);
+  }
+
+  .btn-lamp {
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 999px;
+    background: #9aa1a5;
+    box-shadow: inset 0 1px 1.5px rgb(0 0 0 / 0.45);
+    transition:
+      background-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .btn:focus-visible .btn-lamp {
+    background: #3fcf8e;
+    box-shadow:
+      0 0 0 3px rgb(63 207 142 / 0.2),
+      0 1px 8px rgb(63 207 142 / 0.85);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover .btn-lamp {
+      background: #3fcf8e;
+      box-shadow:
+        0 0 0 3px rgb(63 207 142 / 0.2),
+        0 1px 8px rgb(63 207 142 / 0.85);
+    }
+  }
+
   /* An annunciator window: an engraved legend that lights from behind in its status color. */
   .annunciator {
     --lamp: #8b9398;
