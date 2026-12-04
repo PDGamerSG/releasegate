@@ -25,6 +25,12 @@ Validation enforces the rules that can be checked from the envelope alone:
 
 `releasegate_core.notation` finds equipment notation in free text: breaker frame and trip (`4000AF/3200AT`), interrupting rating (kAIC), SCCR and bus withstand as **separate** fields, voltage systems (`480Y/277V`), phases and wires (`3PH 4W`), NEMA enclosure types, UL standards, conductor material, impedance and winding configuration. A bare "65 kA" is not read as any rating, and two different values for the same thing raise `AmbiguousNotationError`.
 
+## Domain records
+
+`releasegate_core.records` holds the typed records that extraction produces and the decision engine reads: PO revisions and lines, submittal revisions, transmittals, stamps, review notes and closures, authority entries, delegations, contract clauses, addenda, release authorizations, commercial status, quotes and schedule activities, gathered per package in `PackageRecords`.
+
+Every decidable value is a `Grounded[T]`: the value, an optional unit, a reading confidence and the `Evidence` that prints it. A value that could not be read or grounded is `None`, which the rules treat as missing evidence (`unresolved`), never as a pass. Dropped values are kept as `ExtractionIssue` entries for evidence completeness (R10) and confidence. Attribute maps are keyed by catalog attribute key and hold the text as printed; normalization and comparison happen in the decision engine.
+
 ## Attribute catalogs
 
 `releasegate_core.catalog` loads one YAML catalog per equipment type from [`src/releasegate_core/catalogs/`](src/releasegate_core/catalogs/): switchgear, switchboard, transformer, generator, UPS, PDU and ATS. Each attribute declares:
