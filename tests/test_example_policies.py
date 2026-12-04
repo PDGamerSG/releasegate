@@ -24,8 +24,17 @@ def load(name: str) -> Policy:
     return load_policy(ROOT / "policies" / f"{name}.yaml", relative_to=ROOT)
 
 
-def test_three_example_projects_exist() -> None:
-    assert [p.stem for p in POLICY_FILES] == ["alpha", "beta", "gamma"]
+def test_example_projects_exist() -> None:
+    assert [p.stem for p in POLICY_FILES] == ["alpha", "beta", "delta", "epsilon", "gamma", "zeta"]
+
+
+@pytest.mark.parametrize("name", ["delta", "epsilon", "zeta"])
+def test_case_catalog_projects_share_the_baseline_rules(name: str) -> None:
+    alpha, case = load("alpha"), load(name)
+    for section in ("notes", "approvals", "commercial", "early_release", "configuration"):
+        assert getattr(case, section) == getattr(alpha, section), section
+    assert case.window.week_type_when_unstated is None
+    assert case.window.site_buffer_days == alpha.window.site_buffer_days
 
 
 def test_alpha_is_strict_about_week_type_and_record_only() -> None:

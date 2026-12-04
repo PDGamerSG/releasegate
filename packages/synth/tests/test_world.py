@@ -15,8 +15,15 @@ def world() -> World:
     return generate_world()
 
 
-def test_world_has_the_three_policy_projects(world: World) -> None:
-    assert [p.code for p in world.projects] == ["ALPHA", "BETA", "GAMMA"]
+def test_world_has_the_policy_projects(world: World) -> None:
+    assert [p.code for p in world.projects] == [
+        "ALPHA",
+        "BETA",
+        "GAMMA",
+        "DELTA",
+        "EPSILON",
+        "ZETA",
+    ]
     assert [p.name for p in world.projects] == [spec.name for spec in PROJECTS]
 
 

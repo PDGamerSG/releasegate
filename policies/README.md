@@ -16,4 +16,4 @@ One YAML file per project, loaded by `releasegate_core.policy.load_policy`. The 
 
 Defaults are always the safe choice. A note whose category cannot be decided blocks; For Record Only does not permit release; and a quote that does not say calendar or working weeks needs a human unless `week_type_when_unstated` opts into an assumption, which is then cited as one.
 
-Alpha, Beta and Gamma are **synthetic** projects. They differ on purpose so that the rules are exercised under more than one policy.
+Every project here is **synthetic**. Alpha, Beta and Gamma differ on purpose so that the rules are exercised under more than one policy. Delta, Epsilon and Zeta hold the adversarial case catalog and share one baseline policy, so each case has the outcome SPEC §18 gives it.

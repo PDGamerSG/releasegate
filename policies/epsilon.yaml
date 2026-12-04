@@ -1,0 +1,55 @@
+# Release policy for Project Epsilon.
+# SYNTHETIC: Epsilon is a fictional project that holds part of the adversarial case catalog
+# (SPEC §18), with its documents as scanned and faxed copies in layout B. The case catalog projects
+# share one baseline policy, so the expected outcome of each case is the one SPEC §18
+# gives; only the time zone, calendars and cost of delay differ.
+schema: releasegate-policy/1
+project_id: EPSILON
+project_name: Project Epsilon, adversarial case catalog in scans and faxes (synthetic)
+synthetic: true
+timezone: Asia/Kolkata
+
+notes:
+  categories:
+    blocking: [configuration, rating, dimensional, safety, coordination, code]
+    non_blocking: [documentation, editorial, nameplate]
+  blocking_keywords: [kaic, sccr, interrupting, ampacity, frame, trip, voltage, bus, section]
+  non_blocking_keywords: [typo, spelling, o&m, manual]
+  closure_roles: [engineer_of_record]
+
+approvals:
+  required_roles: [engineer_of_record]
+  required_roles_ofci: [engineer_of_record, owner_representative]
+  for_record_only_permits_release: false
+
+commercial:
+  require_confirmed_price: true
+  require_deposit: false
+
+early_release:
+  allowed: true
+  authorized_roles: [owner_representative]
+
+window:
+  site_buffer_days: 14
+  default_transit_days: 10
+  review_cycle_days: 14
+  week_type_when_unstated: null
+  action_lead_days: 2
+  factory_calendar:
+    name: Epsilon factory (synthetic)
+    workdays: [0, 1, 2, 3, 4]
+    holidays: [2026-12-25, 2027-01-01, 2027-01-26, 2027-03-22, 2027-08-15, 2027-10-02]
+  site_calendar:
+    name: Epsilon site (synthetic)
+    workdays: [0, 1, 2, 3, 4, 5]
+    holidays: [2026-12-25, 2027-01-01, 2027-01-26, 2027-08-15]
+
+priority:
+  cost_of_delay_per_day_usd: 30000
+
+confidence:
+  min_ocr_confidence: 0.85
+  min_decision_confidence: 0.6
+
+precedence: [contract, addendum, purchase_order, submittal]
