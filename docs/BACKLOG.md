@@ -274,7 +274,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
 
 ## M3 · Decision engine (Fri 4 Dec)
 
-- [ ] **RG-044 · Rule framework**
+- [x] **RG-044 · Rule framework**
   - Branch: `feat/rules-framework` · Depends: RG-005, RG-008
   - Commits (3): `Rule` interface and `RuleResult` with evidence · registry and proof-trace builder · policy injection and per-rule configuration
   - Done when: a rule cannot return `pass` or `fail` without evidence, which is enforced by type and by test.
