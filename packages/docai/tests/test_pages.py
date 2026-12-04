@@ -10,7 +10,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 from releasegate_docai.pages import Page, Word, read_pdf
 
-from .conftest import DATA, document
+from .conftest import DATA, document, text_pdf
 
 TOLERANCE = 2.0
 
@@ -104,3 +104,11 @@ def test_alpha_pdfs_all_read() -> None:
         pages = read_pdf(path.read_bytes())
         assert pages, path.name
         assert pages[0].has_text_layer, path.name
+
+
+def test_a_diagonal_watermark_does_not_merge_the_lines_it_crosses() -> None:
+    body = [f"Body line {number} text" for number in range(12)]
+    (read,) = read_pdf(text_pdf(body, watermark="ON HOLD"))
+    lines = [" ".join(w.text for w in line) for line in read.lines()]
+    assert [t for t in lines if t.startswith("Body")] == body
+    assert {"ON", "HOLD"} <= set(lines)
