@@ -1,0 +1,299 @@
+{
+  "schema": "releasegate-manifest/1",
+  "generator": "releasegate-synth",
+  "synthetic": true,
+  "project": "ALPHA",
+  "as_of": "2026-12-07",
+  "files": [
+    {
+      "path": "GEN-1/263213-001_RevA_comments.pdf",
+      "sha256": "37fb56c1885500b426b6a0baf86439de7242726087cc7a45203a4c2afd844aeb",
+      "bytes": 2852
+    },
+    {
+      "path": "GEN-1/263213-001_RevA_reviewed.pdf",
+      "sha256": "8ddcd6fd9a7e3b770af40e08e905ca46488983baefea518fcc334a0538c97aea",
+      "bytes": 7420
+    },
+    {
+      "path": "GEN-1/PO-ALPHA-1015_rev0.pdf",
+      "sha256": "fedee818a1a4a1011c9b22732ef680dc694984fd6ddad4e529bbd628e12eadcb",
+      "bytes": 5454
+    },
+    {
+      "path": "GEN-1/Q-GN-5502.pdf",
+      "sha256": "69b4b20913f01df2921bd363d191299d646825faa751157b15c25b4b44d5fb5c",
+      "bytes": 3172
+    },
+    {
+      "path": "GEN-1/RT-GEN-1-A.pdf",
+      "sha256": "6bd1b51fce2b03907be170851b8619e86f38718b7c9aeedac53a48004205b96a",
+      "bytes": 3192
+    },
+    {
+      "path": "GEN-1/T-0127.pdf",
+      "sha256": "d34c979ebd728d329024068bd1a7e3142e7883c9f9ce7e5c394e81da1801e9fe",
+      "bytes": 3115
+    },
+    {
+      "path": "GEN-1/gen-1-comment-1-1.eml",
+      "sha256": "6d2b33b7f1c24cd4a8b8db7e63a92c8bac4c23d2a6c1fe545ae740c5ff2ffa2f",
+      "bytes": 670
+    },
+    {
+      "path": "GEN-1/gen-1-comment-1-2.eml",
+      "sha256": "ffc5543afa1a500c8d126f6fdf977acf20e76ccf5e829f9bcc90ba2dd02c1530",
+      "bytes": 1179
+    },
+    {
+      "path": "SWBD-1/262413-001_RevA_comments.pdf",
+      "sha256": "49647678020edd7acaeba9b91b4f2e8bced8fec9c94221c4f072708bbe891423",
+      "bytes": 2584
+    },
+    {
+      "path": "SWBD-1/262413-001_RevA_reviewed.pdf",
+      "sha256": "aa682c18829b49562646f85c7af5c53b4706b8c1cf04eff58f784295588d758a",
+      "bytes": 5909
+    },
+    {
+      "path": "SWBD-1/262413-001_RevA_reviewed_photo.jpg",
+      "sha256": "c728493de4d8a790237a55a05d11283246b621ecf02ea8e75164a105215f355b",
+      "bytes": 498926
+    },
+    {
+      "path": "SWBD-1/PO-ALPHA-1009_rev0.pdf",
+      "sha256": "90f1c818f7d4cee57d8b815d099a843822e2bd5e88f52f483ed5f5cb5606c2ac",
+      "bytes": 5907
+    },
+    {
+      "path": "SWBD-1/Q-SB-1190.pdf",
+      "sha256": "e7cd888f8b864c6de1ffd6db89b61fd7ac5e6846885fb4681d55e1c547416548",
+      "bytes": 3181
+    },
+    {
+      "path": "SWBD-1/RT-SWBD-1-A.pdf",
+      "sha256": "c069dd5fdfbb829eca7fd139ecd16202148f3147373720d1950b434ed410b061",
+      "bytes": 3194
+    },
+    {
+      "path": "SWBD-1/T-0152.pdf",
+      "sha256": "57955d3de1a767d9d0a414596216f20a18548af1bfd994acfadcae2c3818a8bc",
+      "bytes": 3112
+    },
+    {
+      "path": "SWBD-1/swbd-1-comment-1-1.eml",
+      "sha256": "7ed36bc0bad55d7f58510fdb04935b1d8784b7c062175a04da68cb512486c8aa",
+      "bytes": 685
+    },
+    {
+      "path": "SWBD-1/swbd-1-comment-1-2.eml",
+      "sha256": "4c36621eeb8981982b843be653a8513c8a2102c0a19f6c326d62b3c4c8a01c12",
+      "bytes": 1110
+    },
+    {
+      "path": "SWGR-A/262300-003_RevA_comments.pdf",
+      "sha256": "868a87a718f85c7bbbb05b7919de5ffa180911baaca1d0d2b2d7835436cbbb91",
+      "bytes": 2969
+    },
+    {
+      "path": "SWGR-A/262300-003_RevA_reviewed.pdf",
+      "sha256": "a78ed5a7f43199aadef9d29c8f3bbc308da5cada5f2e1ec92492d97af87b7979",
+      "bytes": 9210
+    },
+    {
+      "path": "SWGR-A/262300-003_RevB_reviewed.pdf",
+      "sha256": "57e1507e61fc984da4ba14725c005982f0615fe4eb6a40b54d435b2e8c0e7fda",
+      "bytes": 9178
+    },
+    {
+      "path": "SWGR-A/262300-003_RevB_reviewed_scanned.pdf",
+      "sha256": "ab958dcda022653a5e30096cc512d24cd2c5ac565a197210052b96a7411cb3d9",
+      "bytes": 1833382
+    },
+    {
+      "path": "SWGR-A/PO-ALPHA-1001_rev0.pdf",
+      "sha256": "1c2669e650681ac804d5f89ba898fee9b83c4783d5e3af99db0dd86ff313e328",
+      "bytes": 6068
+    },
+    {
+      "path": "SWGR-A/PO-ALPHA-1001_rev1.pdf",
+      "sha256": "47d86a31cf9e252148860b7c2243fe09026674e77bcc29ea10e15452a52e2dd8",
+      "bytes": 6233
+    },
+    {
+      "path": "SWGR-A/PO-ALPHA-1001_rev2.pdf",
+      "sha256": "9fb4a4372f56ac3b47aaff33ae40dc5c6cdd7401f805c30b272a81991edb7b50",
+      "bytes": 6266
+    },
+    {
+      "path": "SWGR-A/PO-ALPHA-1001_rev3.pdf",
+      "sha256": "a15bd2d8c1befb3afc548c5daf5a7b38868437537eac1577ba8cac83a02b07d3",
+      "bytes": 6437
+    },
+    {
+      "path": "SWGR-A/Q-SG-2231.pdf",
+      "sha256": "0aaeca246e42998d5fed2bfd64c1f682eca50a28e4a3b9291ad1ef9c94c9e1fd",
+      "bytes": 3206
+    },
+    {
+      "path": "SWGR-A/RT-SWGR-A-A.pdf",
+      "sha256": "14f8720180e306af97fe890c369607aac6abd2af88d38060e2549f5b98385ea9",
+      "bytes": 3204
+    },
+    {
+      "path": "SWGR-A/RT-SWGR-A-B.pdf",
+      "sha256": "ad5da95f7fdb7a8906d6390e24d642c53bc9d0731a68d9c989989d536192c597",
+      "bytes": 3149
+    },
+    {
+      "path": "SWGR-A/T-0131.pdf",
+      "sha256": "896333ee9068bc08f4f2538386bdf6f667a106ca37b2f0b3714249deb1f93a93",
+      "bytes": 3133
+    },
+    {
+      "path": "SWGR-A/T-0158.pdf",
+      "sha256": "853ad565c544dc6e5af705cd2297f4c17dc01bee180ef24ab3af302526a435e0",
+      "bytes": 3129
+    },
+    {
+      "path": "SWGR-B/262300-004_RevA_comments.pdf",
+      "sha256": "7299f235e38c4996c720df679f3ba4cd3bcbb2cada92e4531cf2a75cd5818dd3",
+      "bytes": 2872
+    },
+    {
+      "path": "SWGR-B/262300-004_RevA_reviewed.pdf",
+      "sha256": "bc6679924f8d886d14ca48a8b1577761c20365f818caeaec99c8ecae29e98d00",
+      "bytes": 9183
+    },
+    {
+      "path": "SWGR-B/262300-004_RevB.pdf",
+      "sha256": "a14b9f7a69a31d483d5547fc559dd6d49c2391a97f3a5b64a44509e56098fa49",
+      "bytes": 8350
+    },
+    {
+      "path": "SWGR-B/PO-ALPHA-1004_rev0.pdf",
+      "sha256": "aa98bbd083e534cabaebc7e94e4d3bc87a8038edcdba39f78faa89e5d151e25c",
+      "bytes": 6066
+    },
+    {
+      "path": "SWGR-B/Q-SG-2240.pdf",
+      "sha256": "f2b09138750036f808c7b3b7061275fd2711d6b94ae7bfc2e0a4191509ad6168",
+      "bytes": 3206
+    },
+    {
+      "path": "SWGR-B/RT-SWGR-B-A.pdf",
+      "sha256": "76f712067870074c89fd7655b5a87baf6f4ec2bce90915e771e0d08c15877cae",
+      "bytes": 3204
+    },
+    {
+      "path": "SWGR-B/T-0171.pdf",
+      "sha256": "5430adeb120f4ed4983d0d19a2549e69186ff62ca6a8acd3b4724cf9c03d0733",
+      "bytes": 3133
+    },
+    {
+      "path": "SWGR-B/T-0190.pdf",
+      "sha256": "e4078d5de41bbc1c756a25d87857a3a3ca61bd38574afd835b9c444e316e5cd9",
+      "bytes": 3129
+    },
+    {
+      "path": "SWGR-B/swgr-b-early-release-1.eml",
+      "sha256": "5cc1a86b0e90510d4905b6912f3ec6a52588f179ea9986d8f3d8a3881937782a",
+      "bytes": 827
+    },
+    {
+      "path": "SWGR-B/swgr-b-early-release-2.eml",
+      "sha256": "8897bfc3d98a10326c5913770abc37f1e6d1902577e1b6099860afc3651ddbc1",
+      "bytes": 1450
+    },
+    {
+      "path": "UPS-1/263353-001_RevA_comments.pdf",
+      "sha256": "57d2f304306b39fbb4ba2224a7c8a11bd083447dbc472f2eed7686f9f80d3b1c",
+      "bytes": 2929
+    },
+    {
+      "path": "UPS-1/263353-001_RevA_reviewed.pdf",
+      "sha256": "66e8d1568de138d5db6743a678e98dbca5c54be786d52a0046a3d2376df97591",
+      "bytes": 7288
+    },
+    {
+      "path": "UPS-1/PO-ALPHA-1012_rev0.pdf",
+      "sha256": "8df4c655fd1c688e3a27dbe15d48700af1e0091c9961ccfc24fd4d0aa4b2afd3",
+      "bytes": 5309
+    },
+    {
+      "path": "UPS-1/PO-ALPHA-1012_rev1.pdf",
+      "sha256": "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f",
+      "bytes": 5490
+    },
+    {
+      "path": "UPS-1/PO1012 revised delivery.pdf",
+      "sha256": "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f",
+      "bytes": 5490
+    },
+    {
+      "path": "UPS-1/Q-UPS-0418.pdf",
+      "sha256": "e076955d454a14151bbd99ce61b6916e40ec9154482c45ca7e54bcac769bcc73",
+      "bytes": 3165
+    },
+    {
+      "path": "UPS-1/RT-UPS-1-A.pdf",
+      "sha256": "8e804e74488f3184b8631042003b6f7b9fcff7279d5aa5119b5ed74725073dc4",
+      "bytes": 3180
+    },
+    {
+      "path": "UPS-1/T-0149.pdf",
+      "sha256": "db376d6d40e9cc4a7b1a68a7ee27066d69f351bb4672d849c018bf6cf558973c",
+      "bytes": 3105
+    },
+    {
+      "path": "XFMR-2/261219-002_RevA_reviewed.pdf",
+      "sha256": "4d23c32b65fd32f991a6faf87a0e30b9c161b3fee54101fb1f5cc215c0a31aae",
+      "bytes": 5639
+    },
+    {
+      "path": "XFMR-2/PO-ALPHA-1007_rev0.pdf",
+      "sha256": "033f415c4c6f60923b79cb0e7b3e96e1617db6a93e0859f49ad36b41c3b8d434",
+      "bytes": 5265
+    },
+    {
+      "path": "XFMR-2/Q-7731.pdf",
+      "sha256": "04e18cca46713a4ec1242f0f33bf1324ba5be7b4743f340bd4a8c2ef220f4d1b",
+      "bytes": 2784
+    },
+    {
+      "path": "XFMR-2/RT-XFMR-2-A.pdf",
+      "sha256": "4b0b525e446a46e919161ee79dfde9e3144fce999fcea288226d35aaaa9edbf8",
+      "bytes": 3129
+    },
+    {
+      "path": "XFMR-2/T-0144.pdf",
+      "sha256": "bf7d588f5ec2d65807c32ee293922d6c7e99a5a05c75d56fb9261d6ff2106da1",
+      "bytes": 2593
+    },
+    {
+      "path": "project/ALPHA-GC-001_excerpt.pdf",
+      "sha256": "6dc4d573f44891960d3af6541f5ea479a387d485e13c421db95737287103afc7",
+      "bytes": 3500
+    },
+    {
+      "path": "project/ALPHA_PD_log.xlsx",
+      "sha256": "1303f3cd541071ab0b64a71cfd9b1b125852fcd8eafe7d5fc8188377bf80a0d0",
+      "bytes": 11616
+    },
+    {
+      "path": "project/ALPHA_authority_matrix_rev0.xlsx",
+      "sha256": "dffb79daae3a2944f02309f43d823c0b443f4e0f75e6a599e637af37b286ad71",
+      "bytes": 5985
+    },
+    {
+      "path": "project/ALPHA_schedule.xer",
+      "sha256": "e2ad12b7944bde7f7abbfd76fa04684ae152a3ab535dfc1a30defa043ced1931",
+      "bytes": 21034
+    },
+    {
+      "path": "project/ALPHA_schedule.xml",
+      "sha256": "49df41d3135459d0c8ae466471fe027e486dd8ebb661f3df8c5e81a9218a940c",
+      "bytes": 60097
+    }
+  ]
+}
