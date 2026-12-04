@@ -266,6 +266,12 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): pipeline (deduplicate, classify, route, extract, ground, persist) · idempotent re-runs keyed by document hash and prompt version · `ingest_documents` service function returning the envelope
   - Done when: ingesting Alpha twice makes no new model calls the second time, and every record cites its source.
 
+- [x] **RG-124 · Domain record models**
+  - Branch: `feat/core-records` · Depends: RG-005, RG-007
+  - Commits (2): grounded value and record models in `releasegate_core.records` · documentation
+  - Builds: the typed contract between the extractors (RG-035 to RG-042) and the decision tools (RG-045 to RG-059), added so both sides can be built in parallel against one model.
+  - Done when: every decidable field is a grounded value with evidence, unreadable values are `None`, and the records round-trip through JSON.
+
 ## M3 · Decision engine (Fri 4 Dec)
 
 - [ ] **RG-044 · Rule framework**
