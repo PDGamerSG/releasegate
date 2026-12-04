@@ -25,6 +25,7 @@ from typing import Annotated
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from releasegate_core.enums import (
+    AuthorityAction,
     ClockBasis,
     Disposition,
     DocType,
@@ -222,10 +223,17 @@ class AuthorityEntry(_Record):
     person_name: Grounded[str]
     role: Grounded[Role]
     package_types: list[PackageType] = Field(default_factory=list[PackageType])
+    """Package types the row covers; empty when the matrix does not restrict them."""
     package_types_evidence: Evidence | None = None
+    actions: list[AuthorityAction] = Field(default_factory=list[AuthorityAction])
+    """Actions the row allows; empty when the matrix does not say (then ``scope`` is read)."""
+    actions_evidence: Evidence | None = None
     value_limit: Grounded[Decimal] | None = None
+    """``None`` when the matrix states no limit."""
     scope: Grounded[str] | None = None
     effective_date: Grounded[date] | None = None
+    end_date: Grounded[date] | None = None
+    """Last day the row is in force, inclusive; ``None`` when open-ended."""
 
 
 class Delegation(_Record):
@@ -239,9 +247,14 @@ class Delegation(_Record):
     end_date: Grounded[date] | None = None
     package_types: list[PackageType] = Field(default_factory=list[PackageType])
     package_types_evidence: Evidence | None = None
+    actions: list[AuthorityAction] = Field(default_factory=list[AuthorityAction])
+    """Actions delegated; empty when the letter does not say (then ``scope`` is read)."""
+    actions_evidence: Evidence | None = None
     value_limit: Grounded[Decimal] | None = None
     scope: Grounded[str] | None = None
+    reference: Grounded[str] | None = None
     timezone: str | None = None
+    """IANA zone the dates are stated in; the project zone when ``None``."""
 
 
 class ContractClause(_Record):
@@ -272,6 +285,9 @@ class ReleaseAuthorization(_Record):
     signer_name: Grounded[str] | None = None
     signer_role: Grounded[Role] | None = None
     signed_date: Grounded[date] | None = None
+    signed_at: Grounded[AwareDatetime] | None = None
+    """When the authorization was sent or signed, if a time is known (an email's send
+    time). Checked against delegation windows in the delegation's own time zone."""
     scope_text: Grounded[str]
     sections: list[int] | None = None
     """Released section numbers when the scope names them exactly; ``None`` otherwise."""

@@ -5,15 +5,18 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from releasegate_core.enums import Disposition, DocType, PackageType, Role
+from releasegate_core.enums import AuthorityAction, Disposition, DocType, PackageType, Role
 from releasegate_core.evidence import Evidence
 from releasegate_core.records import (
+    AuthorityEntry,
+    Delegation,
     Grounded,
     PackageRecords,
     PoRevision,
     PoStatus,
     Quote,
     Readability,
+    ReleaseAuthorization,
     ReviewNote,
     SourceDocument,
     Stamp,
@@ -107,3 +110,46 @@ def test_package_records_need_an_aware_as_of() -> None:
             as_of=datetime(2026, 12, 7),
             synthetic_data=True,
         )
+
+
+def test_authority_rows_and_delegations_carry_actions_and_windows() -> None:
+    entry = AuthorityEntry(
+        doc_id="matrix",
+        person_name=Grounded[str](value="Bram Zielinski", evidence=cite("Bram Zielinski")),
+        role=Grounded[Role](value=Role.ENGINEER_OF_RECORD, evidence=cite("engineer of record")),
+        actions=[AuthorityAction.APPROVE_SUBMITTAL],
+        actions_evidence=cite("Approve submittals: Y"),
+        end_date=Grounded[date](value=date(2026, 12, 31), evidence=cite("2026-12-31")),
+    )
+    assert entry.actions == [AuthorityAction.APPROVE_SUBMITTAL]
+    assert entry.end_date is not None
+    delegation = Delegation(
+        doc_id="del-d105",
+        from_person=Grounded[str](value="Carys Lindqvist", evidence=cite("Carys Lindqvist")),
+        to_person=Grounded[str](value="Tamsin Deverell", evidence=cite("Tamsin Deverell")),
+        reference=Grounded[str](value="DEL-D105", evidence=cite("DEL-D105")),
+        timezone="America/Chicago",
+    )
+    assert delegation.actions == []
+
+
+def test_release_authorization_send_time_must_be_aware() -> None:
+    scope = Grounded[str](value="sections 1 and 2", evidence=cite("sections 1 and 2"))
+    with pytest.raises(ValidationError):
+        ReleaseAuthorization.model_validate(
+            {
+                "doc_id": "email",
+                "scope_text": scope.model_dump(),
+                "signed_at": {
+                    "value": "2026-11-24T10:15:00",
+                    "evidence": cite("Sent 10:15").model_dump(),
+                },
+            }
+        )
+    signed = datetime(2026, 11, 24, 16, 15, tzinfo=UTC)
+    authorization = ReleaseAuthorization(
+        doc_id="email",
+        scope_text=scope,
+        signed_at=Grounded[datetime](value=signed, evidence=cite("Sent 10:15")),
+    )
+    assert authorization.signed_at is not None
