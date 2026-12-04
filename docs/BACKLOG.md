@@ -154,7 +154,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): YAML scenario schema describing a package's history · renderer that turns a scenario into a document folder · generator labels written to a separate folder that product code cannot read
   - Done when: one scenario file produces a complete document set, and its labels are stored apart from the documents.
 
-- [ ] **RG-022 · Project Alpha**
+- [x] **RG-022 · Project Alpha**
   - Branch: `data/project-alpha` · Depends: RG-021
   - Commits (2): six package scenarios (SWGR-A blocked by a PO revision, XFMR-2 with an ambiguous lead-time basis, a ready package, a ready_partial package, an open-note package, a package past its window) · rendered set with a manifest
   - Done when: the set matches the demo script in [SPEC §23](SPEC.md#23-demo-script-5-minutes-or-less).
