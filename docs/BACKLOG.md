@@ -284,7 +284,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): PO supersession chain (explicit references, executed status, date) · submittal revision chain · contract precedence and ambiguity, giving `needs_human`
   - Done when: every revision-chain case in the adversarial catalog resolves correctly or abstains.
 
-- [ ] **RG-046 · `match_configuration`**
+- [x] **RG-046 · `match_configuration`**
   - Branch: `feat/rules-match-configuration` · Depends: RG-006, RG-007, RG-044
   - Commits (3): attribute comparison using the catalog's comparison modes · detection of PO changes made after the approval date · a result with citations on both sides for each attribute
   - Done when: critical and non-critical post-approval changes are told apart, and a missing attribute gives `unresolved`.
