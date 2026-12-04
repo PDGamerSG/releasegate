@@ -73,6 +73,9 @@ def test_engineer_of_record_in_the_matrix_is_authorized() -> None:
     assert check.verdict is Verdict.AUTHORIZED
     assert check.basis is Basis.MATRIX
     assert check.role is Role.ENGINEER_OF_RECORD
+    [requirement] = result.roles
+    assert requirement.role is Role.ENGINEER_OF_RECORD
+    assert requirement.status is RuleStatus.PASS
     assert result.approval_status is RuleStatus.PASS
 
 
@@ -184,6 +187,7 @@ def test_delegation_that_ended_the_day_before_signing_fails() -> None:
     assert check.verdict is Verdict.NOT_AUTHORIZED
     assert "delegation DEL-D105 ended on 2026-06-16, 1 day before the signature" in check.detail
     assert result.approval_status is RuleStatus.FAIL
+    assert result.roles[0].status is RuleStatus.FAIL
     assert check.evidence[0].doc_id == "dt-510"
     assert any(e.doc_id == "del-d105" and e.quote == "2026-06-16" for e in check.evidence)
 
@@ -250,6 +254,9 @@ def test_matrix_authority_wins_over_an_expired_delegation() -> None:
     [check] = result.checks
     assert check.verdict is Verdict.AUTHORIZED
     assert check.role is Role.PROJECT_ENGINEER
+    # Authorized, but not as the engineer of record the policy requires.
+    assert result.roles[0].status is RuleStatus.FAIL
+    assert result.approval_status is RuleStatus.FAIL
 
 
 # --- releases and time zones ----------------------------------------------------------
@@ -309,3 +316,28 @@ def test_delegation_without_a_zone_uses_the_project_zone() -> None:
         releases=[release_by(OWNER_DELEGATE, at=sent)],
     )
     assert result.releases[0].verdict is Verdict.AUTHORIZED  # project zone is Chicago
+
+
+# --- required roles -------------------------------------------------------------------
+
+
+def test_owner_furnished_package_also_needs_the_owners_representative() -> None:
+    result = run([stamp_by(EOR)], owner_furnished=True)
+    statuses = {r.role: r.status for r in result.roles}
+    assert statuses == {
+        Role.ENGINEER_OF_RECORD: RuleStatus.PASS,
+        Role.OWNER_REPRESENTATIVE: RuleStatus.FAIL,
+    }
+    assert result.approval_status is RuleStatus.FAIL
+    both = run(
+        [stamp_by(EOR), stamp_by(OWNER, doc="dt-511")],
+        owner_furnished=True,
+    )
+    assert {r.status for r in both.roles} == {RuleStatus.PASS}
+    assert both.approval_status is RuleStatus.PASS
+
+
+def test_required_roles_cite_the_policy() -> None:
+    result = run([stamp_by(EOR)])
+    assert result.required_roles == [Role.ENGINEER_OF_RECORD]
+    assert result.required_roles_evidence.quote == "approvals.required_roles: [engineer_of_record]"

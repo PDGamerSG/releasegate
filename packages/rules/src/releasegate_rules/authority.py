@@ -28,6 +28,11 @@ controlling PO's total.
 - ``not_authorized`` otherwise, with every path's reason. One example is a delegation
   that ended the day before the signature (adversarial case 5).
 
+**Required roles.** The project policy names the roles whose approval every package
+needs: the engineer of record, plus the owner's representative for owner-furnished
+(OFCI) packages. A role is covered by an authorized approval in that role, the role
+held through the matrix row or the delegation, not the role the stamp prints.
+
 Names match after dropping case, punctuation, honorifics and word order. "C. Lindqvist"
 against "Carys Lindqvist" is neither a match nor a mismatch: the identity is unclear and
 a person must confirm it.
@@ -149,6 +154,14 @@ class AuthorityCheck(_Model):
         return cited
 
 
+class RoleRequirement(_Model):
+    role: Role
+    status: RuleStatus
+    approved_by: list[str] = Field(default_factory=list[str])
+    detail: str
+    evidence: list[Evidence] = Field(default_factory=list[Evidence])
+
+
 class AuthorityResult(_Model):
     """Output of tool 4 for one package as of one moment."""
 
@@ -159,6 +172,9 @@ class AuthorityResult(_Model):
     as_of: AwareDatetime
     matrix_present: bool
     checks: list[AuthorityCheck] = Field(default_factory=list[AuthorityCheck])
+    required_roles: list[Role]
+    required_roles_evidence: Evidence
+    roles: list[RoleRequirement] = Field(default_factory=list[RoleRequirement])
     problems: list[str] = Field(default_factory=list[str])
 
     @property
@@ -171,11 +187,12 @@ class AuthorityResult(_Model):
 
     @property
     def approval_status(self) -> RuleStatus:
-        """The approver-authority answer (R6): approvals only, not releases."""
+        """The approver-authority answer (R6): approvals and required roles only."""
         verdicts = {c.verdict for c in self.approvals}
-        if Verdict.NOT_AUTHORIZED in verdicts:
+        statuses = {r.status for r in self.roles}
+        if Verdict.NOT_AUTHORIZED in verdicts or RuleStatus.FAIL in statuses:
             return RuleStatus.FAIL
-        if not self.approvals or Verdict.UNKNOWN in verdicts:
+        if not self.approvals or Verdict.UNKNOWN in verdicts or RuleStatus.UNRESOLVED in statuses:
             return RuleStatus.UNRESOLVED
         return RuleStatus.PASS
 
@@ -615,10 +632,64 @@ def _for_package(release: ReleaseAuthorization, package_id: str) -> bool:
     return " ".join(release.package_tag.value.upper().split()) == package_id.upper()
 
 
+def _required_roles(records: PackageRecords, policy: Policy) -> tuple[list[Role], Evidence]:
+    approval = policy.approvals
+    roles = approval.roles_for(records.package_type, records.owner_furnished)
+    if records.owner_furnished:
+        path = "approvals.required_roles_ofci"
+    elif records.package_type in approval.required_roles_by_type:
+        path = f"approvals.required_roles_by_type.{records.package_type.value}"
+    else:
+        path = "approvals.required_roles"
+    quote = f"{path}: [" + ", ".join(r.value for r in roles) + "]"
+    return roles, policy.cite(path, quote)
+
+
+def _role_requirements(
+    roles: Sequence[Role], cited: Evidence, approvals: Sequence[AuthorityCheck]
+) -> list[RoleRequirement]:
+    requirements: list[RoleRequirement] = []
+    for role in roles:
+        words = role.value.replace("_", " ")
+        by = [c for c in approvals if c.verdict is Verdict.AUTHORIZED and c.role is role]
+        if by:
+            requirements.append(
+                RoleRequirement(
+                    role=role,
+                    status=RuleStatus.PASS,
+                    approved_by=[c.act.signer or c.act.doc_id for c in by],
+                    detail=f"approved by the {words}: "
+                    + ", ".join(f"{c.act.signer} on {c.act.day}" for c in by),
+                    evidence=[cited, *[e for c in by for e in c.evidence]],
+                )
+            )
+        elif any(c.verdict is Verdict.UNKNOWN for c in approvals):
+            requirements.append(
+                RoleRequirement(
+                    role=role,
+                    status=RuleStatus.UNRESOLVED,
+                    detail=f"an approval by the {words} is required, and an approval on file "
+                    "could not be confirmed",
+                    evidence=[cited],
+                )
+            )
+        else:
+            requirements.append(
+                RoleRequirement(
+                    role=role,
+                    status=RuleStatus.FAIL,
+                    detail=f"an approval by the {words} is required, and none on file was "
+                    "made with that authority",
+                    evidence=[cited],
+                )
+            )
+    return requirements
+
+
 def check_authority(
     records: PackageRecords, controlling: ControllingRecords, policy: Policy
 ) -> AuthorityResult:
-    """Tool 4 for one package: every approval and release signer."""
+    """Tool 4 for one package: every approval and release signer, and required roles."""
     value = _order_value(controlling)
     problems: list[str] = []
     stamps = controlling.submittal.stamps
@@ -631,6 +702,8 @@ def check_authority(
         if _for_package(r, records.package_id)
     ]
     checks = [check_act(act, records, policy) for act in acts]
+    roles, cited = _required_roles(records, policy)
+    approvals = [c for c in checks if c.act.kind is ActKind.APPROVAL]
     return AuthorityResult(
         project_id=records.project_id,
         package_id=records.package_id,
@@ -639,6 +712,9 @@ def check_authority(
         as_of=records.as_of,
         matrix_present=bool(records.authority_entries),
         checks=checks,
+        required_roles=roles,
+        required_roles_evidence=cited,
+        roles=_role_requirements(roles, cited, approvals) if approvals else [],
         problems=problems,
     )
 
@@ -651,6 +727,7 @@ __all__ = [
     "Basis",
     "NameMatch",
     "Path",
+    "RoleRequirement",
     "Unknown",
     "Verdict",
     "actions_in_text",
