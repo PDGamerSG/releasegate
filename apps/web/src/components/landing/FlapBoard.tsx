@@ -6,6 +6,7 @@ import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/components
 import type { PackageView } from "@/lib/releasegate/view";
 import { DECISION, ROLE_LABEL } from "@/lib/status";
 import { slackLabel } from "@/lib/format";
+import { blockerFor } from "@/lib/summary";
 
 const CHARSET = "ABCDEFGHIJKLMNOPRSTUVWXYZ0123456789-";
 
@@ -20,14 +21,6 @@ function FlapText({ text, className }: { text: string; className?: string }) {
       ))}
     </span>
   );
-}
-
-function blockerFor(p: PackageView): string {
-  const failing = p.readiness.findings?.find((f) => f.status === "fail") ?? p.readiness.findings?.find((f) => f.status === "unresolved");
-  if (p.readiness.status === "ready_partial") return "Sections 3–5 wait for Rev B review";
-  if (failing) return p.readiness.handoff?.reason ?? failing.detail;
-  if ((p.window.result.slack_days ?? 0) < 0) return "Conservative window already closed";
-  return "Nothing blocks release";
 }
 
 export function FlapBoard({ packages }: { packages: PackageView[] }) {

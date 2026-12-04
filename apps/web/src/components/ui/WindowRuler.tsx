@@ -25,7 +25,7 @@ export function WindowRuler({ result, asOf, tone = "dark" }: { result: WindowRes
 
   const segments = [
     { key: "slack", from: asOf.slice(0, 10), to: result.latest_release, label: result.slack_days < 0 ? `${-result.slack_days} days late` : `${result.slack_days} days to release`, cls: result.slack_days < 0 ? "bg-[#f0524f]" : "bg-[#3fcf8e]" },
-    { key: "factory", from: result.latest_release, to: factoryEnd, label: `${result.lead_time_weeks[1]} weeks in the factory`, cls: tone === "dark" ? "bg-[#59626a]" : "bg-[#9da4a2]" },
+    { key: "factory", from: result.latest_release, to: factoryEnd, label: `${result.lead_time_weeks[1]} weeks in the factory`, cls: tone === "dark" ? "bg-[#59626a]" : "bg-line-strong" },
     { key: "transit", from: factoryEnd, to: transitEnd, label: `${result.transit_days} days transit`, cls: "bg-[#6cb8f5]" },
     { key: "site", from: transitEnd, to: result.ros_date, label: `${result.site_buffer_days} days on site`, cls: "bg-[#f2a93b]" },
   ];
@@ -137,7 +137,7 @@ export function SlackChart({
                     <span
                       className={cn(
                         "absolute top-1/2 h-3 -translate-y-1/2 transition-[filter] group-hover:brightness-125",
-                        r.slack < 0 ? "rounded-l-[4px] bg-[#f0524f]" : cn("rounded-r-[4px]", tone === "dark" ? "bg-paper/80" : "bg-[#4a5257]"),
+                        r.slack < 0 ? "rounded-l-[4px] bg-[#f0524f]" : cn("rounded-r-[4px]", tone === "dark" ? "bg-paper/80" : "bg-text-2"),
                       )}
                       style={
                         r.slack < 0
@@ -148,7 +148,7 @@ export function SlackChart({
                   )}
                 </span>
                 <span className="pl-4 text-[13px] leading-tight">
-                  <span className={cn("block font-medium tabular", r.slack !== null && r.slack < 0 ? "text-[#ff8a87]" : ink)}>
+                  <span className={cn("block font-medium tabular", r.slack !== null && r.slack < 0 ? (tone === "dark" ? "text-[#ff8a87]" : "text-st-blocked") : ink)}>
                     {r.slack === null ? "Unknown" : r.slack < 0 ? `${-r.slack} days late` : `${r.slack} days left`}
                   </span>
                   <span className={muted}>{r.note}</span>
