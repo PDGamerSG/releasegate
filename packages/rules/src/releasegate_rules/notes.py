@@ -1,0 +1,309 @@
+"""``track_review_notes`` (SPEC §5, tool 5): is every release-blocking review note closed?
+
+**Which notes.** Notes on the reviewed submittal revision (tool 2) are tracked. Notes on
+an earlier revision are ``superseded``: the resubmittal answered them, and its own
+review decides. A note whose revision is not stated cannot be placed, so a blocking one
+stays ``unclear``.
+
+**Blocking.** The project policy decides, never a model (SPEC §4.6):
+- a policy keyword in the note text decides first;
+- then the note's category, blocking or non-blocking;
+- a note with no known category blocks.
+
+A note the extractor already marked blocking stays blocking. The basis of every decision
+is reported.
+
+**Lifecycle.** A note is ``open`` until a response closes it. Responses are matched by
+note number and revision. The latest response decides, so a note reopened after a
+closure is ``open`` again. A response whose wording does not settle it leaves the note
+``unclear``.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Sequence
+from datetime import date
+from enum import StrEnum
+
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+
+from releasegate_core.enums import PackageType, RuleStatus
+from releasegate_core.evidence import Evidence
+from releasegate_core.policy import Policy
+from releasegate_core.records import NoteClosure, PackageRecords, ReviewNote
+from releasegate_rules.controlling import ControllingRecords
+from releasegate_rules.revisions import same_revision
+
+
+class _Model(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+
+class NoteStatus(StrEnum):
+    OPEN = "open"
+    CLOSED = "closed"
+    SUPERSEDED = "superseded"
+    """On an earlier revision that a later, reviewed revision replaced."""
+    UNCLEAR = "unclear"
+
+
+class ResponseUse(StrEnum):
+    CLOSES = "closes"
+    KEEPS_OPEN = "keeps_open"
+    REJECTED = "rejected"
+    """Does not count."""
+    UNCLEAR = "unclear"
+
+
+class Response(_Model):
+    """One response weighed against one note."""
+
+    doc_id: str
+    use: ResponseUse
+    day: date | None = None
+    by: str | None = None
+    reason: str
+    evidence: list[Evidence] = Field(default_factory=list[Evidence])
+
+
+class TrackedNote(_Model):
+    doc_id: str
+    revision: str | None
+    note_number: str
+    text: str
+    category: str | None
+    blocking: bool
+    blocking_basis: str
+    status: NoteStatus
+    responses: list[Response] = Field(default_factory=list[Response])
+    detail: str
+    evidence: list[Evidence] = Field(default_factory=list[Evidence])
+
+
+class NotesResult(_Model):
+    """Output of tool 5 for one package as of one moment."""
+
+    project_id: str
+    package_id: str
+    package_type: PackageType
+    as_of: AwareDatetime
+    reviewed_revision: str | None = None
+    reviewed_on: date | None = None
+    review_evidence: list[Evidence] = Field(default_factory=list[Evidence])
+    notes: list[TrackedNote] = Field(default_factory=list[TrackedNote])
+    problems: list[str] = Field(default_factory=list[str])
+
+    @property
+    def current(self) -> list[TrackedNote]:
+        return [n for n in self.notes if n.status is not NoteStatus.SUPERSEDED]
+
+    @property
+    def blocking_open(self) -> list[TrackedNote]:
+        return [n for n in self.current if n.blocking and n.status is NoteStatus.OPEN]
+
+    @property
+    def blocking_unclear(self) -> list[TrackedNote]:
+        return [n for n in self.current if n.blocking and n.status is NoteStatus.UNCLEAR]
+
+    @property
+    def status(self) -> RuleStatus:
+        """The R4 answer: every release-blocking note on the reviewed revision closed."""
+        if self.blocking_open:
+            return RuleStatus.FAIL
+        if self.reviewed_revision is None or self.blocking_unclear:
+            return RuleStatus.UNRESOLVED
+        return RuleStatus.PASS
+
+
+# --- Blocking ------------------------------------------------------------------------
+
+
+def classify(note: ReviewNote, policy: Policy) -> tuple[bool, str]:
+    """Whether the policy makes ``note`` release-blocking, and the policy rule that did."""
+    rules = policy.notes
+    words = set(re.findall(r"[a-z0-9]+", note.text.value.lower()))
+    text = " ".join(note.text.value.lower().split())
+
+    def named(keyword: str) -> bool:
+        keyword = " ".join(keyword.lower().split())
+        return keyword in words if " " not in keyword else keyword in text
+
+    hit = sorted(k for k in rules.blocking_keywords if named(k))
+    if hit:
+        return True, f"notes.blocking_keywords: {hit[0]}"
+    category = note.category.lower().strip() if note.category else None
+    if category in rules.categories.blocking:
+        return True, f"notes.categories.blocking: {category}"
+    soft = sorted(k for k in rules.non_blocking_keywords if named(k))
+    if note.blocking:
+        return True, f"marked release-blocking on extraction ({note.classification_basis})"
+    if soft:
+        return False, f"notes.non_blocking_keywords: {soft[0]}"
+    if category in rules.categories.non_blocking:
+        return False, f"notes.categories.non_blocking: {category}"
+    shown = f"category {category!r}" if category else "no category"
+    return True, f"notes.unknown_category_blocks ({shown})"
+
+
+# --- Responses -----------------------------------------------------------------------
+
+
+def _answers(closure: NoteClosure, note: ReviewNote) -> bool:
+    numbers = {" ".join(n.split()) for n in closure.note_numbers}
+    if " ".join(note.note_number.split()) not in numbers:
+        return False
+    if closure.revision is not None and note.revision is not None:
+        return same_revision(closure.revision, note.revision)
+    return True
+
+
+def _cited(closure: NoteClosure) -> list[Evidence]:
+    parts = (closure.statement, closure.closed_by, closure.closure_date, closure.closed_at)
+    return [p.evidence for p in parts if p is not None]
+
+
+def _weigh(closure: NoteClosure) -> Response:
+    day = closure.closure_date.value if closure.closure_date else None
+    by = closure.closed_by.value if closure.closed_by else None
+
+    def respond(use: ResponseUse, reason: str) -> Response:
+        return Response(
+            doc_id=closure.doc_id,
+            day=day,
+            by=by,
+            use=use,
+            reason=reason,
+            evidence=_cited(closure),
+        )
+
+    if closure.closes is False:
+        who = f" by {by}" if by else ""
+        return respond(ResponseUse.KEEPS_OPEN, f"says the note is still open{who}")
+    if closure.closes is None:
+        return respond(ResponseUse.UNCLEAR, "does not say clearly whether the note is closed")
+    return respond(ResponseUse.CLOSES, f"closed by {by} on {day}")
+
+
+def _status(responses: Sequence[Response]) -> tuple[NoteStatus, str]:
+    counted = [r for r in responses if r.use is not ResponseUse.REJECTED]
+    if not counted:
+        rejected = "; ".join(f"{r.doc_id} {r.reason}" for r in responses)
+        return NoteStatus.OPEN, ("no valid closure: " + rejected) if rejected else "no response"
+    undated = any(r.day is None for r in counted)
+    if undated and len({r.use for r in counted}) > 1:
+        return NoteStatus.UNCLEAR, "responses disagree and are not all dated: " + "; ".join(
+            f"{r.doc_id} {r.reason}" for r in counted
+        )
+    days = [r.day for r in counted if r.day is not None]
+    latest = [r for r in counted if r.day == max(days)] if days and not undated else counted
+    uses = {r.use for r in latest}
+    if len(uses) > 1:
+        return NoteStatus.UNCLEAR, "responses on the same day disagree: " + "; ".join(
+            f"{r.doc_id} {r.reason}" for r in latest
+        )
+    last = latest[0]
+    match last.use:
+        case ResponseUse.CLOSES:
+            return NoteStatus.CLOSED, f"{last.doc_id}: {last.reason}"
+        case ResponseUse.KEEPS_OPEN:
+            return NoteStatus.OPEN, f"{last.doc_id} {last.reason}"
+        case _:
+            return NoteStatus.UNCLEAR, f"{last.doc_id} {last.reason}"
+
+
+# --- Tool 5 --------------------------------------------------------------------------
+
+
+def _review_day(controlling: ControllingRecords) -> tuple[date | None, list[Evidence]]:
+    dated = [s.stamp_date for s in controlling.submittal.stamps if s.stamp_date is not None]
+    if not dated:
+        return None, []
+    first = min(dated, key=lambda g: g.value)
+    return first.value, [first.evidence]
+
+
+def _placement(
+    note: ReviewNote, reviewed: str | None, order: Sequence[str]
+) -> tuple[bool | None, str]:
+    """``True`` on the reviewed revision, ``False`` on an earlier one, ``None`` if unknown."""
+    if reviewed is None:
+        return None, "no reviewed revision"
+    if note.revision is None:
+        return None, "the note does not say which revision it is on"
+    if same_revision(note.revision, reviewed):
+        return True, ""
+    if any(same_revision(note.revision, r) for r in order):
+        return False, ""
+    return None, f"revision {note.revision} is not a revision on file"
+
+
+def track_review_notes(
+    records: PackageRecords, controlling: ControllingRecords, policy: Policy
+) -> NotesResult:
+    """Tool 5 for one package: each note, whether it blocks, and whether it is closed."""
+    reviewed = controlling.submittal.reviewed
+    reviewed_label = reviewed.revision.value if reviewed else None
+    reviewed_on, review_evidence = _review_day(controlling)
+    order = [r.revision for r in controlling.submittal.superseded]
+    cut = next(
+        (i for i, r in enumerate(order) if reviewed_label and same_revision(r, reviewed_label)),
+        len(order),
+    )
+    earlier = order[:cut]
+    problems: list[str] = []
+    if reviewed is None:
+        problems.append("no submittal revision has a review stamp, so no notes are in force")
+    tracked: list[TrackedNote] = []
+    for note in records.review_notes:
+        blocking, basis = classify(note, policy)
+        placed, why = _placement(note, reviewed_label, earlier)
+        responses = [_weigh(c) for c in records.note_closures if _answers(c, note)]
+        if placed is False:
+            status, detail = NoteStatus.SUPERSEDED, f"on revision {note.revision}, superseded"
+        elif placed is None:
+            status, detail = NoteStatus.UNCLEAR, why
+        else:
+            status, detail = _status(responses)
+        cited = [note.text.evidence]
+        for response in responses:
+            if response.use is not ResponseUse.REJECTED or status is NoteStatus.OPEN:
+                cited += [e for e in response.evidence if e not in cited]
+        kind = "release-blocking" if blocking else "non-blocking"
+        tracked.append(
+            TrackedNote(
+                doc_id=note.doc_id,
+                revision=note.revision,
+                note_number=note.note_number,
+                text=note.text.value,
+                category=note.category,
+                blocking=blocking,
+                blocking_basis=basis,
+                status=status,
+                responses=responses,
+                detail=f"Note {note.note_number} ({kind}, {basis}) is {status.value}: {detail}",
+                evidence=cited,
+            )
+        )
+    return NotesResult(
+        project_id=records.project_id,
+        package_id=records.package_id,
+        package_type=records.package_type,
+        as_of=records.as_of,
+        reviewed_revision=reviewed_label,
+        reviewed_on=reviewed_on,
+        review_evidence=review_evidence,
+        notes=tracked,
+        problems=problems,
+    )
+
+
+__all__ = [
+    "NoteStatus",
+    "NotesResult",
+    "Response",
+    "ResponseUse",
+    "TrackedNote",
+    "classify",
+    "track_review_notes",
+]
