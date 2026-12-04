@@ -34,24 +34,23 @@ export function WindowSection({ packages, asOf }: { packages: PackageView[]; asO
   return (
     <section id="window" className="bg-switchroom text-paper" aria-labelledby="window-title">
       <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,28rem)_1fr]">
+        {/* Two rows on wide screens: the argument beside the SWGR-A ruler, then the meter beside every package's slack. */}
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,28rem)_1fr] lg:gap-x-16 lg:gap-y-14">
           <div>
             <h2 id="window-title" className="type-display text-[clamp(2.2rem,4.2vw,4rem)]">Count back from the day it must be on site.</h2>
             <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-paper/75">
               Required-on-site date, minus site buffer, minus transit, minus the longest quoted lead time. Each input carries its source, and a policy default is labeled as an assumption. When a quote does not say what starts the clock, there is no date, only a question.
             </p>
-            <div className="mt-10">
-              <CountBackMeter steps={steps} />
-            </div>
           </div>
-          <div className="space-y-14">
-            <div>
-              <p className="mb-5 text-[15px] text-paper/85">
-                <span className="nameplate mr-2 h-6 px-2 text-[12px]">SWGR-A</span>
-                Latest safe release {longDate(swgrA.window.result.latest_release!)}, {swgrA.window.result.slack_days} days from today.
-              </p>
-              <WindowRuler result={swgrA.window.result} asOf={asOf} />
-            </div>
+          <div className="lg:self-end">
+            <p className="mb-5 text-[15px] text-paper/85">
+              <span className="nameplate mr-2 h-6 px-2 text-[12px]">SWGR-A</span>
+              Latest safe release {longDate(swgrA.window.result.latest_release!)}, {swgrA.window.result.slack_days} days from today.
+            </p>
+            <WindowRuler result={swgrA.window.result} asOf={asOf} />
+          </div>
+          <CountBackMeter steps={steps} />
+          <div className="lg:self-center">
             <SlackChart rows={rows} />
           </div>
         </div>
@@ -264,7 +263,8 @@ export function AmberSection({ packages }: { packages: PackageView[] }) {
             </p>
             <ToolChain />
           </div>
-          <div className="min-w-0">
+          {/* The envelope stays in view while the tool chain beside it is read. */}
+          <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-xl border border-white/10 bg-[#1c2024]">
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-3 text-[13px] text-ansi61">
                 <span className="font-mono">check_release_readiness(project_id=&quot;ALPHA&quot;, package_id=&quot;SWGR-A&quot;)</span>
