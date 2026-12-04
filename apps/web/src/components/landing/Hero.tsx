@@ -86,7 +86,7 @@ export function Hero() {
     <section ref={root} className="relative isolate min-h-[100svh] overflow-hidden bg-switchroom text-paper">
       <div className="absolute inset-0 -z-10" style={{ background: "radial-gradient(120% 80% at 70% 35%, #2a3036 0%, #1c2024 55%, #15181b 100%)" }} />
       <div className="absolute inset-0 -z-10">{canRender && <LineupScene progress={progress} reduced={reduced} active={active} placeCallout={placeCallout} />}
-        <div ref={callout} data-on="false" className="lineup-callout pointer-events-none absolute left-0 top-0" aria-hidden>
+        <div ref={callout} data-on="false" className="lineup-callout pointer-events-none absolute left-0 top-0 max-md:hidden" aria-hidden>
           <span className="lineup-callout-line" />
           <span className="lineup-callout-text">
             Main breaker, section 1

@@ -11,8 +11,9 @@ export default function Home() {
   const ranked = byPriority();
   const counts = DECISION_ORDER.map((d) => ({ d, n: alpha.packages.filter((p) => p.readiness.status === d).length }));
 
+  // The overview is always the switch room, whatever theme the app is set to.
   return (
-    <>
+    <div data-theme="dark" className="bg-switchroom text-paper">
       <SmoothScroll />
       <LandingNav />
       <main>
@@ -47,6 +48,6 @@ export default function Home() {
         <Principles />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
