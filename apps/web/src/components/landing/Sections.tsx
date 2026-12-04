@@ -151,16 +151,78 @@ function HandoffRow({ pkg, evidence, source }: { pkg: PackageView; evidence: Rea
 
 /* ------------------------------------------------------------------ Amber */
 
-const CHAIN = [
+interface Step {
+  tool: string;
+  does: string;
+}
+
+/** The specialists in calling order. The middle three run side by side. */
+const CHAIN: (Step | Step[])[] = [
   { tool: "ingest_documents", does: "Reads PDFs, scans, emails, spreadsheets and schedules into cited fields" },
   { tool: "resolve_controlling_records", does: "Finds the PO and submittal revisions that control" },
-  { tool: "match_configuration", does: "Compares every release-critical attribute", parallel: true },
-  { tool: "check_authority", does: "Checks each signer against the matrix and delegations", parallel: true },
-  { tool: "track_review_notes", does: "Tracks each review note to its closure", parallel: true },
+  [
+    { tool: "match_configuration", does: "Compares every release-critical attribute" },
+    { tool: "check_authority", does: "Checks each signer against the matrix and delegations" },
+    { tool: "track_review_notes", does: "Tracks each review note to its closure" },
+  ],
   { tool: "check_release_readiness", does: "Applies rules R1 to R10 and decides" },
   { tool: "compute_release_window", does: "Counts back from the required-on-site date" },
   { tool: "rank_release_priority", does: "Orders the portfolio by what to chase first" },
 ];
+
+function StepText({ step }: { step: Step }) {
+  return (
+    <span className="min-w-0">
+      <span className="block font-mono text-[13.5px] text-paper">{step.tool}</span>
+      <span className="mt-0.5 block text-[14px] leading-snug text-paper/60">{step.does}</span>
+    </span>
+  );
+}
+
+/** A breaker on the bus: a small square node. The decision node is lit. */
+function Node({ lit }: { lit?: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className="relative z-10 mt-[5px] block h-[11px] w-[11px] rounded-[2px] border bg-[#15181b]"
+      style={
+        lit
+          ? { borderColor: "#f0524f", background: "#f0524f", boxShadow: "0 0 0 3px rgb(240 82 79 / 0.18), 0 1px 10px rgb(240 82 79 / 0.7)" }
+          : { borderColor: "#8b9398" }
+      }
+    />
+  );
+}
+
+/** The tool chain drawn like a one-line diagram: a vertical bus with a parallel feeder for tools 3 to 5. */
+function ToolChain() {
+  return (
+    <ol className="relative mt-10" aria-label="Specialists in calling order">
+      <span aria-hidden className="absolute bottom-[14px] left-[5px] top-[10px] w-px bg-gradient-to-b from-white/25 via-white/20 to-white/5" />
+      {CHAIN.map((step) =>
+        Array.isArray(step) ? (
+          <li key="parallel" className="relative py-2 pl-[38px]">
+            <span aria-hidden className="absolute bottom-[26px] left-[5px] top-[19px] w-[34px] rounded-r-md border border-l-0 border-white/20" />
+            <p className="mb-1 pl-5 text-[12px] text-ansi61">These three run side by side.</p>
+            <ol className="space-y-0">
+              {step.map((s) => (
+                <li key={s.tool} className="grid grid-cols-[11px_1fr] gap-4 py-2 -ml-[5px]">
+                  <Node />
+                  <StepText step={s} />
+                </li>
+              ))}
+            </ol>
+          </li>
+        ) : (
+          <li key={step.tool} className="grid grid-cols-[11px_1fr] gap-4 py-2.5">
+            <Node lit={step.tool === "check_release_readiness"} />
+            <StepText step={step} />
+          </li>
+        ),
+      )}
+    </ol>
+  );
+}
 
 export function AmberSection({ packages }: { packages: PackageView[] }) {
   const swgrA = packages.find((p) => p.tag === "SWGR-A")!;
@@ -188,18 +250,7 @@ export function AmberSection({ packages }: { packages: PackageView[] }) {
             <p className="mt-5 max-w-[48ch] text-[17px] leading-relaxed text-paper/75">
               Each specialist is an MCP tool. Amber can call one, or chain them. Every one returns the same <span className="font-mono text-[15px]">releasegate/1.0</span> envelope: a status, findings with evidence, a confidence built from that evidence, and a hand-off when a person must act.
             </p>
-            <ol className="mt-10 space-y-0.5">
-              {CHAIN.map((c, i) => (
-                <li key={c.tool} className="grid grid-cols-[2rem_1fr] items-baseline gap-3 py-2">
-                  <span className="type-index text-[14px] tabular text-ansi61">{i + 1}</span>
-                  <span>
-                    <span className="font-mono text-[14px] text-paper">{c.tool}</span>
-                    {c.parallel && <span className="ml-2 rounded-full bg-white/[0.07] px-2 py-0.5 text-[11px] text-ansi61">runs alongside 3 to 5</span>}
-                    <span className="block text-[14px] text-paper/60">{c.does}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
+            <ToolChain />
           </div>
           <div className="min-w-0">
             <div className="rounded-xl border border-white/10 bg-[#1c2024]">
