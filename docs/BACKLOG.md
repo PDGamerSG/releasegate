@@ -216,7 +216,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): `.eml` and `.msg` parsing with headers and normalized dates (time zones) · quoted-reply stripping, so only new text is cited · recursive attachment ingestion, linked to the parent email
   - Done when: thread order is reconstructed correctly, and a citation never points into quoted text.
 
-- [ ] **RG-034 · Grounding guard**
+- [x] **RG-034 · Grounding guard**
   - Branch: `feat/docai-grounding` · Depends: RG-027, RG-006
   - Commits (3): span matcher (normalized whitespace and unit-aware equivalence) · bounding-box resolution for matched spans · drop-and-flag behavior that turns the affected value into `unresolved`, with metrics
   - Done when: a value missing from the page is never kept. Tests include values the model invented on purpose.

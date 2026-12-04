@@ -61,6 +61,7 @@ Typed reads return a `Grounded[T]` citing the cell, an `ExtractionIssue` naming 
 | `read_int` | whole numbers | as above, or a fraction (never rounded) |
 | `read_date` | date cells, ISO dates, `16/03/2026`, `16 Mar 2026`, `March 16, 2026` | day and month could swap (`03/04/2026`), not a calendar date |
 | `read_bool` | Y/N, yes/no, true/false, x, a tick | anything else; blank is `None`, never `False` |
+
 ## Tables (`releasegate_docai.tables`)
 
 `extract_tables(pdf_bytes, pages=None)` returns every table as a `Table` of `TableCell`s on the page model (ADR 0002). Ruled tables come from PyMuPDF's grid of drawn rules; borderless ones are rebuilt from the words by column alignment, which also works on OCR pages. Each cell holds the page's own words, so `table.evidence(cell, doc_id=..., sha256=...)` cites the exact printed text with the box around it.
@@ -68,3 +69,22 @@ Typed reads return a `Grounded[T]` citing the cell, an `ExtractionIssue` naming 
 The first row is a header when it reads as headings. Headings normalize to a `ColumnRole` (`line`, `description`, `quantity`, `unit`, `unit_price`, `amount`, `attribute`, `value`, `po_value`, `submittal_value`, `revision`, `date`, `status`, `sheet`, `title`, ...), and the table gets a `TableKind`: `po_lines`, `attributes`, `revisions`, `sheet_index`, `key_value` (no header, label and value columns side by side) or `other`. Unknown headings keep their text and are listed in `unknown_headers`.
 
 `table_pairs.label_pairs(tables)` reads attribute and key-value tables into label/value cell pairs, and `attribute_pairs(tables, catalog)` maps each label to catalog attribute keys through the synonyms. A label shared by attributes of different kinds (a "main breaker" carries frame and trip) maps to all of them, and an unknown label to none.
+
+## Grounding guard (`releasegate_docai.grounding`)
+
+Every value an extractor proposes, from a parser or a model, passes through the guard before it is kept (AGENTS.md principle 4).
+
+```python
+source = SourcePages(doc_id, sha256, pages)
+result = ground(
+    Decimal(4000), "4000 A", source, "main_bus_ampacity", unit="A", near="Main bus ampacity"
+)
+# Grounded[Decimal] citing the printed words, or ExtractionIssue(reason="not_grounded")
+```
+
+- **Matching.** The printed text is tokenized (`tokens.py`): case, whitespace, dash and slash variants and thousands separators are normalized; digits are never matched approximately, so `3200` never grounds `3300`. A span must start and end at a segment edge, so revision `A` never matches inside `SWGR-A`. Spans are searched in the reader's order and block by block, so a value wrapped inside a table cell is still found.
+- **Units.** A quantity also matches when a printed quantity is equal after conversion: a proposed `65 kA` is grounded by a printed `65,000 A`, and the quote shows `65,000 A`.
+- **Citation.** The evidence quotes the matched words exactly as printed, with the page, the union box of the matched words (covering every line a wrapped span is on) and the extraction method (`native_text` or `ocr`). `Grounded.confidence` is the lowest word confidence: 1.0 on a text layer, the recognizer's score on OCR.
+- **Repeated values.** `near="Revision"` cites the occurrence that follows that label on the same row, then the rows below; otherwise the first occurrence in reading order.
+- **Plain text.** `ground_text(...)` applies the same rules to a text source such as the new text of an email and cites it by `locator`.
+- **Metrics.** A `GroundingReport` counts proposed, kept and dropped values per field. `is_grounded_in(evidence, pages)` checks an existing citation, which the evaluation uses for citation accuracy.
