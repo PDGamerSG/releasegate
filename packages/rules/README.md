@@ -94,3 +94,55 @@ Only release-critical attributes decide the outcome. The catalog says which attr
   - the buyer, for a PO value;
   - the document controller, for a submittal sheet or a legible copy;
   - the engineer of record, for wording that needs judgment.
+
+## Approver authority (tool 4, `check_authority`)
+
+`check_authority(records, controlling, policy)` checks every signature that a release depends on. `authority_envelope(...)` wraps the result in the `releasegate/1.0` envelope.
+
+**What is checked.**
+- Every stamp on the reviewed submittal revision is an *approval* (action `approve_submittal`, rule R6).
+- Every written early or partial release for the package is a *release* (action `early_release`, rule R9).
+- Each act is checked for its signer, its date, the package type, and the controlling PO's total value.
+
+**Matrix rows.** A row authorizes an act when all of these hold:
+- it names the signer;
+- it allows the action, either from its listed actions or, failing those, from its scope wording such as "approve shop drawings";
+- it covers the package type (no listed types means no restriction);
+- it is in force on the date (inclusive);
+- its value limit is at or above the order value.
+
+**Delegations.** A delegation authorizes an act when all of these hold:
+- it names the signer as delegate;
+- its window holds the date. The window is inclusive and read in the delegation's time zone, so an email sent at 23:30 in Chicago on the last day still counts;
+- it covers the action, the package type and the value;
+- the delegator holds that same authority in the matrix. Nobody delegates more than they hold.
+
+**Verdicts.**
+
+| Verdict | When |
+|---|---|
+| `authorized` | Any path authorizes the act. Matrix authority is preferred over a delegation when both apply. |
+| `not_authorized` | Every path refuses the act, and each path's reason is kept. An example is "delegation DEL-D105 ended on 2026-06-16, 1 day before the signature on 2026-06-17" (adversarial case 5). A signer whom no row or delegation names also fails. |
+| `unknown` | No path authorizes the act, but one might with a value that could not be read: the date, the order value, the window or the action list. A signer that matches a listed name only loosely ("C. Lindqvist") is `unknown` too, and so is every act when no matrix is on file. |
+
+**Names.** Names match after dropping case, punctuation, honorifics, post-nominals and word order, so "Lindqvist, Carys" matches "Dr. Carys Lindqvist, P.E.". A name that shares a surname and initials but not every word is unclear. A person must confirm it.
+
+**Required roles.** The policy names the roles whose approval a package needs:
+- `approvals.required_roles` for every package (by default the engineer of record);
+- `approvals.required_roles_ofci` for owner-furnished packages (by default the engineer of record and the owner's representative);
+- `approvals.required_roles_by_type` to override the roles for a package type.
+
+A role is covered only by an authorized approval made in that role. That is the role held through the matrix row or the delegation, not the role the stamp prints. A missing role fails, and the finding cites the policy line.
+
+**Envelope.**
+- The envelope is `ok` when every signature and every role is decided, authorized or not.
+- It is `needs_human` when anything could not be confirmed.
+- Each hand-off names the role that must act:
+
+| Situation | Role |
+|---|---|
+| Unauthorized approval (R6) | Engineer of record |
+| Unauthorized release (R9) | Owner's representative |
+| Missing matrix, action list or delegation dates | Project manager |
+| A signer to confirm or a date to read | Document controller |
+| The order value | Buyer |

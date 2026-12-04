@@ -289,7 +289,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): attribute comparison using the catalog's comparison modes · detection of PO changes made after the approval date · a result with citations on both sides for each attribute
   - Done when: critical and non-critical post-approval changes are told apart, and a missing attribute gives `unresolved`.
 
-- [ ] **RG-047 · `check_authority`**
+- [x] **RG-047 · `check_authority`**
   - Branch: `feat/rules-check-authority` · Depends: RG-044, RG-041
   - Commits (3): authority matrix lookup by role, package type, value and scope · delegation date windows with time zones · required roles (EOR, and owner for OFCI)
   - Done when: a delegation that expired the day before signing fails, and a missing matrix gives `unresolved`.
