@@ -9,9 +9,9 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Next
 
-1. RG-031 · Table extraction
-2. RG-032 · Spreadsheet ingestion
-3. RG-033 · Email ingestion
+1. RG-035 · Purchase order extractor
+2. RG-036 · Submittal and transmittal extractor
+3. RG-060 · API skeleton
 
 ## Blocked
 
@@ -32,9 +32,9 @@ This file is the memory between working sessions. Read it first in every session
 |---|---|---|---|
 | M0 Foundation | 13 | 13 | Complete on 2026-12-03. |
 | M1 Synthetic data and answer keys | 13 | 13 | Complete on 2026-12-04. Six projects (Alpha, Beta, Gamma and the case catalog Delta, Epsilon, Zeta), 444 files, labels kept apart, and the key, split and freeze tooling. No answer keys are written yet. |
-| M2 Document AI | 17 | 4 | |
-| M3 Decision engine | 12 | 0 | |
-| M4 Schedule and priority | 4 | 0 | |
+| M2 Document AI | 17 | 9 | RG-027 to RG-034 and RG-124 merged. |
+| M3 Decision engine | 12 | 1 | RG-044 rule framework merged. |
+| M4 Schedule and priority | 4 | 1 | RG-056 calendar engine merged. |
 | M5 Platform | 10 | 0 | |
 | M6 Web app | 13 | 1 | RG-123 interface preview merged. Views read labeled preview envelopes until RG-064; RG-070 to RG-079 stay open. |
 | M7 Evaluation lab | 7 | 0 | |
@@ -91,3 +91,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-04 | (web) Hero framing at every screen size | #41 | 3 | The camera keeps a constant horizontal view on wide screens, the copy column is narrower, and below 1024 px the stage stacks above the copy. Checked from 375 to 1920 px wide. No backlog item; web preview only. |
 | 2026-12-04 | RG-031 Table extraction | #42 | 4 | Ruled tables from PyMuPDF and borderless ones from word alignment, cells built from page words with boxes, heading roles and table kinds, label pairs mapped to the catalog; 571/571 labelled attributes on native Alpha and Beta reach a key (ADR 0002). |
 | 2026-12-04 | RG-034 Grounding guard | #40 | 5 | Values kept only when printed: token matching that never fuzzes digits, unit-aware equivalence, exact quotes with union boxes and OCR confidence, label proximity, plain-text grounding, per-field kept and dropped counts; six invented values dropped on Alpha. |
+| 2026-12-04 | RG-033 Email ingestion | #43 | 5 | `.eml` and `.msg` with zone-aware dates (no zone is an issue, never a guess), new-text spans that exclude quoted replies, forward headers and signatures, recursive attachments linked to the parent, and threads rebuilt from reply links and UTC send time; all 46 synthetic emails read with no issue. |
