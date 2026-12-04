@@ -36,7 +36,7 @@ from typing import Annotated, Any
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from releasegate_docai.llm.client import Effort, PromptRef, Task
+from releasegate_docai.llm.client import Effort, Task
 
 PROMPTS_ROOT = Path(__file__).resolve().parents[3] / "prompts"
 """``packages/docai/prompts``; ``RG_PROMPT_DIR`` overrides it."""
@@ -76,10 +76,6 @@ class Prompt(BaseModel):
     @property
     def version(self) -> int:
         return self.meta.version
-
-    @property
-    def ref(self) -> PromptRef:
-        return PromptRef(id=self.meta.id, version=str(self.meta.version), hash=self.sha256)
 
 
 def default_root() -> Path:

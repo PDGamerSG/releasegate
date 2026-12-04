@@ -45,8 +45,7 @@ def test_a_prompt_file_gives_metadata_text_and_hash(tmp_path: Path) -> None:
     assert prompt.meta.effort == "low"
     assert prompt.meta.max_tokens == 1024
     assert prompt.text == "Return the document type."
-    assert prompt.ref.version == "1"
-    assert prompt.ref.hash == prompt.sha256
+    assert len(prompt.sha256) == 64
 
 
 @pytest.mark.parametrize(

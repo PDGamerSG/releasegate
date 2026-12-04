@@ -27,7 +27,7 @@ import time
 from collections.abc import Callable
 from enum import StrEnum
 from pathlib import Path
-from typing import Any, Literal, Protocol
+from typing import TYPE_CHECKING, Any, Literal, Protocol
 
 import anthropic
 from anthropic.types import Message
@@ -38,6 +38,9 @@ from releasegate_core.envelope import ModelUsage
 from releasegate_docai.llm.cassettes import Cassette, CassetteStore, RawResponse, request_key
 from releasegate_docai.llm.errors import ModelError
 from releasegate_docai.llm.prices import PriceTable, TokenCounts
+
+if TYPE_CHECKING:
+    from releasegate_docai.llm.prompts import Prompt
 
 LlmMode = Literal["live", "replay", "record"]
 Effort = Literal["low", "medium", "high"]
@@ -71,16 +74,6 @@ class LlmSettings(BaseSettings):
             Task.EXTRACT: self.model_extract,
             Task.ADJUDICATE: self.model_adjudicate,
         }[task]
-
-
-class PromptRef(BaseModel):
-    """Which registered prompt a call used, copied into its usage record."""
-
-    model_config = ConfigDict(frozen=True, extra="forbid")
-
-    id: str
-    version: str
-    hash: str
 
 
 class ModelResult[T: BaseModel](BaseModel):
@@ -213,18 +206,30 @@ class ModelClient:
 
     def call[T: BaseModel](
         self,
-        task: Task,
+        prompt: Prompt,
         *,
-        purpose: str,
-        system: str,
         content: list[dict[str, Any]],
         output: type[T],
-        max_tokens: int = DEFAULT_MAX_TOKENS,
+        purpose: str | None = None,
+        max_tokens: int | None = None,
         effort: Effort | None = None,
-        prompt: PromptRef | None = None,
     ) -> ModelResult[T]:
-        """One structured call. Raises :class:`ModelError` instead of returning a guess."""
-        params = self.params(task, system, content, output, max_tokens, effort)
+        """One structured call with a registered prompt as the system prompt.
+
+        The prompt picks the task, and so the model, and supplies default ``max_tokens``
+        and ``effort``. Its id, version and hash go into the usage record. Raises
+        :class:`ModelError` instead of returning a guess.
+        """
+        meta = prompt.meta
+        purpose = purpose or prompt.id
+        params = self.params(
+            meta.task,
+            prompt.text,
+            content,
+            output,
+            max_tokens or meta.max_tokens or DEFAULT_MAX_TOKENS,
+            effort or meta.effort,
+        )
         key = request_key(params)
         if self.mode == "replay":
             cassette = self.store.load(key)
@@ -246,9 +251,9 @@ class ModelClient:
             cost_usd=self.prices.cost_usd(params["model"], response.tokens),
             latency_ms=latency_ms,
             cached=cached,
-            prompt_id=prompt.id if prompt else None,
-            prompt_version=prompt.version if prompt else None,
-            prompt_hash=prompt.hash if prompt else None,
+            prompt_id=prompt.id,
+            prompt_version=str(prompt.version),
+            prompt_hash=prompt.sha256,
         )
         self.meter.add(usage)
         return ModelResult[output](data=_parse(response, output), usage=usage)
