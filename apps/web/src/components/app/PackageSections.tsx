@@ -149,7 +149,7 @@ export function WindowPanel({ pkg: p, asOf }: { pkg: PackageView; asOf: string }
   ];
 
   return (
-    <section aria-labelledby="window-title" id="window" className="mb-12 scroll-mt-24">
+    <section aria-labelledby="window-title" id="window" className="mb-12 scroll-mt-28">
       <SectionTitle id="window-title" title="Release window" lead={p.window.summary} aside={<span className="text-[12px] text-text-3">compute_release_window, SPEC §7.1</span>} />
       <div className="rounded-xl border border-line bg-surface p-5 md:p-6">
         <WindowRuler result={w} asOf={asOf} tone="light" />
@@ -199,7 +199,7 @@ export function ConfigDiff({ pkg: p }: { pkg: PackageView }) {
       : `${differ.length} of ${rows.length} attributes differ. ${critical.length === 0 ? "None of them is release-critical." : `${critical.length} ${critical.length === 1 ? "is" : "are"} release-critical.`}`;
 
   return (
-    <section aria-labelledby="config-title" id="configuration" className="mb-12 scroll-mt-24">
+    <section aria-labelledby="config-title" id="configuration" className="mb-12 scroll-mt-28">
       <SectionTitle id="config-title" title="Configuration" lead={lead} aside={<span className="text-[12px] text-text-3">match_configuration</span>} />
       <div className="overflow-x-auto rounded-xl border border-line bg-surface">
         <table className="w-full min-w-[760px] text-left text-[14px]">
@@ -268,7 +268,7 @@ function ConfigCell({ tag, side, strong }: { tag: string; side: ConfigRow["po"];
 
 export function Timeline({ pkg: p }: { pkg: PackageView }) {
   return (
-    <section aria-labelledby="timeline-title" id="timeline" className="mb-12 scroll-mt-24">
+    <section aria-labelledby="timeline-title" id="timeline" className="mb-12 scroll-mt-28">
       <SectionTitle id="timeline-title" title="Timeline" lead="Document events, and the verdict each one changed." />
       <ol className="relative ml-2 border-l border-line-strong">
         {p.timeline.map((ev, i) => {
