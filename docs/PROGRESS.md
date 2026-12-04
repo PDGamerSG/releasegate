@@ -8,32 +8,13 @@ Work paused on 2026-12-04 in the evening (IST). Two sessions build in parallel, 
 
 | Lane | Items | State |
 |---|---|---|
-| Decision engine, schedule, platform | M3, M4, M5 | **RG-049 · Rules R1–R3** is in progress on `feat/rules-r1-r3`. That branch is pushed, but no pull request exists yet. |
+| Decision engine, schedule, platform | M3, M4, M5 | **RG-049 · Rules R1–R3** is implemented on `feat/rules-r1-r3`. The local checks cover the three outcomes and adversarial cases 4 and 10. The dev evaluation runner is pending RG-082. |
 | Document AI | M2 (RG-035 to RG-043) | **RG-035 · Purchase order extractor** is open as PR #47 on `feat/docai-po`, and its CI passes. |
-
-**RG-049, where it stopped.** The branch has one draft commit (`f6c3afa`). It adds `packages/rules/src/releasegate_rules/checks/`:
-- `inputs.py` reads tool 2's output from the context, or resolves the controlling records when tool 2 has not run. It also gives the shared OCR-threshold check.
-- `r1_po.py` · `ControllingPoExecuted`:
-  - fails on an unsigned latest revision, or on a hold or cancellation;
-  - is unresolved on a missing PO, any ambiguity from tool 2, or a signature or status read below `confidence.min_ocr_confidence`.
-- `r2_submittal.py` · `ControllingSubmittalIdentified`:
-  - fails when the latest revision has been superseded without its own review (adversarial case 4);
-  - is unresolved on a missing submittal, no review, ambiguities, or a stamp revision read with low confidence.
-- `r3_disposition.py` · `DispositionPermitsFabrication`:
-  - checks every stamp on the reviewed revision;
-  - fails on Revise and Resubmit or Rejected, and on For Record Only unless `approvals.for_record_only_permits_release` allows it. The policy line is cited either way;
-  - is unresolved on an unreadable stamp (adversarial case 10, with a rescan hand-off), no disposition, a low-confidence disposition, or a transmittal that states a different disposition.
-
-The draft passes `ruff` and `pyright` but **has no tests yet**. To finish RG-049:
-1. Write tests for each rule covering pass, fail and unresolved, taken from SPEC §6, including adversarial cases 4 and 10.
-2. Add a dev-split regression from the labels (Alpha, Beta, Delta only), following `test_notes_synthetic.py`.
-3. Add a README section in `packages/rules/README.md`.
-4. Rebuild the branch as the three planned commits (R1, R2, R3, each with its tests) before opening the pull request. Merges never squash, and the branch is not shared, so rewriting it is safe. Never force-push `main`.
 
 ## Next
 
 Decision-engine lane, in order. Each item is one pull request.
-1. **RG-049 · Rules R1–R3.** Finish it as described above.
+1. **RG-049 · Rules R1–R3.** Run the dev evaluation when RG-082 is available.
 2. **RG-050 · Rules R4–R6.** Turn the outputs of tools 5, 3 and 4 into rules in `checks/`:
    - R4 from `NotesResult.status`, with a result per note;
    - R5 from the `match_configuration` outcome, including blocking changes after approval;
