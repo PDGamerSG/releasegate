@@ -47,18 +47,18 @@
     },
     {
       "path": "SWBD-1/262413-001_RevA_comments.pdf",
-      "sha256": "49647678020edd7acaeba9b91b4f2e8bced8fec9c94221c4f072708bbe891423",
-      "bytes": 2584
+      "sha256": "8719f17414b165433db855974f13807c5711ef4b084e12408e3d2193d056f1ef",
+      "bytes": 2948
     },
     {
       "path": "SWBD-1/262413-001_RevA_reviewed.pdf",
-      "sha256": "aa682c18829b49562646f85c7af5c53b4706b8c1cf04eff58f784295588d758a",
-      "bytes": 5909
+      "sha256": "42480c9175f28bbe635719bbfaca222321c7dbedcec946d8751271de6828d990",
+      "bytes": 7969
     },
     {
       "path": "SWBD-1/262413-001_RevA_reviewed_photo.jpg",
-      "sha256": "c728493de4d8a790237a55a05d11283246b621ecf02ea8e75164a105215f355b",
-      "bytes": 498926
+      "sha256": "dfb40d093511cdd9d471c783fa97cc08a815ec49cb00b21b1a859cbf6f678447",
+      "bytes": 470361
     },
     {
       "path": "SWBD-1/PO-ALPHA-1009_rev0.pdf",
@@ -247,18 +247,18 @@
     },
     {
       "path": "XFMR-2/261219-002_RevA_reviewed.pdf",
-      "sha256": "4d23c32b65fd32f991a6faf87a0e30b9c161b3fee54101fb1f5cc215c0a31aae",
-      "bytes": 5639
+      "sha256": "e23194c9b1be7dd3f310c66524619ec5c6ee9e57cc2553bf44fe18553e391153",
+      "bytes": 7443
     },
     {
       "path": "XFMR-2/PO-ALPHA-1007_rev0.pdf",
-      "sha256": "033f415c4c6f60923b79cb0e7b3e96e1617db6a93e0859f49ad36b41c3b8d434",
-      "bytes": 5265
+      "sha256": "1838cd1aa6095fe72ec1884290f7325443e965e78974fcdbc38a87b3b5614590",
+      "bytes": 5749
     },
     {
       "path": "XFMR-2/Q-7731.pdf",
-      "sha256": "04e18cca46713a4ec1242f0f33bf1324ba5be7b4743f340bd4a8c2ef220f4d1b",
-      "bytes": 2784
+      "sha256": "e3b808e8e48067d53851ae82c3da45e019dee04b37071975e2277fe1078b3c0a",
+      "bytes": 3187
     },
     {
       "path": "XFMR-2/RT-XFMR-2-A.pdf",
@@ -267,8 +267,8 @@
     },
     {
       "path": "XFMR-2/T-0144.pdf",
-      "sha256": "bf7d588f5ec2d65807c32ee293922d6c7e99a5a05c75d56fb9261d6ff2106da1",
-      "bytes": 2593
+      "sha256": "ace81eeab1b21e3aac2d15046d87a46bc4e7d38cc583445fd1aa734756f1f4d9",
+      "bytes": 3113
     },
     {
       "path": "project/ALPHA-GC-001_excerpt.pdf",

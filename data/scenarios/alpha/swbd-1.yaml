@@ -25,7 +25,6 @@ purchase_order:
 submittals:
   - revision: A
     issued: 2026-07-13
-    layout: b
     transmittal: T-0152
     review:
       reviewed_on: 2026-07-31
@@ -33,7 +32,6 @@ submittals:
       stamp:
         style: checkbox
         rotation: -4
-      comments_layout: b
       notes:
         - number: 1
           sheet: E-101
