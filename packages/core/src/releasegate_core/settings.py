@@ -6,7 +6,7 @@ from functools import cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -29,6 +29,20 @@ class CoreSettings(BaseSettings):
     s3_access_key_id: str = "releasegate"
     s3_secret_access_key: SecretStr = SecretStr("releasegate-dev-only")
     s3_region: str = "us-east-1"
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def _psycopg_driver(cls, value: object) -> object:
+        """Use the psycopg 3 driver for the bare URLs hosted Postgres hands out.
+
+        Render, Neon and Heroku give ``postgres://`` or ``postgresql://`` URLs, which
+        SQLAlchemy would open with psycopg2, a driver this project does not install.
+        """
+        if isinstance(value, str):
+            for scheme in ("postgres://", "postgresql://"):
+                if value.startswith(scheme):
+                    return "postgresql+psycopg://" + value.removeprefix(scheme)
+        return value
 
 
 @cache
