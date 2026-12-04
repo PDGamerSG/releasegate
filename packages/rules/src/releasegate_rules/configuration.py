@@ -50,8 +50,9 @@ from releasegate_core.catalog import (
     load_catalog,
     normalize_label,
 )
-from releasegate_core.enums import PackageType
-from releasegate_core.evidence import Evidence
+from releasegate_core.enums import EnvelopeStatus, PackageType, Role, RuleStatus, ToolName
+from releasegate_core.envelope import Envelope
+from releasegate_core.evidence import Evidence, Finding, Handoff
 from releasegate_core.notation import SystemConfiguration, VoltageSystem
 from releasegate_core.policy import Policy
 from releasegate_core.records import Grounded, PackageRecords, PoRevision, SubmittalRevision
@@ -583,6 +584,216 @@ def match_configuration(
     )
 
 
+# --- Envelope -------------------------------------------------------------------------
+
+_FINDING_STATUS = {
+    AttributeStatus.MATCH: RuleStatus.PASS,
+    AttributeStatus.MISMATCH: RuleStatus.FAIL,
+    AttributeStatus.MISSING: RuleStatus.UNRESOLVED,
+    AttributeStatus.UNREADABLE: RuleStatus.UNRESOLVED,
+    AttributeStatus.REVIEW: RuleStatus.UNRESOLVED,
+}
+"""``not_stated`` attributes have no finding: there is no requirement and no evidence."""
+
+
+def _findings(result: ConfigurationMatch) -> list[Finding]:
+    findings = [
+        Finding(
+            rule=f"configuration.{c.key}",
+            status=_FINDING_STATUS[c.status],
+            code=f"configuration.{c.status.value}",
+            detail=c.detail,
+            evidence=c.evidence,
+        )
+        for c in result.critical
+        if c.status is not AttributeStatus.NOT_STATED
+    ]
+    findings += [
+        Finding(
+            rule=f"configuration.change.{c.key}",
+            status=RuleStatus.FAIL if c.blocking else RuleStatus.PASS,
+            code=f"configuration.change_after_approval.{c.kind.value}",
+            detail=c.detail,
+            evidence=c.evidence,
+        )
+        for c in result.changes_after_approval
+        if c.evidence and (c.blocking or not c.release_critical or c.covered)
+    ]
+    if result.po is None or result.submittal is None or not result.compared:
+        findings.append(
+            Finding(
+                rule="configuration",
+                status=RuleStatus.UNRESOLVED,
+                code="configuration.not_compared",
+                detail="; ".join(result.problems)
+                or "no release-critical attribute is stated on both the PO and the submittal",
+            )
+        )
+    return findings
+
+
+def _unresolved_handoff(c: AttributeComparison) -> Handoff:
+    po, sub = c.po, c.submittal
+    if c.status is AttributeStatus.REVIEW:
+        return Handoff(
+            role=Role.ENGINEER_OF_RECORD,
+            reason=c.detail,
+            evidence_needed=f"a written confirmation that {sub.text!r} meets {po.text!r}, "
+            "or a revised submittal",
+            question=f"Does the submittal's {c.label.lower()} ({sub.text!r}) meet the "
+            f"PO requirement ({po.text!r})?",
+            rule="R5",
+        )
+    if c.status is AttributeStatus.UNREADABLE:
+        side = "PO" if po.problem else "submittal"
+        doc = po if po.problem else sub
+        return Handoff(
+            role=Role.BUYER if side == "PO" else Role.DOCUMENT_CONTROLLER,
+            reason=c.detail,
+            evidence_needed=f"a legible statement of {c.label.lower()} in {side} Rev "
+            f"{doc.revision}",
+            question=f"What {c.label.lower()} does {side} Rev {doc.revision} state?",
+            rule="R5",
+        )
+    if not po.stated:
+        return Handoff(
+            role=Role.BUYER,
+            reason=c.detail,
+            evidence_needed=f"the {c.label.lower()} required by PO Rev {po.revision}",
+            question=f"What {c.label.lower()} does PO Rev {po.revision} require?",
+            rule="R5",
+        )
+    return Handoff(
+        role=Role.DOCUMENT_CONTROLLER,
+        reason=c.detail,
+        evidence_needed=f"the submittal sheet showing {c.label.lower()} for Rev {sub.revision}",
+        question=f"Which sheet of submittal Rev {sub.revision} shows the "
+        f"{c.label.lower()}? If none does, the supplier must add it.",
+        rule="R5",
+    )
+
+
+def _handoffs(result: ConfigurationMatch) -> list[Handoff]:
+    handoffs: list[Handoff] = []
+    differing = [c.label.lower() for c in result.critical_mismatches]
+    differing += [
+        c.label.lower() for c in result.blocking_changes if c.label.lower() not in differing
+    ]
+    if differing and result.po is not None and result.submittal is not None:
+        after = bool(result.blocking_changes) or any(
+            c.key in {m.key for m in result.critical_mismatches}
+            for c in result.changes_after_approval
+        )
+        handoffs.append(
+            Handoff(
+                role=Role.ENGINEER_OF_RECORD,
+                reason=(
+                    "Configuration changed after approval: "
+                    if after
+                    else "Configuration differs from the approved submittal: "
+                )
+                + ", ".join(differing),
+                evidence_needed=f"an approved resubmittal covering the PO Rev "
+                f"{result.po.revision} configuration, or a PO revision that matches "
+                f"approved submittal Rev {result.submittal.revision}",
+                rule="R5",
+            )
+        )
+    handoffs += [_unresolved_handoff(c) for c in result.critical_unresolved]
+    if result.po is None or result.submittal is None:
+        handoffs.append(
+            Handoff(
+                role=Role.DOCUMENT_CONTROLLER,
+                reason="; ".join(result.problems),
+                evidence_needed="the executed PO and the stamped submittal for the package",
+                rule="R5",
+            )
+        )
+    elif not result.compared:
+        handoffs.append(
+            Handoff(
+                role=Role.DOCUMENT_CONTROLLER,
+                reason="no release-critical attribute is stated on both the PO and the "
+                "submittal, so the configuration cannot be compared",
+                evidence_needed=f"the configuration pages of PO Rev {result.po.revision} and "
+                f"submittal Rev {result.submittal.revision}",
+                question="Do the PO and the submittal on file include their rating and "
+                "configuration pages?",
+                rule="R5",
+            )
+        )
+    return handoffs
+
+
+def _grounding_floor(result: ConfigurationMatch) -> float:
+    values: list[float] = []
+    for comparison in result.critical:
+        for side in (comparison.po, comparison.submittal):
+            if side.stated:
+                values.append(side.confidence)
+    return min(values, default=0.0)
+
+
+def configuration_envelope(
+    result: ConfigurationMatch, *, run_id: str, synthetic_data: bool
+) -> Envelope:
+    """Tool 3's ``releasegate/1.0`` envelope.
+
+    ``ok`` when every release-critical attribute is decided (matched or not; a mismatch
+    is a ``fail`` finding with a hand-off to the engineer of record), and
+    ``needs_human`` when any is missing, unreadable or needs review.
+    """
+    handoffs = _handoffs(result)
+    outcome = result.outcome
+    decided = not result.critical_unresolved and outcome is not MatchOutcome.UNRESOLVED
+    po = result.po.revision if result.po else "none"
+    sub = result.submittal.revision if result.submittal else "none"
+    match outcome:
+        case MatchOutcome.MATCH:
+            summary = (
+                f"All {len(result.compared)} release-critical attributes stated in PO Rev {po} "
+                f"match approved submittal Rev {sub}."
+            )
+        case MatchOutcome.MISMATCH:
+            labels = sorted(
+                {c.label for c in result.critical_mismatches}
+                | {c.label for c in result.blocking_changes}
+            )
+            when = (
+                f" PO changes after the {result.approval_date.isoformat()} approval are "
+                "not covered."
+                if result.blocking_changes and result.approval_date
+                else ""
+            )
+            summary = (
+                f"PO Rev {po} and approved submittal Rev {sub} differ on "
+                + ", ".join(labels)
+                + f".{when}"
+            )
+        case MatchOutcome.UNRESOLVED:
+            summary = f"The configuration of {result.package_id} needs a person: " + "; ".join(
+                h.reason for h in handoffs[:3]
+            )
+    return Envelope(
+        tool=ToolName.MATCH_CONFIGURATION,
+        run_id=run_id,
+        as_of=result.as_of,
+        project_id=result.project_id,
+        package_id=result.package_id,
+        synthetic_data=synthetic_data,
+        status=EnvelopeStatus.OK if decided else EnvelopeStatus.NEEDS_HUMAN,
+        confidence=_grounding_floor(result) if decided else 0.0,
+        confidence_basis=["deterministic_comparison", "normalized_units", "grounding_floor"]
+        if decided
+        else ["abstained"],
+        summary=summary,
+        findings=_findings(result),
+        handoff=handoffs[0] if handoffs else None,
+        handoffs=handoffs,
+        result=result.model_dump(mode="json"),
+    )
+
+
 __all__ = [
     "AttributeComparison",
     "AttributeStatus",
@@ -591,5 +802,6 @@ __all__ = [
     "MatchOutcome",
     "PoChange",
     "SideValue",
+    "configuration_envelope",
     "match_configuration",
 ]
