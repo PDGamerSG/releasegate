@@ -1,0 +1,55 @@
+# SYNTHETIC scenario. Case 12: Duplicate upload under a different file name.
+schema: releasegate-scenario/1
+id: delta-ats-d102
+synthetic: true
+project: DELTA
+description: Everything is in order; the purchase order was uploaded twice under different file names.
+cases:
+- 12
+seed: 202
+package:
+  tag: ATS-D102
+  type: ats
+  description: automatic transfer switch
+  spec_section: 26 36 23
+  submittal_number: 26 36 23-102
+  vendor: 0
+  price: 102000
+  currency: USD
+  schedule:
+    ros_date: 2028-04-03
+    lead_time_days: 160
+purchase_order:
+  number: PO-DEL-2306
+  issued: 2026-06-15
+  layout: a
+submittals:
+- revision: A
+  issued: 2026-07-27
+  layout: a
+  transmittal: DT-504
+  transmittal_layout: a
+  review:
+    reviewed_on: 2026-08-12
+    disposition: approved
+    stamp:
+      style: checkbox
+      ink: red
+    transmittal_layout: a
+quote:
+  number: Q-4814
+  issued: 2026-05-25
+  valid_until: 2026-08-24
+  layout: a
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 28
+    max_weeks: 32
+    basis: from_release
+    week_type: calendar
+    wording: 0
+  transit_days: 8
+  incoterm: FCA factory
+duplicates:
+- of: po-rev0
+  file: ATS-D102 purchase order (copy).pdf

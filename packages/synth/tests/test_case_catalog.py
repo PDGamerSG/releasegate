@@ -88,3 +88,8 @@ def test_catalog_scenario_files_are_all_listed() -> None:
         listed = set(load_project(folder / "project.yaml")[0].packages)
         on_disk = {p.name for p in folder.glob("*.yaml")} - {"project.yaml"}
         assert listed == on_disk
+
+
+def test_the_catalog_covers_every_case_in_at_least_36_folders() -> None:
+    assert {scenario.cases[0] for scenario, _ in CATALOG} == set(range(1, 13))
+    assert len(CATALOG) >= 36

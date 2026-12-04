@@ -1,0 +1,57 @@
+# SYNTHETIC scenario. Case 10: Unreadable scanned stamp.
+schema: releasegate-scenario/1
+id: delta-gen-d109
+synthetic: true
+project: DELTA
+description: The only copy of the stamped Rev A return is a badly degraded scan, so the disposition and
+  reviewer cannot be read.
+cases:
+- 10
+seed: 209
+package:
+  tag: GEN-D109
+  type: generator
+  description: standby generator
+  spec_section: 26 32 13
+  submittal_number: 26 32 13-109
+  vendor: 2
+  price: 725000
+  currency: USD
+  schedule:
+    ros_date: 2028-03-20
+    lead_time_days: 150
+purchase_order:
+  number: PO-DEL-2327
+  issued: 2026-06-01
+  layout: a
+submittals:
+- revision: A
+  issued: 2026-07-13
+  layout: a
+  transmittal: DT-518
+  transmittal_layout: a
+  review:
+    reviewed_on: 2026-07-29
+    disposition: approved
+    stamp:
+      style: checkbox
+      ink: blue
+      handwriting: scribbled
+      rotation: 4
+    transmittal_layout: a
+    copies:
+    - flatbed-severe
+quote:
+  number: QT-4863
+  issued: 2026-05-11
+  valid_until: 2026-08-10
+  layout: a
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 24
+    max_weeks: 30
+    basis: from_release
+    week_type: calendar
+    wording: 1
+  transit_days: 14
+  incoterm: DAP site

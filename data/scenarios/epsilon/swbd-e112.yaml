@@ -1,0 +1,60 @@
+# SYNTHETIC scenario. Case 10: Unreadable scanned stamp.
+schema: releasegate-scenario/1
+id: epsilon-swbd-e112
+synthetic: true
+project: EPSILON
+description: The only copy of the stamped Rev A return is a badly degraded fax, so the disposition and
+  reviewer cannot be read.
+cases:
+- 10
+seed: 212
+package:
+  tag: SWBD-E112
+  type: switchboard
+  description: distribution switchboard
+  spec_section: 26 24 13
+  submittal_number: 26 24 13-112
+  vendor: 6
+  price: 32805000
+  currency: INR
+  attributes:
+    system_voltage: 415/240V
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2028-03-22
+    lead_time_days: 160
+purchase_order:
+  number: EPO-2337
+  issued: 2026-06-04
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-07-16
+  layout: b
+  transmittal: ET-524
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-08-01
+    disposition: approved
+    stamp:
+      style: checkbox
+      ink: blue
+      handwriting: scribbled
+      rotation: -6
+    transmittal_layout: b
+    copies:
+    - fax-severe
+quote:
+  number: QTN-4885
+  issued: 2026-05-14
+  valid_until: 2026-08-13
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 26
+    max_weeks: 32
+    basis: from_release
+    week_type: calendar
+    wording: 2
+  transit_days: 15
+  incoterm: CPT site

@@ -1,0 +1,59 @@
+# SYNTHETIC scenario. Case 12: Duplicate upload under a different file name.
+schema: releasegate-scenario/1
+id: epsilon-ups-e107
+synthetic: true
+project: EPSILON
+description: Everything is in order; the quote was uploaded twice under different file names.
+cases:
+- 12
+seed: 207
+package:
+  tag: UPS-E107
+  type: ups
+  description: UPS
+  spec_section: 26 33 53
+  submittal_number: 26 33 53-107
+  vendor: 4
+  price: 43206000
+  currency: INR
+  attributes:
+    input_voltage: 415 V, 3-phase, 3-wire
+    output_voltage: 415 V, 3-phase, 4-wire
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2028-04-05
+    lead_time_days: 170
+purchase_order:
+  number: EPO-2322
+  issued: 2026-06-18
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-07-30
+  layout: b
+  transmittal: ET-514
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-08-15
+    disposition: approved
+    stamp:
+      style: single
+      ink: blue
+    transmittal_layout: b
+quote:
+  number: OFFER-4850
+  issued: 2026-05-28
+  valid_until: 2026-08-27
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 30
+    max_weeks: 34
+    basis: from_release
+    week_type: calendar
+    wording: 1
+  transit_days: 9
+  incoterm: DAP site
+duplicates:
+- of: quote
+  file: Offer UPS-E107 final.pdf

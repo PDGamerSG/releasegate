@@ -73,3 +73,7 @@ packages:
 - ats-d108.yaml
 - swbd-d113.yaml
 - xfmr-d110.yaml
+- swgr-d112.yaml
+- gen-d109.yaml
+- ups-d104.yaml
+- ats-d102.yaml

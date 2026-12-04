@@ -1,0 +1,59 @@
+# SYNTHETIC scenario. Case 11: Negative slack: the release window has already closed.
+schema: releasegate-scenario/1
+id: epsilon-xfmr-e109
+synthetic: true
+project: EPSILON
+description: Everything is in order, but the latest release date for the required-on-site date passed
+  before the as-of date.
+cases:
+- 11
+seed: 209
+package:
+  tag: XFMR-E109
+  type: transformer
+  description: pad-mounted transformer
+  spec_section: 26 12 19
+  submittal_number: 26 12 19-109
+  vendor: 7
+  price: 21212000
+  currency: INR
+  attributes:
+    primary_voltage: 11 kV delta
+    secondary_voltage: 433/250V
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2027-08-25
+    lead_time_days: 180
+purchase_order:
+  number: EPO-2328
+  issued: 2026-06-11
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-07-23
+  layout: b
+  transmittal: ET-518
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-08-08
+    disposition: approved
+    stamp:
+      style: checkbox
+      ink: red
+    transmittal_layout: b
+    copies:
+    - fax-mild
+quote:
+  number: PQ-4864
+  issued: 2026-05-21
+  valid_until: 2026-08-20
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 28
+    max_weeks: 36
+    basis: from_release
+    week_type: calendar
+    wording: 0
+  transit_days: 18
+  incoterm: FCA factory

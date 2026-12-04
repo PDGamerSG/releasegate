@@ -1,0 +1,59 @@
+# SYNTHETIC scenario. Case 11: Negative slack: the release window has already closed.
+schema: releasegate-scenario/1
+id: zeta-swbd-z108
+synthetic: true
+project: ZETA
+description: Everything is in order, but the latest release date for the required-on-site date passed
+  before the as-of date.
+cases:
+- 11
+seed: 208
+package:
+  tag: SWBD-Z108
+  type: switchboard
+  description: distribution switchboard
+  spec_section: 26 24 13
+  submittal_number: 26 24 13-108
+  vendor: 7
+  price: 422000
+  currency: USD
+  attributes:
+    system_voltage: 400/230V
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2027-08-16
+    lead_time_days: 190
+purchase_order:
+  number: ZPO-2326
+  issued: 2026-06-14
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-07-26
+  layout: a
+  transmittal: ZT-516
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-08-11
+    disposition: approved
+    stamp:
+      style: single
+      ink: blue
+    transmittal_layout: b
+    copies:
+    - native
+    - photo-moderate
+quote:
+  number: RFQ-4858
+  issued: 2026-05-24
+  valid_until: 2026-08-23
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 30
+    max_weeks: 38
+    basis: from_release
+    week_type: calendar
+    wording: 1
+  transit_days: 19
+  incoterm: DAP site

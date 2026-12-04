@@ -1,0 +1,69 @@
+# SYNTHETIC scenario. Case 9: Transmittal and email disagree on the return date.
+schema: releasegate-scenario/1
+id: delta-swgr-d112
+synthetic: true
+project: DELTA
+description: The return transmittal is dated 2026-07-23, but an email from the engineer says Rev A was
+  returned on 2026-07-29.
+cases:
+- 9
+seed: 212
+package:
+  tag: SWGR-D112
+  type: switchgear
+  description: main switchgear
+  spec_section: 26 23 00
+  submittal_number: 26 23 00-112
+  vendor: 1
+  price: 1191000
+  currency: USD
+  schedule:
+    ros_date: 2028-03-13
+    lead_time_days: 180
+purchase_order:
+  number: PO-DEL-2336
+  issued: 2026-05-25
+  layout: a
+submittals:
+- revision: A
+  issued: 2026-07-06
+  layout: a
+  transmittal: DT-524
+  transmittal_layout: a
+  review:
+    reviewed_on: 2026-07-22
+    disposition: approved
+    returned_on: 2026-07-23
+    stamp:
+      style: single
+      ink: blue
+    transmittal_layout: a
+quote:
+  number: Q-4884
+  issued: 2026-05-04
+  valid_until: 2026-08-03
+  layout: a
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 32
+    max_weeks: 36
+    basis: from_release
+    week_type: calendar
+    wording: 0
+  transit_days: 11
+  incoterm: FCA factory
+threads:
+- id: swgr-d112-return-date
+  subject: SWGR-D112 Rev A return
+  messages:
+  - kind: returned_on
+    sent: 2026-07-31 11:20:00
+    sender: engineer.engineer_of_record
+    to:
+    - contractor.project_engineer
+    cc:
+    - contractor.document_controller
+    revision: A
+    returned: 2026-07-29
+    disposition: approved
+    variant: 0

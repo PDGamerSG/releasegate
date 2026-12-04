@@ -75,3 +75,7 @@ packages:
 - xfmr-z102.yaml
 - ups-z104.yaml
 - gen-z107.yaml
+- ats-z111.yaml
+- swgr-z113.yaml
+- swbd-z108.yaml
+- xfmr-z105.yaml

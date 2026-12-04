@@ -2083,6 +2083,802 @@
     <Task>
       <UID>56</UID>
       <ID>56</ID>
+      <Name>SWGR-D112 main switchgear: Prepare and submit shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.55</WBS>
+      <OutlineNumber>1.55</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-07T08:00:00</Start>
+      <Finish>2026-12-28T17:00:00</Finish>
+      <Duration>PT120H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2026-12-07T08:00:00</EarlyStart>
+      <EarlyFinish>2026-12-28T17:00:00</EarlyFinish>
+      <LateStart>2026-12-21T08:00:00</LateStart>
+      <LateFinish>2027-01-12T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>48000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>SWGR-D112-SUB</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>57</UID>
+      <ID>57</ID>
+      <Name>SWGR-D112 main switchgear: Engineer review of shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.56</WBS>
+      <OutlineNumber>1.56</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-29T08:00:00</Start>
+      <Finish>2027-01-12T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2026-12-29T08:00:00</EarlyStart>
+      <EarlyFinish>2027-01-12T17:00:00</EarlyFinish>
+      <LateStart>2027-01-13T08:00:00</LateStart>
+      <LateFinish>2027-01-26T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>48000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>56</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>SWGR-D112-REV</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>58</UID>
+      <ID>58</ID>
+      <Name>SWGR-D112 main switchgear: Release to manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.57</WBS>
+      <OutlineNumber>1.57</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-12T17:00:00</Start>
+      <Finish>2027-01-12T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-01-12T17:00:00</EarlyStart>
+      <EarlyFinish>2027-01-12T17:00:00</EarlyFinish>
+      <LateStart>2027-01-26T17:00:00</LateStart>
+      <LateFinish>2027-01-26T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>48000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>57</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>SWGR-D112-REL</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>59</UID>
+      <ID>59</ID>
+      <Name>SWGR-D112 main switchgear: Manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.58</WBS>
+      <OutlineNumber>1.58</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-13T08:00:00</Start>
+      <Finish>2027-09-23T17:00:00</Finish>
+      <Duration>PT1440H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-01-13T08:00:00</EarlyStart>
+      <EarlyFinish>2027-09-23T17:00:00</EarlyFinish>
+      <LateStart>2027-01-27T08:00:00</LateStart>
+      <LateFinish>2027-10-07T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>48000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>58</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>SWGR-D112-MFG</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>60</UID>
+      <ID>60</ID>
+      <Name>SWGR-D112 main switchgear: Ship to site</Name>
+      <Type>1</Type>
+      <WBS>1.59</WBS>
+      <OutlineNumber>1.59</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-09-24T08:00:00</Start>
+      <Finish>2027-09-30T17:00:00</Finish>
+      <Duration>PT40H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-09-24T08:00:00</EarlyStart>
+      <EarlyFinish>2027-09-30T17:00:00</EarlyFinish>
+      <LateStart>2027-10-08T08:00:00</LateStart>
+      <LateFinish>2027-10-14T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>48000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>59</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>SWGR-D112-SHP</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>61</UID>
+      <ID>61</ID>
+      <Name>SWGR-D112 main switchgear: Delivered to site</Name>
+      <Type>1</Type>
+      <WBS>1.60</WBS>
+      <OutlineNumber>1.60</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-09-30T17:00:00</Start>
+      <Finish>2027-09-30T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-09-30T17:00:00</EarlyStart>
+      <EarlyFinish>2027-09-30T17:00:00</EarlyFinish>
+      <LateStart>2027-10-14T17:00:00</LateStart>
+      <LateFinish>2027-10-14T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>48000</TotalSlack>
+      <ConstraintType>7</ConstraintType>
+      <ConstraintDate>2028-03-13T17:00:00</ConstraintDate>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>60</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>SWGR-D112-ROS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>62</UID>
+      <ID>62</ID>
+      <Name>GEN-D109 standby generator: Prepare and submit shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.61</WBS>
+      <OutlineNumber>1.61</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-07T08:00:00</Start>
+      <Finish>2026-12-28T17:00:00</Finish>
+      <Duration>PT120H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2026-12-07T08:00:00</EarlyStart>
+      <EarlyFinish>2026-12-28T17:00:00</EarlyFinish>
+      <LateStart>2027-02-03T08:00:00</LateStart>
+      <LateFinish>2027-02-23T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>192000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>GEN-D109-SUB</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>63</UID>
+      <ID>63</ID>
+      <Name>GEN-D109 standby generator: Engineer review of shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.62</WBS>
+      <OutlineNumber>1.62</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-29T08:00:00</Start>
+      <Finish>2027-01-12T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2026-12-29T08:00:00</EarlyStart>
+      <EarlyFinish>2027-01-12T17:00:00</EarlyFinish>
+      <LateStart>2027-02-24T08:00:00</LateStart>
+      <LateFinish>2027-03-09T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>192000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>62</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>GEN-D109-REV</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>64</UID>
+      <ID>64</ID>
+      <Name>GEN-D109 standby generator: Release to manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.63</WBS>
+      <OutlineNumber>1.63</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-12T17:00:00</Start>
+      <Finish>2027-01-12T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-01-12T17:00:00</EarlyStart>
+      <EarlyFinish>2027-01-12T17:00:00</EarlyFinish>
+      <LateStart>2027-03-09T17:00:00</LateStart>
+      <LateFinish>2027-03-09T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>192000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>63</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>GEN-D109-REL</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>65</UID>
+      <ID>65</ID>
+      <Name>GEN-D109 standby generator: Manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.64</WBS>
+      <OutlineNumber>1.64</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-13T08:00:00</Start>
+      <Finish>2027-08-12T17:00:00</Finish>
+      <Duration>PT1200H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-01-13T08:00:00</EarlyStart>
+      <EarlyFinish>2027-08-12T17:00:00</EarlyFinish>
+      <LateStart>2027-03-10T08:00:00</LateStart>
+      <LateFinish>2027-10-07T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>192000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>64</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>GEN-D109-MFG</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>66</UID>
+      <ID>66</ID>
+      <Name>GEN-D109 standby generator: Ship to site</Name>
+      <Type>1</Type>
+      <WBS>1.65</WBS>
+      <OutlineNumber>1.65</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-08-13T08:00:00</Start>
+      <Finish>2027-08-19T17:00:00</Finish>
+      <Duration>PT40H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-08-13T08:00:00</EarlyStart>
+      <EarlyFinish>2027-08-19T17:00:00</EarlyFinish>
+      <LateStart>2027-10-08T08:00:00</LateStart>
+      <LateFinish>2027-10-14T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>192000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>65</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>GEN-D109-SHP</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>67</UID>
+      <ID>67</ID>
+      <Name>GEN-D109 standby generator: Delivered to site</Name>
+      <Type>1</Type>
+      <WBS>1.66</WBS>
+      <OutlineNumber>1.66</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-08-19T17:00:00</Start>
+      <Finish>2027-08-19T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-08-19T17:00:00</EarlyStart>
+      <EarlyFinish>2027-08-19T17:00:00</EarlyFinish>
+      <LateStart>2027-10-14T17:00:00</LateStart>
+      <LateFinish>2027-10-14T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>192000</TotalSlack>
+      <ConstraintType>7</ConstraintType>
+      <ConstraintDate>2028-03-20T17:00:00</ConstraintDate>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>66</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>GEN-D109-ROS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>68</UID>
+      <ID>68</ID>
+      <Name>UPS-D104 UPS: Prepare and submit shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.67</WBS>
+      <OutlineNumber>1.67</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-07T08:00:00</Start>
+      <Finish>2026-12-28T17:00:00</Finish>
+      <Duration>PT120H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2026-12-07T08:00:00</EarlyStart>
+      <EarlyFinish>2026-12-28T17:00:00</EarlyFinish>
+      <LateStart>2026-11-12T08:00:00</LateStart>
+      <LateFinish>2026-12-02T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>-81600</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-D104-SUB</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>69</UID>
+      <ID>69</ID>
+      <Name>UPS-D104 UPS: Engineer review of shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.68</WBS>
+      <OutlineNumber>1.68</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-29T08:00:00</Start>
+      <Finish>2027-01-12T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2026-12-29T08:00:00</EarlyStart>
+      <EarlyFinish>2027-01-12T17:00:00</EarlyFinish>
+      <LateStart>2026-12-03T08:00:00</LateStart>
+      <LateFinish>2026-12-16T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>-81600</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>68</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-D104-REV</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>70</UID>
+      <ID>70</ID>
+      <Name>UPS-D104 UPS: Release to manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.69</WBS>
+      <OutlineNumber>1.69</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-12T17:00:00</Start>
+      <Finish>2027-01-12T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2027-01-12T17:00:00</EarlyStart>
+      <EarlyFinish>2027-01-12T17:00:00</EarlyFinish>
+      <LateStart>2026-12-16T17:00:00</LateStart>
+      <LateFinish>2026-12-16T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>-81600</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>69</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-D104-REL</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>71</UID>
+      <ID>71</ID>
+      <Name>UPS-D104 UPS: Manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.70</WBS>
+      <OutlineNumber>1.70</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-13T08:00:00</Start>
+      <Finish>2027-09-09T17:00:00</Finish>
+      <Duration>PT1360H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2027-01-13T08:00:00</EarlyStart>
+      <EarlyFinish>2027-09-09T17:00:00</EarlyFinish>
+      <LateStart>2026-12-17T08:00:00</LateStart>
+      <LateFinish>2027-08-17T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>-81600</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>70</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-D104-MFG</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>72</UID>
+      <ID>72</ID>
+      <Name>UPS-D104 UPS: Ship to site</Name>
+      <Type>1</Type>
+      <WBS>1.71</WBS>
+      <OutlineNumber>1.71</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-09-10T08:00:00</Start>
+      <Finish>2027-09-16T17:00:00</Finish>
+      <Duration>PT40H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2027-09-10T08:00:00</EarlyStart>
+      <EarlyFinish>2027-09-16T17:00:00</EarlyFinish>
+      <LateStart>2027-08-18T08:00:00</LateStart>
+      <LateFinish>2027-08-24T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>-81600</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>71</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-D104-SHP</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>73</UID>
+      <ID>73</ID>
+      <Name>UPS-D104 UPS: Delivered to site</Name>
+      <Type>1</Type>
+      <WBS>1.72</WBS>
+      <OutlineNumber>1.72</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-09-16T17:00:00</Start>
+      <Finish>2027-09-16T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2027-09-16T17:00:00</EarlyStart>
+      <EarlyFinish>2027-09-16T17:00:00</EarlyFinish>
+      <LateStart>2027-08-24T17:00:00</LateStart>
+      <LateFinish>2027-08-24T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>-81600</TotalSlack>
+      <ConstraintType>7</ConstraintType>
+      <ConstraintDate>2027-08-24T17:00:00</ConstraintDate>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>72</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-D104-ROS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>74</UID>
+      <ID>74</ID>
+      <Name>ATS-D102 automatic transfer switch: Prepare and submit shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.73</WBS>
+      <OutlineNumber>1.73</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-07T08:00:00</Start>
+      <Finish>2026-12-28T17:00:00</Finish>
+      <Duration>PT120H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2026-12-07T08:00:00</EarlyStart>
+      <EarlyFinish>2026-12-28T17:00:00</EarlyFinish>
+      <LateStart>2027-01-20T08:00:00</LateStart>
+      <LateFinish>2027-02-09T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>144000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>ATS-D102-SUB</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>75</UID>
+      <ID>75</ID>
+      <Name>ATS-D102 automatic transfer switch: Engineer review of shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.74</WBS>
+      <OutlineNumber>1.74</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-29T08:00:00</Start>
+      <Finish>2027-01-12T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2026-12-29T08:00:00</EarlyStart>
+      <EarlyFinish>2027-01-12T17:00:00</EarlyFinish>
+      <LateStart>2027-02-10T08:00:00</LateStart>
+      <LateFinish>2027-02-23T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>144000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>74</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>ATS-D102-REV</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>76</UID>
+      <ID>76</ID>
+      <Name>ATS-D102 automatic transfer switch: Release to manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.75</WBS>
+      <OutlineNumber>1.75</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-12T17:00:00</Start>
+      <Finish>2027-01-12T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-01-12T17:00:00</EarlyStart>
+      <EarlyFinish>2027-01-12T17:00:00</EarlyFinish>
+      <LateStart>2027-02-23T17:00:00</LateStart>
+      <LateFinish>2027-02-23T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>144000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>75</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>ATS-D102-REL</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>77</UID>
+      <ID>77</ID>
+      <Name>ATS-D102 automatic transfer switch: Manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.76</WBS>
+      <OutlineNumber>1.76</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-13T08:00:00</Start>
+      <Finish>2027-08-26T17:00:00</Finish>
+      <Duration>PT1280H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-01-13T08:00:00</EarlyStart>
+      <EarlyFinish>2027-08-26T17:00:00</EarlyFinish>
+      <LateStart>2027-02-24T08:00:00</LateStart>
+      <LateFinish>2027-10-07T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>144000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>76</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>ATS-D102-MFG</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>78</UID>
+      <ID>78</ID>
+      <Name>ATS-D102 automatic transfer switch: Ship to site</Name>
+      <Type>1</Type>
+      <WBS>1.77</WBS>
+      <OutlineNumber>1.77</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-08-27T08:00:00</Start>
+      <Finish>2027-09-02T17:00:00</Finish>
+      <Duration>PT40H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-08-27T08:00:00</EarlyStart>
+      <EarlyFinish>2027-09-02T17:00:00</EarlyFinish>
+      <LateStart>2027-10-08T08:00:00</LateStart>
+      <LateFinish>2027-10-14T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>144000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>77</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>ATS-D102-SHP</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>79</UID>
+      <ID>79</ID>
+      <Name>ATS-D102 automatic transfer switch: Delivered to site</Name>
+      <Type>1</Type>
+      <WBS>1.78</WBS>
+      <OutlineNumber>1.78</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-09-02T17:00:00</Start>
+      <Finish>2027-09-02T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-09-02T17:00:00</EarlyStart>
+      <EarlyFinish>2027-09-02T17:00:00</EarlyFinish>
+      <LateStart>2027-10-14T17:00:00</LateStart>
+      <LateFinish>2027-10-14T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>144000</TotalSlack>
+      <ConstraintType>7</ConstraintType>
+      <ConstraintDate>2028-04-03T17:00:00</ConstraintDate>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>78</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>ATS-D102-ROS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>80</UID>
+      <ID>80</ID>
       <Name>Construction</Name>
       <Type>1</Type>
       <WBS>2</WBS>
@@ -2094,8 +2890,8 @@
       <Milestone>0</Milestone>
     </Task>
     <Task>
-      <UID>57</UID>
-      <ID>57</ID>
+      <UID>81</UID>
+      <ID>81</ID>
       <Name>SWGR-D107 main switchgear: Install</Name>
       <Type>1</Type>
       <WBS>2.1</WBS>
@@ -2128,8 +2924,8 @@
       </ExtendedAttribute>
     </Task>
     <Task>
-      <UID>58</UID>
-      <ID>58</ID>
+      <UID>82</UID>
+      <ID>82</ID>
       <Name>SWBD-D103 distribution switchboard: Install</Name>
       <Type>1</Type>
       <WBS>2.2</WBS>
@@ -2162,8 +2958,8 @@
       </ExtendedAttribute>
     </Task>
     <Task>
-      <UID>59</UID>
-      <ID>59</ID>
+      <UID>83</UID>
+      <ID>83</ID>
       <Name>UPS-D106 UPS: Install</Name>
       <Type>1</Type>
       <WBS>2.3</WBS>
@@ -2196,8 +2992,8 @@
       </ExtendedAttribute>
     </Task>
     <Task>
-      <UID>60</UID>
-      <ID>60</ID>
+      <UID>84</UID>
+      <ID>84</ID>
       <Name>XFMR-D111 pad-mounted transformer: Install</Name>
       <Type>1</Type>
       <WBS>2.4</WBS>
@@ -2230,8 +3026,8 @@
       </ExtendedAttribute>
     </Task>
     <Task>
-      <UID>61</UID>
-      <ID>61</ID>
+      <UID>85</UID>
+      <ID>85</ID>
       <Name>GEN-D105 standby generator: Install</Name>
       <Type>1</Type>
       <WBS>2.5</WBS>
@@ -2264,8 +3060,8 @@
       </ExtendedAttribute>
     </Task>
     <Task>
-      <UID>62</UID>
-      <ID>62</ID>
+      <UID>86</UID>
+      <ID>86</ID>
       <Name>SWGR-D101 main switchgear: Install</Name>
       <Type>1</Type>
       <WBS>2.6</WBS>
@@ -2298,8 +3094,8 @@
       </ExtendedAttribute>
     </Task>
     <Task>
-      <UID>63</UID>
-      <ID>63</ID>
+      <UID>87</UID>
+      <ID>87</ID>
       <Name>ATS-D108 automatic transfer switch: Install</Name>
       <Type>1</Type>
       <WBS>2.7</WBS>
@@ -2332,8 +3128,8 @@
       </ExtendedAttribute>
     </Task>
     <Task>
-      <UID>64</UID>
-      <ID>64</ID>
+      <UID>88</UID>
+      <ID>88</ID>
       <Name>SWBD-D113 distribution switchboard: Install</Name>
       <Type>1</Type>
       <WBS>2.8</WBS>
@@ -2366,8 +3162,8 @@
       </ExtendedAttribute>
     </Task>
     <Task>
-      <UID>65</UID>
-      <ID>65</ID>
+      <UID>89</UID>
+      <ID>89</ID>
       <Name>XFMR-D110 pad-mounted transformer: Install</Name>
       <Type>1</Type>
       <WBS>2.9</WBS>
@@ -2400,12 +3196,148 @@
       </ExtendedAttribute>
     </Task>
     <Task>
-      <UID>66</UID>
-      <ID>66</ID>
-      <Name>Commission electrical systems</Name>
+      <UID>90</UID>
+      <ID>90</ID>
+      <Name>SWGR-D112 main switchgear: Install</Name>
       <Type>1</Type>
       <WBS>2.10</WBS>
       <OutlineNumber>2.10</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-10-01T08:00:00</Start>
+      <Finish>2027-10-14T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-10-01T08:00:00</EarlyStart>
+      <EarlyFinish>2027-10-14T17:00:00</EarlyFinish>
+      <LateStart>2027-10-15T08:00:00</LateStart>
+      <LateFinish>2027-10-28T17:00:00</LateFinish>
+      <FreeSlack>48000</FreeSlack>
+      <TotalSlack>48000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>61</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>SWGR-D112-INS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>91</UID>
+      <ID>91</ID>
+      <Name>GEN-D109 standby generator: Install</Name>
+      <Type>1</Type>
+      <WBS>2.11</WBS>
+      <OutlineNumber>2.11</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-08-20T08:00:00</Start>
+      <Finish>2027-09-02T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-08-20T08:00:00</EarlyStart>
+      <EarlyFinish>2027-09-02T17:00:00</EarlyFinish>
+      <LateStart>2027-10-15T08:00:00</LateStart>
+      <LateFinish>2027-10-28T17:00:00</LateFinish>
+      <FreeSlack>192000</FreeSlack>
+      <TotalSlack>192000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>67</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>GEN-D109-INS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>92</UID>
+      <ID>92</ID>
+      <Name>UPS-D104 UPS: Install</Name>
+      <Type>1</Type>
+      <WBS>2.12</WBS>
+      <OutlineNumber>2.12</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-09-17T08:00:00</Start>
+      <Finish>2027-09-30T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-09-17T08:00:00</EarlyStart>
+      <EarlyFinish>2027-09-30T17:00:00</EarlyFinish>
+      <LateStart>2027-10-15T08:00:00</LateStart>
+      <LateFinish>2027-10-28T17:00:00</LateFinish>
+      <FreeSlack>96000</FreeSlack>
+      <TotalSlack>96000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>73</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-D104-INS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>93</UID>
+      <ID>93</ID>
+      <Name>ATS-D102 automatic transfer switch: Install</Name>
+      <Type>1</Type>
+      <WBS>2.13</WBS>
+      <OutlineNumber>2.13</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-09-03T08:00:00</Start>
+      <Finish>2027-09-16T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-09-03T08:00:00</EarlyStart>
+      <EarlyFinish>2027-09-16T17:00:00</EarlyFinish>
+      <LateStart>2027-10-15T08:00:00</LateStart>
+      <LateFinish>2027-10-28T17:00:00</LateFinish>
+      <FreeSlack>144000</FreeSlack>
+      <TotalSlack>144000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>79</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>ATS-D102-INS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>94</UID>
+      <ID>94</ID>
+      <Name>Commission electrical systems</Name>
+      <Type>1</Type>
+      <WBS>2.14</WBS>
+      <OutlineNumber>2.14</OutlineNumber>
       <OutlineLevel>2</OutlineLevel>
       <Start>2027-10-29T08:00:00</Start>
       <Finish>2027-11-11T17:00:00</Finish>
@@ -2423,55 +3355,79 @@
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
-        <PredecessorUID>57</PredecessorUID>
+        <PredecessorUID>81</PredecessorUID>
         <Type>1</Type>
         <LinkLag>0</LinkLag>
         <LagFormat>7</LagFormat>
       </PredecessorLink>
       <PredecessorLink>
-        <PredecessorUID>58</PredecessorUID>
+        <PredecessorUID>82</PredecessorUID>
         <Type>1</Type>
         <LinkLag>0</LinkLag>
         <LagFormat>7</LagFormat>
       </PredecessorLink>
       <PredecessorLink>
-        <PredecessorUID>59</PredecessorUID>
+        <PredecessorUID>83</PredecessorUID>
         <Type>1</Type>
         <LinkLag>0</LinkLag>
         <LagFormat>7</LagFormat>
       </PredecessorLink>
       <PredecessorLink>
-        <PredecessorUID>60</PredecessorUID>
+        <PredecessorUID>84</PredecessorUID>
         <Type>1</Type>
         <LinkLag>0</LinkLag>
         <LagFormat>7</LagFormat>
       </PredecessorLink>
       <PredecessorLink>
-        <PredecessorUID>61</PredecessorUID>
+        <PredecessorUID>85</PredecessorUID>
         <Type>1</Type>
         <LinkLag>0</LinkLag>
         <LagFormat>7</LagFormat>
       </PredecessorLink>
       <PredecessorLink>
-        <PredecessorUID>62</PredecessorUID>
+        <PredecessorUID>86</PredecessorUID>
         <Type>1</Type>
         <LinkLag>0</LinkLag>
         <LagFormat>7</LagFormat>
       </PredecessorLink>
       <PredecessorLink>
-        <PredecessorUID>63</PredecessorUID>
+        <PredecessorUID>87</PredecessorUID>
         <Type>1</Type>
         <LinkLag>0</LinkLag>
         <LagFormat>7</LagFormat>
       </PredecessorLink>
       <PredecessorLink>
-        <PredecessorUID>64</PredecessorUID>
+        <PredecessorUID>88</PredecessorUID>
         <Type>1</Type>
         <LinkLag>0</LinkLag>
         <LagFormat>7</LagFormat>
       </PredecessorLink>
       <PredecessorLink>
-        <PredecessorUID>65</PredecessorUID>
+        <PredecessorUID>89</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <PredecessorLink>
+        <PredecessorUID>90</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <PredecessorLink>
+        <PredecessorUID>91</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <PredecessorLink>
+        <PredecessorUID>92</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <PredecessorLink>
+        <PredecessorUID>93</PredecessorUID>
         <Type>1</Type>
         <LinkLag>0</LinkLag>
         <LagFormat>7</LagFormat>
@@ -2482,12 +3438,12 @@
       </ExtendedAttribute>
     </Task>
     <Task>
-      <UID>67</UID>
-      <ID>67</ID>
+      <UID>95</UID>
+      <ID>95</ID>
       <Name>Permanent power energized</Name>
       <Type>1</Type>
-      <WBS>2.11</WBS>
-      <OutlineNumber>2.11</OutlineNumber>
+      <WBS>2.15</WBS>
+      <OutlineNumber>2.15</OutlineNumber>
       <OutlineLevel>2</OutlineLevel>
       <Start>2027-11-11T17:00:00</Start>
       <Finish>2027-11-11T17:00:00</Finish>
@@ -2505,7 +3461,7 @@
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
-        <PredecessorUID>66</PredecessorUID>
+        <PredecessorUID>94</PredecessorUID>
         <Type>1</Type>
         <LinkLag>0</LinkLag>
         <LagFormat>7</LagFormat>
