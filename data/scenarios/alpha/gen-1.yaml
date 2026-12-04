@@ -1,0 +1,65 @@
+# SYNTHETIC scenario. Ready, but its release window closed six days before the as-of date.
+schema: releasegate-scenario/1
+id: alpha-gen-1
+synthetic: true
+project: ALPHA
+description: >
+  Approved as noted with one blocking coordination comment, closed later by the engineer
+  of record in writing. All other evidence is in order, but with a 56-week lead time the
+  latest release date has already passed.
+cases: [3, 11]
+seed: 6
+package:
+  tag: GEN-1
+  type: generator
+  description: 2500 kW standby generator
+  spec_section: 26 32 13
+  submittal_number: 26 32 13-001
+  vendor: 4
+  price: 1120000
+  schedule:
+    ros_date: 2028-01-25
+    lead_time_days: 280
+purchase_order:
+  number: PO-ALPHA-1015
+  issued: 2026-04-20
+submittals:
+  - revision: A
+    issued: 2026-06-01
+    transmittal: T-0127
+    review:
+      reviewed_on: 2026-06-19
+      disposition: approved_as_noted
+      notes:
+        - number: 1
+          sheet: E-102
+          category: coordination
+          text: Coordinate the fuel tank vent location with the generator yard layout.
+quote:
+  number: Q-GN-5502
+  issued: 2026-03-30
+  valid_until: 2026-06-30
+  lead_time:
+    min_weeks: 50
+    max_weeks: 56
+    basis: from_release
+    week_type: calendar
+  transit_days: 14
+threads:
+  - id: gen-1-comment-1
+    subject: GEN-1 comment 1, fuel tank vent
+    messages:
+      - kind: message
+        sent: 2026-07-02 11:00
+        sender: contractor.project_engineer
+        to: [engineer.engineer_of_record]
+        body: The revised yard layout moves the vent 3 m from the generator air intake. Please confirm comment 1 is closed.
+      - kind: note_closure
+        sent: 2026-07-08 16:45
+        sender: engineer.engineer_of_record
+        to: [contractor.project_engineer]
+        cc: [contractor.buyer]
+        note: 1
+        revision: A
+        sheet: E-102
+        variant: 0

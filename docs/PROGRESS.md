@@ -9,9 +9,9 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Next
 
-1. RG-022 · Project Alpha
-2. RG-023 · Projects Beta and Gamma
-3. RG-024 · Adversarial case catalog
+1. RG-023 · Projects Beta and Gamma
+2. RG-024 · Adversarial case catalog
+3. RG-025 · Answer keys, splits and freezing
 
 ## Blocked
 
@@ -31,7 +31,7 @@ This file is the memory between working sessions. Read it first in every session
 | Milestone | Items | Merged | Notes |
 |---|---|---|---|
 | M0 Foundation | 13 | 13 | Complete on 2026-12-03. |
-| M1 Synthetic data and answer keys | 13 | 8 | |
+| M1 Synthetic data and answer keys | 13 | 9 | |
 | M2 Document AI | 17 | 0 | |
 | M3 Decision engine | 12 | 0 | |
 | M4 Schedule and priority | 4 | 0 | |
@@ -72,3 +72,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-03 | RG-019 Quotes and emails | #21 | 4 | quotes with lead-time ranges and all clock bases in three wordings, threaded .eml with quoted replies and attachments, closure, early release and conflicting date emails |
 | 2026-12-03 | RG-020 Schedule artifacts | #22 | 5 | P6 XER, MS Project XML and P&D log writers share one generator CPM; xerparser reads back every float. |
 | 2026-12-04 | RG-021 Scenario language | #23 | 6 | Package scenarios and project files in YAML render to a document folder with a hash manifest; labels go to a separate root. |
+| 2026-12-04 | RG-022 Project Alpha | #24 | 4 | Six Alpha package scenarios rendered to 58 files (2.6 MB) with a manifest and separate labels; a test keeps the committed set current. |
