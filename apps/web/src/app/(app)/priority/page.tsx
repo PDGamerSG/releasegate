@@ -70,7 +70,7 @@ export default function PriorityPage() {
                 const due = dueOf(p);
                 return (
                   <tr key={p.tag} className="align-top">
-                    <td className="type-condensed px-4 py-4 text-[22px] font-semibold tabular text-text-3">{String(p.priority.rank).padStart(2, "0")}</td>
+                    <td className="type-index px-4 py-4 text-[22px] font-semibold tabular text-text-3">{String(p.priority.rank).padStart(2, "0")}</td>
                     <td className="px-4 py-4">
                       <Link href={`/packages/${p.tag.toLowerCase()}`} className="group block">
                         <Nameplate tag={p.tag} size="sm" />
@@ -131,7 +131,7 @@ export default function PriorityPage() {
                 const late = w.slack_days !== null && w.slack_days < 0;
                 return (
                   <li key={p.tag} className="relative flex h-12 items-center">
-                    <Link href={`/packages/${p.tag.toLowerCase()}`} className="type-condensed w-28 shrink-0 text-[15px] font-semibold hover:underline">
+                    <Link href={`/packages/${p.tag.toLowerCase()}`} className="type-index w-28 shrink-0 text-[15px] font-semibold hover:underline">
                       {p.tag}
                     </Link>
                     <div className="relative h-full flex-1">

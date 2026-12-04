@@ -74,7 +74,7 @@ export function EvidenceViewer({ tag, doc, location, box, cited }: Props) {
             const isActive = !!box && !!b && b.join() === box.join();
             return (
               <li key={i} className={cn("flex items-start gap-3 px-4 py-2.5 text-[13px]", isActive && "bg-accent/[0.07]")}>
-                <span className="type-condensed w-14 shrink-0 pt-0.5 font-semibold tabular text-text-3">{c.rule.startsWith("R") ? c.rule : "Window"}</span>
+                <span className="type-index w-14 shrink-0 pt-0.5 font-semibold tabular text-text-3">{c.rule.startsWith("R") ? c.rule : "Window"}</span>
                 <span className="min-w-0 flex-1">
                   <span className="evidence-mark rounded-[2px] px-0.5 font-mono text-[12.5px] text-text">{c.evidence.quote}</span>
                   {b && <span className="ml-2 font-mono text-[11px] text-text-3">[{b.join(", ")}]</span>}

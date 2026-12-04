@@ -146,7 +146,7 @@ export default function PolicyPage() {
         <p className="mt-3 text-[13px] text-text-3">Synthetic. Every name is fictional. Delegations would appear here as rows with their own dates.</p>
       </section>
 
-      <h2 className="type-wide mb-5 text-[22px] font-semibold">Release policy</h2>
+      <h2 className="type-title mb-5 text-[22px] font-semibold">Release policy</h2>
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel title="Review notes" keyPath="notes">
           <p className="mb-3 text-[14px] leading-relaxed text-text-2">
@@ -214,7 +214,7 @@ export default function PolicyPage() {
             <ol className="space-y-1.5">
               {policy.precedence.map((d, i) => (
                 <li key={d} className="flex items-center gap-3 rounded-md bg-surface-2/70 px-3 py-2 text-[14px]">
-                  <span className="type-condensed w-5 font-semibold tabular text-text-3">{i + 1}</span>
+                  <span className="type-index w-5 font-semibold tabular text-text-3">{i + 1}</span>
                   <span className="capitalize">{human(d)}</span>
                 </li>
               ))}

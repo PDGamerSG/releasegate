@@ -186,7 +186,7 @@ ReleaseGate is built on these open-source projects:
 | [three.js](https://threejs.org), [React Three Fiber](https://r3f.docs.pmnd.rs) and [drei](https://github.com/pmndrs/drei) | the 3D switchgear lineup | MIT |
 | [yaml](https://eemeli.org/yaml/) | reading policies in the web app | ISC |
 | [json-schema-to-typescript](https://github.com/bcherny/json-schema-to-typescript) | envelope types for the web app | MIT |
-| [Archivo](https://github.com/Omnibus-Type/Archivo) and [IBM Plex Mono](https://github.com/IBM/plex) | typefaces | SIL Open Font License 1.1 |
+| [Geist and Geist Mono](https://github.com/vercel/geist-font) | typefaces | SIL Open Font License 1.1 |
 
 ## Repository map
 

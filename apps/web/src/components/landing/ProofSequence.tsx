@@ -129,7 +129,7 @@ export function ProofSequence({ pkg }: { pkg: PackageView }) {
               const st = status ? RULE_STATUS[status] : null;
               return (
                 <li key={r.id} className="flex items-center gap-3 py-2 text-[15px]">
-                  <span className="type-condensed w-8 shrink-0 font-semibold tabular text-[#6d757a]">{r.id}</span>
+                  <span className="type-index w-8 shrink-0 font-semibold tabular text-[#6d757a]">{r.id}</span>
                   <span className={cn("flex-1 transition-colors duration-500", resolved ? "text-[#15191c]" : "text-[#9da4a2]")}>{r.name}</span>
                   <span
                     className={cn("min-w-[5.5rem] rounded-full px-2.5 py-0.5 text-center text-[12px] font-semibold transition-all duration-500", resolved ? "opacity-100" : "opacity-0")}
@@ -192,7 +192,7 @@ function Stamp() {
       <g filter="url(#ink)" fill="none" stroke="#c0302d" color="#c0302d">
         <rect x="4" y="4" width="242" height="114" rx="8" strokeWidth="5" />
         <rect x="13" y="13" width="224" height="96" rx="4" strokeWidth="1.6" />
-        <text x="125" y="66" textAnchor="middle" fill="currentColor" stroke="none" fontSize="44" fontWeight="800" style={{ fontStretch: "125%", letterSpacing: "0.04em" }}>
+        <text x="125" y="66" textAnchor="middle" fill="currentColor" stroke="none" fontSize="42" fontWeight="800" style={{ letterSpacing: "0.03em" }}>
           BLOCKED
         </text>
         <text x="125" y="94" textAnchor="middle" fill="currentColor" stroke="none" fontSize="13" fontWeight="600" style={{ letterSpacing: "0.08em" }}>
