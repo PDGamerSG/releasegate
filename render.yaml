@@ -1,0 +1,29 @@
+# Render Blueprint for the ReleaseGate cloud demo.
+#
+# Today only the web app is deployed. It serves the interface preview from RG-123,
+# built from labeled preview envelopes and the committed synthetic Alpha set. The API,
+# MCP and worker services join this file under RG-091, once they exist.
+services:
+  - type: web
+    name: releasegate-web
+    runtime: node
+    plan: free
+    region: singapore
+    # No rootDir on purpose: the policy view reads policies/alpha.yaml from the
+    # repository root at build time, and Render hides files outside a rootDir.
+    buildCommand: cd apps/web && pnpm install --frozen-lockfile && pnpm build
+    startCommand: cd apps/web && pnpm start
+    healthCheckPath: /
+    # Deploy a commit on main only after its CI checks pass.
+    autoDeployTrigger: checksPass
+    buildFilter:
+      paths:
+        - apps/web/**
+        - policies/**
+        - render.yaml
+    envVars:
+      # Same major version as the web job in CI.
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
