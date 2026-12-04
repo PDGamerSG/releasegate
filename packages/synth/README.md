@@ -93,4 +93,3 @@ The same schedule exports in three formats, each carrying the generator's dates 
 | `documents.pd_log.render_pd_log` | P&D log workbook | package log with float to ROS, activity sheet with predecessors, calendar sheet; title rows above each header |
 
 Tests read the XER back with `xerparser` (a test-only dependency) and check every activity's float, dates and constraint against `compute_cpm`, including a Hypothesis property over random networks.
-
