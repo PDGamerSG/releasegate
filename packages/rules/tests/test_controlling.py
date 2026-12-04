@@ -5,11 +5,14 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
-from releasegate_core.enums import Disposition, DocType
+from releasegate_core.enums import Disposition, DocType, EnvelopeStatus, Role, RuleStatus
+from releasegate_core.envelope import Envelope
+from releasegate_core.ids import IdPrefix, new_id
 from releasegate_core.records import Grounded, PoRevision, PoStatus, Stamp, SubmittalRevision
 from releasegate_rules.controlling import (
     ControllingRecords,
     ResolutionStatus,
+    controlling_envelope,
     resolve_controlling_records,
 )
 from releasegate_rules.revisions import OrderBasis
@@ -249,3 +252,61 @@ def test_contract_precedence_is_cited_from_policy() -> None:
     result = resolve()
     assert result.precedence[0] is DocType.CONTRACT
     assert result.precedence_evidence.quote.startswith("precedence: [contract")
+
+
+# --- envelope -------------------------------------------------------------------------
+
+
+def _envelope(**records: Any) -> Envelope:
+    return controlling_envelope(
+        resolve(**records), run_id=new_id(IdPrefix.RUN), synthetic_data=True
+    )
+
+
+def test_resolved_chains_give_an_ok_envelope_with_cited_findings() -> None:
+    envelope = _envelope(
+        po_revisions=[po("1", D1), po("2", D2)],
+        submittal_revisions=[sub("A", D1)],
+        stamps=[stamp("A", D2)],
+    )
+    assert envelope.status is EnvelopeStatus.OK
+    assert envelope.handoff is None
+    assert [f.status for f in envelope.findings] == [RuleStatus.PASS, RuleStatus.PASS]
+    assert all(f.evidence for f in envelope.findings)
+    assert envelope.confidence == 1.0
+    assert envelope.result["po"]["latest"]["revision"]["value"] == "2"
+
+
+def test_ambiguity_gives_needs_human_with_the_question() -> None:
+    envelope = _envelope(
+        po_revisions=[po("1", D1), po("2", D2, executed=None)],
+        submittal_revisions=[sub("A", D1)],
+    )
+    assert envelope.status is EnvelopeStatus.NEEDS_HUMAN
+    assert envelope.confidence == 0.0
+    assert envelope.handoff is not None
+    assert envelope.handoff.role is Role.BUYER
+    assert envelope.handoff.question is not None
+    assert "signed" in envelope.handoff.question
+    assert envelope.findings[0].status is RuleStatus.UNRESOLVED
+
+
+def test_missing_records_hand_off_to_the_people_who_hold_them() -> None:
+    envelope = _envelope()
+    assert envelope.status is EnvelopeStatus.NEEDS_HUMAN
+    assert [h.role for h in envelope.handoffs] == [Role.BUYER, Role.DOCUMENT_CONTROLLER]
+    assert {f.code for f in envelope.findings} == {
+        "controlling_po.missing",
+        "controlling_submittal.missing",
+    }
+
+
+def test_stamp_problem_goes_to_the_engineer_of_record() -> None:
+    envelope = _envelope(
+        po_revisions=[po("1", D1)],
+        submittal_revisions=[sub("A", D1)],
+        stamps=[stamp("Q", D2)],
+    )
+    assert envelope.handoff is not None
+    assert envelope.handoff.role is Role.ENGINEER_OF_RECORD
+    assert envelope.handoff.rule == "R2"

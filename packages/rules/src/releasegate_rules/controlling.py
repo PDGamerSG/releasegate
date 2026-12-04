@@ -29,8 +29,9 @@ from enum import StrEnum
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
-from releasegate_core.enums import DocType
-from releasegate_core.evidence import Evidence
+from releasegate_core.enums import DocType, EnvelopeStatus, Role, RuleStatus, ToolName
+from releasegate_core.envelope import Envelope
+from releasegate_core.evidence import Evidence, Finding, Handoff
 from releasegate_core.policy import Policy
 from releasegate_core.records import (
     PackageRecords,
@@ -353,6 +354,147 @@ def resolve_controlling_records(records: PackageRecords, policy: Policy) -> Cont
     )
 
 
+_ROLE_FOR = {
+    "several_purchase_orders": Role.BUYER,
+    "execution_unknown": Role.BUYER,
+    "stamp_revision_unknown": Role.ENGINEER_OF_RECORD,
+    "several_submittals": Role.DOCUMENT_CONTROLLER,
+}
+
+
+def _po_finding(po: PoResolution) -> Finding:
+    if po.status is ResolutionStatus.RESOLVED and po.latest is not None:
+        cited = [po.latest.revision.evidence]
+        if po.latest.executed is not None:
+            cited.append(po.latest.executed.evidence)
+        controlling = po.controlling.revision.value if po.controlling else "none executed"
+        return Finding(
+            rule="controlling_po",
+            status=RuleStatus.PASS,
+            code=f"controlling_po.{po.basis.value if po.basis else 'resolved'}",
+            detail=f"{po.po_number}: latest revision {po.latest.revision.value}, "
+            f"controlling (latest executed) revision {controlling}",
+            evidence=cited,
+        )
+    detail = "; ".join(a.detail for a in po.ambiguities) or "no purchase order is on file"
+    return Finding(
+        rule="controlling_po",
+        status=RuleStatus.UNRESOLVED,
+        code=f"controlling_po.{po.ambiguities[0].code if po.ambiguities else 'missing'}",
+        detail=detail,
+        evidence=[e for a in po.ambiguities for e in a.evidence],
+    )
+
+
+def _submittal_finding(sub: SubmittalResolution) -> Finding:
+    if sub.status is ResolutionStatus.RESOLVED and sub.latest is not None:
+        reviewed = sub.reviewed.revision.value if sub.reviewed else "none"
+        cited = [sub.latest.revision.evidence]
+        cited += [s.applies_to_revision.evidence for s in sub.stamps if s.applies_to_revision]
+        note = " (superseded without a new review)" if sub.superseded_without_review else ""
+        return Finding(
+            rule="controlling_submittal",
+            status=RuleStatus.PASS,
+            code=f"controlling_submittal.{sub.basis.value if sub.basis else 'resolved'}",
+            detail=f"{sub.submittal_number}: latest revision {sub.latest.revision.value}, "
+            f"reviewed revision {reviewed}{note}",
+            evidence=cited,
+        )
+    detail = "; ".join(a.detail for a in sub.ambiguities) or "no submittal is on file"
+    return Finding(
+        rule="controlling_submittal",
+        status=RuleStatus.UNRESOLVED,
+        code=f"controlling_submittal.{sub.ambiguities[0].code if sub.ambiguities else 'missing'}",
+        detail=detail,
+        evidence=[e for a in sub.ambiguities for e in a.evidence],
+    )
+
+
+def _handoffs(result: ControllingRecords) -> list[Handoff]:
+    handoffs: list[Handoff] = []
+    for ambiguity in result.ambiguities:
+        handoffs.append(
+            Handoff(
+                role=_ROLE_FOR.get(ambiguity.code, Role.DOCUMENT_CONTROLLER),
+                reason=ambiguity.detail,
+                evidence_needed="a document that settles it: " + ambiguity.question,
+                question=ambiguity.question,
+                rule="R1" if ambiguity in result.po.ambiguities else "R2",
+            )
+        )
+    if result.po.status is ResolutionStatus.MISSING:
+        handoffs.append(
+            Handoff(
+                role=Role.BUYER,
+                reason=f"no purchase order for {result.package_id} is on file",
+                evidence_needed="the executed purchase order and every revision of it",
+                question=f"Please upload the purchase order for {result.package_id}.",
+                rule="R1",
+            )
+        )
+    if result.submittal.status is ResolutionStatus.MISSING:
+        handoffs.append(
+            Handoff(
+                role=Role.DOCUMENT_CONTROLLER,
+                reason=f"no submittal for {result.package_id} is on file",
+                evidence_needed="the shop drawing submittal, every revision, and its stamps",
+                question=f"Please upload the submittal and review stamps for {result.package_id}.",
+                rule="R2",
+            )
+        )
+    return handoffs
+
+
+def _grounding_floor(result: ControllingRecords) -> float:
+    values: list[float] = []
+    if result.po.latest is not None:
+        values.append(result.po.latest.revision.confidence)
+        if result.po.latest.executed is not None:
+            values.append(result.po.latest.executed.confidence)
+    if result.submittal.latest is not None:
+        values.append(result.submittal.latest.revision.confidence)
+    for stamp in result.submittal.stamps:
+        if stamp.applies_to_revision is not None:
+            values.append(stamp.applies_to_revision.confidence)
+    return min(values, default=0.0)
+
+
+def controlling_envelope(
+    result: ControllingRecords, *, run_id: str, synthetic_data: bool
+) -> Envelope:
+    """Tool 2's ``releasegate/1.0`` envelope: ``ok`` when both chains resolve, otherwise
+    ``needs_human`` with a hand-off for every ambiguity or missing record."""
+    handoffs = _handoffs(result)
+    resolved = result.status is ResolutionStatus.RESOLVED
+    confidence = _grounding_floor(result) if resolved else 0.0
+    po = result.po.latest.revision.value if result.po.latest else "none"
+    sub = result.submittal.latest.revision.value if result.submittal.latest else "none"
+    summary = (
+        f"PO revision {po} and submittal revision {sub} identified for {result.package_id}."
+        if resolved
+        else f"Which records control {result.package_id} needs a person: "
+        + "; ".join(h.reason for h in handoffs)
+    )
+    return Envelope(
+        tool=ToolName.RESOLVE_CONTROLLING_RECORDS,
+        run_id=run_id,
+        as_of=result.as_of,
+        project_id=result.project_id,
+        package_id=result.package_id,
+        synthetic_data=synthetic_data,
+        status=EnvelopeStatus.OK if resolved else EnvelopeStatus.NEEDS_HUMAN,
+        confidence=confidence,
+        confidence_basis=["deterministic_revision_order", "grounding_floor"]
+        if resolved
+        else ["abstained"],
+        summary=summary,
+        findings=[_po_finding(result.po), _submittal_finding(result.submittal)],
+        handoff=handoffs[0] if handoffs else None,
+        handoffs=handoffs,
+        result=result.model_dump(mode="json"),
+    )
+
+
 __all__ = [
     "Ambiguity",
     "ControllingRecords",
@@ -360,6 +502,7 @@ __all__ = [
     "ResolutionStatus",
     "RevisionRef",
     "SubmittalResolution",
+    "controlling_envelope",
     "resolve_controlling_records",
     "resolve_po",
     "resolve_submittal",
