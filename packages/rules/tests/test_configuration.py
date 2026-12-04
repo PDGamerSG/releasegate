@@ -8,17 +8,21 @@ import pytest
 
 from releasegate_core.enums import PackageType
 from releasegate_core.records import PoLine
-from releasegate_rules.configuration import AttributeStatus, MatchOutcome
+from releasegate_rules.configuration import AttributeStatus, ChangeKind, MatchOutcome
 
 from .configuration_records import (
+    APPROVED,
     BASE,
     attrs,
     po,
     run,
+    stamp,
     status_of,
     sub,
+    swgr_a_chain,
     with_,
 )
+from .conftest import make_policy
 
 # --- comparison modes -----------------------------------------------------------------
 
@@ -27,6 +31,7 @@ def test_identical_configuration_matches() -> None:
     result = run([po("0", date(2026, 5, 4), BASE)])
     assert result.outcome is MatchOutcome.MATCH
     assert {c.key for c in result.compared} >= {"main_bus_ampacity", "system_voltage"}
+    assert not result.changes_after_approval
 
 
 @pytest.mark.parametrize(
@@ -169,3 +174,114 @@ def test_without_an_approved_submittal_nothing_is_compared() -> None:
     assert result.submittal is None
     assert result.outcome is MatchOutcome.UNRESOLVED
     assert result.problems
+
+
+# --- changes after approval -----------------------------------------------------------
+
+
+def test_critical_change_after_approval_is_a_mismatch() -> None:
+    result = run(swgr_a_chain())
+    assert result.outcome is MatchOutcome.MISMATCH
+    assert result.approval_date == APPROVED
+    assert result.po_at_approval is not None
+    assert result.po_at_approval.revision == "2"
+    assert result.changes_checked
+    assert {c.key for c in result.critical_mismatches} == {
+        "main_bus_ampacity",
+        "main_breaker_frame",
+        "main_breaker_trip",
+    }
+    blocking = {c.key: c for c in result.blocking_changes}
+    assert set(blocking) == {"main_bus_ampacity", "main_breaker_frame", "main_breaker_trip"}
+    assert blocking["main_bus_ampacity"].kind is ChangeKind.CHANGED
+    assert "3200 A to 4000 A" in blocking["main_bus_ampacity"].detail
+
+
+def test_non_critical_change_after_approval_is_only_noted() -> None:
+    """Adversarial case 2: only the delivery point changes after approval."""
+    result = run(
+        [
+            po("0", date(2026, 5, 4), BASE),
+            po("1", date(2026, 9, 1), with_(BASE, ship_to="UPS room 2.06, level 2")),
+        ]
+    )
+    assert result.outcome is MatchOutcome.MATCH
+    [change] = result.changes_after_approval
+    assert change.key == "ship_to"
+    assert not change.release_critical
+    assert not change.blocking
+
+
+def test_policy_can_make_a_change_release_critical() -> None:
+    policy = make_policy(configuration={"critical_overrides": {"switchgear": {"ship_to": True}}})
+    result = run(
+        [
+            po("0", date(2026, 5, 4), BASE),
+            po("1", date(2026, 9, 1), with_(BASE, ship_to="Gate 7")),
+        ],
+        policy=policy,
+    )
+    assert result.outcome is MatchOutcome.MISMATCH
+    assert [c.key for c in result.blocking_changes] == ["ship_to"]
+
+
+def test_critical_attribute_added_after_approval_that_the_submittal_omits_fails() -> None:
+    result = run(
+        [
+            po("0", date(2026, 5, 4), with_(BASE, interrupting_rating=None)),
+            po("1", date(2026, 9, 1), BASE),
+        ],
+        [sub("B", date(2026, 7, 27), with_(BASE, interrupting_rating=None))],
+    )
+    assert status_of(result, "interrupting_rating") is AttributeStatus.MISSING
+    [change] = result.blocking_changes
+    assert change.kind is ChangeKind.ADDED
+    assert result.outcome is MatchOutcome.MISMATCH
+
+
+def test_change_the_approved_submittal_already_shows_is_covered() -> None:
+    result = run(
+        [
+            po("0", date(2026, 5, 4), BASE),
+            po("1", date(2026, 9, 1), with_(BASE, main_bus_ampacity="4000 A")),
+        ],
+        [sub("B", date(2026, 7, 27), with_(BASE, main_bus_ampacity="4000 A"))],
+    )
+    [change] = result.changes_after_approval
+    assert change.covered
+    assert not change.blocking
+    assert result.outcome is MatchOutcome.MATCH
+
+
+def test_revision_dated_on_the_approval_day_was_in_effect_at_approval() -> None:
+    result = run(
+        [
+            po("0", date(2026, 5, 4), BASE),
+            po("1", APPROVED, with_(BASE, ship_to="Gate 7")),
+        ]
+    )
+    assert result.po_at_approval is not None
+    assert result.po_at_approval.revision == "1"
+    assert not result.changes_after_approval
+
+
+def test_unsigned_revision_was_not_in_effect_at_approval() -> None:
+    result = run(
+        [
+            po("0", date(2026, 5, 4), BASE),
+            po("1", date(2026, 8, 1), with_(BASE, main_bus_ampacity="4000 A"), executed=False),
+            po("2", date(2026, 9, 1), with_(BASE, main_bus_ampacity="4000 A")),
+        ]
+    )
+    assert result.po_at_approval is not None
+    assert result.po_at_approval.revision == "0"
+    assert [c.key for c in result.blocking_changes] == ["main_bus_ampacity"]
+
+
+def test_without_a_stamp_date_changes_are_not_checked_but_values_still_are() -> None:
+    result = run(swgr_a_chain(), stamps=[stamp("B", None)])
+    assert result.approval_date is None
+    assert not result.changes_checked
+    assert any("no stamp date" in p for p in result.problems)
+    assert result.outcome is MatchOutcome.MISMATCH
+    assert not result.changes_after_approval

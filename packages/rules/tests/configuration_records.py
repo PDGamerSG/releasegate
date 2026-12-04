@@ -98,3 +98,23 @@ def run(
 
 def status_of(result: ConfigurationMatch, key: str) -> AttributeStatus:
     return next(c.status for c in result.comparisons if c.key == key)
+
+
+def swgr_a_chain() -> list[PoRevision]:
+    """Adversarial case 1: PO Rev 3 raises the main bus after Rev B was approved."""
+    return [
+        po("0", date(2026, 5, 4), BASE),
+        po("1", date(2026, 6, 15), BASE),
+        po("2", date(2026, 8, 10), with_(BASE, ship_to="North laydown yard, gate 5")),
+        po(
+            "3",
+            date(2026, 10, 19),
+            with_(
+                BASE,
+                ship_to="North laydown yard, gate 5",
+                main_bus_ampacity="4000 A",
+                main_breaker_frame="4000AF",
+                main_breaker_trip="4000AT",
+            ),
+        ),
+    ]

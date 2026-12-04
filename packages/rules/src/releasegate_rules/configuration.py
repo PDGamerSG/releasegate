@@ -18,6 +18,13 @@ unreadable and review are never treated as a match: they make the outcome
 neither document states sets no requirement, but the outcome is never ``match`` unless
 at least one release-critical attribute was stated on both sides and compared.
 
+**Changes after approval.** The approval date is the earliest date on the stamps naming
+the reviewed revision. The PO revision in effect then is the latest one dated on or
+before it. Each attribute that differs between that revision and the controlling one is
+a change made after approval (adversarial cases 1 and 2). A release-critical change
+fails unless the approved submittal already shows the new value; a non-critical change
+is only noted.
+
 **PO revisions are read as restatements.** Each revision is taken to state the whole
 order. An attribute stated in an earlier revision but not in the controlling one is
 ``missing``, never carried forward silently; the finding names the earlier value so a
@@ -26,7 +33,9 @@ person can confirm whether a change-only revision left it unchanged.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 from typing import Any
@@ -79,6 +88,14 @@ class MatchOutcome(StrEnum):
     UNRESOLVED = "unresolved"
 
 
+class ChangeKind(StrEnum):
+    CHANGED = "changed"
+    ADDED = "added"
+    REMOVED = "removed"
+    UNREADABLE = "unreadable"
+    """One of the two revisions cannot be read, so whether it changed is unknown."""
+
+
 class SideValue(_Model):
     """One side of a comparison: what a document states for one attribute."""
 
@@ -114,6 +131,26 @@ class AttributeComparison(_Model):
         return [s.evidence for s in (self.po, self.submittal) if s.evidence is not None]
 
 
+class PoChange(_Model):
+    """An attribute that differs between the PO in effect at approval and the controlling PO."""
+
+    key: str
+    label: str
+    release_critical: bool
+    kind: ChangeKind
+    before: SideValue
+    after: SideValue
+    covered: bool
+    """The approved submittal already shows the new value."""
+    blocking: bool
+    """A release-critical change the approval does not cover."""
+    detail: str
+
+    @property
+    def evidence(self) -> list[Evidence]:
+        return [s.evidence for s in (self.before, self.after) if s.evidence is not None]
+
+
 class ConfigurationMatch(_Model):
     """Output of tool 3 for one package as of one moment."""
 
@@ -126,9 +163,15 @@ class ConfigurationMatch(_Model):
     """The controlling PO revision."""
     submittal: RevisionRef | None = None
     """The reviewed (approved) submittal revision."""
+    approval_date: date | None = None
+    approval_evidence: Evidence | None = None
+    po_at_approval: RevisionRef | None = None
+    """The PO revision in effect on the approval date."""
+    changes_checked: bool = False
     comparisons: list[AttributeComparison] = Field(default_factory=list[AttributeComparison])
+    changes_after_approval: list[PoChange] = Field(default_factory=list[PoChange])
     problems: list[str] = Field(default_factory=list[str])
-    """Why the comparison could not run."""
+    """Why the comparison, or the check for later changes, could not run in full."""
 
     @property
     def critical(self) -> list[AttributeComparison]:
@@ -148,10 +191,14 @@ class ConfigurationMatch(_Model):
         return [c for c in self.critical if c.po.stated and c.submittal.stated]
 
     @property
+    def blocking_changes(self) -> list[PoChange]:
+        return [c for c in self.changes_after_approval if c.blocking]
+
+    @property
     def outcome(self) -> MatchOutcome:
         if self.po is None or self.submittal is None:
             return MatchOutcome.UNRESOLVED
-        if self.critical_mismatches:
+        if self.critical_mismatches or self.blocking_changes:
             return MatchOutcome.MISMATCH
         if self.critical_unresolved or not self.compared:
             return MatchOutcome.UNRESOLVED
@@ -357,6 +404,82 @@ def _compare_sides(
     )
 
 
+# --- Changes after approval -----------------------------------------------------------
+
+
+def _approval(controlling: ControllingRecords) -> tuple[date, Evidence] | None:
+    dated = [s.stamp_date for s in controlling.submittal.stamps if s.stamp_date is not None]
+    if not dated:
+        return None
+    first = min(dated, key=lambda g: g.value)
+    return first.value, first.evidence
+
+
+def _in_effect(chain: Sequence[PoRevision], day: date) -> tuple[PoRevision | None, str | None]:
+    undated = [r.revision.value for r in chain if r.revision_date is None]
+    if undated:
+        return None, (
+            "changes after approval were not checked: PO revision "
+            + ", ".join(undated)
+            + " has no date"
+        )
+    candidates = [
+        r
+        for r in chain
+        if r.revision_date is not None
+        and r.revision_date.value <= day
+        and not (r.executed is not None and r.executed.value is False)
+    ]
+    return (candidates[-1] if candidates else None), None
+
+
+def _change(
+    spec: AttributeSpec, critical: bool, before: _Side, after: _Side, direct: AttributeStatus
+) -> PoChange | None:
+    if not before.view.stated and not after.view.stated:
+        return None
+    if before.view.stated and after.view.stated:
+        if before.value is None or after.value is None:
+            kind = ChangeKind.UNREADABLE
+        elif spec.kind is ValueKind.TEXT and isinstance(before.value, str):
+            if isinstance(after.value, str) and _same_text(before.value, after.value):
+                return None
+            kind = ChangeKind.CHANGED
+        elif _key(before.value) == _key(after.value):
+            return None
+        else:
+            kind = ChangeKind.CHANGED
+    else:
+        kind = ChangeKind.ADDED if after.view.stated else ChangeKind.REMOVED
+    covered = direct is AttributeStatus.MATCH
+    blocking = critical and kind in {ChangeKind.CHANGED, ChangeKind.ADDED} and not covered
+    words = {
+        ChangeKind.CHANGED: f"changed from {_shown(before.view)} to {_shown(after.view)}",
+        ChangeKind.ADDED: f"added as {_shown(after.view)}",
+        ChangeKind.REMOVED: f"removed (was {_shown(before.view)})",
+        ChangeKind.UNREADABLE: "may have changed, but a revision cannot be read",
+    }[kind]
+    if not critical:
+        effect = "not release-critical, noted only"
+    elif covered:
+        effect = "the approved submittal already shows the new value"
+    elif blocking:
+        effect = "release-critical and not covered by the approval; re-approval is required"
+    else:
+        effect = "release-critical; see the attribute comparison"
+    return PoChange(
+        key=spec.key,
+        label=spec.label,
+        release_critical=critical,
+        kind=kind,
+        before=before.view,
+        after=after.view,
+        covered=covered,
+        blocking=blocking,
+        detail=f"{spec.label} {words} by PO Rev {after.view.revision} after approval; {effect}",
+    )
+
+
 # --- Tool 3 ---------------------------------------------------------------------------
 
 
@@ -412,7 +535,25 @@ def match_configuration(
     chain = _po_chain(records, controlling)
     position = next((i for i, r in enumerate(chain) if r.doc_id == po.doc_id), None)
     up_to = chain[: position + 1] if position is not None else [po]
+    approval = _approval(controlling)
+    at_approval: PoRevision | None = None
+    checked = False
+    if approval is None:
+        problems.append("changes after approval were not checked: no stamp date is readable")
+    else:
+        at_approval, problem = _in_effect(up_to, approval[0])
+        if problem is not None:
+            problems.append(problem)
+        elif at_approval is None:
+            problems.append(
+                "changes after approval were not checked: the approval predates every "
+                "executed PO revision on file"
+            )
+        else:
+            checked = True
+
     comparisons: list[AttributeComparison] = []
+    changes: list[PoChange] = []
     for spec in catalog.attributes:
         critical = policy.configuration.is_critical(
             records.package_type, spec.key, spec.release_critical
@@ -423,12 +564,21 @@ def match_configuration(
         )
         comparison = _compare_sides(spec, critical, po_side, sub_side, previous)
         comparisons.append(comparison)
+        if at_approval is not None and at_approval.doc_id != po.doc_id:
+            change = _change(spec, critical, _side(spec, at_approval), po_side, comparison.status)
+            if change is not None:
+                changes.append(change)
 
     return ConfigurationMatch(
         **base,
         po=_ref(po),
         submittal=_ref(sub),
+        approval_date=approval[0] if approval else None,
+        approval_evidence=approval[1] if approval else None,
+        po_at_approval=_ref(at_approval) if at_approval is not None else None,
+        changes_checked=checked,
         comparisons=comparisons,
+        changes_after_approval=changes,
         problems=problems,
     )
 
@@ -436,8 +586,10 @@ def match_configuration(
 __all__ = [
     "AttributeComparison",
     "AttributeStatus",
+    "ChangeKind",
     "ConfigurationMatch",
     "MatchOutcome",
+    "PoChange",
     "SideValue",
     "match_configuration",
 ]
