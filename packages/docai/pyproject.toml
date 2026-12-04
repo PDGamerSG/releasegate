@@ -4,7 +4,11 @@ version = "0.1.0"
 description = "Document ingestion, extraction and the grounding guard."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "pydantic>=2.9",
+    "pymupdf>=2.2",
+    "releasegate-core",
+]
 
 [build-system]
 requires = ["uv_build>=0.12,<0.13"]

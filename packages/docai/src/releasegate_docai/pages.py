@@ -1,0 +1,102 @@
+"""The page model: words with bounding boxes in PDF points, from a text layer or OCR.
+
+Every extractor works on this model, and every citation points into it. Coordinates are
+PDF points with the origin at the top-left of the page, the same convention as
+:data:`releasegate_core.evidence.BBox`. Words come in reading order with their block and
+line numbers, so a value can be cited by the exact words that print it.
+
+Native PDFs are read through PyMuPDF (:func:`read_pdf`). A page with no words has no text
+layer and goes to OCR (RG-038), which produces the same model with per-word confidence.
+"""
+
+from __future__ import annotations
+
+from typing import Annotated, Literal, Self
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from releasegate_core.evidence import BBox
+from releasegate_docai import pdf
+
+TextSource = Literal["text_layer", "ocr"]
+
+
+class _Model(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+
+class Word(_Model):
+    text: Annotated[str, Field(min_length=1)]
+    bbox: BBox
+    block: Annotated[int, Field(ge=0)]
+    line: Annotated[int, Field(ge=0)]
+    """Line number within the page, counted across blocks, in reading order."""
+    confidence: Annotated[float, Field(ge=0, le=1)] = 1.0
+    """1.0 for a text layer; the recognizer's confidence for OCR."""
+
+    @model_validator(mode="after")
+    def _ordered(self) -> Self:
+        x0, y0, x1, y1 = self.bbox
+        if x1 < x0 or y1 < y0:
+            raise ValueError("bbox must be (x0, y0, x1, y1) with x1 >= x0 and y1 >= y0")
+        return self
+
+
+class Page(_Model):
+    number: Annotated[int, Field(ge=1)]
+    """1-based page number, as citations use it."""
+    width: Annotated[float, Field(gt=0)]
+    height: Annotated[float, Field(gt=0)]
+    words: list[Word]
+    source: TextSource = "text_layer"
+
+    @property
+    def has_text_layer(self) -> bool:
+        return self.source == "text_layer" and bool(self.words)
+
+    def lines(self) -> list[list[Word]]:
+        """Words grouped by line, in reading order."""
+        grouped: dict[int, list[Word]] = {}
+        for word in self.words:
+            grouped.setdefault(word.line, []).append(word)
+        return [grouped[key] for key in sorted(grouped)]
+
+    def text(self) -> str:
+        return "\n".join(" ".join(w.text for w in line) for line in self.lines())
+
+
+LINE_OVERLAP = 0.5
+"""Two words share a line when their vertical extents overlap by this share of the
+shorter word's height."""
+
+
+def _same_line(word: pdf.RawWord, line: list[pdf.RawWord]) -> bool:
+    top = min(w[1] for w in line)
+    bottom = max(w[3] for w in line)
+    overlap = min(bottom, word[3]) - max(top, word[1])
+    shorter = min(word[3] - word[1], bottom - top)
+    return shorter > 0 and overlap >= LINE_OVERLAP * shorter
+
+
+def _lines(words: list[pdf.RawWord]) -> list[list[pdf.RawWord]]:
+    """Words grouped into lines top to bottom, each line left to right."""
+    lines: list[list[pdf.RawWord]] = []
+    for word in sorted(words, key=lambda w: ((w[1] + w[3]) / 2, w[0])):
+        if lines and _same_line(word, lines[-1]):
+            lines[-1].append(word)
+        else:
+            lines.append([word])
+    return [sorted(line, key=lambda w: w[0]) for line in lines]
+
+
+def read_pdf(data: bytes) -> list[Page]:
+    """Every page of a PDF with the words of its text layer. Raises ValueError if unreadable."""
+    pages: list[Page] = []
+    for raw in pdf.text_pages(data):
+        words = [
+            Word(text=text, bbox=(x0, y0, max(x0, x1), max(y0, y1)), block=block, line=number)
+            for number, line in enumerate(_lines(raw.words))
+            for x0, y0, x1, y1, text, block in line
+        ]
+        pages.append(Page(number=raw.number, width=raw.width, height=raw.height, words=words))
+    return pages
