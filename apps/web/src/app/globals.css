@@ -120,6 +120,7 @@
   --color-st-human: var(--st-human);
 
   --ease-gate: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swing: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @layer base {
@@ -361,6 +362,46 @@
 
   .annunciator[data-lit="true"] .annunciator-count {
     text-shadow: 0 0 18px color-mix(in oklab, var(--lamp) 60%, transparent);
+  }
+
+  /* The barrier gate in the closing call to action: closed and red until the button is armed. */
+  .gate-arm {
+    transform-box: view-box;
+    transform-origin: 60px 220px;
+    transition: transform 900ms var(--ease-swing);
+  }
+
+  .gate-lamp-go {
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+
+  .gate:has(.gate-cta:focus-visible) .gate-arm {
+    transform: rotate(-34deg);
+  }
+
+  .gate:has(.gate-cta:focus-visible) .gate-lamp-go {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .gate:has(.gate-cta:hover) .gate-arm {
+      transform: rotate(-34deg);
+    }
+
+    .gate:has(.gate-cta:hover) .gate-lamp-go {
+      opacity: 1;
+    }
+  }
+
+  @media (hover: none) {
+    .gate-arm {
+      transform: rotate(-34deg);
+    }
+
+    .gate-lamp-go {
+      opacity: 1;
+    }
   }
 
   /* Split-flap board characters. */

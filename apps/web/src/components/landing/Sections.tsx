@@ -288,14 +288,56 @@ export function Principles() {
           ))}
         </div>
 
-        <div className="mt-28 flex flex-col items-start gap-8 rounded-2xl bg-switchroom p-8 text-paper md:flex-row md:items-end md:justify-between md:p-14">
-          <h2 className="type-display max-w-[16ch] text-[clamp(2rem,4vw,3.6rem)]">See all six Alpha packages with their proof.</h2>
-          <Link href="/board" className="inline-flex h-12 shrink-0 items-center rounded-full bg-paper px-6 text-[15px] font-semibold text-switchroom transition-colors hover:bg-white">
-            Open the release board
-          </Link>
+        <div className="gate relative mt-28 grid overflow-hidden rounded-[20px] bg-switchroom text-paper shadow-[0_30px_60px_-30px_rgb(21_25_28/0.6)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <div className="relative z-10 flex flex-col items-start justify-between gap-10 p-8 md:p-14">
+            <h2 className="type-display max-w-[14ch] text-[clamp(2rem,4vw,3.6rem)]">See all six Alpha packages with their proof.</h2>
+            <Link href="/board" className="gate-cta btn btn-paper h-12 pl-6 pr-5 text-[15px]">
+              Open the release board
+              <span className="btn-lamp" aria-hidden />
+            </Link>
+          </div>
+          <BarrierGate />
         </div>
       </div>
     </section>
+  );
+}
+
+/** A barrier gate drawn like the logo. It stays down until the button is armed, then lifts. */
+function BarrierGate() {
+  const stripes = [0, 1, 2, 3, 4, 5];
+  return (
+    <div aria-hidden className="relative min-h-[240px] md:min-h-0">
+      <svg viewBox="0 0 440 300" className="absolute bottom-0 left-0 h-full max-h-[340px] w-full" preserveAspectRatio="xMinYMax meet">
+        <defs>
+          <filter id="lamp-glow" x="-200%" y="-200%" width="500%" height="500%">
+            <feGaussianBlur stdDeviation="6" />
+          </filter>
+        </defs>
+        <line x1="0" y1="290.5" x2="440" y2="290.5" stroke="rgb(255 255 255 / 0.14)" strokeDasharray="2 6" />
+        <rect x="404" y="226" width="8" height="64" rx="2" fill="#2c3237" />
+        <rect x="398" y="222" width="20" height="8" rx="2" fill="#3a4147" />
+        <g className="gate-arm">
+          <rect x="52" y="212" width="370" height="16" rx="8" fill="#eef0ee" />
+          {stripes.map((i) => (
+            <rect key={i} x={118 + i * 50} y="212" width="24" height="16" fill="#f0524f" />
+          ))}
+          <rect x="52" y="212" width="370" height="16" rx="8" fill="none" stroke="rgb(0 0 0 / 0.25)" />
+        </g>
+        <rect x="26" y="208" width="68" height="82" rx="12" fill="#2c3237" stroke="#434b52" />
+        <circle cx="60" cy="220" r="11" fill="#434b52" />
+        <circle cx="60" cy="252" r="10" fill="#15181b" />
+        <g>
+          <circle cx="60" cy="252" r="13" fill="#f0524f" opacity="0.55" filter="url(#lamp-glow)" />
+          <circle cx="60" cy="252" r="7" fill="#f0524f" />
+        </g>
+        <g className="gate-lamp-go">
+          <circle cx="60" cy="252" r="14" fill="#3fcf8e" opacity="0.6" filter="url(#lamp-glow)" />
+          <circle cx="60" cy="252" r="7" fill="#3fcf8e" />
+        </g>
+        <circle cx="57.5" cy="249.5" r="2" fill="#fff" opacity="0.7" />
+      </svg>
+    </div>
   );
 }
 
