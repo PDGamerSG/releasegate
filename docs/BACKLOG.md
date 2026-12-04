@@ -279,7 +279,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): `Rule` interface and `RuleResult` with evidence · registry and proof-trace builder · policy injection and per-rule configuration
   - Done when: a rule cannot return `pass` or `fail` without evidence, which is enforced by type and by test.
 
-- [ ] **RG-045 · `resolve_controlling_records`**
+- [x] **RG-045 · `resolve_controlling_records`**
   - Branch: `feat/rules-controlling-records` · Depends: RG-044, RG-010
   - Commits (3): PO supersession chain (explicit references, executed status, date) · submittal revision chain · contract precedence and ambiguity, giving `needs_human`
   - Done when: every revision-chain case in the adversarial catalog resolves correctly or abstains.
