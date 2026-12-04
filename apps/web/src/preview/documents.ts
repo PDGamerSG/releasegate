@@ -37,8 +37,8 @@ const list: SourceDocument[] = [
   pdf("sub-262300-003-rb", "262300-003_RevB_reviewed.pdf", "Submittal 26 23 00-003 Rev B, reviewed", "57e1507e61fc984da4ba14725c005982f0615fe4eb6a40b54d435b2e8c0e7fda", TABLOID_LANDSCAPE, 4, [1, 2, 3]),
   pdf("quote-q-sg-2231", "Q-SG-2231.pdf", "Quote Q-SG-2231", "0aaeca246e42998d5fed2bfd64c1f682eca50a28e4a3b9291ad1ef9c94c9e1fd", LETTER, 1, [1]),
   // XFMR-2
-  pdf("po-alpha-1007-r0", "PO-ALPHA-1007_rev0.pdf", "Purchase order PO-ALPHA-1007, revision 0", "1838cd1aa6095fe72ec1884290f7325443e965e78974fcdbc38a87b3b5614590", LETTER, 2, [1]),
-  pdf("sub-261219-002-ra", "261219-002_RevA_reviewed.pdf", "Submittal 26 12 19-002 Rev A, reviewed", "e23194c9b1be7dd3f310c66524619ec5c6ee9e57cc2553bf44fe18553e391153", TABLOID_LANDSCAPE, 3, [1]),
+  pdf("po-alpha-1007-r0", "PO-ALPHA-1007_rev0.pdf", "Purchase order PO-ALPHA-1007, amendment 00", "033f415c4c6f60923b79cb0e7b3e96e1617db6a93e0859f49ad36b41c3b8d434", A4, 2, [1]),
+  pdf("sub-261219-002-ra", "261219-002_RevA_reviewed.pdf", "Submittal 26 12 19-002 Rev A, reviewed", "4d23c32b65fd32f991a6faf87a0e30b9c161b3fee54101fb1f5cc215c0a31aae", LETTER, 2, [1]),
   pdf("quote-q-7731", "Q-7731.pdf", "Quote Q-7731", "04e18cca46713a4ec1242f0f33bf1324ba5be7b4743f340bd4a8c2ef220f4d1b", A4, 1, [1]),
   // UPS-1
   pdf("po-alpha-1012-r1", "PO-ALPHA-1012_rev1.pdf", "Purchase order PO-ALPHA-1012, revision 1", "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f", LETTER, 2, [1, 2]),
@@ -47,12 +47,12 @@ const list: SourceDocument[] = [
   pdf("quote-q-ups-0418", "Q-UPS-0418.pdf", "Quote Q-UPS-0418", "e076955d454a14151bbd99ce61b6916e40ec9154482c45ca7e54bcac769bcc73", LETTER, 1, [1]),
   // SWGR-B
   pdf("po-alpha-1004-r0", "PO-ALPHA-1004_rev0.pdf", "Purchase order PO-ALPHA-1004, revision 0", "aa98bbd083e534cabaebc7e94e4d3bc87a8038edcdba39f78faa89e5d151e25c", LETTER, 2, [1, 2]),
-  pdf("sub-262300-004-ra", "262300-004_RevA_reviewed.pdf", "Submittal 26 23 00-004 Rev A, reviewed", "bc6679924f8d886d14ca48a8b1577761c20365f818caeaec99c8ecae29e98d00", TABLOID_LANDSCAPE, 4, [1, 2]),
+  pdf("sub-262300-004-ra", "262300-004_RevA_reviewed.pdf", "Submittal 26 23 00-004 Rev A, reviewed", "bc6679924f8d886d14ca48a8b1577761c20365f818caeaec99c8ecae29e98d00", TABLOID_LANDSCAPE, 4, [1, 2, 3]),
   pdf("comments-262300-004-ra", "262300-004_RevA_comments.pdf", "Review comments on 26 23 00-004 Rev A", "7299f235e38c4996c720df679f3ba4cd3bcbb2cada92e4531cf2a75cd5818dd3", LETTER, 1, [1]),
   pdf("quote-q-sg-2240", "Q-SG-2240.pdf", "Quote Q-SG-2240", "f2b09138750036f808c7b3b7061275fd2711d6b94ae7bfc2e0a4191509ad6168", LETTER, 1, [1]),
   // SWBD-1
   pdf("po-alpha-1009-r0", "PO-ALPHA-1009_rev0.pdf", "Purchase order PO-ALPHA-1009, revision 0", "90f1c818f7d4cee57d8b815d099a843822e2bd5e88f52f483ed5f5cb5606c2ac", LETTER, 2, [1]),
-  pdf("sub-262413-001-ra", "262413-001_RevA_reviewed.pdf", "Submittal 26 24 13-001 Rev A, reviewed", "42480c9175f28bbe635719bbfaca222321c7dbedcec946d8751271de6828d990", TABLOID_LANDSCAPE, 3, [1, 2]),
+  pdf("sub-262413-001-ra", "262413-001_RevA_reviewed.pdf", "Submittal 26 24 13-001 Rev A, reviewed", "aa682c18829b49562646f85c7af5c53b4706b8c1cf04eff58f784295588d758a", LETTER, 2, [1]),
   pdf("comments-262413-001-ra", "262413-001_RevA_comments.pdf", "Review memo on 26 24 13-001 Rev A", "49647678020edd7acaeba9b91b4f2e8bced8fec9c94221c4f072708bbe891423", A4, 1, [1]),
   pdf("quote-q-sb-1190", "Q-SB-1190.pdf", "Quote Q-SB-1190", "e7cd888f8b864c6de1ffd6db89b61fd7ac5e6846885fb4681d55e1c547416548", LETTER, 1, [1]),
   // GEN-1
