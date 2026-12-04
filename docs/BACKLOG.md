@@ -181,7 +181,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
 
 ## M2 · Document AI (Thu 3 – Fri 4 Dec)
 
-- [ ] **RG-027 · Page model and native PDF text**
+- [x] **RG-027 · Page model and native PDF text**
   - Branch: `feat/docai-pdf-text` · Depends: RG-005, RG-012
   - Commits (2): page and word model with bounding boxes in PDF points · PyMuPDF extraction with page images cached by hash
   - Done when: words and their bounding boxes on rendered Alpha documents match the renderer's known positions to within 2 points.

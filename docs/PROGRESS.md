@@ -9,9 +9,9 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Next
 
-1. RG-027 · Page model and native PDF text
-2. RG-028 · Model client
-3. RG-029 · Prompt registry
+1. RG-028 · Model client
+2. RG-029 · Prompt registry
+3. RG-030 · Document classifier
 
 ## Blocked
 
@@ -32,7 +32,7 @@ This file is the memory between working sessions. Read it first in every session
 |---|---|---|---|
 | M0 Foundation | 13 | 13 | Complete on 2026-12-03. |
 | M1 Synthetic data and answer keys | 13 | 13 | Complete on 2026-12-04. Six projects (Alpha, Beta, Gamma and the case catalog Delta, Epsilon, Zeta), 444 files, labels kept apart, and the key, split and freeze tooling. No answer keys are written yet. |
-| M2 Document AI | 17 | 0 | |
+| M2 Document AI | 17 | 1 | |
 | M3 Decision engine | 12 | 0 | |
 | M4 Schedule and priority | 4 | 0 | |
 | M5 Platform | 10 | 0 | |
@@ -78,3 +78,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-04 | RG-024 Adversarial case catalog | #27 | 6 | 39 case folders in three new projects: Delta (native, layout A), Epsilon (scans and faxes, layout B) and Zeta (phone photos, mixed layouts). Each of cases 1-12 appears in at least three formats; the three projects share a baseline policy. Adding the projects to the world changed its fingerprint but not Alpha, Beta or Gamma. |
 | 2026-12-04 | RG-025 Answer keys, splits and freezing | #28 | 5 | Answer-key schema, an authoring command that reads only the documents manifest, splits by project (dev Alpha/Beta/Delta, calibration Gamma/Epsilon, held-out Zeta) and author, and FROZEN.sha256 with verify, freeze and correct. No keys are written yet; held-out keys need an author who does not write rules code. |
 | 2026-12-04 | RG-026 Data documentation | #29 | 2 | docs/DATA.md: rebuild commands for all six sets, generator layers, labels, deny-list, splits, the five rules that keep keys independent, and public sources. |
+| 2026-12-04 | RG-027 Page model and native PDF text | #30 | 3 | Page and word model in PDF points (top-left origin) with lines grouped by vertical overlap; PyMuPDF text layer; page PNGs cached by sha256, page and dpi. |
