@@ -1,0 +1,63 @@
+# SYNTHETIC scenario. Beta generators need the project manager's approval too.
+schema: releasegate-scenario/1
+id: beta-gen-b1
+synthetic: true
+project: BETA
+description: >
+  The engineer of record approved the generator submittal, but Beta's policy also needs
+  the project manager's approval for generators, and there is none in the record.
+cases: []
+seed: 12
+package:
+  tag: GEN-B1
+  type: generator
+  description: 2000 kW standby generator
+  spec_section: 26 32 13
+  submittal_number: 26 32 13-007
+  vendor: 6
+  price: 905000
+  attributes:
+    kw_rating: 2000 kW
+    kva_rating: 2500 kVA
+    main_breaker_frame: 3200AF
+    main_breaker_trip: 3000AT
+  schedule:
+    ros_date: 2027-12-06
+    lead_time_days: 250
+purchase_order:
+  number: PO-BETA-2004
+  issued: 2026-05-11
+  layout: b
+submittals:
+  - revision: "1"
+    issued: 2026-07-20
+    layout: b
+    transmittal: TX-3318
+    transmittal_layout: b
+    review:
+      reviewed_on: 2026-08-05
+      disposition: approved
+      stamp:
+        style: single
+        ink: red
+      transmittal_layout: b
+quote:
+  number: GS-77120
+  issued: 2026-04-14
+  valid_until: 2026-07-14
+  layout: b
+  lead_time:
+    min_weeks: 48
+    max_weeks: 52
+    basis: from_release
+    week_type: working
+  transit_days: 9
+threads:
+  - id: gen-b1-deposit
+    subject: Deposit for PO-BETA-2004
+    messages:
+      - kind: message
+        sent: 2026-05-19 13:15
+        sender: vendor.supplier
+        to: [contractor.buyer]
+        body: Thank you, the 15 percent deposit for PO-BETA-2004 (USD 135,750.00) has been received.

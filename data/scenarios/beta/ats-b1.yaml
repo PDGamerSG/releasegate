@@ -1,0 +1,49 @@
+# SYNTHETIC scenario. Beta requires a deposit, and none is confirmed for this order.
+schema: releasegate-scenario/1
+id: beta-ats-b1
+synthetic: true
+project: BETA
+description: >
+  The transfer switch is approved and its documents are in order, but Beta's policy
+  requires a deposit and there is no evidence that one was paid.
+cases: []
+seed: 16
+package:
+  tag: ATS-B1
+  type: ats
+  description: 3000 A automatic transfer switch
+  spec_section: 26 36 23
+  submittal_number: 26 36 23-004
+  vendor: 7
+  price: 142000
+  schedule:
+    ros_date: 2027-05-10
+    lead_time_days: 90
+purchase_order:
+  number: PO-BETA-2010
+  issued: 2026-07-06
+  layout: b
+submittals:
+  - revision: "0"
+    issued: 2026-08-10
+    layout: b
+    transmittal: TX-3336
+    transmittal_layout: b
+    review:
+      reviewed_on: 2026-08-24
+      disposition: approved
+      stamp:
+        style: single
+        wording: APPROVED
+      transmittal_layout: b
+quote:
+  number: AT-1043
+  issued: 2026-06-10
+  valid_until: 2026-09-10
+  layout: b
+  lead_time:
+    min_weeks: 16
+    max_weeks: 18
+    basis: aro
+    week_type: working
+  transit_days: 4
