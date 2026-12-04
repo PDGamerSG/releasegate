@@ -7,8 +7,9 @@ Everything here is **synthetic**. Every organization, person, project and docume
 | `scenarios/<project>/` | Scenario files: one project file and one YAML file per package history | the generator |
 | `synthetic/<PROJECT>/` | Rendered documents, one folder per package plus `project/`, and a `manifest.json` of file names and hashes | the product, as uploads |
 | `labels/<PROJECT>.json` | Generator labels: each file's document type, package, copy kind, expected readability and printed facts | the evaluation harness only |
+| `answer_keys/<PROJECT>/<TAG>.json` | Answer keys written from the documents alone, and `FROZEN.sha256`, the hashes of the frozen keys | the evaluation harness only |
 
-The product never reads `labels/` (a test in `tests/test_product_boundaries.py` enforces this). Labels describe what the generator made; they are not answer keys and never state a release decision.
+The product never reads `labels/` or `answer_keys/` (a test in `tests/test_product_boundaries.py` enforces this). Labels describe what the generator made; they are not answer keys and never state a release decision.
 
 ## Regenerating a set
 
