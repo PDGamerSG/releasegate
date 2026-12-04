@@ -45,3 +45,20 @@ result.usage  # a ModelUsage record: model, tokens, cost, latency, prompt id, ve
 3. **Model.** With a `ModelClient` and the `classify` prompt, weak cues go to Haiku, which must quote the words that show the type. The answer is kept only if the quote is in the text, at 0.85 when the cues agree and 0.65 when they do not.
 
 Anything below 0.6 is `unknown`, never forced into a type. A file with no readable text (a scan or photo before OCR) is `unknown` too. On the dev and calibration sets, every one of the 323 documents with readable text is classified correctly, none is given a wrong type, and the 15 scans and photos are `unknown` until OCR (RG-038) supplies their text.
+
+## Grounding guard (`releasegate_docai.grounding`)
+
+Every value an extractor proposes, from a parser or a model, passes through the guard before it is kept (AGENTS.md principle 4).
+
+```python
+source = SourcePages(doc_id, sha256, pages)
+result = ground(Decimal(4000), "4000 A", source, "main_bus_ampacity", unit="A", near="Main bus ampacity")
+# Grounded[Decimal] citing the printed words, or ExtractionIssue(reason="not_grounded")
+```
+
+- **Matching.** The printed text is tokenized (`tokens.py`): case, whitespace, dash and slash variants and thousands separators are normalized; digits are never matched approximately, so `3200` never grounds `3300`. A span must start and end at a segment edge, so revision `A` never matches inside `SWGR-A`. Spans are searched in the reader's order and block by block, so a value wrapped inside a table cell is still found.
+- **Units.** A quantity also matches when a printed quantity is equal after conversion: a proposed `65 kA` is grounded by a printed `65,000 A`, and the quote shows `65,000 A`.
+- **Citation.** The evidence quotes the matched words exactly as printed, with the page, the union box of the matched words (covering every line a wrapped span is on) and the extraction method (`native_text` or `ocr`). `Grounded.confidence` is the lowest word confidence: 1.0 on a text layer, the recognizer's score on OCR.
+- **Repeated values.** `near="Revision"` cites the occurrence that follows that label on the same row, then the rows below; otherwise the first occurrence in reading order.
+- **Plain text.** `ground_text(...)` applies the same rules to a text source such as the new text of an email and cites it by `locator`.
+- **Metrics.** A `GroundingReport` counts proposed, kept and dropped values per field. `is_grounded_in(evidence, pages)` checks an existing citation, which the evaluation uses for citation accuracy.
