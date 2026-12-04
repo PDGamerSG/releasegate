@@ -199,7 +199,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
 - [ ] **RG-030 · Document classifier**
   - Branch: `feat/docai-classifier` · Depends: RG-027, RG-029
   - Commits (3): heuristic classifier using title, header and keyword cues · Haiku fallback for low-confidence cases · evaluation on all synthetic document types
-  - Done when: 98% or more of synthetic documents are classified correctly, and anything with low confidence is returned as `unknown`, never forced into a type.
+  - Done when: 98% or more of synthetic documents with readable text are classified correctly, none is given a wrong type, and anything with low confidence (including scans and photos before OCR) is returned as `unknown`, never forced into a type.
 
 - [ ] **RG-031 · Table extraction**
   - Branch: `feat/docai-tables` · Depends: RG-027
@@ -239,7 +239,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
 - [ ] **RG-038 · OCR path**
   - Branch: `feat/docai-ocr` · Depends: RG-027
   - Commits (2): PaddleOCR PP-OCRv5 wrapper producing the same word model · detection of pages with no text layer, routing them to OCR
-  - Done when: scanned Alpha pages produce words with bounding boxes, and OCR confidence is carried through.
+  - Done when: scanned Alpha pages produce words with bounding boxes, OCR confidence is carried through, and mild scans and photos join the classifier's 98% measure.
 
 - [ ] **RG-039 · Stamp reader**
   - Branch: `feat/docai-stamp-reader` · Depends: RG-036, RG-038
