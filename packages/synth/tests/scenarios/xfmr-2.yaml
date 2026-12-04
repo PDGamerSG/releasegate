@@ -1,0 +1,84 @@
+# SYNTHETIC test scenario: an ambiguous lead-time basis and an expired delegation.
+schema: releasegate-scenario/1
+id: test-xfmr-2
+synthetic: true
+project: ALPHA
+description: >
+  The quote does not say what starts the lead-time clock. Rev A was approved by a
+  delegate whose delegation ended the day before. The owner releases the core early.
+cases: [5, 6, 7, 8, 9]
+seed: 9
+package:
+  tag: XFMR-2
+  type: transformer
+  description: Pad-mounted transformer
+  spec_section: 26 12 19
+  submittal_number: 26 12 19-001
+  vendor: 1
+  price: 410000
+  schedule:
+    ros_date: 2027-03-01
+    lead_time_days: 160
+purchase_order:
+  number: PO-ALPHA-1007
+  issued: 2026-06-15
+  layout: b
+submittals:
+  - revision: A
+    issued: 2026-07-06
+    transmittal: T-0109
+    transmittal_layout: b
+    review:
+      reviewer: engineer.engineer_of_record.2
+      reviewed_on: 2026-07-21
+      disposition: approved
+      stamp:
+        handwriting: messy
+      copies: [native, flatbed-severe]
+quote:
+  number: Q-7731
+  issued: 2026-05-20
+  valid_until: 2026-08-20
+  layout: b
+  lead_time:
+    min_weeks: 30
+    max_weeks: 36
+    basis: unstated
+    week_type: unstated
+delegations:
+  - reference: DEL-ENG-004
+    role: engineer_of_record
+    delegator: engineer.engineer_of_record
+    delegate: engineer.engineer_of_record.2
+    case: expired
+    act_date: 2026-07-21
+    format: both
+addenda:
+  - number: 2
+    issued: 2026-08-14
+    attributes:
+      impedance: 6.5% Z
+    narrative: Transformer impedance revised after the utility fault study.
+threads:
+  - id: xfmr-2-early-release
+    subject: XFMR-2 early release of core and coil
+    messages:
+      - kind: early_release
+        sent: 2026-09-01 16:40
+        sender: owner.owner_representative
+        to: [contractor.project_manager]
+        cc: [contractor.buyer]
+        scope: core and coil only
+        start: 2026-09-01
+        end: 2026-10-15
+        variant: 2
+  - id: xfmr-2-returned
+    subject: XFMR-2 submittal return date
+    messages:
+      - kind: returned_on
+        sent: 2026-09-02 10:00
+        sender: engineer.engineer_of_record.2
+        to: [contractor.document_controller]
+        revision: A
+        returned: 2026-07-24
+        disposition: No exceptions taken

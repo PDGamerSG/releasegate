@@ -1,0 +1,37 @@
+# SYNTHETIC: a small test project for the scenario renderer. Not an evaluation set.
+schema: releasegate-project/1
+synthetic: true
+project: ALPHA
+as_of: 2026-09-14
+timezone: Asia/Kolkata
+seed: 11
+contract:
+  number: ALPHA-GC-001
+  effective: 2026-03-02
+authority:
+  issued: 2026-03-16
+  entries:
+    - person: engineer.engineer_of_record
+      actions: [approve_submittal]
+      effective_from: 2026-03-16
+    - person: engineer.engineer_of_record.2
+      actions: [approve_submittal]
+      effective_from: 2026-03-16
+    - person: owner.owner_representative
+      actions: [early_release, release_to_manufacture]
+      max_value: 5000000
+      effective_from: 2026-03-16
+    - person: contractor.procurement_manager
+      actions: [approve_change_order]
+      max_value: 2000000
+      effective_from: 2026-03-16
+schedule:
+  calendar:
+    name: Alpha site 5x8
+    holidays: [2026-11-26, 2026-12-25, 2027-01-01]
+  factory_calendar:
+    name: Factory 6x8
+    workdays: [0, 1, 2, 3, 4, 5]
+packages:
+  - swgr-a.yaml
+  - xfmr-2.yaml
