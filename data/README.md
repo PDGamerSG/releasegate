@@ -17,7 +17,7 @@ uv run python -m releasegate_synth.scenario data/scenarios/alpha/project.yaml \
   --documents data/synthetic --labels data/labels
 ```
 
-Rendering is deterministic: the same scenario files and world seed give byte-identical files. A test re-renders each committed set and fails if the committed files or labels are out of date, so regenerate and commit after changing a scenario or a generator. The text-fixing hooks skip `synthetic/` and `labels/`, and `.gitattributes` turns off line-ending conversion there, so the bytes stay exactly as generated.
+Rendering is deterministic: the same scenario files and world seed give byte-identical files. A test re-renders each committed set and fails if the committed files or labels are out of date, so regenerate and commit after changing a scenario or a generator. Phone photos are the one exception to byte-identical output: their perspective warp uses floating-point maths that differs slightly between platforms, so the test compares photos by pixel values within a small tolerance. The text-fixing hooks skip `synthetic/` and `labels/`, and `.gitattributes` turns off line-ending conversion there, so the bytes stay exactly as generated.
 
 ## Project Alpha
 
