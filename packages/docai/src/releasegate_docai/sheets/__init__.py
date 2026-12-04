@@ -15,6 +15,18 @@ from releasegate_docai.sheets.model import (
 )
 from releasegate_docai.sheets.numfmt import display_text
 from releasegate_docai.sheets.read import read_csv, read_spreadsheet, read_xlsx
+from releasegate_docai.sheets.table import (
+    SheetRow,
+    SheetTable,
+    find_header_row,
+    find_table,
+    normalize_header,
+    read_bool,
+    read_date,
+    read_decimal,
+    read_int,
+    read_text,
+)
 
 __all__ = [
     "Cell",
@@ -22,10 +34,20 @@ __all__ = [
     "CellValue",
     "MergedRange",
     "Sheet",
+    "SheetRow",
+    "SheetTable",
     "Spreadsheet",
     "SpreadsheetError",
     "display_text",
+    "find_header_row",
+    "find_table",
+    "normalize_header",
+    "read_bool",
     "read_csv",
+    "read_date",
+    "read_decimal",
+    "read_int",
     "read_spreadsheet",
+    "read_text",
     "read_xlsx",
 ]
