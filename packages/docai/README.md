@@ -45,3 +45,11 @@ result.usage  # a ModelUsage record: model, tokens, cost, latency, prompt id, ve
 3. **Model.** With a `ModelClient` and the `classify` prompt, weak cues go to Haiku, which must quote the words that show the type. The answer is kept only if the quote is in the text, at 0.85 when the cues agree and 0.65 when they do not.
 
 Anything below 0.6 is `unknown`, never forced into a type. A file with no readable text (a scan or photo before OCR) is `unknown` too. On the dev and calibration sets, every one of the 323 documents with readable text is classified correctly, none is given a wrong type, and the 15 scans and photos are `unknown` until OCR (RG-038) supplies their text.
+
+## Tables (`releasegate_docai.tables`)
+
+`extract_tables(pdf_bytes, pages=None)` returns every table as a `Table` of `TableCell`s on the page model (ADR 0002). Ruled tables come from PyMuPDF's grid of drawn rules; borderless ones are rebuilt from the words by column alignment, which also works on OCR pages. Each cell holds the page's own words, so `table.evidence(cell, doc_id=..., sha256=...)` cites the exact printed text with the box around it.
+
+The first row is a header when it reads as headings. Headings normalize to a `ColumnRole` (`line`, `description`, `quantity`, `unit`, `unit_price`, `amount`, `attribute`, `value`, `po_value`, `submittal_value`, `revision`, `date`, `status`, `sheet`, `title`, ...), and the table gets a `TableKind`: `po_lines`, `attributes`, `revisions`, `sheet_index`, `key_value` (no header, label and value columns side by side) or `other`. Unknown headings keep their text and are listed in `unknown_headers`.
+
+`table_pairs.label_pairs(tables)` reads attribute and key-value tables into label/value cell pairs, and `attribute_pairs(tables, catalog)` maps each label to catalog attribute keys through the synonyms. A label shared by attributes of different kinds (a "main breaker" carries frame and trip) maps to all of them, and an unknown label to none.
