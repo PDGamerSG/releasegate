@@ -3,33 +3,46 @@ import { AppNav, type NavItem } from "@/components/app/AppNav";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
 
 const NAV: NavItem[] = [
-  { href: "/board", label: "Board" },
-  { href: "/review", label: "Review queue" },
-  { href: "/priority", label: "Priority" },
-  { href: "/policy", label: "Policy" },
+  { href: "/board", label: "Board", icon: "board" },
+  { href: "/review", label: "Review queue", icon: "review" },
+  { href: "/priority", label: "Priority", icon: "priority" },
+  { href: "/policy", label: "Policy", icon: "policy" },
 ];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-bg text-text">
-      <header className="sticky top-0 z-30 border-b border-line bg-bg/85 backdrop-blur-xl">
-        <div className="mx-auto flex h-14 max-w-[1320px] items-center gap-6 px-4 md:px-8">
-          <Brand />
-          <AppNav items={NAV} className="hidden md:block" />
-          <div className="ml-auto flex items-center gap-2">
-            <span className="rounded-full border border-line px-2.5 py-1 text-[12px] font-medium text-text-2" title="Every name and document in Project Alpha is fictional">
+    <div className="min-h-screen bg-bg text-text lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <aside className="sticky top-0 hidden h-screen flex-col border-r border-line bg-surface px-3 pb-4 pt-5 lg:flex">
+        <Brand className="px-2" />
+        <AppNav items={NAV} variant="sidebar" className="mt-8" />
+        <div className="mt-auto flex items-center justify-between gap-2 rounded-xl border border-line bg-bg/50 py-2.5 pl-3 pr-1.5">
+          <div className="min-w-0">
+            <p className="truncate text-[13.5px] font-medium">Project Alpha</p>
+            <p className="text-[12px] text-text-3" title="Every name and document in Project Alpha is fictional">
               Synthetic data
-            </span>
-            <ThemeToggle />
+            </p>
           </div>
+          <ThemeToggle />
         </div>
-        <AppNav items={NAV} className="px-3 pb-2.5 md:hidden" />
-      </header>
+      </aside>
 
-      <PreviewNotice />
-      <main id="main" className="mx-auto max-w-[1320px] px-4 pb-24 pt-8 md:px-8 lg:pt-10">
-        {children}
-      </main>
+      <div className="min-w-0">
+        <header className="sticky top-0 z-30 border-b border-line bg-bg/85 backdrop-blur-xl lg:hidden">
+          <div className="flex h-14 items-center gap-3 px-4 md:px-8">
+            <Brand />
+            <div className="ml-auto flex items-center gap-2">
+              <span className="rounded-full border border-line px-2.5 py-1 text-[12px] font-medium text-text-2">Synthetic data</span>
+              <ThemeToggle />
+            </div>
+          </div>
+          <AppNav items={NAV} variant="strip" className="px-3 pb-2.5 md:px-7" />
+        </header>
+
+        <PreviewNotice />
+        <main id="main" className="mx-auto max-w-[1320px] px-4 pb-24 pt-8 md:px-8 lg:pt-10">
+          {children}
+        </main>
+      </div>
     </div>
   );
 }

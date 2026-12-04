@@ -38,7 +38,7 @@ export function PackageWorkspace({ pkg, selection }: { pkg: PackageView; selecti
         <ProofTrace pkg={pkg} selection={selection} />
       </section>
 
-      <section id="evidence" aria-label="Evidence viewer" className="scroll-mt-28 lg:sticky lg:top-20 lg:self-start">
+      <section id="evidence" aria-label="Evidence viewer" className="scroll-mt-28 lg:sticky lg:top-6 lg:self-start">
         {doc && selection ? (
           <EvidenceViewer tag={pkg.tag} doc={doc} location={selection.location} box={selection.box} cited={cited} />
         ) : (
