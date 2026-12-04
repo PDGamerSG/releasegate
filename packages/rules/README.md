@@ -15,3 +15,179 @@ All logic here is deterministic and tested. No language model is called.
 | `trace.py` | `ProofTrace`, one `TraceEntry` per rule in order, with helpers for the status of each rule and the envelope findings. |
 
 Rules never load a policy themselves; it is injected through the context, so one run decides under one policy. There is no switch that turns a rule off: a policy-optional check such as R8 passes only with a citation of the policy setting that makes it optional.
+
+## Controlling records (tool 2, `resolve_controlling_records`)
+
+`resolve_controlling_records(records, policy)` says which purchase order and submittal revisions control a package as of `records.as_of`. `controlling_envelope(...)` wraps the answer in the `releasegate/1.0` envelope: `ok` when both chains resolve, otherwise `needs_human` with one hand-off per ambiguity or missing record.
+
+**Order of a revision chain** (`revisions.py`), strongest signal first:
+1. explicit supersession ("supersedes Rev 2"), when the links form a single line;
+2. revision labels (`Rev 03` = `3`; `A < B < … < Z < AA`), only when every label has the same kind;
+3. revision dates, when the labels cannot be compared and every date is distinct.
+
+Dates always check the order. When a later revision is dated before an earlier one, the chain is ambiguous. So are two documents claiming the same revision, and mixed labels without dates.
+
+**Purchase order.**
+- The *latest* revision is the last in order.
+- The *controlling* revision is the latest *executed* one (SPEC §4.2). When the latest revision is unsigned, an earlier revision controls and R1 fails. When the latest revision's signature could not be read, the chain is ambiguous.
+- Revisions dated after `as_of` are not known yet.
+- Two live PO numbers for one package are ambiguous. A fully cancelled PO does not compete.
+- `stopped` reports `on_hold` or `cancelled`.
+
+**Submittal.**
+- The *reviewed* revision is the latest one that a stamp names. A stamp counts only for its own revision and submittal number.
+- `superseded_without_review` is set when a newer revision has no review. This is the "stamp on Rev B while Rev C controls" case, and it makes R2 fail.
+- A stamp that names no revision on file is ambiguous and goes to the engineer of record.
+
+**Precedence.** The policy's contract order of precedence is returned with its policy citation, for the tools that settle conflicts between documents.
+
+## Configuration match (tool 3, `match_configuration`)
+
+`match_configuration(records, controlling, policy)` compares the controlling PO revision (tool 2's latest executed revision) with the reviewed submittal revision (the latest one a stamp names), attribute by attribute, using the package type's catalog. `configuration_envelope(...)` wraps the result in the `releasegate/1.0` envelope.
+
+**Reading values** (`values.py`). Each catalog kind has one reader built on `releasegate_core.notation` and `releasegate_core.units`:
+- `65,000 A` and `65 kA` read the same value.
+- `480Y/277V` is a wye system.
+- `3200AF/3200AT` carries both a frame and a trip.
+- `UL 1558` and `ISO 8528-5` are standards.
+- A rating of another kind is a problem, not a value. For example, `65 kA SCCR` given as an interrupting rating.
+- Text that states two values is a problem too.
+
+**Comparing.** The catalog's mode decides what agrees:
+
+| Mode | Agrees when |
+|---|---|
+| `exact` | The normalized values are equal. A voltage system must state every component that the PO states. |
+| `at_least` | The submittal's rating is greater than or equal to the PO's. |
+| `at_most` | The submittal's value is less than or equal to the PO's. |
+| `set_equal` | The two sides list the same set of standards. |
+| `tolerance` | The difference is within the catalog's absolute or relative tolerance. |
+
+Free text matches when it is equal after normalizing case, punctuation and word order. Otherwise it needs a person's `review`.
+
+**Statuses.**
+
+| Status | Meaning |
+|---|---|
+| `match` | The two values agree. |
+| `mismatch` | The two values do not agree. |
+| `missing` | One side does not state the attribute. |
+| `unreadable` | The text cannot be read as its kind, or it states two values. |
+| `review` | Free text still differs after normalizing. |
+| `not_stated` | Neither side states the attribute. |
+
+Only release-critical attributes decide the outcome. The catalog says which attributes are release-critical, and `configuration.critical_overrides` in the policy can change that. Missing, unreadable and review make the outcome `unresolved`. An attribute that neither side states sets no requirement. The outcome is never `match` unless at least one release-critical attribute was stated on both sides.
+
+**PO revisions are restatements.** An attribute stated in an earlier revision but not in the controlling one is `missing`. The finding names the earlier value, so a person can confirm whether a change-only revision left it unchanged.
+
+**Changes after approval** (adversarial cases 1 and 2):
+- The approval date is the earliest date on the stamps that name the reviewed revision.
+- The PO revision in effect on that date is the latest executed revision dated on or before it.
+- Each attribute that differs between that revision and the controlling one is a change after approval.
+- A release-critical change fails unless the approved submittal already shows the new value.
+- A non-critical change, such as a new delivery point, is only noted.
+- Without a readable stamp date, changes are not checked. The direct comparison still decides.
+
+**Envelope.** Each release-critical attribute is a finding cited on both sides: the PO quote and the submittal quote. Each change after approval is a finding cited on the two PO revisions.
+- The envelope is `ok` when every release-critical attribute is decided. Mismatches are `fail` findings, with one hand-off to the engineer of record for an approved resubmittal.
+- The envelope is `needs_human` otherwise. Each hand-off names the role that must act:
+  - the buyer, for a PO value;
+  - the document controller, for a submittal sheet or a legible copy;
+  - the engineer of record, for wording that needs judgment.
+
+## Approver authority (tool 4, `check_authority`)
+
+`check_authority(records, controlling, policy)` checks every signature that a release depends on. `authority_envelope(...)` wraps the result in the `releasegate/1.0` envelope.
+
+**What is checked.**
+- Every stamp on the reviewed submittal revision is an *approval* (action `approve_submittal`, rule R6).
+- Every written early or partial release for the package is a *release* (action `early_release`, rule R9).
+- Each act is checked for its signer, its date, the package type, and the controlling PO's total value.
+
+**Matrix rows.** A row authorizes an act when all of these hold:
+- it names the signer;
+- it allows the action, either from its listed actions or, failing those, from its scope wording such as "approve shop drawings";
+- it covers the package type (no listed types means no restriction);
+- it is in force on the date (inclusive);
+- its value limit is at or above the order value.
+
+**Delegations.** A delegation authorizes an act when all of these hold:
+- it names the signer as delegate;
+- its window holds the date. The window is inclusive and read in the delegation's time zone, so an email sent at 23:30 in Chicago on the last day still counts;
+- it covers the action, the package type and the value;
+- the delegator holds that same authority in the matrix. Nobody delegates more than they hold.
+
+**Verdicts.**
+
+| Verdict | When |
+|---|---|
+| `authorized` | Any path authorizes the act. Matrix authority is preferred over a delegation when both apply. |
+| `not_authorized` | Every path refuses the act, and each path's reason is kept. An example is "delegation DEL-D105 ended on 2026-06-16, 1 day before the signature on 2026-06-17" (adversarial case 5). A signer whom no row or delegation names also fails. |
+| `unknown` | No path authorizes the act, but one might with a value that could not be read: the date, the order value, the window or the action list. A signer that matches a listed name only loosely ("C. Lindqvist") is `unknown` too, and so is every act when no matrix is on file. |
+
+**Names.** Names match after dropping case, punctuation, honorifics, post-nominals and word order, so "Lindqvist, Carys" matches "Dr. Carys Lindqvist, P.E.". A name that shares a surname and initials but not every word is unclear. A person must confirm it.
+
+**Required roles.** The policy names the roles whose approval a package needs:
+- `approvals.required_roles` for every package (by default the engineer of record);
+- `approvals.required_roles_ofci` for owner-furnished packages (by default the engineer of record and the owner's representative);
+- `approvals.required_roles_by_type` to override the roles for a package type.
+
+A role is covered only by an authorized approval made in that role. That is the role held through the matrix row or the delegation, not the role the stamp prints. A missing role fails, and the finding cites the policy line.
+
+**Envelope.**
+- The envelope is `ok` when every signature and every role is decided, authorized or not.
+- It is `needs_human` when anything could not be confirmed.
+- Each hand-off names the role that must act:
+
+| Situation | Role |
+|---|---|
+| Unauthorized approval (R6) | Engineer of record |
+| Unauthorized release (R9) | Owner's representative |
+| Missing matrix, action list or delegation dates | Project manager |
+| A signer to confirm or a date to read | Document controller |
+| The order value | Buyer |
+
+## Review notes (tool 5, `track_review_notes`)
+
+`track_review_notes(records, controlling, policy)` tracks every review note on the package's submittal and decides rule R4: is every release-blocking note closed? `notes_envelope(...)` wraps the result in the `releasegate/1.0` envelope.
+
+**Which notes.**
+- Notes on the reviewed revision (tool 2) are tracked.
+- Notes on an earlier revision are `superseded`. The resubmittal answered them, and its own review decides.
+- A note that does not say its revision, or names a revision that is not on file, is `unclear`.
+- Notes and responses for another submittal number are ignored.
+
+**Blocking.** The project policy decides, never a model. The first match wins:
+1. a word or phrase from `notes.blocking_keywords` in the note text blocks;
+2. a category in `notes.categories.blocking` blocks;
+3. a note the extractor already marked blocking stays blocking;
+4. a word from `notes.non_blocking_keywords` does not block;
+5. a category in `notes.categories.non_blocking` does not block;
+6. anything else blocks, including a note with no category.
+
+Each note reports the policy rule that decided it, for example `notes.categories.blocking: rating`. Policies differ by project: Beta treats dimensional notes as non-blocking.
+
+**Responses.** Emails, revised sheets and RFI answers are linked to a note by note number ("Comment #1" names note 1), revision and submittal number. A response closes the note only when all of these hold:
+- it is dated on or after the review and on or before `as_of`. An email's send time is read in the project's time zone;
+- it says the note is closed. A reply that says the note is still open keeps it open, whoever sent it;
+- it covers the whole note. A response to several notes must say each one is fully resolved;
+- its author held a closure role (`notes.closure_roles`, by default the engineer of record) on that date. `check_act` decides this through the authority matrix or a delegation, so a project engineer acting under a delegation of the engineer of record's authority can close a note.
+
+A closure by anyone else, such as the supplier, does not close the note.
+
+**Status.** The latest counted response decides, so a note reopened after a closure is open again.
+
+| Status | When |
+|---|---|
+| `open` | No response closes it, or the latest response keeps it open. |
+| `closed` | The latest counted response is a valid closure. |
+| `superseded` | The note is on an earlier revision than the reviewed one. |
+| `unclear` | The wording, coverage, date or author's authority cannot be settled; responses on the same day, or undated ones, disagree; or the note cannot be placed. |
+
+R4 fails when a release-blocking note is open. It is unresolved when one is unclear or when no revision has a review stamp. Otherwise it passes.
+
+**Envelope.**
+- Each tracked note is a finding (`notes.<revision>.<number>`). A blocking note passes when closed, fails when open, and is unresolved when unclear. A non-blocking note always passes, with the reason it does not block.
+- A reviewed revision without notes passes and cites the review stamp.
+- The envelope is `ok` when every blocking note is decided, and `needs_human` with confidence 0 when any is unclear.
+- Hand-offs for open or unclear notes go to the first closure role. A package with no review goes to the document controller.

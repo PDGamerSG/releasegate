@@ -74,7 +74,7 @@ export function FlapBoard({ packages }: { packages: PackageView[] }) {
       <table className="w-full min-w-[920px] border-separate border-spacing-y-1.5 text-left">
         <caption className="sr-only">Release board for Project Alpha, ranked by priority</caption>
         <thead>
-          <tr className="type-condensed text-[13px] text-ansi61">
+          <tr className="type-index text-[13px] text-ansi61">
             <th scope="col" className="px-3 pb-2 font-medium">Rank</th>
             <th scope="col" className="px-3 pb-2 font-medium">Package</th>
             <th scope="col" className="px-3 pb-2 font-medium">Decision</th>

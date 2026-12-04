@@ -42,7 +42,7 @@ export function ReviewQueue({ items, asOf }: { items: QueueItem[]; asOf: string 
               <div className={cn("flex flex-row items-baseline justify-between gap-3 border-b border-line p-5 md:flex-col md:justify-start md:border-b-0 md:border-r", urgent && "bg-[var(--st-blocked-bg)]")}>
                 <div>
                   <p className="text-[12px] text-text-3">Due</p>
-                  <p className="type-wide mt-0.5 text-[20px] font-semibold tabular">{h.due_date ? shortDate(h.due_date) : "No date"}</p>
+                  <p className="type-title mt-0.5 text-[20px] font-semibold tabular">{h.due_date ? shortDate(h.due_date) : "No date"}</p>
                 </div>
                 <p className={cn("text-[13px] font-medium", urgent ? "text-st-blocked" : "text-text-2")}>
                   {left === null ? "" : left < 0 ? `${-left} days overdue` : left === 0 ? "Due today" : left === 1 ? "Tomorrow" : `In ${left} days`}

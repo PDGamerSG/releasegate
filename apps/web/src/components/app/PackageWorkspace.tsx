@@ -31,14 +31,14 @@ export function PackageWorkspace({ pkg, selection }: { pkg: PackageView; selecti
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-8">
       <section aria-labelledby="trace-title">
-        <h2 id="trace-title" className="type-wide text-[22px] font-semibold">
+        <h2 id="trace-title" className="type-title text-[22px] font-semibold">
           Proof trace
         </h2>
         <p className="mt-1 text-[15px] leading-relaxed text-text-2">Ten rules, checked by code in order. Open any citation to see it on the page.</p>
         <ProofTrace pkg={pkg} selection={selection} />
       </section>
 
-      <section id="evidence" aria-label="Evidence viewer" className="scroll-mt-28 lg:sticky lg:top-6 lg:self-start">
+      <section id="evidence" aria-label="Evidence viewer" className="scroll-mt-28 lg:sticky lg:top-20 lg:self-start">
         {doc && selection ? (
           <EvidenceViewer tag={pkg.tag} doc={doc} location={selection.location} box={selection.box} cited={cited} />
         ) : (
@@ -76,7 +76,7 @@ function ProofTrace({ pkg, selection }: { pkg: PackageView; selection: Selection
             )}
           >
             <div className="flex items-center gap-3 px-4 py-3">
-              <span className="type-condensed w-9 shrink-0 text-[15px] font-semibold tabular text-text-3">{r.id}</span>
+              <span className="type-index w-9 shrink-0 text-[15px] font-semibold tabular text-text-3">{r.id}</span>
               <span className={cn("flex-1 text-[15px]", open ? "font-semibold" : "font-medium", !status && "text-text-3")}>{r.name}</span>
               {status ? <RulePill status={status} /> : <span className="inline-flex h-6 min-w-[5.25rem] items-center justify-center rounded-full bg-surface-2 px-2.5 text-[12px] text-text-3">Not used</span>}
             </div>

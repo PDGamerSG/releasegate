@@ -66,7 +66,7 @@ function FilterButton({ active, onClick, label, count, lamp }: { active: boolean
         {lamp && <span className="lamp lamp-sm" style={{ "--lamp": lamp } as React.CSSProperties} aria-hidden />}
         {label}
       </span>
-      <span className="type-wide text-[22px] font-semibold tabular">{count}</span>
+      <span className="type-title text-[22px] font-semibold tabular">{count}</span>
     </button>
   );
 }
@@ -83,7 +83,7 @@ function BoardRow({ pkg: p }: { pkg: PackageView }) {
         href={`/packages/${p.tag.toLowerCase()}`}
         className="group grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-3 rounded-xl border border-line bg-surface px-5 py-4 transition-[border-color,transform] duration-300 ease-gate hover:-translate-y-px hover:border-line-strong xl:grid-cols-[3rem_minmax(0,1.5fr)_10rem_9rem_minmax(0,1.6fr)_11rem] xl:items-center xl:gap-4"
       >
-        <span className="type-condensed row-span-2 pt-1 text-[22px] font-semibold tabular text-text-3 xl:row-span-1 xl:pt-0">
+        <span className="type-index row-span-2 pt-1 text-[22px] font-semibold tabular text-text-3 xl:row-span-1 xl:pt-0">
           {String(p.priority.rank).padStart(2, "0")}
         </span>
         <span className="min-w-0">

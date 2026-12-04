@@ -25,6 +25,7 @@ from typing import Annotated
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from releasegate_core.enums import (
+    AuthorityAction,
     ClockBasis,
     Disposition,
     DocType,
@@ -201,14 +202,23 @@ class ReviewNote(_Record):
 
 
 class NoteClosure(_Record):
-    """Evidence that closes one or more review notes."""
+    """A response to one or more review notes: usually one that closes them.
+
+    ``closes`` is ``False`` for a response that says a note stays open ("comment 1 is
+    still open"), and ``None`` when the wording does not settle it.
+    """
 
     doc_id: Annotated[str, Field(min_length=1)]
     submittal_number: str | None = None
+    revision: str | None = None
+    """The submittal revision whose notes this answers, when stated."""
     note_numbers: list[str] = Field(default_factory=list[str])
+    closes: bool | None = True
     closed_by: Grounded[str] | None = None
     closer_role: Grounded[Role] | None = None
     closure_date: Grounded[date] | None = None
+    closed_at: Grounded[AwareDatetime] | None = None
+    """Send time of an email response, when known."""
     full_coverage: bool | None = None
     """True when the closure addresses the whole note; ``None`` when that is unclear."""
     source: ClosureSource = ClosureSource.OTHER
@@ -222,10 +232,17 @@ class AuthorityEntry(_Record):
     person_name: Grounded[str]
     role: Grounded[Role]
     package_types: list[PackageType] = Field(default_factory=list[PackageType])
+    """Package types the row covers; empty when the matrix does not restrict them."""
     package_types_evidence: Evidence | None = None
+    actions: list[AuthorityAction] = Field(default_factory=list[AuthorityAction])
+    """Actions the row allows; empty when the matrix does not say (then ``scope`` is read)."""
+    actions_evidence: Evidence | None = None
     value_limit: Grounded[Decimal] | None = None
+    """``None`` when the matrix states no limit."""
     scope: Grounded[str] | None = None
     effective_date: Grounded[date] | None = None
+    end_date: Grounded[date] | None = None
+    """Last day the row is in force, inclusive; ``None`` when open-ended."""
 
 
 class Delegation(_Record):
@@ -239,9 +256,14 @@ class Delegation(_Record):
     end_date: Grounded[date] | None = None
     package_types: list[PackageType] = Field(default_factory=list[PackageType])
     package_types_evidence: Evidence | None = None
+    actions: list[AuthorityAction] = Field(default_factory=list[AuthorityAction])
+    """Actions delegated; empty when the letter does not say (then ``scope`` is read)."""
+    actions_evidence: Evidence | None = None
     value_limit: Grounded[Decimal] | None = None
     scope: Grounded[str] | None = None
+    reference: Grounded[str] | None = None
     timezone: str | None = None
+    """IANA zone the dates are stated in; the project zone when ``None``."""
 
 
 class ContractClause(_Record):
@@ -272,6 +294,9 @@ class ReleaseAuthorization(_Record):
     signer_name: Grounded[str] | None = None
     signer_role: Grounded[Role] | None = None
     signed_date: Grounded[date] | None = None
+    signed_at: Grounded[AwareDatetime] | None = None
+    """When the authorization was sent or signed, if a time is known (an email's send
+    time). Checked against delegation windows in the delegation's own time zone."""
     scope_text: Grounded[str]
     sections: list[int] | None = None
     """Released section numbers when the scope names them exactly; ``None`` otherwise."""

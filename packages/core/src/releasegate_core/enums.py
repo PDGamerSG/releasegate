@@ -171,6 +171,18 @@ class Role(StrEnum):
     SCHEDULER = "scheduler"
 
 
+class AuthorityAction(StrEnum):
+    """What an authority matrix row or a delegation lets a person do (SPEC §4.7)."""
+
+    APPROVE_SUBMITTAL = "approve_submittal"
+    """Approve shop drawings and submittals."""
+    RELEASE_TO_MANUFACTURE = "release_to_manufacture"
+    EARLY_RELEASE = "early_release"
+    """Authorize an early or partial release."""
+    APPROVE_CHANGE_ORDER = "approve_change_order"
+    """Approve purchase order changes."""
+
+
 class UserRole(StrEnum):
     """Access role of a user inside an organization (SPEC §17)."""
 

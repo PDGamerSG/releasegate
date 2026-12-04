@@ -279,22 +279,22 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): `Rule` interface and `RuleResult` with evidence · registry and proof-trace builder · policy injection and per-rule configuration
   - Done when: a rule cannot return `pass` or `fail` without evidence, which is enforced by type and by test.
 
-- [ ] **RG-045 · `resolve_controlling_records`**
+- [x] **RG-045 · `resolve_controlling_records`**
   - Branch: `feat/rules-controlling-records` · Depends: RG-044, RG-010
   - Commits (3): PO supersession chain (explicit references, executed status, date) · submittal revision chain · contract precedence and ambiguity, giving `needs_human`
   - Done when: every revision-chain case in the adversarial catalog resolves correctly or abstains.
 
-- [ ] **RG-046 · `match_configuration`**
+- [x] **RG-046 · `match_configuration`**
   - Branch: `feat/rules-match-configuration` · Depends: RG-006, RG-007, RG-044
   - Commits (3): attribute comparison using the catalog's comparison modes · detection of PO changes made after the approval date · a result with citations on both sides for each attribute
   - Done when: critical and non-critical post-approval changes are told apart, and a missing attribute gives `unresolved`.
 
-- [ ] **RG-047 · `check_authority`**
+- [x] **RG-047 · `check_authority`**
   - Branch: `feat/rules-check-authority` · Depends: RG-044, RG-041
   - Commits (3): authority matrix lookup by role, package type, value and scope · delegation date windows with time zones · required roles (EOR, and owner for OFCI)
   - Done when: a delegation that expired the day before signing fails, and a missing matrix gives `unresolved`.
 
-- [ ] **RG-048 · `track_review_notes`**
+- [x] **RG-048 · `track_review_notes`**
   - Branch: `feat/rules-review-notes` · Depends: RG-044, RG-037
   - Commits (3): note lifecycle (open, closed, superseded) · linking closure evidence from emails, revised sheets and RFIs · checking the closer's authority
   - Done when: a closure from an unauthorized person does not close the note.

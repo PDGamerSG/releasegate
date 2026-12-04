@@ -1,19 +1,31 @@
 import Link from "next/link";
 import { cn } from "@/lib/format";
 
-/** The ReleaseGate mark: a phenolic equipment tag with a gate cut through it. */
+/**
+ * The ReleaseGate mark: a barrier gate with its striped arm raised and a green pilot
+ * lamp lit in the housing. `src/app/icon.svg` is the same drawing.
+ */
+export function LogoMark({ size = 28, className }: { size?: number; className?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" className={className} aria-hidden>
+      <rect width="32" height="32" rx="8" fill="#15181b" />
+      <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="none" stroke="#fff" strokeOpacity="0.14" />
+      <g transform="rotate(-38 10 17.5)">
+        <rect x="8.5" y="15.8" width="18.5" height="3.4" rx="1.7" fill="#eef0ee" />
+        <rect x="15.2" y="15.8" width="2.6" height="3.4" fill="#f0524f" />
+        <rect x="20.4" y="15.8" width="2.6" height="3.4" fill="#f0524f" />
+      </g>
+      <rect x="6" y="17" width="8" height="9.5" rx="2" fill="#eef0ee" />
+      <circle cx="10" cy="21.75" r="2" fill="#3fcf8e" />
+    </svg>
+  );
+}
+
 export function Brand({ href = "/", className, tone = "auto" }: { href?: string; className?: string; tone?: "auto" | "light" }) {
   return (
-    <Link href={href} className={cn("group inline-flex items-center gap-2.5", className)} aria-label="ReleaseGate home">
-      <span className="nameplate h-7 px-2 text-[13px]" aria-hidden>
-        <svg width="16" height="14" viewBox="0 0 16 14" className="mr-1.5">
-          <rect x="0.5" y="0.5" width="3" height="13" rx="0.5" fill="currentColor" />
-          <rect x="12.5" y="0.5" width="3" height="13" rx="0.5" fill="currentColor" />
-          <rect x="3.5" y="5.5" width="9" height="3" rx="0.5" fill="#3fcf8e" className="transition-transform duration-500 ease-gate group-hover:translate-x-[2px]" />
-        </svg>
-        RG
-      </span>
-      <span className={cn("type-wide text-[17px] font-semibold", tone === "light" ? "text-paper" : "text-text")}>ReleaseGate</span>
+    <Link href={href} className={cn("inline-flex items-center gap-2.5", className)} aria-label="ReleaseGate home">
+      <LogoMark />
+      <span className={cn("text-[17px] font-semibold tracking-[-0.03em]", tone === "light" ? "text-paper" : "text-text")}>ReleaseGate</span>
     </Link>
   );
 }

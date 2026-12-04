@@ -55,7 +55,7 @@ export function SectionTitle({ id, title, lead, aside }: { id?: string; title: s
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
       <div>
-        <h2 id={id} className="type-wide text-[22px] font-semibold">
+        <h2 id={id} className="type-title text-[22px] font-semibold">
           {title}
         </h2>
         {lead && <p className="mt-1 max-w-[70ch] text-[15px] leading-relaxed text-text-2">{lead}</p>}

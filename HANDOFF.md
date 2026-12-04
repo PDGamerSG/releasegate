@@ -1,7 +1,7 @@
 # Handoff: build ReleaseGate
 
 **For:** the Claude Code session (or person) taking over this project.
-**Handed over:** 3 December 2026.
+**Handed over:** 3 December 2026. The state below was last updated on 4 December 2026.
 **Repository:** <https://github.com/PDGamerSG/releasegate>.
 
 You have no access to the conversation that produced this repository. Everything you need is in the repository itself. This file tells you where to start.
@@ -34,11 +34,12 @@ Build it **completely and properly**:
 |---|---|
 | Product specification | Complete: [`docs/SPEC.md`](docs/SPEC.md) |
 | Build process, backlog, expansion, progress log | Complete: [`docs/`](docs/) |
-| Application code | **None yet.** Start at RG-001. |
-| CI | Only the `attribution` workflow. Lint, type and test CI arrive in RG-002. |
-| Commits on `main` | 11 (1 setup, 8 documentation and tooling, 2 merges) |
-| Pull requests | #1 (build documents) and #2 (this handoff), both merged with merge commits |
-| Secrets, cloud accounts | None configured |
+| Merged backlog items | M0 and M1 are complete. In M2, RG-027 to RG-034 and RG-124 are merged. In M3, RG-044 to RG-048 are merged: the rule framework and tools 2 to 5. RG-056 (calendar engine), RG-060 (API skeleton) and RG-123 (interface preview) are merged too. |
+| Work in progress | RG-049 is a draft on `feat/rules-r1-r3`. RG-035 is open as PR #47. |
+| What to do next | See **Now** and **Next** in [`docs/PROGRESS.md`](docs/PROGRESS.md). Start there. |
+| CI | Lint, type check, tests, hygiene, web and the attribution check run on every pull request. |
+| Hosting | Render, on paid plans only: the web app, the API and Postgres 16 ([`render.yaml`](render.yaml)). Each merge to `main` deploys after CI passes. |
+| Secrets | `ANTHROPIC_API_KEY` is still awaited from the owner. Nothing secret is committed. |
 
 **Why this idea was chosen.** Independent reviews scored about 16 candidate ideas against the official judging weights:
 - Accuracy 40%
@@ -75,7 +76,7 @@ This design was projected at 9.17/10, the only one above 9. Its strength is that
    ```
 5. Create the milestones and labels listed in [BUILD_GUIDE §4](docs/BUILD_GUIDE.md#4-first-session-setup).
 6. Ask the owner for an `ANTHROPIC_API_KEY`, to go in a local `.env`. Never commit it. Unit tests use recorded responses and do not need the key. Live extraction and the evaluation runs do.
-7. Start **RG-001 · Workspace scaffold**, and follow the work loop in [BUILD_GUIDE §5](docs/BUILD_GUIDE.md#5-the-work-loop-one-backlog-item--one-pull-request).
+7. Take the item under **Now** in [`docs/PROGRESS.md`](docs/PROGRESS.md), and follow the work loop in [BUILD_GUIDE §5](docs/BUILD_GUIDE.md#5-the-work-loop-one-backlog-item--one-pull-request). Steps 1 to 6 are already done on the owner's machine and repository; check them, but do not repeat them.
 
 ## 5. Rules that must never be broken
 

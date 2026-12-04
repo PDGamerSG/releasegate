@@ -30,16 +30,16 @@ export function ThemeToggle({ className }: { className?: string }) {
         }
       }}
       className={cn(
-        "inline-flex h-9 items-center gap-2 rounded-full border border-line px-3 text-[13px] text-text-2 transition-colors hover:border-line-strong hover:text-text",
+        "inline-grid h-9 w-9 place-items-center rounded-full text-text-2 transition-colors hover:bg-surface-2 hover:text-text",
         className,
       )}
       aria-label={`Switch to ${next} theme`}
+      title={`Switch to ${next} theme`}
     >
-      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
+      <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden>
         <circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" strokeWidth="1.3" />
         <path d="M7 1a6 6 0 0 1 0 12z" fill="currentColor" />
       </svg>
-      {theme === "dark" ? "Paper" : "Switch room"}
     </button>
   );
 }

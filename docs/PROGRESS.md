@@ -4,11 +4,55 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Now
 
-- **In progress:** M2 Document AI
-- **Branch:** one branch per backlog item, as named in `BACKLOG.md`
+Work paused on 2026-12-04 in the evening (IST). Two sessions build in parallel, each in its own lane:
+
+| Lane | Items | State |
+|---|---|---|
+| Decision engine, schedule, platform | M3, M4, M5 | **RG-049 · Rules R1–R3** is in progress on `feat/rules-r1-r3`. That branch is pushed, but no pull request exists yet. |
+| Document AI | M2 (RG-035 to RG-043) | **RG-035 · Purchase order extractor** is open as PR #47 on `feat/docai-po`, and its CI passes. |
+
+**RG-049, where it stopped.** The branch has one draft commit (`f6c3afa`). It adds `packages/rules/src/releasegate_rules/checks/`:
+- `inputs.py` reads tool 2's output from the context, or resolves the controlling records when tool 2 has not run. It also gives the shared OCR-threshold check.
+- `r1_po.py` · `ControllingPoExecuted`:
+  - fails on an unsigned latest revision, or on a hold or cancellation;
+  - is unresolved on a missing PO, any ambiguity from tool 2, or a signature or status read below `confidence.min_ocr_confidence`.
+- `r2_submittal.py` · `ControllingSubmittalIdentified`:
+  - fails when the latest revision has been superseded without its own review (adversarial case 4);
+  - is unresolved on a missing submittal, no review, ambiguities, or a stamp revision read with low confidence.
+- `r3_disposition.py` · `DispositionPermitsFabrication`:
+  - checks every stamp on the reviewed revision;
+  - fails on Revise and Resubmit or Rejected, and on For Record Only unless `approvals.for_record_only_permits_release` allows it. The policy line is cited either way;
+  - is unresolved on an unreadable stamp (adversarial case 10, with a rescan hand-off), no disposition, a low-confidence disposition, or a transmittal that states a different disposition.
+
+The draft passes `ruff` and `pyright` but **has no tests yet**. To finish RG-049:
+1. Write tests for each rule covering pass, fail and unresolved, taken from SPEC §6, including adversarial cases 4 and 10.
+2. Add a dev-split regression from the labels (Alpha, Beta, Delta only), following `test_notes_synthetic.py`.
+3. Add a README section in `packages/rules/README.md`.
+4. Rebuild the branch as the three planned commits (R1, R2, R3, each with its tests) before opening the pull request. Merges never squash, and the branch is not shared, so rewriting it is safe. Never force-push `main`.
 
 ## Next
 
+Decision-engine lane, in order. Each item is one pull request.
+1. **RG-049 · Rules R1–R3.** Finish it as described above.
+2. **RG-050 · Rules R4–R6.** Turn the outputs of tools 5, 3 and 4 into rules in `checks/`:
+   - R4 from `NotesResult.status`, with a result per note;
+   - R5 from the `match_configuration` outcome, including blocking changes after approval;
+   - R6 from `AuthorityResult.approval_status` and the required roles.
+3. **RG-051 · Rules R7–R10.** These are addenda after approval, commercial prerequisites, the early-release exception, and evidence completeness. R9 reuses `check_authority` releases and gives `ready_partial` scope.
+4. **RG-052 · Decision aggregator.** Add a hypothesis invariant over at least 10,000 examples: no `fail` and no `unresolved`, or the verdict is never `ready`.
+5. **RG-053 to RG-055.** These are the confidence model, the hand-off builder and the `check_release_readiness` service.
+6. **RG-057 to RG-059.** These are the release window, critical path and float, and priority.
+7. **RG-061 to RG-069.** These are the platform items. Also add the MCP server and the worker to `render.yaml`, on paid plans only (see RG-091).
+
+**End-to-end target for Alpha.** It should give 2 `ready` (UPS-1, GEN-1), 1 `ready_partial` (SWGR-B), 2 `blocked` (SWGR-A, SWBD-1) and 1 `needs_human` (XFMR-2). Each label scenario's description states the expected outcome. Product code never reads the labels.
+
+**Carry-overs.**
+- The database tables `authority_entries` and `delegations` do not have the fields added in RG-047. Those are the actions and their evidence, the row end date, the delegation reference, and the release `signed_at`. The note-closure table also lacks the RG-048 fields `revision`, `closes` and `closed_at`. Add them with an Alembic migration in RG-062.
+- The extractors should fill those same fields:
+  - RG-041 · Authority and delegation extractor;
+  - RG-037 · Review note extractor, together with the email closures from RG-033.
+
+Document AI lane, in order. Each item is one pull request.
 1. RG-036 · Submittal and transmittal extractor
 2. RG-040 · Quote extractor
 3. RG-041 · Authority and delegation extractor
@@ -24,7 +68,7 @@ This file is the memory between working sessions. Read it first in every session
 - Names and affiliations of all team members, for the Devpost submission.
 - License for the code. Note: `xerparser`, which SPEC §12 and RG-042 plan to use for P6 import, is GPL-3.0 (today it is only a test dependency), and PyMuPDF is AGPL-3.0. If the chosen license is not GPL-compatible, RG-042 will need its own XER reader.
 - Who writes the held-out answer keys for Project Zeta (RG-025)? It must not be whoever writes the rules code. They run `uv run python -m eval.author` for each Zeta package (see `eval/README.md`), and a check rejects held-out keys from a rules author.
-- Cloud hosts: on 2026-12-04 the owner chose Render, on the owner's account, and the web preview is live there. Still open for RG-091: the Postgres host (Neon or Render Postgres) and object storage (R2 or S3), and who owns those accounts.
+- Cloud hosts: on 2026-12-04 the owner chose Render, on the owner's account, with paid plans only (never the free plan, about $450 of credit). The web app, the API and Render Postgres 16 run there (PR #45). Still open for RG-091: object storage (R2 or S3), and who owns that account.
 
 ## Status by milestone
 
@@ -32,13 +76,13 @@ This file is the memory between working sessions. Read it first in every session
 |---|---|---|---|
 | M0 Foundation | 13 | 13 | Complete on 2026-12-03. |
 | M1 Synthetic data and answer keys | 13 | 13 | Complete on 2026-12-04. Six projects (Alpha, Beta, Gamma and the case catalog Delta, Epsilon, Zeta), 444 files, labels kept apart, and the key, split and freeze tooling. No answer keys are written yet. |
-| M2 Document AI | 17 | 10 | RG-027 to RG-035 and RG-124 merged. |
-| M3 Decision engine | 12 | 1 | RG-044 rule framework merged. |
+| M2 Document AI | 18 | 10 | RG-027 to RG-035 and RG-124 merged. |
+| M3 Decision engine | 12 | 5 | RG-044 to RG-048 merged: the rule framework and tools 2 to 5. RG-049 is in progress. |
 | M4 Schedule and priority | 4 | 1 | RG-056 calendar engine merged. |
-| M5 Platform | 10 | 0 | |
+| M5 Platform | 10 | 1 | RG-060 API skeleton merged. |
 | M6 Web app | 13 | 1 | RG-123 interface preview merged. Views read labeled preview envelopes until RG-064; RG-070 to RG-079 stay open. |
 | M7 Evaluation lab | 7 | 0 | |
-| M8 Deployment and security | 5 | 0 | |
+| M8 Deployment and security | 5 | 0 | The web app, the API and Postgres already run on paid Render plans (PRs #32 and #45). This is groundwork for RG-091, which stays open. |
 | M9 Submission | 5 | 0 | |
 | R2 Round 2 | 22 | 0 | |
 
@@ -94,4 +138,9 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-04 | RG-033 Email ingestion | #43 | 5 | `.eml` and `.msg` with zone-aware dates (no zone is an issue, never a guess), new-text spans that exclude quoted replies, forward headers and signatures, recursive attachments linked to the parent, and threads rebuilt from reply links and UTC send time; all 46 synthetic emails read with no issue. |
 | 2026-12-04 | RG-060 API skeleton | #44 | 7 | FastAPI factory with RG_ settings; /healthz and /readyz (database and object store, bounded timeouts, 503 problem); X-Request-ID on every response; RFC 9457 problems incl. generic 500; OpenAPI document committed and checked |
 | 2026-12-04 | Render paid plans and API service (towards RG-091) | #45 | 4 | Web moved off the free plan to 1 CPU/2 GB; API on 2 CPU/4 GB with a 10 GB upload disk, migrations before each deploy; Postgres 16 on 0.5 CPU/1 GB, private network only; postgres:// URLs opened with psycopg |
+| 2026-12-04 | RG-045 resolve_controlling_records | #46 | 5 | Revision chains ordered by supersession, labels, then dates, with date checks; controlling PO = latest executed; reviewed submittal = latest stamped, superseded-without-review flagged; ambiguity gives needs_human with role hand-offs |
+| 2026-12-04 | RG-046 match_configuration | #48 | 6 | Tool 3 match_configuration: per-kind value reader, catalog comparison modes, post-approval PO change detection (critical fails, non-critical noted), envelope cited on both sides |
+| 2026-12-04 | RG-047 check_authority | #49 | 6 | Tool 4 check_authority: matrix rows by action, type, value and dates; delegations in their own time zone with delegator authority; required roles (EOR, owner for OFCI); unknown on missing matrix or unclear identity |
+| 2026-12-04 | RG-048 track_review_notes | #50 | 8 | Tool 5 tracks review notes: policy classification, open, closed and superseded, response linking, and closer authority through check_act. Dev projects checked from labels. |
+| 2026-12-04 | (web) Type, logo, favicon and navbars | #52 | 7 | Geist and Geist Mono replace Archivo and IBM Plex Mono; a barrier-gate logo mark with matching icon.svg, favicon.ico and apple-icon.png; the landing navbar keeps only the logo, GitHub and Open the board; the app side rail becomes a slim top bar. No backlog item; web preview only. |
 | 2026-12-04 | RG-035 Purchase order extractor | #47 | 7 | Label-driven PO extraction (not tied to one layout): header, revision, status and execution from signals that must agree, lines, catalog attributes with shared-label splits; 255/255 header fields and 884/884 attributes on the 53 native dev and calibration POs, full unsigned/hold/release/cancel series in both layouts. Rotated watermark words no longer merge text lines. |

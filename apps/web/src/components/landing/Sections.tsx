@@ -101,7 +101,7 @@ export function HandoffSection({ packages }: { packages: PackageView[] }) {
                   {[1, 2, 3, 4, 5].map((n) => (
                     <div key={n} className="flex aspect-[3/5] flex-col justify-between rounded-[3px] border border-[#9da4a2] bg-[#e3e6e4] p-1.5">
                       <span className="h-2 w-2 rounded-full" style={{ background: n <= 2 ? "#3fcf8e" : "#f0524f", boxShadow: `0 0 8px ${n <= 2 ? "#3fcf8e" : "#f0524f"}` }} />
-                      <span className="type-condensed text-[12px] font-semibold text-[#4a5257]">Sec {n}</span>
+                      <span className="type-index text-[12px] font-semibold text-[#4a5257]">Sec {n}</span>
                     </div>
                   ))}
                 </div>
@@ -191,7 +191,7 @@ export function AmberSection({ packages }: { packages: PackageView[] }) {
             <ol className="mt-10 space-y-0.5">
               {CHAIN.map((c, i) => (
                 <li key={c.tool} className="grid grid-cols-[2rem_1fr] items-baseline gap-3 py-2">
-                  <span className="type-condensed text-[14px] tabular text-ansi61">{i + 1}</span>
+                  <span className="type-index text-[14px] tabular text-ansi61">{i + 1}</span>
                   <span>
                     <span className="font-mono text-[14px] text-paper">{c.tool}</span>
                     {c.parallel && <span className="ml-2 rounded-full bg-white/[0.07] px-2 py-0.5 text-[11px] text-ansi61">runs alongside 3 to 5</span>}
@@ -231,7 +231,7 @@ export function Principles() {
         <div className="grid gap-y-14 md:grid-cols-3 md:gap-x-10">
           {PRINCIPLES.map((p) => (
             <div key={p.head} className="border-t-2 border-[#15191c] pt-6">
-              <h3 className="type-wide text-[clamp(1.5rem,2.2vw,2rem)] font-bold leading-[1.1]">{p.head}</h3>
+              <h3 className="type-title text-[clamp(1.5rem,2.2vw,2rem)] font-bold leading-[1.1]">{p.head}</h3>
               <p className="mt-4 max-w-[38ch] text-[16px] leading-relaxed text-[#4a5257]">{p.body}</p>
             </div>
           ))}
