@@ -211,7 +211,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (2): xlsx and csv reader with sheet, row and cell citations · header detection and type coercion, with errors for ambiguous cells
   - Done when: every extracted value cites its sheet, row and column.
 
-- [ ] **RG-033 · Email ingestion**
+- [x] **RG-033 · Email ingestion**
   - Branch: `feat/docai-email` · Depends: RG-005, RG-012
   - Commits (3): `.eml` and `.msg` parsing with headers and normalized dates (time zones) · quoted-reply stripping, so only new text is cited · recursive attachment ingestion, linked to the parent email
   - Done when: thread order is reconstructed correctly, and a citation never points into quoted text.
