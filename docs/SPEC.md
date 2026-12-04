@@ -353,6 +353,8 @@ releasegate/
 9. **Run metrics.** Cost, latency and model mix per run.
 10. **Overview page.** A public page that walks one real decision end to end: the SWGR-A hold, its proof trace on the cited pages, the release window, the hand-offs, and the envelope Amber reads. Until the decision endpoints exist, it and the app views read preview envelopes that are labeled as such.
 
+11. **Evidence register.** Search the project’s cited documents and quoted text, filter by equipment package and file format, and open the exact cited page, row, or email in the originating package.
+
 ## 15. Integrations
 
 | Integration | Round 1 | Round 2 |
