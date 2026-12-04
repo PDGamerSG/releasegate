@@ -2,14 +2,19 @@
 # core.hooksPath points at .githooks, so these hooks are not installed as git
 # hooks; run them explicitly before pushing.
 # research/ is read-only source material, so it is never rewritten.
+# data/synthetic/ and data/labels/ are generator output; see the text fixers below.
 exclude: ^research/
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
+      # Generated documents and labels must stay byte-identical to the generator's
+      # output, so the text fixers skip them.
       - id: end-of-file-fixer
+        exclude: ^data/(synthetic|labels)/
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
+        exclude: ^data/(synthetic|labels)/
       - id: check-added-large-files
         args: [--maxkb=10240]
       - id: check-merge-conflict
