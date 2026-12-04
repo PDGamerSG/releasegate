@@ -9,9 +9,9 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Next
 
-1. RG-025 · Answer keys, splits and freezing
-2. RG-026 · Data documentation
-3. RG-027 · Page model and native PDF text
+1. RG-026 · Data documentation
+2. RG-027 · Page model and native PDF text
+3. RG-028 · Model client
 
 ## Blocked
 
@@ -23,7 +23,7 @@ This file is the memory between working sessions. Read it first in every session
 - Division: Students or Professionals?
 - Names and affiliations of all team members, for the Devpost submission.
 - License for the code. Note: `xerparser`, which SPEC §12 and RG-042 plan to use for P6 import, is GPL-3.0 (today it is only a test dependency), and PyMuPDF is AGPL-3.0. If the chosen license is not GPL-compatible, RG-042 will need its own XER reader.
-- Who writes the held-out answer keys (RG-025)? It must not be whoever writes the rules code.
+- Who writes the held-out answer keys for Project Zeta (RG-025)? It must not be whoever writes the rules code. They run `uv run python -m eval.author` for each Zeta package (see `eval/README.md`), and a check rejects held-out keys from a rules author.
 - Which cloud hosts to use (Fly.io, Render or Cloud Run, plus Vercel, Neon and R2), and who owns those accounts.
 
 ## Status by milestone
@@ -31,7 +31,7 @@ This file is the memory between working sessions. Read it first in every session
 | Milestone | Items | Merged | Notes |
 |---|---|---|---|
 | M0 Foundation | 13 | 13 | Complete on 2026-12-03. |
-| M1 Synthetic data and answer keys | 13 | 11 | |
+| M1 Synthetic data and answer keys | 13 | 12 | |
 | M2 Document AI | 17 | 0 | |
 | M3 Decision engine | 12 | 0 | |
 | M4 Schedule and priority | 4 | 0 | |
@@ -76,3 +76,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-04 | RG-123 Interface preview | #26 | 26 | Next.js app in apps/web: 3D overview, board, package proof trace with evidence viewer, config diff, review, priority and policy views on preview envelopes cited to the committed Alpha set; web CI job; apps/web excluded from the uv workspace. |
 | 2026-12-04 | RG-023 Projects Beta and Gamma | #25 | 7 | Beta (6 packages, vendors 5-7, layout B, its own policy) and Gamma (5 owner-furnished packages, owner approvals, layout B). Alpha moved to layout A throughout so no layout is shared. Single-layout documents (contract, authority matrix, delegation, addendum) are shared by all projects. |
 | 2026-12-04 | RG-024 Adversarial case catalog | #27 | 6 | 39 case folders in three new projects: Delta (native, layout A), Epsilon (scans and faxes, layout B) and Zeta (phone photos, mixed layouts). Each of cases 1-12 appears in at least three formats; the three projects share a baseline policy. Adding the projects to the world changed its fingerprint but not Alpha, Beta or Gamma. |
+| 2026-12-04 | RG-025 Answer keys, splits and freezing | #28 | 5 | Answer-key schema, an authoring command that reads only the documents manifest, splits by project (dev Alpha/Beta/Delta, calibration Gamma/Epsilon, held-out Zeta) and author, and FROZEN.sha256 with verify, freeze and correct. No keys are written yet; held-out keys need an author who does not write rules code. |
