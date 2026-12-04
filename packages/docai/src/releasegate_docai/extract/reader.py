@@ -9,11 +9,14 @@ and why.
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Sequence
+import re
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
+from datetime import date
 
 from releasegate_core.evidence import BBox
 from releasegate_core.records import ExtractionIssue, Grounded
+from releasegate_docai.dates import find_dates
 from releasegate_docai.extract.labels import DocumentText, Located
 from releasegate_docai.grounding import GroundingReport, SourcePages, ground
 from releasegate_docai.pages import Page
@@ -82,6 +85,28 @@ class FieldReader:
             return None
         first = signals[0]
         return self.keep(first.value, first.printed, first.where, name)
+
+
+def date_field(reader: FieldReader, values: Sequence[Located], name: str) -> Grounded[date] | None:
+    signals = [
+        Signal(value, printed, where)
+        for where in values
+        for printed, value in find_dates(where.text)
+        if isinstance(value, date)
+    ]
+    return reader.agreed(name, signals)
+
+
+def line_signals(
+    reader: FieldReader,
+    pattern: re.Pattern[str],
+    group: str,
+    normalize: Callable[[str], str] = str,
+) -> list[Signal[str]]:
+    return [
+        Signal(normalize(match.group(group)), match.group(group), line.located)
+        for match, line in reader.text.line_matches(pattern)
+    ]
 
 
 def inside_any(where: Located, regions: list[tuple[int, BBox]]) -> bool:

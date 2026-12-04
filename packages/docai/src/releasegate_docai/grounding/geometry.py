@@ -51,6 +51,32 @@ def rows(page: Page, members: Sequence[int]) -> list[list[int]]:
     return [sorted(row, key=lambda i: page.words[i].bbox[0]) for row in grouped]
 
 
+def block_rows(page: Page) -> list[list[int]]:
+    """Read each block in native line order, using geometry when line ids are absent.
+
+    A rotated stamp can have several word baselines on the same visual row. The
+    native line ids keep each checkbox and its wording together in that case.
+    """
+    blocks: dict[int, list[int]] = {}
+    for index, word in enumerate(page.words):
+        blocks.setdefault(word.block, []).append(index)
+    result: list[list[int]] = []
+    for members in blocks.values():
+        native: dict[int, list[int]] = {}
+        for index in members:
+            line = page.words[index].source_line
+            if line is not None:
+                native.setdefault(line, []).append(index)
+        if native and sum(map(len, native.values())) == len(members):
+            result.extend(
+                sorted(native[line], key=lambda index: page.words[index].bbox[0])
+                for line in sorted(native)
+            )
+        else:
+            result.extend(rows(page, members))
+    return result
+
+
 def reading_orders(page: Page) -> list[list[int]]:
     """The word orders a span is searched in.
 
@@ -60,10 +86,5 @@ def reading_orders(page: Page) -> list[list[int]]:
     contiguous even when another column prints words on the same lines.
     """
     reader = list(range(len(page.words)))
-    blocks: dict[int, list[int]] = {}
-    for index, word in enumerate(page.words):
-        blocks.setdefault(word.block, []).append(index)
-    by_block = [
-        index for members in blocks.values() for row in rows(page, members) for index in row
-    ]
+    by_block = [index for row in block_rows(page) for index in row]
     return [reader] if by_block == reader else [reader, by_block]
