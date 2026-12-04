@@ -73,3 +73,8 @@ packages:
 - gen-e105.yaml
 - swgr-e101.yaml
 - swbd-e103.yaml
+- ups-e111.yaml
+- xfmr-e104.yaml
+- swgr-e102.yaml
+- swgr-e110.yaml
+- ats-e108.yaml

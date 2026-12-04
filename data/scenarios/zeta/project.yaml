@@ -70,3 +70,8 @@ packages:
 - swgr-z106.yaml
 - xfmr-z112.yaml
 - gen-z110.yaml
+- swbd-z103.yaml
+- ups-z101.yaml
+- xfmr-z102.yaml
+- ups-z104.yaml
+- gen-z107.yaml

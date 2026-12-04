@@ -1,0 +1,93 @@
+# SYNTHETIC scenario. Case 6: Partial early release by email from the owner's representative.
+schema: releasegate-scenario/1
+id: epsilon-xfmr-e104
+synthetic: true
+project: EPSILON
+description: Rev B is under review; the owner's representative, who holds early-release authority, releases
+  the core and coil assembly early by email.
+cases:
+- 6
+seed: 204
+package:
+  tag: XFMR-E104
+  type: transformer
+  description: pad-mounted transformer
+  spec_section: 26 12 19
+  submittal_number: 26 12 19-104
+  vendor: 5
+  price: 21209000
+  currency: INR
+  attributes:
+    primary_voltage: 11 kV delta
+    secondary_voltage: 433/250V
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2028-02-16
+    lead_time_days: 170
+purchase_order:
+  number: EPO-2313
+  issued: 2026-04-30
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-08-27
+  layout: b
+  transmittal: ET-508
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-09-14
+    disposition: revise_and_resubmit
+    notes:
+    - number: 1
+      sheet: E-130
+      category: configuration
+      text: Controls interface does not match the sequence of operations. Revise.
+    stamp:
+      style: checkbox
+      ink: green
+    comments_layout: b
+    transmittal_layout: b
+- revision: B
+  issued: 2026-11-17
+  layout: b
+  transmittal: ET-509
+  transmittal_layout: b
+quote:
+  number: PQ-4829
+  issued: 2026-04-09
+  valid_until: 2026-07-09
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 26
+    max_weeks: 34
+    basis: from_release
+    week_type: calendar
+    wording: 0
+  transit_days: 12
+  incoterm: FCA factory
+threads:
+- id: xfmr-e104-early-release
+  subject: XFMR-E104 early release request
+  messages:
+  - kind: message
+    sent: 2026-11-25 10:15:00
+    sender: contractor.project_manager
+    to:
+    - owner.owner_representative
+    cc:
+    - contractor.buyer
+    body: The factory needs a release by mid-December to hold the XFMR-E104 slot. The core and coil assembly
+      is not affected by the open comment on Rev A. Could the Owner release it early?
+  - kind: early_release
+    sent: 2026-11-28 16:30:00
+    sender: owner.owner_representative
+    to:
+    - contractor.project_manager
+    cc:
+    - contractor.buyer
+    - engineer.engineer_of_record
+    scope: core and coil assembly
+    start: 2026-11-29
+    end: 2027-01-12
+    variant: 1

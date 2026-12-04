@@ -1,0 +1,72 @@
+# SYNTHETIC scenario. Case 5: Approver's delegation expired the day before signing.
+schema: releasegate-scenario/1
+id: zeta-swbd-z103
+synthetic: true
+project: ZETA
+description: The engineering project engineer stamped Rev A under a delegation from the engineer of record
+  that ended the day before.
+cases:
+- 5
+seed: 203
+package:
+  tag: SWBD-Z103
+  type: switchboard
+  description: distribution switchboard
+  spec_section: 26 24 13
+  submittal_number: 26 24 13-103
+  vendor: 1
+  price: 412000
+  currency: USD
+  attributes:
+    system_voltage: 400/230V
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2028-02-11
+    lead_time_days: 210
+purchase_order:
+  number: ZPO-2311
+  issued: 2026-04-26
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-06-07
+  layout: a
+  transmittal: ZT-506
+  transmittal_layout: b
+  review:
+    reviewed_on: &id001 2026-06-23
+    disposition: approved
+    reviewer: engineer.project_engineer
+    stamp:
+      style: checkbox
+      ink: green
+    transmittal_layout: b
+    copies:
+    - photo-mild
+quote:
+  number: QUO-4823
+  issued: 2026-04-05
+  valid_until: 2026-07-05
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 36
+    max_weeks: 42
+    basis: from_release
+    week_type: calendar
+    wording: 0
+  transit_days: 10
+  incoterm: FCA factory
+delegations:
+- reference: DEL-Z103
+  role: engineer_of_record
+  delegator: engineer.engineer_of_record
+  delegate: engineer.project_engineer
+  case: expired
+  act_date: *id001
+  actions:
+  - approve_submittal
+  format: both
+  copies:
+  - native
+  - photo-moderate

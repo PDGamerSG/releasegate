@@ -68,3 +68,8 @@ packages:
 - swbd-d103.yaml
 - ups-d106.yaml
 - xfmr-d111.yaml
+- gen-d105.yaml
+- swgr-d101.yaml
+- ats-d108.yaml
+- swbd-d113.yaml
+- xfmr-d110.yaml

@@ -1,0 +1,102 @@
+# SYNTHETIC scenario. Case 6: Partial early release by email under a valid delegation.
+schema: releasegate-scenario/1
+id: epsilon-swgr-e102
+synthetic: true
+project: EPSILON
+description: Rev B is under review; a second owner's representative releases the sections 1-2 early by
+  email under a valid delegation.
+cases:
+- 6
+seed: 202
+package:
+  tag: SWGR-E102
+  type: switchgear
+  description: main switchgear
+  spec_section: 26 23 00
+  submittal_number: 26 23 00-102
+  vendor: 6
+  price: 94403000
+  currency: INR
+  attributes:
+    system_voltage: 415/240V
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2028-02-23
+    lead_time_days: 160
+purchase_order:
+  number: EPO-2307
+  issued: 2026-05-07
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-09-03
+  layout: b
+  transmittal: ET-504
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-09-21
+    disposition: revise_and_resubmit
+    notes:
+    - number: 1
+      sheet: E-130
+      category: configuration
+      text: Controls interface does not match the sequence of operations. Revise.
+    stamp:
+      style: single
+      ink: black
+    comments_layout: b
+    transmittal_layout: b
+- revision: B
+  issued: 2026-11-17
+  layout: b
+  transmittal: ET-505
+  transmittal_layout: b
+quote:
+  number: OFFER-4815
+  issued: 2026-04-16
+  valid_until: 2026-07-16
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 28
+    max_weeks: 32
+    basis: from_release
+    week_type: calendar
+    wording: 1
+  transit_days: 15
+  incoterm: DAP site
+threads:
+- id: swgr-e102-early-release
+  subject: SWGR-E102 early release request
+  messages:
+  - kind: message
+    sent: 2026-11-25 10:15:00
+    sender: contractor.project_manager
+    to:
+    - owner.owner_representative.2
+    cc:
+    - contractor.buyer
+    body: The factory needs a release by mid-December to hold the SWGR-E102 slot. The sections 1-2 is
+      not affected by the open comment on Rev A. Could the Owner release it early?
+  - kind: early_release
+    sent: 2026-11-28 16:30:00
+    sender: owner.owner_representative.2
+    to:
+    - contractor.project_manager
+    cc:
+    - contractor.buyer
+    - engineer.engineer_of_record
+    scope: sections 1-2
+    start: 2026-11-29
+    end: 2027-01-12
+    variant: 1
+delegations:
+- reference: OWN-DEL-E102
+  role: owner_representative
+  delegator: owner.owner_representative
+  delegate: owner.owner_representative.2
+  case: valid
+  act_date: 2026-11-28
+  actions:
+  - early_release
+  format: eml

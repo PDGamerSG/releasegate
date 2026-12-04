@@ -5,7 +5,7 @@
   <Title>Project Zeta, adversarial case catalog in photos and emails (synthetic)</Title>
   <ScheduleFromStart>1</ScheduleFromStart>
   <StartDate>2026-12-07T08:00:00</StartDate>
-  <FinishDate>2027-11-25T17:00:00</FinishDate>
+  <FinishDate>2027-12-09T17:00:00</FinishDate>
   <CalendarUID>1</CalendarUID>
   <DefaultStartTime>08:00:00</DefaultStartTime>
   <DefaultFinishTime>17:00:00</DefaultFinishTime>
@@ -285,7 +285,7 @@
       <OutlineNumber>1</OutlineNumber>
       <OutlineLevel>1</OutlineLevel>
       <Start>2026-12-07T08:00:00</Start>
-      <Finish>2027-10-28T17:00:00</Finish>
+      <Finish>2027-11-11T17:00:00</Finish>
       <Summary>1</Summary>
       <Milestone>0</Milestone>
     </Task>
@@ -306,10 +306,10 @@
       <Critical>0</Critical>
       <EarlyStart>2026-12-07T08:00:00</EarlyStart>
       <EarlyFinish>2026-12-29T17:00:00</EarlyFinish>
-      <LateStart>2027-02-05T08:00:00</LateStart>
-      <LateFinish>2027-02-25T17:00:00</LateFinish>
+      <LateStart>2027-02-19T08:00:00</LateStart>
+      <LateFinish>2027-03-11T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>192000</TotalSlack>
+      <TotalSlack>240000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <ExtendedAttribute>
@@ -334,10 +334,10 @@
       <Critical>0</Critical>
       <EarlyStart>2026-12-30T08:00:00</EarlyStart>
       <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
-      <LateStart>2027-02-26T08:00:00</LateStart>
-      <LateFinish>2027-03-11T17:00:00</LateFinish>
+      <LateStart>2027-03-12T08:00:00</LateStart>
+      <LateFinish>2027-03-25T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>192000</TotalSlack>
+      <TotalSlack>240000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -368,10 +368,10 @@
       <Critical>0</Critical>
       <EarlyStart>2027-01-13T17:00:00</EarlyStart>
       <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
-      <LateStart>2027-03-11T17:00:00</LateStart>
-      <LateFinish>2027-03-11T17:00:00</LateFinish>
+      <LateStart>2027-03-25T17:00:00</LateStart>
+      <LateFinish>2027-03-25T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>192000</TotalSlack>
+      <TotalSlack>240000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -402,10 +402,10 @@
       <Critical>0</Critical>
       <EarlyStart>2027-01-14T08:00:00</EarlyStart>
       <EarlyFinish>2027-08-26T17:00:00</EarlyFinish>
-      <LateStart>2027-03-12T08:00:00</LateStart>
-      <LateFinish>2027-10-21T17:00:00</LateFinish>
+      <LateStart>2027-03-26T08:00:00</LateStart>
+      <LateFinish>2027-11-04T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>192000</TotalSlack>
+      <TotalSlack>240000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -436,10 +436,10 @@
       <Critical>0</Critical>
       <EarlyStart>2027-08-27T08:00:00</EarlyStart>
       <EarlyFinish>2027-09-02T17:00:00</EarlyFinish>
-      <LateStart>2027-10-22T08:00:00</LateStart>
-      <LateFinish>2027-10-28T17:00:00</LateFinish>
+      <LateStart>2027-11-05T08:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>192000</TotalSlack>
+      <TotalSlack>240000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -470,10 +470,10 @@
       <Critical>0</Critical>
       <EarlyStart>2027-09-02T17:00:00</EarlyStart>
       <EarlyFinish>2027-09-02T17:00:00</EarlyFinish>
-      <LateStart>2027-10-28T17:00:00</LateStart>
-      <LateFinish>2027-10-28T17:00:00</LateFinish>
+      <LateStart>2027-11-11T17:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>192000</TotalSlack>
+      <TotalSlack>240000</TotalSlack>
       <ConstraintType>7</ConstraintType>
       <ConstraintDate>2028-01-14T17:00:00</ConstraintDate>
       <CalendarUID>-1</CalendarUID>
@@ -505,10 +505,10 @@
       <Critical>0</Critical>
       <EarlyStart>2026-12-07T08:00:00</EarlyStart>
       <EarlyFinish>2026-12-29T17:00:00</EarlyFinish>
-      <LateStart>2027-01-07T08:00:00</LateStart>
-      <LateFinish>2027-01-28T17:00:00</LateFinish>
+      <LateStart>2027-01-21T08:00:00</LateStart>
+      <LateFinish>2027-02-11T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>96000</TotalSlack>
+      <TotalSlack>144000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <ExtendedAttribute>
@@ -533,10 +533,10 @@
       <Critical>0</Critical>
       <EarlyStart>2026-12-30T08:00:00</EarlyStart>
       <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
-      <LateStart>2027-01-29T08:00:00</LateStart>
-      <LateFinish>2027-02-11T17:00:00</LateFinish>
+      <LateStart>2027-02-12T08:00:00</LateStart>
+      <LateFinish>2027-02-25T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>96000</TotalSlack>
+      <TotalSlack>144000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -567,10 +567,10 @@
       <Critical>0</Critical>
       <EarlyStart>2027-01-13T17:00:00</EarlyStart>
       <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
-      <LateStart>2027-02-11T17:00:00</LateStart>
-      <LateFinish>2027-02-11T17:00:00</LateFinish>
+      <LateStart>2027-02-25T17:00:00</LateStart>
+      <LateFinish>2027-02-25T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>96000</TotalSlack>
+      <TotalSlack>144000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -601,10 +601,10 @@
       <Critical>0</Critical>
       <EarlyStart>2027-01-14T08:00:00</EarlyStart>
       <EarlyFinish>2027-09-23T17:00:00</EarlyFinish>
-      <LateStart>2027-02-12T08:00:00</LateStart>
-      <LateFinish>2027-10-21T17:00:00</LateFinish>
+      <LateStart>2027-02-26T08:00:00</LateStart>
+      <LateFinish>2027-11-04T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>96000</TotalSlack>
+      <TotalSlack>144000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -635,10 +635,10 @@
       <Critical>0</Critical>
       <EarlyStart>2027-09-24T08:00:00</EarlyStart>
       <EarlyFinish>2027-09-30T17:00:00</EarlyFinish>
-      <LateStart>2027-10-22T08:00:00</LateStart>
-      <LateFinish>2027-10-28T17:00:00</LateFinish>
+      <LateStart>2027-11-05T08:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>96000</TotalSlack>
+      <TotalSlack>144000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -669,10 +669,10 @@
       <Critical>0</Critical>
       <EarlyStart>2027-09-30T17:00:00</EarlyStart>
       <EarlyFinish>2027-09-30T17:00:00</EarlyFinish>
-      <LateStart>2027-10-28T17:00:00</LateStart>
-      <LateFinish>2027-10-28T17:00:00</LateFinish>
+      <LateStart>2027-11-11T17:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>96000</TotalSlack>
+      <TotalSlack>144000</TotalSlack>
       <ConstraintType>7</ConstraintType>
       <ConstraintDate>2028-01-21T17:00:00</ConstraintDate>
       <CalendarUID>-1</CalendarUID>
@@ -701,13 +701,13 @@
       <DurationFormat>7</DurationFormat>
       <Milestone>0</Milestone>
       <Summary>0</Summary>
-      <Critical>1</Critical>
+      <Critical>0</Critical>
       <EarlyStart>2026-12-07T08:00:00</EarlyStart>
       <EarlyFinish>2026-12-29T17:00:00</EarlyFinish>
-      <LateStart>2026-12-07T08:00:00</LateStart>
-      <LateFinish>2026-12-29T17:00:00</LateFinish>
+      <LateStart>2026-12-21T08:00:00</LateStart>
+      <LateFinish>2027-01-13T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>0</TotalSlack>
+      <TotalSlack>48000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <ExtendedAttribute>
@@ -729,13 +729,13 @@
       <DurationFormat>7</DurationFormat>
       <Milestone>0</Milestone>
       <Summary>0</Summary>
-      <Critical>1</Critical>
+      <Critical>0</Critical>
       <EarlyStart>2026-12-30T08:00:00</EarlyStart>
       <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
-      <LateStart>2026-12-30T08:00:00</LateStart>
-      <LateFinish>2027-01-13T17:00:00</LateFinish>
+      <LateStart>2027-01-14T08:00:00</LateStart>
+      <LateFinish>2027-01-28T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>0</TotalSlack>
+      <TotalSlack>48000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -763,13 +763,13 @@
       <DurationFormat>7</DurationFormat>
       <Milestone>1</Milestone>
       <Summary>0</Summary>
-      <Critical>1</Critical>
+      <Critical>0</Critical>
       <EarlyStart>2027-01-13T17:00:00</EarlyStart>
       <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
-      <LateStart>2027-01-13T17:00:00</LateStart>
-      <LateFinish>2027-01-13T17:00:00</LateFinish>
+      <LateStart>2027-01-28T17:00:00</LateStart>
+      <LateFinish>2027-01-28T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>0</TotalSlack>
+      <TotalSlack>48000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -797,13 +797,13 @@
       <DurationFormat>7</DurationFormat>
       <Milestone>0</Milestone>
       <Summary>0</Summary>
-      <Critical>1</Critical>
+      <Critical>0</Critical>
       <EarlyStart>2027-01-14T08:00:00</EarlyStart>
       <EarlyFinish>2027-10-21T17:00:00</EarlyFinish>
-      <LateStart>2027-01-14T08:00:00</LateStart>
-      <LateFinish>2027-10-21T17:00:00</LateFinish>
+      <LateStart>2027-01-29T08:00:00</LateStart>
+      <LateFinish>2027-11-04T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>0</TotalSlack>
+      <TotalSlack>48000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -831,13 +831,13 @@
       <DurationFormat>7</DurationFormat>
       <Milestone>0</Milestone>
       <Summary>0</Summary>
-      <Critical>1</Critical>
+      <Critical>0</Critical>
       <EarlyStart>2027-10-22T08:00:00</EarlyStart>
       <EarlyFinish>2027-10-28T17:00:00</EarlyFinish>
-      <LateStart>2027-10-22T08:00:00</LateStart>
-      <LateFinish>2027-10-28T17:00:00</LateFinish>
+      <LateStart>2027-11-05T08:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>0</TotalSlack>
+      <TotalSlack>48000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -865,13 +865,13 @@
       <DurationFormat>7</DurationFormat>
       <Milestone>1</Milestone>
       <Summary>0</Summary>
-      <Critical>1</Critical>
+      <Critical>0</Critical>
       <EarlyStart>2027-10-28T17:00:00</EarlyStart>
       <EarlyFinish>2027-10-28T17:00:00</EarlyFinish>
-      <LateStart>2027-10-28T17:00:00</LateStart>
-      <LateFinish>2027-10-28T17:00:00</LateFinish>
+      <LateStart>2027-11-11T17:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>0</TotalSlack>
+      <TotalSlack>48000</TotalSlack>
       <ConstraintType>7</ConstraintType>
       <ConstraintDate>2028-01-28T17:00:00</ConstraintDate>
       <CalendarUID>-1</CalendarUID>
@@ -903,10 +903,10 @@
       <Critical>0</Critical>
       <EarlyStart>2026-12-07T08:00:00</EarlyStart>
       <EarlyFinish>2026-12-29T17:00:00</EarlyFinish>
-      <LateStart>2026-12-21T08:00:00</LateStart>
-      <LateFinish>2027-01-13T17:00:00</LateFinish>
+      <LateStart>2027-01-07T08:00:00</LateStart>
+      <LateFinish>2027-01-28T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>48000</TotalSlack>
+      <TotalSlack>96000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <ExtendedAttribute>
@@ -931,10 +931,10 @@
       <Critical>0</Critical>
       <EarlyStart>2026-12-30T08:00:00</EarlyStart>
       <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
-      <LateStart>2027-01-14T08:00:00</LateStart>
-      <LateFinish>2027-01-28T17:00:00</LateFinish>
+      <LateStart>2027-01-29T08:00:00</LateStart>
+      <LateFinish>2027-02-11T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>48000</TotalSlack>
+      <TotalSlack>96000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -965,10 +965,10 @@
       <Critical>0</Critical>
       <EarlyStart>2027-01-13T17:00:00</EarlyStart>
       <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
-      <LateStart>2027-01-28T17:00:00</LateStart>
-      <LateFinish>2027-01-28T17:00:00</LateFinish>
+      <LateStart>2027-02-11T17:00:00</LateStart>
+      <LateFinish>2027-02-11T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>48000</TotalSlack>
+      <TotalSlack>96000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -999,10 +999,10 @@
       <Critical>0</Critical>
       <EarlyStart>2027-01-14T08:00:00</EarlyStart>
       <EarlyFinish>2027-10-07T17:00:00</EarlyFinish>
-      <LateStart>2027-01-29T08:00:00</LateStart>
-      <LateFinish>2027-10-21T17:00:00</LateFinish>
+      <LateStart>2027-02-12T08:00:00</LateStart>
+      <LateFinish>2027-11-04T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>48000</TotalSlack>
+      <TotalSlack>96000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -1033,10 +1033,10 @@
       <Critical>0</Critical>
       <EarlyStart>2027-10-08T08:00:00</EarlyStart>
       <EarlyFinish>2027-10-14T17:00:00</EarlyFinish>
-      <LateStart>2027-10-22T08:00:00</LateStart>
-      <LateFinish>2027-10-28T17:00:00</LateFinish>
+      <LateStart>2027-11-05T08:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>48000</TotalSlack>
+      <TotalSlack>96000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -1067,10 +1067,10 @@
       <Critical>0</Critical>
       <EarlyStart>2027-10-14T17:00:00</EarlyStart>
       <EarlyFinish>2027-10-14T17:00:00</EarlyFinish>
-      <LateStart>2027-10-28T17:00:00</LateStart>
-      <LateFinish>2027-10-28T17:00:00</LateFinish>
+      <LateStart>2027-11-11T17:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
-      <TotalSlack>48000</TotalSlack>
+      <TotalSlack>96000</TotalSlack>
       <ConstraintType>7</ConstraintType>
       <ConstraintDate>2028-02-04T17:00:00</ConstraintDate>
       <CalendarUID>-1</CalendarUID>
@@ -1088,19 +1088,1014 @@
     <Task>
       <UID>26</UID>
       <ID>26</ID>
+      <Name>SWBD-Z103 distribution switchboard: Prepare and submit shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.25</WBS>
+      <OutlineNumber>1.25</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-07T08:00:00</Start>
+      <Finish>2026-12-29T17:00:00</Finish>
+      <Duration>PT120H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2026-12-07T08:00:00</EarlyStart>
+      <EarlyFinish>2026-12-29T17:00:00</EarlyFinish>
+      <LateStart>2026-12-07T08:00:00</LateStart>
+      <LateFinish>2026-12-29T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>0</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>SWBD-Z103-SUB</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>27</UID>
+      <ID>27</ID>
+      <Name>SWBD-Z103 distribution switchboard: Engineer review of shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.26</WBS>
+      <OutlineNumber>1.26</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-30T08:00:00</Start>
+      <Finish>2027-01-13T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2026-12-30T08:00:00</EarlyStart>
+      <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
+      <LateStart>2026-12-30T08:00:00</LateStart>
+      <LateFinish>2027-01-13T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>0</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>26</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>SWBD-Z103-REV</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>28</UID>
+      <ID>28</ID>
+      <Name>SWBD-Z103 distribution switchboard: Release to manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.27</WBS>
+      <OutlineNumber>1.27</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-13T17:00:00</Start>
+      <Finish>2027-01-13T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2027-01-13T17:00:00</EarlyStart>
+      <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
+      <LateStart>2027-01-13T17:00:00</LateStart>
+      <LateFinish>2027-01-13T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>0</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>27</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>SWBD-Z103-REL</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>29</UID>
+      <ID>29</ID>
+      <Name>SWBD-Z103 distribution switchboard: Manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.28</WBS>
+      <OutlineNumber>1.28</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-14T08:00:00</Start>
+      <Finish>2027-11-04T17:00:00</Finish>
+      <Duration>PT1680H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2027-01-14T08:00:00</EarlyStart>
+      <EarlyFinish>2027-11-04T17:00:00</EarlyFinish>
+      <LateStart>2027-01-14T08:00:00</LateStart>
+      <LateFinish>2027-11-04T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>0</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>28</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>SWBD-Z103-MFG</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>30</UID>
+      <ID>30</ID>
+      <Name>SWBD-Z103 distribution switchboard: Ship to site</Name>
+      <Type>1</Type>
+      <WBS>1.29</WBS>
+      <OutlineNumber>1.29</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-11-05T08:00:00</Start>
+      <Finish>2027-11-11T17:00:00</Finish>
+      <Duration>PT40H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2027-11-05T08:00:00</EarlyStart>
+      <EarlyFinish>2027-11-11T17:00:00</EarlyFinish>
+      <LateStart>2027-11-05T08:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>0</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>29</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>SWBD-Z103-SHP</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>31</UID>
+      <ID>31</ID>
+      <Name>SWBD-Z103 distribution switchboard: Delivered to site</Name>
+      <Type>1</Type>
+      <WBS>1.30</WBS>
+      <OutlineNumber>1.30</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-11-11T17:00:00</Start>
+      <Finish>2027-11-11T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2027-11-11T17:00:00</EarlyStart>
+      <EarlyFinish>2027-11-11T17:00:00</EarlyFinish>
+      <LateStart>2027-11-11T17:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>0</TotalSlack>
+      <ConstraintType>7</ConstraintType>
+      <ConstraintDate>2028-02-11T17:00:00</ConstraintDate>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>30</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>SWBD-Z103-ROS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>32</UID>
+      <ID>32</ID>
+      <Name>UPS-Z101 UPS: Prepare and submit shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.31</WBS>
+      <OutlineNumber>1.31</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-07T08:00:00</Start>
+      <Finish>2026-12-29T17:00:00</Finish>
+      <Duration>PT120H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2026-12-07T08:00:00</EarlyStart>
+      <EarlyFinish>2026-12-29T17:00:00</EarlyFinish>
+      <LateStart>2027-01-21T08:00:00</LateStart>
+      <LateFinish>2027-02-11T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>144000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-Z101-SUB</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>33</UID>
+      <ID>33</ID>
+      <Name>UPS-Z101 UPS: Engineer review of shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.32</WBS>
+      <OutlineNumber>1.32</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-30T08:00:00</Start>
+      <Finish>2027-01-13T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2026-12-30T08:00:00</EarlyStart>
+      <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
+      <LateStart>2027-02-12T08:00:00</LateStart>
+      <LateFinish>2027-02-25T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>144000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>32</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-Z101-REV</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>34</UID>
+      <ID>34</ID>
+      <Name>UPS-Z101 UPS: Release to manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.33</WBS>
+      <OutlineNumber>1.33</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-13T17:00:00</Start>
+      <Finish>2027-01-13T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-01-13T17:00:00</EarlyStart>
+      <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
+      <LateStart>2027-02-25T17:00:00</LateStart>
+      <LateFinish>2027-02-25T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>144000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>33</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-Z101-REL</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>35</UID>
+      <ID>35</ID>
+      <Name>UPS-Z101 UPS: Manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.34</WBS>
+      <OutlineNumber>1.34</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-14T08:00:00</Start>
+      <Finish>2027-09-23T17:00:00</Finish>
+      <Duration>PT1440H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-01-14T08:00:00</EarlyStart>
+      <EarlyFinish>2027-09-23T17:00:00</EarlyFinish>
+      <LateStart>2027-02-26T08:00:00</LateStart>
+      <LateFinish>2027-11-04T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>144000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>34</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-Z101-MFG</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>36</UID>
+      <ID>36</ID>
+      <Name>UPS-Z101 UPS: Ship to site</Name>
+      <Type>1</Type>
+      <WBS>1.35</WBS>
+      <OutlineNumber>1.35</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-09-24T08:00:00</Start>
+      <Finish>2027-09-30T17:00:00</Finish>
+      <Duration>PT40H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-09-24T08:00:00</EarlyStart>
+      <EarlyFinish>2027-09-30T17:00:00</EarlyFinish>
+      <LateStart>2027-11-05T08:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>144000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>35</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-Z101-SHP</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>37</UID>
+      <ID>37</ID>
+      <Name>UPS-Z101 UPS: Delivered to site</Name>
+      <Type>1</Type>
+      <WBS>1.36</WBS>
+      <OutlineNumber>1.36</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-09-30T17:00:00</Start>
+      <Finish>2027-09-30T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-09-30T17:00:00</EarlyStart>
+      <EarlyFinish>2027-09-30T17:00:00</EarlyFinish>
+      <LateStart>2027-11-11T17:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>144000</TotalSlack>
+      <ConstraintType>7</ConstraintType>
+      <ConstraintDate>2028-02-18T17:00:00</ConstraintDate>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>36</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-Z101-ROS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>38</UID>
+      <ID>38</ID>
+      <Name>XFMR-Z102 pad-mounted transformer: Prepare and submit shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.37</WBS>
+      <OutlineNumber>1.37</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-07T08:00:00</Start>
+      <Finish>2026-12-29T17:00:00</Finish>
+      <Duration>PT120H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2026-12-07T08:00:00</EarlyStart>
+      <EarlyFinish>2026-12-29T17:00:00</EarlyFinish>
+      <LateStart>2027-02-05T08:00:00</LateStart>
+      <LateFinish>2027-02-25T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>192000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>XFMR-Z102-SUB</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>39</UID>
+      <ID>39</ID>
+      <Name>XFMR-Z102 pad-mounted transformer: Engineer review of shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.38</WBS>
+      <OutlineNumber>1.38</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-30T08:00:00</Start>
+      <Finish>2027-01-13T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2026-12-30T08:00:00</EarlyStart>
+      <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
+      <LateStart>2027-02-26T08:00:00</LateStart>
+      <LateFinish>2027-03-11T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>192000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>38</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>XFMR-Z102-REV</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>40</UID>
+      <ID>40</ID>
+      <Name>XFMR-Z102 pad-mounted transformer: Release to manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.39</WBS>
+      <OutlineNumber>1.39</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-13T17:00:00</Start>
+      <Finish>2027-01-13T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-01-13T17:00:00</EarlyStart>
+      <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
+      <LateStart>2027-03-11T17:00:00</LateStart>
+      <LateFinish>2027-03-11T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>192000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>39</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>XFMR-Z102-REL</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>41</UID>
+      <ID>41</ID>
+      <Name>XFMR-Z102 pad-mounted transformer: Manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.40</WBS>
+      <OutlineNumber>1.40</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-14T08:00:00</Start>
+      <Finish>2027-09-09T17:00:00</Finish>
+      <Duration>PT1360H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-01-14T08:00:00</EarlyStart>
+      <EarlyFinish>2027-09-09T17:00:00</EarlyFinish>
+      <LateStart>2027-03-12T08:00:00</LateStart>
+      <LateFinish>2027-11-04T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>192000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>40</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>XFMR-Z102-MFG</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>42</UID>
+      <ID>42</ID>
+      <Name>XFMR-Z102 pad-mounted transformer: Ship to site</Name>
+      <Type>1</Type>
+      <WBS>1.41</WBS>
+      <OutlineNumber>1.41</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-09-10T08:00:00</Start>
+      <Finish>2027-09-16T17:00:00</Finish>
+      <Duration>PT40H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-09-10T08:00:00</EarlyStart>
+      <EarlyFinish>2027-09-16T17:00:00</EarlyFinish>
+      <LateStart>2027-11-05T08:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>192000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>41</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>XFMR-Z102-SHP</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>43</UID>
+      <ID>43</ID>
+      <Name>XFMR-Z102 pad-mounted transformer: Delivered to site</Name>
+      <Type>1</Type>
+      <WBS>1.42</WBS>
+      <OutlineNumber>1.42</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-09-16T17:00:00</Start>
+      <Finish>2027-09-16T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-09-16T17:00:00</EarlyStart>
+      <EarlyFinish>2027-09-16T17:00:00</EarlyFinish>
+      <LateStart>2027-11-11T17:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>192000</TotalSlack>
+      <ConstraintType>7</ConstraintType>
+      <ConstraintDate>2028-02-25T17:00:00</ConstraintDate>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>42</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>XFMR-Z102-ROS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>44</UID>
+      <ID>44</ID>
+      <Name>UPS-Z104 UPS: Prepare and submit shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.43</WBS>
+      <OutlineNumber>1.43</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-07T08:00:00</Start>
+      <Finish>2026-12-29T17:00:00</Finish>
+      <Duration>PT120H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2026-12-07T08:00:00</EarlyStart>
+      <EarlyFinish>2026-12-29T17:00:00</EarlyFinish>
+      <LateStart>2027-01-07T08:00:00</LateStart>
+      <LateFinish>2027-01-28T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>96000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-Z104-SUB</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>45</UID>
+      <ID>45</ID>
+      <Name>UPS-Z104 UPS: Engineer review of shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.44</WBS>
+      <OutlineNumber>1.44</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-30T08:00:00</Start>
+      <Finish>2027-01-13T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2026-12-30T08:00:00</EarlyStart>
+      <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
+      <LateStart>2027-01-29T08:00:00</LateStart>
+      <LateFinish>2027-02-11T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>96000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>44</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-Z104-REV</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>46</UID>
+      <ID>46</ID>
+      <Name>UPS-Z104 UPS: Release to manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.45</WBS>
+      <OutlineNumber>1.45</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-13T17:00:00</Start>
+      <Finish>2027-01-13T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-01-13T17:00:00</EarlyStart>
+      <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
+      <LateStart>2027-02-11T17:00:00</LateStart>
+      <LateFinish>2027-02-11T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>96000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>45</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-Z104-REL</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>47</UID>
+      <ID>47</ID>
+      <Name>UPS-Z104 UPS: Manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.46</WBS>
+      <OutlineNumber>1.46</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-14T08:00:00</Start>
+      <Finish>2027-10-07T17:00:00</Finish>
+      <Duration>PT1520H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-01-14T08:00:00</EarlyStart>
+      <EarlyFinish>2027-10-07T17:00:00</EarlyFinish>
+      <LateStart>2027-02-12T08:00:00</LateStart>
+      <LateFinish>2027-11-04T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>96000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>46</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-Z104-MFG</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>48</UID>
+      <ID>48</ID>
+      <Name>UPS-Z104 UPS: Ship to site</Name>
+      <Type>1</Type>
+      <WBS>1.47</WBS>
+      <OutlineNumber>1.47</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-10-08T08:00:00</Start>
+      <Finish>2027-10-14T17:00:00</Finish>
+      <Duration>PT40H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-10-08T08:00:00</EarlyStart>
+      <EarlyFinish>2027-10-14T17:00:00</EarlyFinish>
+      <LateStart>2027-11-05T08:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>96000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>47</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-Z104-SHP</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>49</UID>
+      <ID>49</ID>
+      <Name>UPS-Z104 UPS: Delivered to site</Name>
+      <Type>1</Type>
+      <WBS>1.48</WBS>
+      <OutlineNumber>1.48</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-10-14T17:00:00</Start>
+      <Finish>2027-10-14T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-10-14T17:00:00</EarlyStart>
+      <EarlyFinish>2027-10-14T17:00:00</EarlyFinish>
+      <LateStart>2027-11-11T17:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>96000</TotalSlack>
+      <ConstraintType>7</ConstraintType>
+      <ConstraintDate>2028-03-03T17:00:00</ConstraintDate>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>48</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-Z104-ROS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>50</UID>
+      <ID>50</ID>
+      <Name>GEN-Z107 standby generator: Prepare and submit shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.49</WBS>
+      <OutlineNumber>1.49</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-07T08:00:00</Start>
+      <Finish>2026-12-29T17:00:00</Finish>
+      <Duration>PT120H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2026-12-07T08:00:00</EarlyStart>
+      <EarlyFinish>2026-12-29T17:00:00</EarlyFinish>
+      <LateStart>2026-12-07T08:00:00</LateStart>
+      <LateFinish>2026-12-29T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>0</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>GEN-Z107-SUB</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>51</UID>
+      <ID>51</ID>
+      <Name>GEN-Z107 standby generator: Engineer review of shop drawings</Name>
+      <Type>1</Type>
+      <WBS>1.50</WBS>
+      <OutlineNumber>1.50</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2026-12-30T08:00:00</Start>
+      <Finish>2027-01-13T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2026-12-30T08:00:00</EarlyStart>
+      <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
+      <LateStart>2026-12-30T08:00:00</LateStart>
+      <LateFinish>2027-01-13T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>0</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>50</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>GEN-Z107-REV</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>52</UID>
+      <ID>52</ID>
+      <Name>GEN-Z107 standby generator: Release to manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.51</WBS>
+      <OutlineNumber>1.51</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-13T17:00:00</Start>
+      <Finish>2027-01-13T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2027-01-13T17:00:00</EarlyStart>
+      <EarlyFinish>2027-01-13T17:00:00</EarlyFinish>
+      <LateStart>2027-01-13T17:00:00</LateStart>
+      <LateFinish>2027-01-13T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>0</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>51</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>GEN-Z107-REL</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>53</UID>
+      <ID>53</ID>
+      <Name>GEN-Z107 standby generator: Manufacture</Name>
+      <Type>1</Type>
+      <WBS>1.52</WBS>
+      <OutlineNumber>1.52</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-01-14T08:00:00</Start>
+      <Finish>2027-11-04T17:00:00</Finish>
+      <Duration>PT1680H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2027-01-14T08:00:00</EarlyStart>
+      <EarlyFinish>2027-11-04T17:00:00</EarlyFinish>
+      <LateStart>2027-01-14T08:00:00</LateStart>
+      <LateFinish>2027-11-04T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>0</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>52</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>GEN-Z107-MFG</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>54</UID>
+      <ID>54</ID>
+      <Name>GEN-Z107 standby generator: Ship to site</Name>
+      <Type>1</Type>
+      <WBS>1.53</WBS>
+      <OutlineNumber>1.53</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-11-05T08:00:00</Start>
+      <Finish>2027-11-11T17:00:00</Finish>
+      <Duration>PT40H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2027-11-05T08:00:00</EarlyStart>
+      <EarlyFinish>2027-11-11T17:00:00</EarlyFinish>
+      <LateStart>2027-11-05T08:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>0</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>53</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>GEN-Z107-SHP</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>55</UID>
+      <ID>55</ID>
+      <Name>GEN-Z107 standby generator: Delivered to site</Name>
+      <Type>1</Type>
+      <WBS>1.54</WBS>
+      <OutlineNumber>1.54</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-11-11T17:00:00</Start>
+      <Finish>2027-11-11T17:00:00</Finish>
+      <Duration>PT0H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>1</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2027-11-11T17:00:00</EarlyStart>
+      <EarlyFinish>2027-11-11T17:00:00</EarlyFinish>
+      <LateStart>2027-11-11T17:00:00</LateStart>
+      <LateFinish>2027-11-11T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>0</TotalSlack>
+      <ConstraintType>7</ConstraintType>
+      <ConstraintDate>2028-03-10T17:00:00</ConstraintDate>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>54</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>GEN-Z107-ROS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>56</UID>
+      <ID>56</ID>
       <Name>Construction</Name>
       <Type>1</Type>
       <WBS>2</WBS>
       <OutlineNumber>2</OutlineNumber>
       <OutlineLevel>1</OutlineLevel>
       <Start>2027-09-03T08:00:00</Start>
-      <Finish>2027-11-25T17:00:00</Finish>
+      <Finish>2027-12-09T17:00:00</Finish>
       <Summary>1</Summary>
       <Milestone>0</Milestone>
     </Task>
     <Task>
-      <UID>27</UID>
-      <ID>27</ID>
+      <UID>57</UID>
+      <ID>57</ID>
       <Name>UPS-Z109 UPS: Install</Name>
       <Type>1</Type>
       <WBS>2.1</WBS>
@@ -1115,10 +2110,10 @@
       <Critical>0</Critical>
       <EarlyStart>2027-09-03T08:00:00</EarlyStart>
       <EarlyFinish>2027-09-16T17:00:00</EarlyFinish>
-      <LateStart>2027-10-29T08:00:00</LateStart>
-      <LateFinish>2027-11-11T17:00:00</LateFinish>
-      <FreeSlack>192000</FreeSlack>
-      <TotalSlack>192000</TotalSlack>
+      <LateStart>2027-11-12T08:00:00</LateStart>
+      <LateFinish>2027-11-25T17:00:00</LateFinish>
+      <FreeSlack>240000</FreeSlack>
+      <TotalSlack>240000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -1133,8 +2128,8 @@
       </ExtendedAttribute>
     </Task>
     <Task>
-      <UID>28</UID>
-      <ID>28</ID>
+      <UID>58</UID>
+      <ID>58</ID>
       <Name>SWGR-Z106 main switchgear: Install</Name>
       <Type>1</Type>
       <WBS>2.2</WBS>
@@ -1149,10 +2144,10 @@
       <Critical>0</Critical>
       <EarlyStart>2027-10-01T08:00:00</EarlyStart>
       <EarlyFinish>2027-10-14T17:00:00</EarlyFinish>
-      <LateStart>2027-10-29T08:00:00</LateStart>
-      <LateFinish>2027-11-11T17:00:00</LateFinish>
-      <FreeSlack>96000</FreeSlack>
-      <TotalSlack>96000</TotalSlack>
+      <LateStart>2027-11-12T08:00:00</LateStart>
+      <LateFinish>2027-11-25T17:00:00</LateFinish>
+      <FreeSlack>144000</FreeSlack>
+      <TotalSlack>144000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -1167,8 +2162,8 @@
       </ExtendedAttribute>
     </Task>
     <Task>
-      <UID>29</UID>
-      <ID>29</ID>
+      <UID>59</UID>
+      <ID>59</ID>
       <Name>XFMR-Z112 pad-mounted transformer: Install</Name>
       <Type>1</Type>
       <WBS>2.3</WBS>
@@ -1180,13 +2175,13 @@
       <DurationFormat>7</DurationFormat>
       <Milestone>0</Milestone>
       <Summary>0</Summary>
-      <Critical>1</Critical>
+      <Critical>0</Critical>
       <EarlyStart>2027-10-29T08:00:00</EarlyStart>
       <EarlyFinish>2027-11-11T17:00:00</EarlyFinish>
-      <LateStart>2027-10-29T08:00:00</LateStart>
-      <LateFinish>2027-11-11T17:00:00</LateFinish>
-      <FreeSlack>0</FreeSlack>
-      <TotalSlack>0</TotalSlack>
+      <LateStart>2027-11-12T08:00:00</LateStart>
+      <LateFinish>2027-11-25T17:00:00</LateFinish>
+      <FreeSlack>48000</FreeSlack>
+      <TotalSlack>48000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -1201,8 +2196,8 @@
       </ExtendedAttribute>
     </Task>
     <Task>
-      <UID>30</UID>
-      <ID>30</ID>
+      <UID>60</UID>
+      <ID>60</ID>
       <Name>GEN-Z110 standby generator: Install</Name>
       <Type>1</Type>
       <WBS>2.4</WBS>
@@ -1217,10 +2212,10 @@
       <Critical>0</Critical>
       <EarlyStart>2027-10-15T08:00:00</EarlyStart>
       <EarlyFinish>2027-10-28T17:00:00</EarlyFinish>
-      <LateStart>2027-10-29T08:00:00</LateStart>
-      <LateFinish>2027-11-11T17:00:00</LateFinish>
-      <FreeSlack>48000</FreeSlack>
-      <TotalSlack>48000</TotalSlack>
+      <LateStart>2027-11-12T08:00:00</LateStart>
+      <LateFinish>2027-11-25T17:00:00</LateFinish>
+      <FreeSlack>96000</FreeSlack>
+      <TotalSlack>96000</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
@@ -1235,9 +2230,9 @@
       </ExtendedAttribute>
     </Task>
     <Task>
-      <UID>31</UID>
-      <ID>31</ID>
-      <Name>Commission electrical systems</Name>
+      <UID>61</UID>
+      <ID>61</ID>
+      <Name>SWBD-Z103 distribution switchboard: Install</Name>
       <Type>1</Type>
       <WBS>2.5</WBS>
       <OutlineNumber>2.5</OutlineNumber>
@@ -1258,25 +2253,225 @@
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
-        <PredecessorUID>27</PredecessorUID>
+        <PredecessorUID>31</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>SWBD-Z103-INS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>62</UID>
+      <ID>62</ID>
+      <Name>UPS-Z101 UPS: Install</Name>
+      <Type>1</Type>
+      <WBS>2.6</WBS>
+      <OutlineNumber>2.6</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-10-01T08:00:00</Start>
+      <Finish>2027-10-14T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-10-01T08:00:00</EarlyStart>
+      <EarlyFinish>2027-10-14T17:00:00</EarlyFinish>
+      <LateStart>2027-11-12T08:00:00</LateStart>
+      <LateFinish>2027-11-25T17:00:00</LateFinish>
+      <FreeSlack>144000</FreeSlack>
+      <TotalSlack>144000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>37</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-Z101-INS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>63</UID>
+      <ID>63</ID>
+      <Name>XFMR-Z102 pad-mounted transformer: Install</Name>
+      <Type>1</Type>
+      <WBS>2.7</WBS>
+      <OutlineNumber>2.7</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-09-17T08:00:00</Start>
+      <Finish>2027-09-30T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-09-17T08:00:00</EarlyStart>
+      <EarlyFinish>2027-09-30T17:00:00</EarlyFinish>
+      <LateStart>2027-11-12T08:00:00</LateStart>
+      <LateFinish>2027-11-25T17:00:00</LateFinish>
+      <FreeSlack>192000</FreeSlack>
+      <TotalSlack>192000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>43</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>XFMR-Z102-INS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>64</UID>
+      <ID>64</ID>
+      <Name>UPS-Z104 UPS: Install</Name>
+      <Type>1</Type>
+      <WBS>2.8</WBS>
+      <OutlineNumber>2.8</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-10-15T08:00:00</Start>
+      <Finish>2027-10-28T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>0</Critical>
+      <EarlyStart>2027-10-15T08:00:00</EarlyStart>
+      <EarlyFinish>2027-10-28T17:00:00</EarlyFinish>
+      <LateStart>2027-11-12T08:00:00</LateStart>
+      <LateFinish>2027-11-25T17:00:00</LateFinish>
+      <FreeSlack>96000</FreeSlack>
+      <TotalSlack>96000</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>49</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>UPS-Z104-INS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>65</UID>
+      <ID>65</ID>
+      <Name>GEN-Z107 standby generator: Install</Name>
+      <Type>1</Type>
+      <WBS>2.9</WBS>
+      <OutlineNumber>2.9</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-11-12T08:00:00</Start>
+      <Finish>2027-11-25T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2027-11-12T08:00:00</EarlyStart>
+      <EarlyFinish>2027-11-25T17:00:00</EarlyFinish>
+      <LateStart>2027-11-12T08:00:00</LateStart>
+      <LateFinish>2027-11-25T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>0</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>55</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <ExtendedAttribute>
+        <FieldID>188743731</FieldID>
+        <Value>GEN-Z107-INS</Value>
+      </ExtendedAttribute>
+    </Task>
+    <Task>
+      <UID>66</UID>
+      <ID>66</ID>
+      <Name>Commission electrical systems</Name>
+      <Type>1</Type>
+      <WBS>2.10</WBS>
+      <OutlineNumber>2.10</OutlineNumber>
+      <OutlineLevel>2</OutlineLevel>
+      <Start>2027-11-26T08:00:00</Start>
+      <Finish>2027-12-09T17:00:00</Finish>
+      <Duration>PT80H0M0S</Duration>
+      <DurationFormat>7</DurationFormat>
+      <Milestone>0</Milestone>
+      <Summary>0</Summary>
+      <Critical>1</Critical>
+      <EarlyStart>2027-11-26T08:00:00</EarlyStart>
+      <EarlyFinish>2027-12-09T17:00:00</EarlyFinish>
+      <LateStart>2027-11-26T08:00:00</LateStart>
+      <LateFinish>2027-12-09T17:00:00</LateFinish>
+      <FreeSlack>0</FreeSlack>
+      <TotalSlack>0</TotalSlack>
+      <ConstraintType>0</ConstraintType>
+      <CalendarUID>-1</CalendarUID>
+      <PredecessorLink>
+        <PredecessorUID>57</PredecessorUID>
         <Type>1</Type>
         <LinkLag>0</LinkLag>
         <LagFormat>7</LagFormat>
       </PredecessorLink>
       <PredecessorLink>
-        <PredecessorUID>28</PredecessorUID>
+        <PredecessorUID>58</PredecessorUID>
         <Type>1</Type>
         <LinkLag>0</LinkLag>
         <LagFormat>7</LagFormat>
       </PredecessorLink>
       <PredecessorLink>
-        <PredecessorUID>29</PredecessorUID>
+        <PredecessorUID>59</PredecessorUID>
         <Type>1</Type>
         <LinkLag>0</LinkLag>
         <LagFormat>7</LagFormat>
       </PredecessorLink>
       <PredecessorLink>
-        <PredecessorUID>30</PredecessorUID>
+        <PredecessorUID>60</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <PredecessorLink>
+        <PredecessorUID>61</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <PredecessorLink>
+        <PredecessorUID>62</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <PredecessorLink>
+        <PredecessorUID>63</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <PredecessorLink>
+        <PredecessorUID>64</PredecessorUID>
+        <Type>1</Type>
+        <LinkLag>0</LinkLag>
+        <LagFormat>7</LagFormat>
+      </PredecessorLink>
+      <PredecessorLink>
+        <PredecessorUID>65</PredecessorUID>
         <Type>1</Type>
         <LinkLag>0</LinkLag>
         <LagFormat>7</LagFormat>
@@ -1287,30 +2482,30 @@
       </ExtendedAttribute>
     </Task>
     <Task>
-      <UID>32</UID>
-      <ID>32</ID>
+      <UID>67</UID>
+      <ID>67</ID>
       <Name>Permanent power energized</Name>
       <Type>1</Type>
-      <WBS>2.6</WBS>
-      <OutlineNumber>2.6</OutlineNumber>
+      <WBS>2.11</WBS>
+      <OutlineNumber>2.11</OutlineNumber>
       <OutlineLevel>2</OutlineLevel>
-      <Start>2027-11-25T17:00:00</Start>
-      <Finish>2027-11-25T17:00:00</Finish>
+      <Start>2027-12-09T17:00:00</Start>
+      <Finish>2027-12-09T17:00:00</Finish>
       <Duration>PT0H0M0S</Duration>
       <DurationFormat>7</DurationFormat>
       <Milestone>1</Milestone>
       <Summary>0</Summary>
       <Critical>1</Critical>
-      <EarlyStart>2027-11-25T17:00:00</EarlyStart>
-      <EarlyFinish>2027-11-25T17:00:00</EarlyFinish>
-      <LateStart>2027-11-25T17:00:00</LateStart>
-      <LateFinish>2027-11-25T17:00:00</LateFinish>
+      <EarlyStart>2027-12-09T17:00:00</EarlyStart>
+      <EarlyFinish>2027-12-09T17:00:00</EarlyFinish>
+      <LateStart>2027-12-09T17:00:00</LateStart>
+      <LateFinish>2027-12-09T17:00:00</LateFinish>
       <FreeSlack>0</FreeSlack>
       <TotalSlack>0</TotalSlack>
       <ConstraintType>0</ConstraintType>
       <CalendarUID>-1</CalendarUID>
       <PredecessorLink>
-        <PredecessorUID>31</PredecessorUID>
+        <PredecessorUID>66</PredecessorUID>
         <Type>1</Type>
         <LinkLag>0</LinkLag>
         <LagFormat>7</LagFormat>

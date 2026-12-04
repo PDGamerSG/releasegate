@@ -1,0 +1,54 @@
+# SYNTHETIC scenario. Case 8: Quote with an ambiguous lead-time basis.
+schema: releasegate-scenario/1
+id: delta-xfmr-d110
+synthetic: true
+project: DELTA
+description: The quote gives a lead time in weeks but does not say what event starts the clock.
+cases:
+- 8
+seed: 210
+package:
+  tag: XFMR-D110
+  type: transformer
+  description: pad-mounted transformer
+  spec_section: 26 12 19
+  submittal_number: 26 12 19-110
+  vendor: 0
+  price: 269000
+  currency: USD
+  schedule:
+    ros_date: 2028-03-06
+    lead_time_days: 190
+purchase_order:
+  number: PO-DEL-2330
+  issued: 2026-05-18
+  layout: a
+submittals:
+- revision: A
+  issued: 2026-06-29
+  layout: a
+  transmittal: DT-520
+  transmittal_layout: a
+  review:
+    reviewed_on: 2026-07-15
+    disposition: approved
+    stamp:
+      style: checkbox
+      ink: red
+    transmittal_layout: a
+quote:
+  number: SQ-4870
+  issued: 2026-04-27
+  valid_until: 2026-07-27
+  layout: a
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 30
+    max_weeks: 38
+    basis: unstated
+    week_type: calendar
+    wording: 0
+  transit_days: 8
+  incoterm: CPT site
+  copies:
+  - native

@@ -1,0 +1,64 @@
+# SYNTHETIC scenario. Case 7: Addendum issued after approval changes the kAIC requirement.
+schema: releasegate-scenario/1
+id: delta-swbd-d113
+synthetic: true
+project: DELTA
+description: Rev A was approved at 42 kAIC; a later addendum raises the required interrupting rating to
+  65 kAIC.
+cases:
+- 7
+seed: 213
+package:
+  tag: SWBD-D113
+  type: switchboard
+  description: distribution switchboard
+  spec_section: 26 24 13
+  submittal_number: 26 24 13-113
+  vendor: 3
+  price: 420000
+  currency: USD
+  attributes:
+    interrupting_rating: 42 kAIC
+  schedule:
+    ros_date: 2028-02-28
+    lead_time_days: 170
+purchase_order:
+  number: PO-DEL-2339
+  issued: 2026-05-11
+  layout: a
+submittals:
+- revision: A
+  issued: 2026-06-22
+  layout: a
+  transmittal: DT-526
+  transmittal_layout: a
+  review:
+    reviewed_on: 2026-07-08
+    disposition: approved
+    stamp:
+      style: single
+      ink: black
+    transmittal_layout: a
+quote:
+  number: QT-4891
+  issued: 2026-04-20
+  valid_until: 2026-07-20
+  layout: a
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 28
+    max_weeks: 34
+    basis: from_release
+    week_type: calendar
+    wording: 1
+  transit_days: 17
+  incoterm: DAP site
+addenda:
+- number: 2
+  issued: 2026-08-27
+  attributes:
+    interrupting_rating: 65 kAIC
+  narrative: The updated short-circuit study shows higher available fault current at this equipment. The
+    minimum interrupting rating is raised accordingly.
+  copies:
+  - native

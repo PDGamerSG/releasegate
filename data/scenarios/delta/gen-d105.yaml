@@ -1,0 +1,68 @@
+# SYNTHETIC scenario. Case 5: Approver's delegation expired the day before signing.
+schema: releasegate-scenario/1
+id: delta-gen-d105
+synthetic: true
+project: DELTA
+description: The engineering project engineer stamped Rev A under a delegation from the engineer of record
+  that ended the day before.
+cases:
+- 5
+seed: 205
+package:
+  tag: GEN-D105
+  type: generator
+  description: standby generator
+  spec_section: 26 32 13
+  submittal_number: 26 32 13-105
+  vendor: 0
+  price: 722000
+  currency: USD
+  schedule:
+    ros_date: 2028-02-07
+    lead_time_days: 190
+purchase_order:
+  number: PO-DEL-2315
+  issued: 2026-04-20
+  layout: a
+submittals:
+- revision: A
+  issued: 2026-06-01
+  layout: a
+  transmittal: DT-510
+  transmittal_layout: a
+  review:
+    reviewed_on: &id001 2026-06-17
+    disposition: approved
+    reviewer: engineer.project_engineer
+    stamp:
+      style: checkbox
+      ink: red
+    transmittal_layout: a
+    copies:
+    - native
+quote:
+  number: QT-4835
+  issued: 2026-03-30
+  valid_until: 2026-06-29
+  layout: a
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 32
+    max_weeks: 38
+    basis: from_release
+    week_type: calendar
+    wording: 1
+  transit_days: 8
+  incoterm: DAP site
+delegations:
+- reference: DEL-D105
+  role: engineer_of_record
+  delegator: engineer.engineer_of_record
+  delegate: engineer.project_engineer
+  case: expired
+  act_date: *id001
+  actions:
+  - approve_submittal
+  format: pdf
+  copies:
+  - native

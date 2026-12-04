@@ -6,6 +6,31 @@
   "as_of": "2026-12-07",
   "files": [
     {
+      "path": "ATS-E108/263623-108_RevA_reviewed.pdf",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "bytes": 4575
+    },
+    {
+      "path": "ATS-E108/EPO-2325_rev0.pdf",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "bytes": 4923
+    },
+    {
+      "path": "ATS-E108/ET-516.pdf",
+      "sha256": "5c11bda5c1bee5cf9c0137078b09ba0b58a9a6c32b3a789f0516eb28ca65380e",
+      "bytes": 2598
+    },
+    {
+      "path": "ATS-E108/PQ-4857_scanned.pdf",
+      "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+      "bytes": 419044
+    },
+    {
+      "path": "ATS-E108/RT-ATS-E108-A.pdf",
+      "sha256": "a2d89bc2a7ffb28952c9cbe718dba7dcbc004967bcca219847d46e7f2fa36f47",
+      "bytes": 2625
+    },
+    {
       "path": "GEN-E105/263213-105_RevA_reviewed.pdf",
       "sha256": "4c3012e09adc1da1ba80bcbca6af0b1a605e8517ec44a91a42ef19526b96ab5a",
       "bytes": 5665
@@ -141,6 +166,171 @@
       "bytes": 1198
     },
     {
+      "path": "SWGR-E102/262300-102_RevA_comments.pdf",
+      "sha256": "d938c16d793fdadb7f741e3b1f61d9416e4698c6c9b921f1243bdb771d448f23",
+      "bytes": 2534
+    },
+    {
+      "path": "SWGR-E102/262300-102_RevA_reviewed.pdf",
+      "sha256": "fba862395388b4c2ad214917844b49a6631130675b87cab2595f2342f9a5694a",
+      "bytes": 5948
+    },
+    {
+      "path": "SWGR-E102/262300-102_RevB.pdf",
+      "sha256": "b63e17d2e7cefaf05cdd7b76c203183263f89f1ccf589eef32e6c1cd8b194622",
+      "bytes": 5205
+    },
+    {
+      "path": "SWGR-E102/EPO-2307_rev0.pdf",
+      "sha256": "842757fe8161d873ab541939fddb8c644ab330f7b65bce3bd1fedf2e2fdaf02b",
+      "bytes": 5739
+    },
+    {
+      "path": "SWGR-E102/ET-504.pdf",
+      "sha256": "eeb96a29bf00809aa36a7c3dffd5df8204a9c4e84b5a1edb4e20c32a34286db4",
+      "bytes": 2608
+    },
+    {
+      "path": "SWGR-E102/ET-505.pdf",
+      "sha256": "787988de1baa7c48ab97ba582ba8db4eeb8f593a99ac3d71fc077926f176f10b",
+      "bytes": 2608
+    },
+    {
+      "path": "SWGR-E102/OFFER-4815.pdf",
+      "sha256": "404ae8fc877c2c90b633c0e40a8d5c08865291d51df45bb79cb487d0169469af",
+      "bytes": 2793
+    },
+    {
+      "path": "SWGR-E102/OWN-DEL-E102.eml",
+      "sha256": "2e33b7ca7ce8537925d6f3f7beb136b1fb8162c808b86ea1c091e6cd127a5631",
+      "bytes": 997
+    },
+    {
+      "path": "SWGR-E102/RT-SWGR-E102-A.pdf",
+      "sha256": "ed209e9d61ac279b3bcce5d19d8fdc2a17fbaf22b184e51cc0c1a7d3f975b993",
+      "bytes": 2675
+    },
+    {
+      "path": "SWGR-E102/swgr-e102-early-release-1.eml",
+      "sha256": "da9d253105ac509fe243ced994d5778cca9d9cfcdcb3f473a3a6ebffe31858cf",
+      "bytes": 804
+    },
+    {
+      "path": "SWGR-E102/swgr-e102-early-release-2.eml",
+      "sha256": "fdd69b5621574035cc6494ea900998721b5ae659f3717e2a60a586625a81b65d",
+      "bytes": 1405
+    },
+    {
+      "path": "SWGR-E110/262300-110_RevA_reviewed.pdf",
+      "sha256": "5fec3bdf805aefe92d513e9f654dfa39a2a8ddd4bdd6fb354716d849a4bb82ee",
+      "bytes": 6015
+    },
+    {
+      "path": "SWGR-E110/Addendum_03_SWGR-E110_fax.pdf",
+      "sha256": "01c82fefc07faf99e6e366e3254be0fce0179082a658cde18ac52ccbf52a3460",
+      "bytes": 242878
+    },
+    {
+      "path": "SWGR-E110/EPO-2331_rev0.pdf",
+      "sha256": "8c385cc8afe6b676f0d906650d70358746c8b16b473d7f7610a83d4a874d2852",
+      "bytes": 5740
+    },
+    {
+      "path": "SWGR-E110/ET-520.pdf",
+      "sha256": "a4c0d36743ede7fbf6f1b928563d61b91ded977b75065db874a0d3b0202c01b1",
+      "bytes": 2604
+    },
+    {
+      "path": "SWGR-E110/QTN-4871.pdf",
+      "sha256": "cedd048eacbc34ab598d46e8e449c29fece7731c37b8fd9e3d82e50560008543",
+      "bytes": 2795
+    },
+    {
+      "path": "SWGR-E110/RT-SWGR-E110-A.pdf",
+      "sha256": "d60d5a9552f1e250c2a5f89f7041a071d371b414467bb62fc0acf8aaf3433633",
+      "bytes": 2631
+    },
+    {
+      "path": "UPS-E111/263353-111_RevA_reviewed_scanned.pdf",
+      "sha256": "fafaee57a3ff4559da82d71ed9944fc128feac75e543752c8a6e45d1371c4ef9",
+      "bytes": 554390
+    },
+    {
+      "path": "UPS-E111/DEL-E111.eml",
+      "sha256": "14779774f9568872df368dff9d88de60320d65f66778607dcc9434ab5bb48e39",
+      "bytes": 945
+    },
+    {
+      "path": "UPS-E111/EPO-2334_rev0.pdf",
+      "sha256": "2e691bdac4387d38fdcf7426a16e7a4c2b17aabe273504599e274580616219ad",
+      "bytes": 4866
+    },
+    {
+      "path": "UPS-E111/ET-522.pdf",
+      "sha256": "875c0001277ed358a37b50b9e1c01ca8e0f236b1b2d7e5ed85e430bdf0b02bfe",
+      "bytes": 2595
+    },
+    {
+      "path": "UPS-E111/QTN-4878.pdf",
+      "sha256": "26d3d670cec09c6237463851ed52edf0c0e22220c7c85387cf8e60442efea931",
+      "bytes": 2776
+    },
+    {
+      "path": "UPS-E111/RT-UPS-E111-A.pdf",
+      "sha256": "5ffe297fb5488edf16a1fa740dbb1efa7acfa3e3ff9847dda91a9e0dbb10f307",
+      "bytes": 2614
+    },
+    {
+      "path": "XFMR-E104/261219-104_RevA_comments.pdf",
+      "sha256": "0d71083cf57d7888527aaff44c178026ab8596c3bd57f715226b95f549944fa4",
+      "bytes": 2535
+    },
+    {
+      "path": "XFMR-E104/261219-104_RevA_reviewed.pdf",
+      "sha256": "7602b1d8241e2741a77d52ebbbbac77feaf2de4f12dc51b86b5eb2ea26134b86",
+      "bytes": 5755
+    },
+    {
+      "path": "XFMR-E104/261219-104_RevB.pdf",
+      "sha256": "f452861703b9ae87fc16321aa7b3387483205dcee0bc3919408f8b3b917ba22d",
+      "bytes": 4913
+    },
+    {
+      "path": "XFMR-E104/EPO-2313_rev0.pdf",
+      "sha256": "921af6acd6958272547435e607ef3ea39e510ea80e065b5e302b0acb002a2a46",
+      "bytes": 5273
+    },
+    {
+      "path": "XFMR-E104/ET-508.pdf",
+      "sha256": "4b3588c3f3aa40c7e24294cd3cddfa9d2ac76e10efee273f04d2b1d542dea29e",
+      "bytes": 2604
+    },
+    {
+      "path": "XFMR-E104/ET-509.pdf",
+      "sha256": "92053d363dd51ed5de14dfb85cba92b5fb7ec4e3e6b357811145cf29e094d29c",
+      "bytes": 2607
+    },
+    {
+      "path": "XFMR-E104/PQ-4829.pdf",
+      "sha256": "1391a73aa28b7f63e8a03edde7d17387d5d49a5ac6ca113a912dfe53d6233064",
+      "bytes": 2768
+    },
+    {
+      "path": "XFMR-E104/RT-XFMR-E104-A.pdf",
+      "sha256": "63e21467b7619b3d065808a2281a1a9bfda2622d2e1e34eae01e5deaf01347df",
+      "bytes": 2674
+    },
+    {
+      "path": "XFMR-E104/xfmr-e104-early-release-1.eml",
+      "sha256": "36da772abd692bca93ef9e3b72ab8125a7a3cf3a003efcf9f9b5b71ac2608574",
+      "bytes": 808
+    },
+    {
+      "path": "XFMR-E104/xfmr-e104-early-release-2.eml",
+      "sha256": "2b4142e725cb9b1bb4138f75dc18c7523739ca75e9fc7db28283319229a66891",
+      "bytes": 1416
+    },
+    {
       "path": "XFMR-E113/261219-113_RevA_reviewed.pdf",
       "sha256": "285a6a0a24c8bf2516a3ef6128d18edcb676d88382a3d63b1e6ee19512cb479d",
       "bytes": 5641
@@ -177,8 +367,8 @@
     },
     {
       "path": "project/EPSILON_PD_log.xlsx",
-      "sha256": "f0c139b7eb60ba79147e8cb13e0173267327607862657b3d7b7af155fc7a9fd3",
-      "bytes": 10469
+      "sha256": "06b3cc6ae76b9cf07301f4089432de89cfb2c54dc364d2607a979a7c4f49b625",
+      "bytes": 13290
     },
     {
       "path": "project/EPSILON_authority_matrix_rev0.xlsx",
@@ -187,13 +377,13 @@
     },
     {
       "path": "project/EPSILON_schedule.xer",
-      "sha256": "a540e4ac3d8da3eecf153c9a1c06942708091b908cb62dfea20bc85da0b52c58",
-      "bytes": 15342
+      "sha256": "c1f2c4468ef7a72de1c29341759e9ab553f4fb4d015e81cac31f2e49685bca9c",
+      "bytes": 29575
     },
     {
       "path": "project/EPSILON_schedule.xml",
-      "sha256": "23671f7c0a7d6ba01f394574bfdb75e5493782da082073e569c614e7033e1969",
-      "bytes": 44307
+      "sha256": "aae1dcc9c79689f23ff3da21bd0af276bf9b33c03fb3aee13c5ec8f9ec3596ec",
+      "bytes": 84947
     }
   ]
 }

@@ -1,0 +1,70 @@
+# SYNTHETIC scenario. Case 5: Approver's delegation expired the day before signing.
+schema: releasegate-scenario/1
+id: epsilon-ups-e111
+synthetic: true
+project: EPSILON
+description: The engineering project engineer stamped Rev A under a delegation from the engineer of record
+  that ended the day before.
+cases:
+- 5
+seed: 211
+package:
+  tag: UPS-E111
+  type: ups
+  description: UPS
+  spec_section: 26 33 53
+  submittal_number: 26 33 53-111
+  vendor: 4
+  price: 43202000
+  currency: INR
+  attributes:
+    input_voltage: 415 V, 3-phase, 3-wire
+    output_voltage: 415 V, 3-phase, 4-wire
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2028-02-09
+    lead_time_days: 200
+purchase_order:
+  number: EPO-2334
+  issued: 2026-04-23
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-06-04
+  layout: b
+  transmittal: ET-522
+  transmittal_layout: b
+  review:
+    reviewed_on: &id001 2026-06-20
+    disposition: approved
+    reviewer: engineer.project_engineer
+    stamp:
+      style: single
+      ink: blue
+    transmittal_layout: b
+    copies:
+    - flatbed-mild
+quote:
+  number: QTN-4878
+  issued: 2026-04-02
+  valid_until: 2026-07-02
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 34
+    max_weeks: 40
+    basis: from_release
+    week_type: calendar
+    wording: 2
+  transit_days: 9
+  incoterm: CPT site
+delegations:
+- reference: DEL-E111
+  role: engineer_of_record
+  delegator: engineer.engineer_of_record
+  delegate: engineer.project_engineer
+  case: expired
+  act_date: *id001
+  actions:
+  - approve_submittal
+  format: eml
