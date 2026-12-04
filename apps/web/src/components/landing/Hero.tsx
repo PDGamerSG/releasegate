@@ -23,11 +23,15 @@ export function Hero() {
   const [canRender, setCanRender] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [active, setActive] = useState(true);
+  const [ready, setReady] = useState(false);
+  const [shift, setShift] = useState(0);
+  const onReady = useCallback(() => setReady(true), []);
 
-  const placeCallout = useCallback((x: number, y: number, visible: boolean) => {
+  const placeCallout = useCallback((x: number, y: number, baseY: number, visible: boolean) => {
     const el = callout.current;
     if (!el) return;
     el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    el.style.setProperty("--leader", `${Math.max(24, baseY - y).toFixed(1)}px`);
     el.dataset.on = visible ? "true" : "false";
   }, []);
 
@@ -37,11 +41,17 @@ export function Hero() {
     setCanRender(hasWebGL());
     setReduced(prefersReducedMotion());
     /* eslint-enable react-hooks/set-state-in-effect */
-    const el = root.current;
-    if (!el) return;
+    // On wide screens the lineup sits to the right of the copy.
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => setShift(wide.matches ? 0.19 : 0);
+    onWide();
+    wide.addEventListener("change", onWide);
     const io = new IntersectionObserver(([entry]) => setActive(entry.isIntersecting), { threshold: 0 });
-    io.observe(el);
-    return () => io.disconnect();
+    if (root.current) io.observe(root.current);
+    return () => {
+      io.disconnect();
+      wide.removeEventListener("change", onWide);
+    };
   }, []);
 
   useGSAP(
@@ -83,40 +93,49 @@ export function Hero() {
   );
 
   return (
-    <section ref={root} className="relative isolate min-h-[100svh] overflow-hidden bg-switchroom text-paper">
-      <div className="absolute inset-0 -z-10" style={{ background: "radial-gradient(120% 80% at 70% 35%, #2a3036 0%, #1c2024 55%, #15181b 100%)" }} />
-      <div className="absolute inset-0 -z-10">{canRender && <LineupScene progress={progress} reduced={reduced} active={active} placeCallout={placeCallout} />}
+    <section ref={root} className="relative isolate overflow-hidden bg-[#14171a] text-paper md:min-h-[100svh]">
+      {/* The scene. Full-bleed behind the copy on wide screens, a stage above it on narrow ones. */}
+      <div className="relative h-[58svh] min-h-[340px] md:absolute md:inset-0 md:h-auto">
+        <div className={`absolute inset-0 transition-opacity duration-[1400ms] ease-gate ${ready ? "opacity-100" : "opacity-0"}`}>
+          {canRender && (
+            <LineupScene progress={progress} reduced={reduced} active={active} placeCallout={placeCallout} shift={shift} onReady={onReady} />
+          )}
+        </div>
         <div ref={callout} data-on="false" className="lineup-callout pointer-events-none absolute left-0 top-0 max-md:hidden" aria-hidden>
           <span className="lineup-callout-line" />
           <span className="lineup-callout-text">
-            Main breaker, section 1
-            <b>4000AF on PO Rev 3</b>
-            <b>3200AF on approved Rev B</b>
+            <span className="lineup-callout-title">Main breaker 52-M</span>
+            <span>
+              Approved Rev B <b>3200AF</b>
+            </span>
+            <span>
+              PO Rev 3 <b className="text-[#ff8a87]">4000AF</b>
+            </span>
           </span>
         </div>
+        {/* Blend the stage into the copy below it on narrow screens. */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#14171a] to-transparent md:hidden" />
       </div>
-      {/* Keep the copy readable over the scene on narrow screens. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-0 h-[70%] bg-gradient-to-t from-switchroom via-switchroom/80 to-transparent md:h-[55%] md:via-switchroom/40" />
+      {/* Keep the copy readable where it sits over the scene. */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[58%] bg-gradient-to-r from-[#14171a] via-[#14171a]/75 to-transparent md:block" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-switchroom to-transparent md:block" />
 
-      <div data-hero-copy className="relative mx-auto flex min-h-[100svh] max-w-[1400px] flex-col justify-end px-5 pb-14 pt-28 md:px-10 md:pb-20">
-        <p data-hero-meta className="mb-6 text-sm text-ansi61">
-          Project Alpha, a synthetic 96 MW campus. Board as of 7 December 2026.
-        </p>
-        <h1 data-hero-question className="type-display max-w-[13ch] text-[clamp(2.7rem,6.6vw,6.6rem)]">
-          Can SWGR-A go to the factory today?
-        </h1>
-
-        <div className="mt-8 grid max-w-[1100px] gap-6 md:grid-cols-[minmax(0,34rem)_1fr] md:items-end">
-          <div>
-            <p data-hero-answer className="text-[clamp(1.05rem,1.5vw,1.3rem)] leading-[1.45] text-paper/90">
-              <strong className="font-semibold text-[#ff8a87]">No.</strong> PO Rev 3 raised the main bus and main breaker to 4000&nbsp;A after Rev&nbsp;B of the drawings was approved at 3200&nbsp;A. The Engineer of Record must approve a resubmittal, and the release window closes in 9&nbsp;days.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <CiteChip href="/packages/swgr-a?evidence=po-alpha-1001-r3:1" label="PO-ALPHA-1001 Rev 3" where="page 1" />
-              <CiteChip href="/packages/swgr-a?evidence=sub-262300-003-rb:2" label="26 23 00-003 Rev B" where="page 2" />
-            </div>
+      <div data-hero-copy className="relative mx-auto flex max-w-[1400px] flex-col px-5 pb-16 md:min-h-[100svh] md:justify-end md:px-10 md:pb-24 md:pt-28">
+        <div className="max-w-[40rem] lg:max-w-[44%]">
+          <p data-hero-meta className="mb-5 text-[14px] text-ansi61">
+            Project Alpha, a synthetic 96 MW campus. Board as of 7 December 2026.
+          </p>
+          <h1 data-hero-question className="type-display text-[clamp(2.5rem,4.3vw,4.9rem)]">
+            Can SWGR-A go to the factory today?
+          </h1>
+          <p data-hero-answer className="mt-7 max-w-[34rem] text-[clamp(1.05rem,1.35vw,1.25rem)] leading-[1.5] text-paper/85">
+            <strong className="font-semibold text-[#ff8a87]">No.</strong> PO Rev 3 raised the main bus and main breaker to 4000&nbsp;A after Rev&nbsp;B of the drawings was approved at 3200&nbsp;A. The Engineer of Record must approve a resubmittal, and the release window closes in 9&nbsp;days.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <CiteChip href="/packages/swgr-a?evidence=po-alpha-1001-r3:1" label="PO-ALPHA-1001 Rev 3" where="page 1" />
+            <CiteChip href="/packages/swgr-a?evidence=sub-262300-003-rb:2" label="26 23 00-003 Rev B" where="page 2" />
           </div>
-          <div className="flex flex-wrap gap-3 md:justify-end">
+          <div className="mt-9 flex flex-wrap gap-3">
             <Link
               data-hero-cta
               href="/board"
@@ -127,7 +146,7 @@ export function Hero() {
             <a
               data-hero-cta
               href="#proof"
-              className="inline-flex h-12 items-center rounded-full border border-white/25 px-6 text-[15px] font-medium text-paper transition-colors hover:border-white/60"
+              className="inline-flex h-12 items-center rounded-full border border-white/20 bg-white/[0.03] px-6 text-[15px] font-medium text-paper backdrop-blur-sm transition-colors hover:border-white/55"
             >
               See how it decided
             </a>

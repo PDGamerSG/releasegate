@@ -73,10 +73,10 @@ export function HandoffSection({ packages }: { packages: PackageView[] }) {
               <DocumentPage
                 doc={documents["quote-q-7731"] as PdfDocument}
                 page={1}
-                frame={[56, 238, 530, 280]}
+                frame={[50, 179, 536, 349]}
                 marks={[{ bbox: [62, 246, 523, 273], tone: "warn" }]}
                 aspect={0.36}
-                fill={0.94}
+                fill={1}
               />
             }
             source="Q-7731.pdf, page 1"

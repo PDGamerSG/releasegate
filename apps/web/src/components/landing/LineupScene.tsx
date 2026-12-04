@@ -1,69 +1,66 @@
 "use client";
 
-import { useCallback, useMemo, useRef, type RefObject } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Environment, Grid, Lightformer, RoundedBox } from "@react-three/drei";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import {
+  AccumulativeShadows,
+  Environment,
+  Lightformer,
+  MeshReflectorMaterial,
+  PerformanceMonitor,
+  RandomizedLight,
+  useGLTF,
+} from "@react-three/drei";
+import { Bloom, EffectComposer, N8AO, Noise, SMAA, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { ToneMappingMode } from "postprocessing";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 /*
-  A six-section 480 V switchgear lineup, after the front elevation on sheet E-102 of
-  submittal 26 23 00-003 (synthetic): incoming main, four distribution sections and an
-  auxiliary section. On load the gate sweeps the lineup and the pilot lamps come on
-  green; then the main bus change is found and red runs down the bus from the main.
+  The SWGR-A lineup from submittal 26 23 00-003 Rev B (synthetic), modelled in Blender by
+  scripts/blender/switchgear.py and loaded as a meshopt-compressed GLB. On load a scan
+  sweeps the lineup from the auxiliary section to the main and each breaker lamp comes on
+  green as it is checked. At the main the scan stops: the main breaker's trip unit shows
+  3200 A against the 4000 A on PO Rev 3, the red lamp lights and the main bus behind the
+  open auxiliary door glows red.
 */
 
-const COUNT = 6;
-const WIDTH = 0.9;
-const PITCH = WIDTH + 0.018;
-const HEIGHT = 2.3;
-const DEPTH = 1.05;
-const FRONT = DEPTH / 2;
+const MODEL_URL = "/models/swgr-a.glb";
+const BG = "#14171a";
 
-const ENCLOSURE = "#a9aeb1"; // ANSI 61 light gray
 const GREEN = new THREE.Color("#3fcf8e");
-const RED = new THREE.Color("#f0524f");
-const OFF = new THREE.Color("#2a2f33");
+const RED = new THREE.Color("#ff4a43");
+const AMBER = new THREE.Color("#f2a93b");
+const LENS_OFF = new THREE.Color("#22272b");
 
-/** Section 1 (the incoming main) sits at the right, nearest the camera. */
-const xOf = (i: number) => ((COUNT - 1) / 2 - i) * PITCH;
+// Lineup geometry in scene units (metres), from the Blender script.
+const HALF_WIDTH = 1.956; // the lineup spans x = -1.956 .. 1.956, main at +x
+const FRONT_Z = 0.762;
 
-const CAMERA_START = new THREE.Vector3(6.5, 2.55, 8.7);
-const CAMERA_END = new THREE.Vector3(2.5, 1.55, 4.6);
-const LOOK_START = new THREE.Vector3(-2.35, 0.78, 0);
-const LOOK_END = new THREE.Vector3(-0.3, 1.15, 0);
-const CALLOUT_ANCHOR = new THREE.Vector3(xOf(0), HEIGHT + 0.02, FRONT - 0.1);
+const CAMERA_START = new THREE.Vector3(5.5, 2.05, 7.5);
+const CAMERA_END = new THREE.Vector3(3.0, 1.5, 3.6);
+const LOOK_START = new THREE.Vector3(-0.15, 1.05, 0);
+const LOOK_END = new THREE.Vector3(1.05, 1.2, 0.35);
 
-// Per-frame scratch objects. There is one scene per page, so module scope is safe.
 const scratch = {
-  anchor: new THREE.Vector3(),
+  v: new THREE.Vector3(),
   look: new THREE.Vector3(),
-  camera: new THREE.Vector3(),
-  lamp: new THREE.Color(),
+  cam: new THREE.Vector3(),
+  c: new THREE.Color(),
 };
 
-interface SceneProps {
+export interface SceneProps {
   /** Scroll progress through the hero, 0 to 1. */
   progress: RefObject<number>;
   reduced: boolean;
-  /** Places the DOM label pinned to the main section, in canvas pixels, each frame. */
-  placeCallout: (x: number, y: number, visible: boolean) => void;
-}
-
-function useGlowTexture() {
-  return useMemo(() => {
-    const c = document.createElement("canvas");
-    c.width = c.height = 64;
-    const g = c.getContext("2d");
-    if (g) {
-      const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-      grd.addColorStop(0, "rgba(255,255,255,1)");
-      grd.addColorStop(0.22, "rgba(255,255,255,0.5)");
-      grd.addColorStop(1, "rgba(255,255,255,0)");
-      g.fillStyle = grd;
-      g.fillRect(0, 0, 64, 64);
-    }
-    return new THREE.CanvasTexture(c);
-  }, []);
+  /**
+   * Places the DOM callout each frame, in canvas pixels: the leader starts at the main
+   * breaker and ends just below the lineup's base.
+   */
+  placeCallout: (x: number, y: number, baseY: number, visible: boolean) => void;
+  /** Fraction of the canvas width to push the lineup right, so it clears the copy. */
+  shift: number;
+  onReady?: () => void;
 }
 
 function smooth(t: number) {
@@ -71,271 +68,465 @@ function smooth(t: number) {
   return c * c * (3 - 2 * c);
 }
 
-function Louvers() {
-  return (
-    <group position={[0, HEIGHT - 0.22, FRONT + 0.006]}>
-      {[0, 1, 2, 3].map((k) => (
-        <mesh key={k} position={[0, -k * 0.045, 0]}>
-          <boxGeometry args={[WIDTH * 0.62, 0.012, 0.012]} />
-          <meshStandardMaterial color="#5d6468" metalness={0.5} roughness={0.5} />
-        </mesh>
-      ))}
-    </group>
-  );
+/** Copies an attribute into a plain Float32 one, undoing glTF quantization. */
+function floatAttribute(a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute, size: number) {
+  const out = new Float32Array(a.count * size);
+  for (let i = 0; i < a.count; i++) {
+    out[i * size] = a.getX(i);
+    out[i * size + 1] = a.getY(i);
+    if (size > 2) out[i * size + 2] = a.getZ(i);
+  }
+  return new THREE.BufferAttribute(out, size);
 }
 
-function Door({ y, h, handle = true }: { y: number; h: number; handle?: boolean }) {
-  return (
-    <group position={[0, y, FRONT + 0.008]}>
-      <RoundedBox args={[WIDTH * 0.9, h, 0.016]} radius={0.006} smoothness={2}>
-        <meshStandardMaterial color="#b4b8ba" metalness={0.35} roughness={0.55} />
-      </RoundedBox>
-      {handle && (
-        <mesh position={[WIDTH * 0.34, 0, 0.018]} rotation={[0, 0, 0]}>
-          <boxGeometry args={[0.025, Math.min(0.16, h * 0.4), 0.022]} />
-          <meshStandardMaterial color="#1d2124" metalness={0.6} roughness={0.35} />
-        </mesh>
-      )}
-    </group>
-  );
+/** A soft radial glow for lamp halos. */
+function makeGlowTexture(): THREE.CanvasTexture {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const g = c.getContext("2d");
+  if (g) {
+    const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grd.addColorStop(0, "rgba(255,255,255,1)");
+    grd.addColorStop(0.18, "rgba(255,255,255,0.55)");
+    grd.addColorStop(0.5, "rgba(255,255,255,0.12)");
+    grd.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 64, 64);
+  }
+  return new THREE.CanvasTexture(c);
 }
 
-interface LampRefs {
-  onLamp: (index: number, material: THREE.MeshStandardMaterial | null) => void;
-  onGlow: (index: number, material: THREE.SpriteMaterial | null) => void;
-  glow: THREE.Texture;
+interface Lamp {
+  mat: THREE.MeshStandardMaterial;
+  halo: THREE.SpriteMaterial;
+  section: number;
+  color: THREE.Color;
+  clearOnFault: boolean;
 }
 
-function Lamp({ index, onLamp, onGlow, glow }: { index: number } & LampRefs) {
-  return (
-    <group position={[-WIDTH * 0.28, HEIGHT - 0.48, FRONT + 0.03]}>
-      <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.034, 0.034, 0.03, 24]} />
-        <meshStandardMaterial
-          ref={(m) => onLamp(index, m)}
-          color={OFF}
-          emissive={OFF}
-          emissiveIntensity={0}
-          roughness={0.25}
-          toneMapped={false}
-        />
-      </mesh>
-      <sprite position={[0, 0, 0.03]} scale={[0.36, 0.36, 1]}>
-        <spriteMaterial
-          ref={(m) => onGlow(index, m)}
-          map={glow}
-          color={GREEN}
-          transparent
-          opacity={0}
-          blending={THREE.AdditiveBlending}
-          depthWrite={false}
-          toneMapped={false}
-        />
-      </sprite>
-      <mesh position={[0.11, 0, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.03, 0.03, 0.025, 24]} />
-        <meshStandardMaterial color="#3a3f43" roughness={0.4} />
-      </mesh>
-      {/* Engraved nameplate */}
-      <mesh position={[0.08, -0.12, -0.012]}>
-        <boxGeometry args={[0.3, 0.06, 0.006]} />
-        <meshStandardMaterial color="#111315" roughness={0.6} />
-      </mesh>
-    </group>
-  );
+interface Rig {
+  root: THREE.Group;
+  lamps: Lamp[];
+  mainRed: Lamp[];
+  mainAmber: Lamp | null;
+  bus: THREE.MeshStandardMaterial;
+  door: THREE.Object3D | null;
+  trip: TripDisplay;
+  anchor: THREE.Vector3;
 }
 
-function Section({ index, doorRef, ...lampRefs }: { index: number; doorRef?: RefObject<THREE.Group | null> } & LampRefs) {
-  const isMain = index === 0;
-  const isAux = index === COUNT - 1;
+/** Section index along the scan, 0 for the auxiliary section at the far left. */
+const SECTION_ORDER = ["AUX", "F4", "F3", "F2", "F1", "MAIN"];
 
-  return (
-    <group position={[xOf(index), 0, 0]}>
-      {/* Plinth */}
-      <mesh position={[0, 0.05, 0]}>
-        <boxGeometry args={[WIDTH, 0.1, DEPTH * 0.96]} />
-        <meshStandardMaterial color="#202427" roughness={0.8} />
-      </mesh>
-      {/* Enclosure shell */}
-      <RoundedBox args={[WIDTH, HEIGHT - 0.1, DEPTH]} radius={0.012} smoothness={2} position={[0, 0.1 + (HEIGHT - 0.1) / 2, 0]}>
-        <meshStandardMaterial color={ENCLOSURE} metalness={0.3} roughness={0.58} />
-      </RoundedBox>
-      <Louvers />
-      <Lamp index={index} {...lampRefs} />
+/**
+ * Turns the loaded glTF into a light rig: static parts are merged into one mesh per
+ * material (about 25 draw calls instead of nearly 700), and the parts the story animates
+ * keep their own materials.
+ */
+function buildRig(scene: THREE.Group, trip: TripDisplay, meter: THREE.Texture): Rig {
+  const src = scene.clone(true);
+  src.updateMatrixWorld(true);
+  const door = src.getObjectByName("AuxDoor") ?? null;
+  const root = new THREE.Group();
 
-      {isAux ? (
-        <>
-          {/* Dark interior with vertical and horizontal copper bus */}
-          <mesh position={[0, 1.1, FRONT - 0.002]}>
-            <planeGeometry args={[WIDTH * 0.86, 1.72]} />
-            <meshStandardMaterial color="#0d0f11" roughness={1} />
-          </mesh>
-          {[-0.18, 0, 0.18].map((dx) => (
-            <mesh key={`v${dx}`} position={[dx, 1.1, FRONT - 0.12]}>
-              <boxGeometry args={[0.07, 1.6, 0.014]} />
-              <meshStandardMaterial color="#c4875c" metalness={1} roughness={0.28} />
-            </mesh>
-          ))}
-          {[1.62, 1.5, 1.38].map((y) => (
-            <mesh key={`h${y}`} position={[0, y, FRONT - 0.2]}>
-              <boxGeometry args={[WIDTH * 0.86, 0.06, 0.014]} />
-              <meshStandardMaterial color="#b97a50" metalness={1} roughness={0.32} />
-            </mesh>
-          ))}
-          {/* Door hinged on the far edge, swung open */}
-          <group ref={doorRef} position={[-WIDTH * 0.45, 0, FRONT + 0.01]}>
-            <group position={[WIDTH * 0.45, 1.1, 0]}>
-              <RoundedBox args={[WIDTH * 0.9, 1.74, 0.018]} radius={0.006} smoothness={2}>
-                <meshStandardMaterial color="#b4b8ba" metalness={0.35} roughness={0.55} />
-              </RoundedBox>
-            </group>
-          </group>
-        </>
-      ) : isMain ? (
-        <>
-          <Door y={1.58} h={0.5} />
-          <Door y={0.86} h={0.86} />
-          {/* Multifunction power meter */}
-          <mesh position={[-0.1, 1.62, FRONT + 0.02]}>
-            <planeGeometry args={[0.2, 0.12]} />
-            <meshStandardMaterial color="#0b1512" emissive="#7fe3b8" emissiveIntensity={0.35} />
-          </mesh>
-        </>
-      ) : (
-        <>
-          <Door y={1.7} h={0.36} />
-          <Door y={1.28} h={0.42} />
-          <Door y={0.82} h={0.44} />
-          <Door y={0.36} h={0.4} handle={false} />
-        </>
-      )}
-    </group>
-  );
+  const isUnder = (o: THREE.Object3D, ancestor: THREE.Object3D | null) => {
+    for (let p: THREE.Object3D | null = o; p; p = p.parent) if (p === ancestor) return true;
+    return false;
+  };
+
+  const groups = new Map<THREE.Material, THREE.BufferGeometry[]>();
+  const live: THREE.Mesh[] = [];
+  src.traverse((o) => {
+    if (!(o instanceof THREE.Mesh)) return;
+    const n = o.name;
+    const animated =
+      (n.startsWith("Lamp_") && !n.endsWith("_bezel")) || n.startsWith("MainBus_") || n === "MainTripDisplay" || n === "MeterScreen" || isUnder(o, door);
+    if (animated) {
+      live.push(o);
+      return;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", floatAttribute(o.geometry.getAttribute("position"), 3));
+    const normal = o.geometry.getAttribute("normal");
+    if (normal) g.setAttribute("normal", floatAttribute(normal, 3));
+    else g.computeVertexNormals();
+    if (o.geometry.index) g.setIndex(new THREE.BufferAttribute(new Uint32Array(o.geometry.index.array), 1));
+    g.applyMatrix4(o.matrixWorld);
+    const mat = o.material as THREE.Material;
+    groups.set(mat, [...(groups.get(mat) ?? []), g]);
+  });
+
+  for (const [mat, geos] of groups) {
+    const merged = mergeGeometries(geos, false);
+    if (!merged) continue;
+    const m = new THREE.Mesh(merged, tuneMaterial(mat as THREE.MeshStandardMaterial));
+    m.castShadow = true;
+    m.receiveShadow = true;
+    root.add(m);
+  }
+
+  // The auxiliary door keeps its hierarchy so the page can swing it on its hinge.
+  if (door) {
+    door.removeFromParent();
+    door.traverse((o) => {
+      if (o instanceof THREE.Mesh) {
+        o.material = tuneMaterial(o.material as THREE.MeshStandardMaterial);
+        o.castShadow = true;
+      }
+    });
+    root.add(door);
+  }
+
+  const lamps: Rig["lamps"] = [];
+  const mainRed: Lamp[] = [];
+  const glow = makeGlowTexture();
+  let mainAmber: Lamp | null = null;
+  const bus = new THREE.MeshStandardMaterial({ color: "#d2d6d9", metalness: 1, roughness: 0.22, emissive: RED, emissiveIntensity: 0 });
+
+  for (const o of live) {
+    if (isUnder(o, door)) continue;
+    o.removeFromParent();
+    o.applyMatrix4(o.matrixWorld.clone().multiply(new THREE.Matrix4().copy(o.matrix).invert()));
+    root.add(o);
+    const n = o.name;
+    if (n.startsWith("Lamp_")) {
+      const mat = new THREE.MeshStandardMaterial({ color: LENS_OFF, emissive: LENS_OFF, emissiveIntensity: 0, roughness: 0.15, toneMapped: false });
+      o.material = mat;
+      const [, section, which] = n.split("_");
+      const isMain = section === "MAIN";
+      const halo = new THREE.SpriteMaterial({ map: glow, color: GREEN, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+      const sprite = new THREE.Sprite(halo);
+      sprite.position.copy(o.getWorldPosition(new THREE.Vector3())).add(new THREE.Vector3(0, 0, 0.02));
+      const big = isMain && (which === "Red" || which === "Cell");
+      sprite.scale.setScalar(big ? 0.26 : 0.12);
+      root.add(sprite);
+      const lamp: Lamp = { mat, halo, section: SECTION_ORDER.indexOf(isMain ? "MAIN" : section), color: GREEN, clearOnFault: isMain };
+      if (isMain && (which === "Red" || which === "Cell")) mainRed.push({ ...lamp, color: RED });
+      else if (isMain && which === "Amber") mainAmber = { ...lamp, color: AMBER };
+      else lamps.push(lamp);
+    } else if (n.startsWith("MainBus_")) {
+      o.material = bus;
+    } else if (n === "MainTripDisplay") {
+      o.material = new THREE.MeshBasicMaterial({ map: trip.texture, toneMapped: false });
+    } else if (n === "MeterScreen") {
+      o.material = new THREE.MeshBasicMaterial({ map: meter, toneMapped: false, color: new THREE.Color(1.2, 1.2, 1.2) });
+    }
+  }
+
+  const a = src.getObjectByName("Anchor_MainBreaker");
+  const anchor = a ? a.getWorldPosition(new THREE.Vector3()) : new THREE.Vector3(1.5, 1.2, FRONT_Z);
+  return { root, lamps, mainRed, mainAmber, bus, door, trip, anchor };
 }
 
-function Lineup({ progress, reduced, placeCallout }: SceneProps) {
-  const lamps = useRef<(THREE.MeshStandardMaterial | null)[]>([]);
-  const glows = useRef<(THREE.SpriteMaterial | null)[]>([]);
-  const glow = useGlowTexture();
-  const door = useRef<THREE.Group>(null);
-  const gate = useRef<THREE.Group>(null);
-  const gateMat = useRef<THREE.MeshBasicMaterial>(null);
+const tuned = new Map<THREE.Material, THREE.Material>();
+
+/** Adjusts the exported materials for the studio lighting, once per material. */
+function tuneMaterial(mat: THREE.MeshStandardMaterial): THREE.Material {
+  const hit = tuned.get(mat);
+  if (hit) return hit;
+  let out: THREE.Material = mat;
+  switch (mat.name) {
+    case "PaintANSI61": {
+      // Powder coat: a dielectric base with a soft satin sheen.
+      out = new THREE.MeshPhysicalMaterial({
+        name: mat.name,
+        color: "#aeb3b6",
+        roughness: 0.46,
+        metalness: 0,
+        clearcoat: 0.35,
+        clearcoatRoughness: 0.42,
+        envMapIntensity: 1.05,
+      });
+      break;
+    }
+    case "PaintInterior":
+      mat.color.set("#6f7579");
+      break;
+    case "Display":
+      mat.emissiveIntensity = 1.4;
+      mat.toneMapped = false;
+      break;
+    case "Chrome":
+      mat.roughness = 0.12;
+      mat.envMapIntensity = 1.4;
+      break;
+    case "BusSilver":
+      mat.roughness = 0.2;
+      break;
+  }
+  tuned.set(mat, out);
+  return out;
+}
+
+interface TripDisplay {
+  texture: THREE.CanvasTexture;
+  draw: (fault: number, blink: boolean) => void;
+}
+
+/** The main breaker's trip unit screen, drawn on a canvas. */
+function makeTripDisplay(): TripDisplay {
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 136;
+  const g = c.getContext("2d");
+  const texture = new THREE.CanvasTexture(c);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  let last = "";
+  const draw = (fault: number, blink: boolean) => {
+    const key = `${fault > 0.5}-${blink}`;
+    if (!g || key === last) return;
+    last = key;
+    g.fillStyle = "#061310";
+    g.fillRect(0, 0, c.width, c.height);
+    const faulted = fault > 0.5;
+    g.font = "600 22px ui-monospace, Menlo, monospace";
+    g.fillStyle = faulted ? "#ff8a80" : "#8ef0c4";
+    g.fillText(faulted ? "CONFIG MISMATCH" : "LT PICKUP", 14, 34);
+    g.font = "700 54px ui-monospace, Menlo, monospace";
+    g.fillStyle = faulted ? "#ffd0cc" : "#d8fff0";
+    g.fillText("3200A", 14, 92);
+    g.font = "600 20px ui-monospace, Menlo, monospace";
+    g.fillStyle = faulted ? (blink ? "#ff5a52" : "#7a2a27") : "#4fa784";
+    g.fillText(faulted ? "PO REV 3: 4000A" : "3200AF  65kA", 14, 124);
+    texture.needsUpdate = true;
+  };
+  draw(0, false);
+  return { texture, draw };
+}
+
+/** The multifunction meter screen. */
+function makeMeterTexture(): THREE.CanvasTexture {
+  const c = document.createElement("canvas");
+  c.width = 224;
+  c.height = 168;
+  const g = c.getContext("2d");
+  if (g) {
+    g.fillStyle = "#07140f";
+    g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = "#9df5cf";
+    g.font = "600 18px ui-monospace, Menlo, monospace";
+    const rows = [
+      ["V L-L", "480.6"],
+      ["I AVG", "1,904"],
+      ["kW", "1,412"],
+      ["PF", "0.97"],
+    ];
+    rows.forEach(([k, v], i) => {
+      g.globalAlpha = 0.6;
+      g.fillText(k, 12, 34 + i * 38);
+      g.globalAlpha = 1;
+      g.textAlign = "right";
+      g.fillText(v, 212, 34 + i * 38);
+      g.textAlign = "left";
+    });
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function setLamp(l: Lamp, on: number, strength: number) {
+  l.mat.color.copy(LENS_OFF).lerp(l.color, Math.min(1, on) * 0.6);
+  l.mat.emissive.copy(l.color);
+  l.mat.emissiveIntensity = on * strength;
+  l.halo.color.copy(l.color);
+  l.halo.opacity = Math.min(1, on) * 0.9;
+}
+
+function Lineup({ progress, reduced, placeCallout, shift, onReady }: SceneProps) {
+  const { scene } = useGLTF(MODEL_URL, false, true);
+  const trip = useMemo(() => makeTripDisplay(), []);
+  const meter = useMemo(() => makeMeterTexture(), []);
+  const rig = useMemo(() => buildRig(scene as THREE.Group, trip, meter), [scene, trip, meter]);
+  // The frame loop animates the rig's objects in place, so it reads them through a ref.
+  const live = useRef(rig);
+  const redLight = useRef<THREE.PointLight>(null);
+  const busLight = useRef<THREE.PointLight>(null);
+  const scan = useRef<THREE.Mesh>(null);
+  const scanMat = useRef<THREE.MeshBasicMaterial>(null);
   const start = useRef<number | null>(null);
-  const onLamp = useCallback((i: number, m: THREE.MeshStandardMaterial | null) => {
-    lamps.current[i] = m;
-  }, []);
-  const onGlow = useCallback((i: number, m: THREE.SpriteMaterial | null) => {
-    glows.current[i] = m;
-  }, []);
+  const { camera, size } = useThree();
+
+  useEffect(() => {
+    onReady?.();
+  }, [onReady]);
+
+  // Push the lineup into the right-hand part of the frame on wide screens.
+  useEffect(() => {
+    const cam = camera as THREE.PerspectiveCamera;
+    if (shift > 0) cam.setViewOffset(size.width, size.height, -size.width * shift, 0, size.width, size.height);
+    else cam.clearViewOffset();
+    cam.updateProjectionMatrix();
+  }, [camera, size, shift]);
+
+  useEffect(() => {
+    live.current = rig;
+  }, [rig]);
 
   useFrame((state) => {
+    const rig = live.current;
     const now = state.clock.elapsedTime;
     if (start.current === null) start.current = now;
     const t = reduced ? 99 : now - start.current;
     const p = smooth(progress.current ?? 0);
 
-    // Gate sweep from the auxiliary section to the main, 0.4 s to 2.2 s.
-    const sweep = smooth((t - 0.4) / 1.8);
-    if (gate.current && gateMat.current) {
-      gate.current.position.x = THREE.MathUtils.lerp(xOf(COUNT - 1) - 0.8, xOf(0) + 0.8, sweep);
-      gateMat.current.opacity = sweep > 0 && sweep < 1 ? 0.22 : 0;
+    // The scan sweeps from the auxiliary end to the main, 0.6 s to 2.6 s.
+    const sweep = smooth((t - 0.6) / 2.0);
+    if (scan.current && scanMat.current) {
+      scan.current.position.x = THREE.MathUtils.lerp(-HALF_WIDTH - 0.2, HALF_WIDTH - 0.45, sweep);
+      scanMat.current.opacity = sweep > 0.001 && sweep < 0.999 ? 0.55 * Math.sin(sweep * Math.PI) : 0;
     }
 
-    // Lamps: green as the gate passes, then red runs down the bus from the main.
-    for (let i = 0; i < COUNT; i++) {
-      const m = lamps.current[i];
-      if (!m) continue;
-      const passAt = 0.4 + ((COUNT - 1 - i) / (COUNT - 1)) * 1.8;
-      const on = smooth((t - passAt) / 0.25);
-      const redAt = 2.7 + i * 0.13;
-      const red = smooth((t - redAt) / 0.2);
-      const lampColor = scratch.lamp.copy(GREEN).lerp(RED, red);
-      const pulse = red > 0.99 && !reduced ? 0.75 + 0.25 * Math.sin(now * 2.2 + i * 0.35) : 1;
-      m.color.copy(OFF).lerp(lampColor, on);
-      m.emissive.copy(lampColor);
-      m.emissiveIntensity = on * 1.6 * pulse;
-      const g = glows.current[i];
-      if (g) {
-        g.color.copy(lampColor);
-        g.opacity = on * 0.85 * pulse;
-      }
+    // At the main the configuration check fails.
+    const fault = smooth((t - 2.8) / 0.35);
+    const pulse = reduced ? 1 : 0.78 + 0.22 * Math.sin(now * 2.4);
+
+    // Each section's lamps come on green as the scan passes it.
+    for (const l of rig.lamps) {
+      const passAt = 0.6 + (l.section / (SECTION_ORDER.length - 1)) * 2.0;
+      setLamp(l, smooth((t - passAt) / 0.3) * (l.clearOnFault ? 1 - fault : 1), 4);
     }
+    for (const l of rig.mainRed) setLamp(l, fault * pulse, 7);
+    if (rig.mainAmber) setLamp(rig.mainAmber, smooth((t - 2.5) / 0.3) * (1 - fault), 5);
+    rig.bus.emissiveIntensity = fault * 0.35 * pulse;
+    rig.trip.draw(fault, Math.floor(now * 1.6) % 2 === 0 || reduced);
+    if (redLight.current) redLight.current.intensity = fault * 0.9 * pulse;
+    if (busLight.current) busLight.current.intensity = fault * 0.6 * pulse;
 
-    const anchor = scratch.anchor.copy(CALLOUT_ANCHOR).project(state.camera);
-    placeCallout((anchor.x * 0.5 + 0.5) * state.size.width, (-anchor.y * 0.5 + 0.5) * state.size.height, t > 3.3);
+    // The auxiliary door swings wider as the page scrolls.
+    if (rig.door) rig.door.rotation.y = THREE.MathUtils.lerp(-1.15, -1.7, p);
 
-    // Auxiliary door opens as the page scrolls.
-    if (door.current) door.current.rotation.y = THREE.MathUtils.lerp(-0.35, -1.75, p);
+    const a = scratch.v.copy(rig.anchor).project(state.camera);
+    const ax = (a.x * 0.5 + 0.5) * state.size.width;
+    const ay = (-a.y * 0.5 + 0.5) * state.size.height;
+    const b = scratch.v.set(rig.anchor.x, 0, rig.anchor.z + 0.95).project(state.camera);
+    placeCallout(ax, ay, (-b.y * 0.5 + 0.5) * state.size.height, t > 3.2 && p < 0.5);
 
-    // Camera: three-quarter view at rest, closer front view on scroll, light parallax.
-    const px = reduced ? 0 : state.pointer.x * 0.28;
-    const py = reduced ? 0 : state.pointer.y * 0.14;
-    const target = scratch.camera.lerpVectors(CAMERA_START, CAMERA_END, p);
-    const narrow = state.size.width < state.size.height;
-    if (narrow) target.multiplyScalar(1.45);
-    target.x += px;
+    // Camera: a slow idle drift and pointer parallax at rest, closer to the main on scroll.
+    const narrow = state.size.width < state.size.height * 1.05;
+    const drift = reduced ? 0 : Math.sin(now * 0.12) * 0.25;
+    const px = reduced ? 0 : state.pointer.x * 0.35;
+    const py = reduced ? 0 : state.pointer.y * 0.18;
+    const target = scratch.cam.lerpVectors(CAMERA_START, CAMERA_END, p);
+    if (narrow) target.multiplyScalar(1.55);
+    target.x += px + drift;
     target.y += py;
-    state.camera.position.lerp(target, reduced ? 1 : 0.06);
+    state.camera.position.lerp(target, reduced ? 1 : 0.045);
     const look = scratch.look.lerpVectors(LOOK_START, LOOK_END, p);
-    if (narrow) look.x = 0;
+    if (narrow) look.set(0.2, 1.0, 0);
     state.camera.lookAt(look);
   });
 
   return (
     <group>
-      {Array.from({ length: COUNT }, (_, i) => (
-        <Section key={i} index={i} onLamp={onLamp} onGlow={onGlow} glow={glow} doorRef={i === COUNT - 1 ? door : undefined} />
-      ))}
-
-      {/* The gate: a thin sheet of stamp-blue light that sweeps the lineup. */}
-      <group ref={gate} position={[0, 1.2, 0.1]}>
-        <mesh rotation={[0, Math.PI / 2, 0]}>
-          <planeGeometry args={[1.7, 2.8]} />
-          <meshBasicMaterial ref={gateMat} color="#7d8cff" transparent opacity={0} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} />
-        </mesh>
-      </group>
-
+      <primitive object={rig.root} />
+      {/* Red spill from the failed main, and from the bus behind the open door. */}
+      <pointLight ref={redLight} position={[1.2, 1.55, FRONT_Z + 0.25]} color="#ff3b30" intensity={0} distance={1.1} decay={2} />
+      <pointLight ref={busLight} position={[-1.7, 1.65, 0.1]} color="#ff3b30" intensity={0} distance={0.9} decay={2} />
+      {/* The scan: a thin sheet of stamp-blue light. */}
+      <mesh ref={scan} position={[0, 1.2, 0.2]} rotation={[0, Math.PI / 2, 0]}>
+        <planeGeometry args={[1.9, 2.7]} />
+        <meshBasicMaterial ref={scanMat} color="#6f80ff" transparent opacity={0} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
+      </mesh>
     </group>
   );
 }
 
-export default function LineupScene({ progress, reduced, active, placeCallout }: SceneProps & { active: boolean }) {
+/** Warm key from high on the right, falling off along the lineup toward the auxiliary end. */
+function KeyLight() {
+  const target = useMemo(() => {
+    const o = new THREE.Object3D();
+    o.position.set(1.5, 0.95, 0.5);
+    return o;
+  }, []);
+  return (
+    <>
+      <primitive object={target} />
+      <spotLight position={[4.8, 6.2, 5.6]} angle={0.3} penumbra={1} intensity={190} decay={2} color="#fff1df" target={target} />
+    </>
+  );
+}
+
+function Floor() {
+  return (
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.001, 0]} receiveShadow>
+      <planeGeometry args={[60, 60]} />
+      <MeshReflectorMaterial
+        resolution={1024}
+        blur={[420, 120]}
+        mixBlur={1}
+        mixStrength={2.2}
+        mixContrast={1}
+        mirror={0}
+        depthScale={0.6}
+        minDepthThreshold={0.4}
+        maxDepthThreshold={1.3}
+        color="#1a1d20"
+        metalness={0.35}
+        roughness={0.85}
+      />
+    </mesh>
+  );
+}
+
+function Studio() {
+  return (
+    <Environment resolution={256} frames={1} background={false} environmentIntensity={0.38}>
+      {/* Overhead softbox, a warm key from the right, a cool rim from the left. */}
+      <Lightformer form="rect" intensity={2.2} position={[0, 6, 3]} scale={[12, 3, 1]} target={[0, 0, 0]} />
+      <Lightformer form="rect" intensity={3} position={[7, 2.5, 5]} scale={[2.5, 7, 1]} color="#fff4e6" target={[0, 1, 0]} />
+      <Lightformer form="rect" intensity={1.6} position={[-7, 2.5, 2]} scale={[2, 7, 1]} color="#9fb0ff" target={[0, 1, 0]} />
+      <Lightformer form="rect" intensity={0.5} position={[0, 2, -8]} scale={[14, 4, 1]} color="#c9d2ff" target={[0, 1, 0]} />
+      <Lightformer form="ring" intensity={1.2} position={[3, 4, 7]} scale={2.5} target={[0, 1, 0]} />
+    </Environment>
+  );
+}
+
+function Shadows() {
+  return (
+    <AccumulativeShadows temporal frames={90} alphaTest={0.82} opacity={0.9} scale={14} color="#000000" colorBlend={2} position={[0, 0.002, 0]}>
+      <RandomizedLight amount={8} radius={4} ambient={0.55} intensity={1.1} position={[3.5, 7, 4.5]} bias={0.0005} mapSize={1024} />
+    </AccumulativeShadows>
+  );
+}
+
+export default function LineupScene({ active, ...props }: SceneProps & { active: boolean }) {
+  const [quality, setQuality] = useState<"high" | "low">("high");
   return (
     <Canvas
       frameloop={active ? "always" : "never"}
-      dpr={[1, 1.75]}
-      camera={{ position: CAMERA_START.toArray(), fov: 34, near: 0.1, far: 60 }}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      dpr={quality === "high" ? [1, 1.6] : 1}
+      shadows
+      camera={{ position: CAMERA_START.toArray(), fov: 30, near: 0.1, far: 60 }}
+      gl={{ antialias: false, powerPreference: "high-performance", stencil: false }}
+      // Read the pointer from the whole page, so parallax works under the overlaid copy.
+      eventSource={typeof document === "undefined" ? undefined : document.body}
+      eventPrefix="client"
       aria-hidden
     >
-      <fog attach="fog" args={["#1c2024", 9, 22]} />
-      <ambientLight intensity={0.08} />
-      <directionalLight position={[5, 6, 6]} intensity={0.85} color="#f1efe8" />
-      <directionalLight position={[-6, 3.5, -4]} intensity={1.6} color="#7d8cff" />
-      <spotLight position={[1.5, 6.5, 3.5]} angle={0.5} penumbra={1} intensity={26} distance={16} decay={1.6} color="#ffffff" />
-
-      <Environment resolution={128}>
-        <Lightformer intensity={0.9} position={[0, 4, 5]} scale={[10, 1.2, 1]} form="rect" />
-        <Lightformer intensity={0.8} position={[-6, 2, -2]} scale={[2, 6, 1]} color="#8a9bff" />
-        <Lightformer intensity={0.25} position={[6, 2, 3]} scale={[2, 6, 1]} />
-      </Environment>
-
-      <Lineup progress={progress} reduced={reduced} placeCallout={placeCallout} />
-
-      <ContactShadows position={[0, 0.003, 0]} opacity={0.7} scale={12} blur={2.6} far={3} frames={1} />
-      <Grid
-        position={[0, 0.001, 0]}
-        args={[30, 30]}
-        cellSize={0.46}
-        cellThickness={0.6}
-        cellColor="#2a3035"
-        sectionSize={2.75}
-        sectionThickness={1}
-        sectionColor="#3b444b"
-        fadeDistance={16}
-        fadeStrength={1.6}
-        infiniteGrid
-      />
+      <color attach="background" args={[BG]} />
+      <fog attach="fog" args={[BG, 9, 21]} />
+      <PerformanceMonitor onDecline={() => setQuality("low")} flipflops={2} onFallback={() => setQuality("low")} />
+      <ambientLight intensity={0.05} />
+      <directionalLight position={[4, 7, 5]} intensity={0.35} color="#f6f1e8" />
+      <KeyLight />
+      <Studio />
+      <Suspense fallback={null}>
+        <Lineup {...props} />
+        <Shadows />
+      </Suspense>
+      <Floor />
+      <EffectComposer multisampling={0} enableNormalPass={false}>
+        {quality === "high" ? <N8AO aoRadius={0.45} distanceFalloff={0.6} intensity={2.4} quality="medium" halfRes /> : <></>}
+        <Bloom mipmapBlur intensity={0.9} luminanceThreshold={1} luminanceSmoothing={0.2} radius={0.6} />
+        <ToneMapping mode={ToneMappingMode.AGX} />
+        <Vignette offset={0.28} darkness={0.55} />
+        <Noise opacity={0.025} />
+        <SMAA />
+      </EffectComposer>
     </Canvas>
   );
 }
+
+useGLTF.preload(MODEL_URL, false, true);
