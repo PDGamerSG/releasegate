@@ -36,7 +36,7 @@ This file is the memory between working sessions. Read it first in every session
 | M3 Decision engine | 12 | 0 | |
 | M4 Schedule and priority | 4 | 0 | |
 | M5 Platform | 10 | 0 | |
-| M6 Web app | 12 | 0 | |
+| M6 Web app | 13 | 1 | RG-123 interface preview merged. Views read labeled preview envelopes until RG-064; RG-070 to RG-079 stay open. |
 | M7 Evaluation lab | 7 | 0 | |
 | M8 Deployment and security | 5 | 0 | |
 | M9 Submission | 5 | 0 | |
@@ -73,3 +73,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-03 | RG-020 Schedule artifacts | #22 | 5 | P6 XER, MS Project XML and P&D log writers share one generator CPM; xerparser reads back every float. |
 | 2026-12-04 | RG-021 Scenario language | #23 | 6 | Package scenarios and project files in YAML render to a document folder with a hash manifest; labels go to a separate root. |
 | 2026-12-04 | RG-022 Project Alpha | #24 | 4 | Six Alpha package scenarios rendered to 58 files (2.6 MB) with a manifest and separate labels; a test keeps the committed set current. |
+| 2026-12-04 | RG-123 Interface preview | #26 | 26 | Next.js app in apps/web: 3D overview, board, package proof trace with evidence viewer, config diff, review, priority and policy views on preview envelopes cited to the committed Alpha set; web CI job; apps/web excluded from the uv workspace. |

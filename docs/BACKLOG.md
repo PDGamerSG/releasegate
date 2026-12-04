@@ -465,7 +465,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (2): Playwright tests for the board, detail, evidence and review flows · the sandbox upload flow, run in CI against the Compose stack
   - Done when: the end-to-end suite passes in CI.
 
-- [ ] **RG-123 · Interface preview on preview envelopes**
+- [x] **RG-123 · Interface preview on preview envelopes**
   - Branch: `feat/web-scaffold` · Depends: RG-022
   - Commits (26): Next.js scaffold, envelope types, tokens and themes · Alpha preview envelopes cited to rendered pages · overview page with a 3D switchgear hero, split-flap board, pinned proof trace, window, hand-off and envelope sections · app shell · board · evidence viewer · package page · review queue · priority · policy · web CI job · docs
   - Builds: the web app ahead of the API. Every view reads hand-written `releasegate/1.0` envelopes for Project Alpha in `apps/web/src/preview`, each quote and box taken from the committed Alpha documents and every page labeled as preview data.
