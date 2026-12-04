@@ -1,13 +1,19 @@
 # Render Blueprint for the ReleaseGate cloud demo.
 #
-# Today only the web app is deployed. It serves the interface preview from RG-123,
-# built from labeled preview envelopes and the committed synthetic Alpha set. The API,
-# MCP and worker services join this file under RG-091, once they exist.
+# Every service runs on a paid plan: no spin-down after idle minutes, no cold starts
+# when a judge opens the demo, and enough memory to parse documents. All services and
+# the database sit in Singapore, so the API reaches Postgres over the private network.
+#
+#   releasegate-web   1 CPU, 2 GB   the web app (Next.js)
+#   releasegate-api   2 CPU, 4 GB   REST API; parses and checks uploaded documents
+#   releasegate-db    0.5 CPU, 1 GB Postgres 16, private network only
+#
+# The MCP server and the worker join this file under RG-065 and RG-063.
 services:
   - type: web
     name: releasegate-web
     runtime: node
-    plan: free
+    plan: 1c-2g
     region: singapore
     # No rootDir on purpose: the policy view reads policies/alpha.yaml from the
     # repository root at build time, and Render hides files outside a rootDir.
@@ -30,3 +36,65 @@ services:
         value: "22"
       - key: NEXT_TELEMETRY_DISABLED
         value: "1"
+
+  - type: web
+    name: releasegate-api
+    runtime: python
+    plan: 2c-4g
+    region: singapore
+    # Python comes from .python-version (3.12) and uv from uv.lock at the repository
+    # root. Only the API package and the workspace packages it uses are installed.
+    buildCommand: uv sync --frozen --no-dev --package releasegate-api
+    # Runs once per deploy, before the new version takes traffic.
+    preDeployCommand: uv run --no-sync python -m releasegate_core.db.migrate upgrade
+    startCommand: >-
+      uv run --no-sync uvicorn releasegate_api.main:app
+      --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips "*"
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass
+    buildFilter:
+      paths:
+        - apps/api/**
+        - packages/**
+        - policies/**
+        - pyproject.toml
+        - uv.lock
+        - .python-version
+        - render.yaml
+    # Uploaded documents, stored by content hash. Moves to S3 or R2 once those
+    # credentials exist (RG-091).
+    disk:
+      name: objects
+      mountPath: /var/data
+      sizeGB: 10
+    envVars:
+      - key: UV_VERSION
+        value: "0.12.13"
+      - key: RG_DATABASE_URL
+        fromDatabase:
+          name: releasegate-db
+          property: connectionString
+      - key: RG_STORAGE_BACKEND
+        value: local
+      - key: RG_STORAGE_DIR
+        value: /var/data/objects
+      - key: RG_CORS_ORIGINS
+        value: https://releasegate.pallabdas.me,https://releasegate-web.onrender.com
+      - key: RG_LOG_LEVEL
+        value: INFO
+      - key: RG_READINESS_TIMEOUT_S
+        value: "3"
+      # Recorded model responses only, until the owner adds an API key.
+      - key: RG_LLM_MODE
+        value: replay
+
+databases:
+  - name: releasegate-db
+    databaseName: releasegate
+    user: releasegate
+    plan: 0.5c-1g
+    region: singapore
+    postgresMajorVersion: "16"
+    diskSizeGB: 10
+    # Only services in this account's private network can connect.
+    ipAllowList: []
