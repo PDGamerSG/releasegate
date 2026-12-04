@@ -62,6 +62,14 @@ Typed reads return a `Grounded[T]` citing the cell, an `ExtractionIssue` naming 
 | `read_date` | date cells, ISO dates, `16/03/2026`, `16 Mar 2026`, `March 16, 2026` | day and month could swap (`03/04/2026`), not a calendar date |
 | `read_bool` | Y/N, yes/no, true/false, x, a tick | anything else; blank is `None`, never `False` |
 
+## Tables (`releasegate_docai.tables`)
+
+`extract_tables(pdf_bytes, pages=None)` returns every table as a `Table` of `TableCell`s on the page model (ADR 0002). Ruled tables come from PyMuPDF's grid of drawn rules; borderless ones are rebuilt from the words by column alignment, which also works on OCR pages. Each cell holds the page's own words, so `table.evidence(cell, doc_id=..., sha256=...)` cites the exact printed text with the box around it.
+
+The first row is a header when it reads as headings. Headings normalize to a `ColumnRole` (`line`, `description`, `quantity`, `unit`, `unit_price`, `amount`, `attribute`, `value`, `po_value`, `submittal_value`, `revision`, `date`, `status`, `sheet`, `title`, ...), and the table gets a `TableKind`: `po_lines`, `attributes`, `revisions`, `sheet_index`, `key_value` (no header, label and value columns side by side) or `other`. Unknown headings keep their text and are listed in `unknown_headers`.
+
+`table_pairs.label_pairs(tables)` reads attribute and key-value tables into label/value cell pairs, and `attribute_pairs(tables, catalog)` maps each label to catalog attribute keys through the synonyms. A label shared by attributes of different kinds (a "main breaker" carries frame and trip) maps to all of them, and an unknown label to none.
+
 ## Grounding guard (`releasegate_docai.grounding`)
 
 Every value an extractor proposes, from a parser or a model, passes through the guard before it is kept (AGENTS.md principle 4).

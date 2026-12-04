@@ -66,12 +66,12 @@ attributes:
     label: Generator breaker frame
     kind: breaker_frame
     release_critical: true
-    synonyms: [generator breaker, output breaker, main breaker]
+    synonyms: [generator breaker, output breaker, main breaker, main circuit breaker]
   - key: main_breaker_trip
     label: Generator breaker trip
     kind: breaker_trip
     release_critical: true
-    synonyms: [generator breaker, output breaker, main breaker]
+    synonyms: [generator breaker, output breaker, main breaker, main circuit breaker]
   - key: ul_standard
     label: UL listing
     kind: standards
