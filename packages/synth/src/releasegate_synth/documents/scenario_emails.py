@@ -6,6 +6,8 @@
   a stated period (SPEC §18 case 6). The result can only be ``ready_partial``.
 * **Conflicting dates**: an email states a return date for a submittal that differs from
   the transmittal (SPEC §18 case 9).
+* **Owner approvals**: on owner-furnished (OFCI) packages the owner's representative
+  approves the submittal in writing, alongside the engineer's stamp.
 
 Each scenario type has at least three wordings, so extraction cannot rely on one phrase.
 """
@@ -54,6 +56,15 @@ RETURNED_ON: tuple[str, ...] = (
     "Our review of {submittal} Rev {revision} went back to you on {returned} as {disposition}.",
     "{submittal} Rev {revision} was returned on {returned} with the disposition "
     "{disposition}. Please confirm receipt.",
+)
+
+OWNER_APPROVAL: tuple[str, ...] = (
+    "The Owner has reviewed submittal {submittal} Rev {revision} for {tag} and approves it "
+    "for fabrication.",
+    "Owner approval: {submittal}, revision {revision}, is accepted on behalf of the Owner. "
+    "Proceed once all other conditions of the contract are met.",
+    "Please record the Owner's approval of {submittal} Rev {revision} ({tag}). The Owner has "
+    "no further comments.",
 )
 
 DATE_STYLES: tuple[str, ...] = ("long", "iso", "short")
@@ -143,5 +154,18 @@ class ReturnedOnEmail(_Scenario):
                 revision=self.revision,
                 returned=format_date(self.returned, DATE_STYLES[self.variant]),
                 disposition=self.disposition,
+            )
+        )
+
+
+class OwnerApprovalEmail(_Scenario):
+    tag: str
+    submittal: str
+    revision: str
+
+    def message(self) -> ThreadMessage:
+        return self._message(
+            OWNER_APPROVAL[self.variant].format(
+                tag=self.tag, submittal=self.submittal, revision=self.revision
             )
         )

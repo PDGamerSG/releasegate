@@ -116,6 +116,7 @@ class POSpec(_Document):
     status_reason: str | None = None
     signer: PartyRef = "contractor.procurement_manager"
     buyer: PartyRef = "contractor.buyer"
+    """The PO is issued by the buyer's organization: the owner on OFCI packages."""
     revisions: list[PORevisionSpec] = Field(default_factory=list[PORevisionSpec])
 
     @model_validator(mode="after")
@@ -195,6 +196,8 @@ class QuoteSpec(_Document):
     factory_calendar_note: str | None = None
     notes: list[str] = Field(default_factory=list[str])
     contact: PartyRef = "vendor.supplier"
+    customer: PartyRef = "contractor.buyer"
+    """Who the quote is addressed to; the owner's buyer on owner-furnished packages."""
 
 
 class _Message(_Spec):
@@ -230,13 +233,20 @@ class ReturnedOnMessage(_Message):
     disposition: str
 
 
+class ApprovalMessage(_Message):
+    """The owner's representative approves a submittal revision in writing (OFCI)."""
+
+    kind: Literal["approval"]
+    revision: str
+
+
 class FreeMessage(_Message):
     kind: Literal["message"]
     body: Annotated[str, Field(min_length=1)]
 
 
 Message = Annotated[
-    NoteClosureMessage | EarlyReleaseMessage | ReturnedOnMessage | FreeMessage,
+    NoteClosureMessage | EarlyReleaseMessage | ReturnedOnMessage | ApprovalMessage | FreeMessage,
     Field(discriminator="kind"),
 ]
 
