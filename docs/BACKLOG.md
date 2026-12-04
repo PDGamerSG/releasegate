@@ -336,7 +336,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
 
 ## M4 · Schedule and priority (Fri 4 – Sat 5 Dec)
 
-- [ ] **RG-056 · Calendar engine**
+- [x] **RG-056 · Calendar engine**
   - Branch: `feat/schedule-calendars` · Depends: RG-006
   - Commits (3): working-day calendars with holidays · conversion between calendar weeks and working weeks · `hypothesis` property tests (adding then subtracting is identity, and results are monotonic)
   - Done when: an unstated week type raises a typed "basis needed" result, and never defaults silently.
