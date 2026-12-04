@@ -49,8 +49,16 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
-from releasegate_core.enums import AuthorityAction, PackageType, Role, RuleStatus
-from releasegate_core.evidence import Evidence
+from releasegate_core.enums import (
+    AuthorityAction,
+    EnvelopeStatus,
+    PackageType,
+    Role,
+    RuleStatus,
+    ToolName,
+)
+from releasegate_core.envelope import Envelope
+from releasegate_core.evidence import Evidence, Finding, Handoff
 from releasegate_core.policy import Policy
 from releasegate_core.records import (
     AuthorityEntry,
@@ -113,6 +121,8 @@ class Act(_Model):
     package_type: PackageType
     value: Decimal | None = None
     value_evidence: Evidence | None = None
+    confidence: float = 1.0
+    """Lowest extraction confidence of the signer, date and value read for the act."""
 
     @property
     def evidence(self) -> list[Evidence]:
@@ -143,6 +153,8 @@ class AuthorityCheck(_Model):
     basis: Basis | None = None
     paths: list[Path] = Field(default_factory=list[Path])
     unknowns: list[Unknown] = Field(default_factory=list[Unknown])
+    possible_names: list[str] = Field(default_factory=list[str])
+    """Names in the matrix or delegations that match the signer only loosely."""
     detail: str
 
     @property
@@ -553,6 +565,7 @@ def check_act(act: Act, records: PackageRecords, policy: Policy) -> AuthorityChe
             verdict=Verdict.UNKNOWN,
             paths=paths,
             unknowns=list(dict.fromkeys(unknowns)),
+            possible_names=list(dict.fromkeys(unclear_names)),
             detail=f"{act.signer}'s authority on {act.day} could not be confirmed: "
             + "; ".join(details),
         )
@@ -578,8 +591,17 @@ def _order_value(controlling: ControllingRecords) -> Grounded[Decimal] | None:
     return None
 
 
+def _confidence(*values: float | None) -> float:
+    return min((v for v in values if v is not None), default=1.0)
+
+
 def _approval_act(stamp: Stamp, records: PackageRecords, value: Grounded[Decimal] | None) -> Act:
     return Act(
+        confidence=_confidence(
+            stamp.reviewer_name.confidence if stamp.reviewer_name else None,
+            stamp.stamp_date.confidence if stamp.stamp_date else None,
+            value.confidence if value else None,
+        ),
         kind=ActKind.APPROVAL,
         action=AuthorityAction.APPROVE_SUBMITTAL,
         doc_id=stamp.doc_id,
@@ -620,6 +642,12 @@ def _release_act(
             else None
         ),
         moment=moment,
+        confidence=_confidence(
+            release.signer_name.confidence if release.signer_name else None,
+            release.signed_date.confidence if release.signed_date else None,
+            release.signed_at.confidence if release.signed_at else None,
+            value.confidence if value else None,
+        ),
         package_type=records.package_type,
         value=value.value if value else None,
         value_evidence=value.evidence if value else None,
@@ -719,6 +747,174 @@ def check_authority(
     )
 
 
+# --- Envelope -------------------------------------------------------------------------
+
+_FINDING_STATUS = {
+    Verdict.AUTHORIZED: RuleStatus.PASS,
+    Verdict.NOT_AUTHORIZED: RuleStatus.FAIL,
+    Verdict.UNKNOWN: RuleStatus.UNRESOLVED,
+}
+
+_UNKNOWN_HANDOFF: dict[Unknown, tuple[Role, str]] = {
+    Unknown.NO_MATRIX: (Role.PROJECT_MANAGER, "the approval authority matrix in force then"),
+    Unknown.SIGNER_UNREADABLE: (
+        Role.DOCUMENT_CONTROLLER,
+        "a legible copy that shows who signed",
+    ),
+    Unknown.IDENTITY_UNCLEAR: (
+        Role.DOCUMENT_CONTROLLER,
+        "confirmation of who signed, by full name as listed in the authority matrix",
+    ),
+    Unknown.DATE_UNKNOWN: (Role.DOCUMENT_CONTROLLER, "a copy that shows the signing date"),
+    Unknown.VALUE_UNKNOWN: (Role.BUYER, "the total value of the controlling purchase order"),
+    Unknown.ACTIONS_UNSTATED: (
+        Role.PROJECT_MANAGER,
+        "the matrix columns or delegation wording that say which actions are allowed",
+    ),
+    Unknown.WINDOW_UNSTATED: (Role.PROJECT_MANAGER, "the delegation's start and end dates"),
+    Unknown.DELEGATOR_UNCLEAR: (
+        Role.PROJECT_MANAGER,
+        "the authority matrix row that gives the delegator this authority",
+    ),
+}
+
+
+def _rule_for(check: AuthorityCheck) -> str:
+    return "R6" if check.act.kind is ActKind.APPROVAL else "R9"
+
+
+def _findings(result: AuthorityResult) -> list[Finding]:
+    findings = [
+        Finding(
+            rule=f"authority.{c.act.kind.value}.{c.act.doc_id}",
+            status=_FINDING_STATUS[c.verdict],
+            code=f"authority.{c.unknowns[0].value if c.unknowns else c.verdict.value}",
+            detail=c.detail,
+            evidence=c.evidence,
+        )
+        for c in result.checks
+    ]
+    findings += [
+        Finding(
+            rule=f"authority.role.{r.role.value}",
+            status=r.status,
+            code=f"authority.required_role.{r.status.value}",
+            detail=r.detail,
+            evidence=r.evidence,
+        )
+        for r in result.roles
+    ]
+    if not result.approvals:
+        findings.append(
+            Finding(
+                rule="authority.approval",
+                status=RuleStatus.UNRESOLVED,
+                code="authority.no_approval",
+                detail="; ".join(result.problems) or "no approval of the submittal is on file",
+            )
+        )
+    return findings
+
+
+def _handoff(check: AuthorityCheck) -> Handoff:
+    act = check.act
+    when = f" on {act.day}" if act.day else ""
+    if check.verdict is Verdict.NOT_AUTHORIZED:
+        if act.kind is ActKind.APPROVAL:
+            return Handoff(
+                role=Role.ENGINEER_OF_RECORD,
+                reason=check.detail,
+                evidence_needed=f"a review stamp signed by a person the authority matrix "
+                f"allows to approve {act.package_type.value} submittals, or a delegation "
+                f"in force{when} that covers this package",
+                rule="R6",
+            )
+        return Handoff(
+            role=Role.OWNER_REPRESENTATIVE,
+            reason=check.detail,
+            evidence_needed=f"a release authorization signed by a person with early release "
+            f"authority for {act.package_type.value} packages{when}",
+            rule="R9",
+        )
+    first = check.unknowns[0] if check.unknowns else Unknown.SIGNER_UNREADABLE
+    role, needed = _UNKNOWN_HANDOFF[first]
+    question = None
+    if first is Unknown.IDENTITY_UNCLEAR and check.possible_names:
+        names = " or ".join(repr(n) for n in check.possible_names)
+        question = f"Is {act.signer!r}, who signed {act.doc_id}, the same person as {names}?"
+    return Handoff(
+        role=role,
+        reason=check.detail,
+        evidence_needed=f"{needed} ({act.doc_id})",
+        question=question,
+        rule=_rule_for(check),
+    )
+
+
+def _handoffs(result: AuthorityResult) -> list[Handoff]:
+    handoffs = [_handoff(c) for c in result.checks if c.verdict is not Verdict.AUTHORIZED]
+    handoffs += [
+        Handoff(
+            role=r.role,
+            reason=r.detail,
+            evidence_needed=f"an approval of the submittal by the "
+            f"{r.role.value.replace('_', ' ')}, made with authority from the matrix or a "
+            "valid delegation",
+            rule="R6",
+        )
+        for r in result.roles
+        if r.status is RuleStatus.FAIL
+    ]
+    if not result.approvals:
+        handoffs.append(
+            Handoff(
+                role=Role.DOCUMENT_CONTROLLER,
+                reason="; ".join(result.problems) or "no approval of the submittal is on file",
+                evidence_needed="the stamped submittal and its transmittal",
+                rule="R6",
+            )
+        )
+    return handoffs
+
+
+def authority_envelope(result: AuthorityResult, *, run_id: str, synthetic_data: bool) -> Envelope:
+    """Tool 4's ``releasegate/1.0`` envelope.
+
+    ``ok`` when every signature is decided, whether authorized or not, and the required
+    roles are decided; ``needs_human`` when anything could not be confirmed.
+    """
+    findings = _findings(result)
+    handoffs = _handoffs(result)
+    decided = not any(f.status is RuleStatus.UNRESOLVED for f in findings)
+    failing = [f for f in findings if f.status is RuleStatus.FAIL]
+    if not decided:
+        summary = "Approver authority needs a person: " + "; ".join(
+            f.detail for f in findings if f.status is RuleStatus.UNRESOLVED
+        )
+    elif failing:
+        summary = "Not authorized: " + "; ".join(f.detail for f in failing)
+    else:
+        summary = "Every signature was authorized on its date: " + "; ".join(
+            c.detail for c in result.checks
+        )
+    return Envelope(
+        tool=ToolName.CHECK_AUTHORITY,
+        run_id=run_id,
+        as_of=result.as_of,
+        project_id=result.project_id,
+        package_id=result.package_id,
+        synthetic_data=synthetic_data,
+        status=EnvelopeStatus.OK if decided else EnvelopeStatus.NEEDS_HUMAN,
+        confidence=min((c.act.confidence for c in result.checks), default=0.0) if decided else 0.0,
+        confidence_basis=["deterministic_rules", "grounding_floor"] if decided else ["abstained"],
+        summary=summary,
+        findings=findings,
+        handoff=handoffs[0] if handoffs else None,
+        handoffs=handoffs,
+        result=result.model_dump(mode="json"),
+    )
+
+
 __all__ = [
     "Act",
     "ActKind",
@@ -731,6 +927,7 @@ __all__ = [
     "Unknown",
     "Verdict",
     "actions_in_text",
+    "authority_envelope",
     "check_act",
     "check_authority",
     "compare_names",
