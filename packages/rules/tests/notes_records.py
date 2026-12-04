@@ -10,6 +10,7 @@ from releasegate_core.policy import Policy
 from releasegate_core.records import (
     AuthorityEntry,
     ClosureSource,
+    Delegation,
     Grounded,
     NoteClosure,
     ReviewNote,
@@ -44,6 +45,20 @@ def entry(name: str, role: Role, *, start: date | None = None) -> AuthorityEntry
 
 
 MATRIX = [entry(EOR, Role.ENGINEER_OF_RECORD), entry(PE, Role.PROJECT_ENGINEER)]
+
+
+def delegation(start: date, end: date, *, to: str = PE) -> Delegation:
+    doc = "del-a12"
+    return Delegation(
+        doc_id=doc,
+        reference=g("DEL-A12", "DEL-A12", doc),
+        from_person=g(EOR, EOR, doc),
+        to_person=g(to, to, doc),
+        role=g(Role.ENGINEER_OF_RECORD, "engineer of record", doc),
+        start_date=g(start, start.isoformat(), doc),
+        end_date=g(end, end.isoformat(), doc),
+        actions=[AuthorityAction.APPROVE_SUBMITTAL],
+    )
 
 
 def submittal(rev: str, day: date) -> SubmittalRevision:

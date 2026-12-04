@@ -5,13 +5,18 @@ from __future__ import annotations
 from collections.abc import Sequence
 from datetime import UTC, date, datetime
 
-from releasegate_core.enums import Disposition, RuleStatus
+from releasegate_core.enums import Disposition, Role, RuleStatus
 from releasegate_rules.notes import NoteStatus, ResponseUse, classify
 
 from .conftest import make_policy
 from .notes_records import (
+    EOR,
+    PE,
     REVIEWED,
+    SUPPLIER,
     closure,
+    delegation,
+    entry,
     note,
     run,
     stamp,
@@ -112,12 +117,16 @@ def test_note_without_response_is_open_and_fails() -> None:
     assert result.status is RuleStatus.FAIL
 
 
-def test_closure_closes_the_note() -> None:
+def test_engineer_of_record_closes_the_note() -> None:
     result = run([note("1", "rating")], [closure(["1"])])
     tracked = only(result.notes)
     assert tracked.status is NoteStatus.CLOSED
-    assert tracked.detail.endswith("closed by Bram Zielinski on 2026-08-24")
-    assert {e.doc_id for e in tracked.evidence} == {"comments-a", "email-closure"}
+    assert tracked.detail.endswith("closed by Bram Zielinski on 2026-08-24 as engineer of record")
+    assert {e.doc_id for e in tracked.evidence} == {
+        "comments-a",
+        "email-closure",
+        "alpha-authority-matrix",
+    }
     assert result.status is RuleStatus.PASS
 
 
@@ -297,3 +306,90 @@ def test_undated_responses_that_disagree_are_unclear() -> None:
         [closure(["1"], day=None, doc="email-a"), closure(["1"], closes=False, doc="email-b")],
     )
     assert only(result.notes).status is NoteStatus.UNCLEAR
+
+
+# --- Closer authority -------------------------------------------------------------------
+
+
+def test_closure_by_the_supplier_does_not_close_the_note() -> None:
+    result = run([note("1", "rating")], [closure(["1"], by=SUPPLIER)])
+    tracked = only(result.notes)
+    assert tracked.status is NoteStatus.OPEN
+    response = only(tracked.responses)
+    assert response.use is ResponseUse.REJECTED
+    assert response.reason == (
+        "Ines Halvorsen is not in the authority matrix and no delegation names them; only "
+        "the engineer of record may close a release-blocking note"
+    )
+    assert result.status is RuleStatus.FAIL
+
+
+def test_closure_by_a_role_outside_closure_roles_does_not_close() -> None:
+    result = run([note("1", "rating")], [closure(["1"], by=PE)])
+    response = only(only(result.notes).responses)
+    assert response.use is ResponseUse.REJECTED
+    assert "held authority only as project engineer" in response.reason
+
+
+def test_policy_can_let_the_project_engineer_close() -> None:
+    policy = make_policy(notes={"closure_roles": ["engineer_of_record", "project_engineer"]})
+    result = run([note("1", "rating")], [closure(["1"], by=PE)], policy=policy)
+    assert only(result.notes).status is NoteStatus.CLOSED
+
+
+def test_delegated_engineer_of_record_authority_closes() -> None:
+    result = run(
+        [note("1", "rating")],
+        [closure(["1"], by=PE)],
+        delegations=[delegation(date(2026, 8, 17), date(2026, 8, 28))],
+    )
+    tracked = only(result.notes)
+    assert tracked.status is NoteStatus.CLOSED
+    assert tracked.detail.endswith("as engineer of record")
+    assert "del-a12" in {e.doc_id for e in tracked.evidence}
+
+
+def test_expired_delegation_does_not_close() -> None:
+    result = run(
+        [note("1", "rating")],
+        [closure(["1"], by=PE)],
+        delegations=[delegation(date(2026, 8, 3), date(2026, 8, 14))],
+    )
+    assert only(result.notes).status is NoteStatus.OPEN
+
+
+def test_closer_outside_the_matrix_window_does_not_close() -> None:
+    later = [entry(EOR, Role.ENGINEER_OF_RECORD, start=date(2026, 9, 1))]
+    result = run([note("1", "rating")], [closure(["1"])], matrix=later)
+    tracked = only(result.notes)
+    assert tracked.status is NoteStatus.OPEN
+    assert "in force only from 2026-09-01" in tracked.detail
+
+
+def test_missing_matrix_leaves_the_note_unclear() -> None:
+    result = run([note("1", "rating")], [closure(["1"])], matrix=[])
+    tracked = only(result.notes)
+    assert tracked.status is NoteStatus.UNCLEAR
+    assert "no authority matrix is on file" in tracked.detail
+    assert result.status is RuleStatus.UNRESOLVED
+
+
+def test_loose_name_match_leaves_the_note_unclear() -> None:
+    result = run([note("1", "rating")], [closure(["1"], by="B. Zielinski")])
+    assert only(result.notes).status is NoteStatus.UNCLEAR
+
+
+def test_unreadable_closer_leaves_the_note_unclear() -> None:
+    result = run([note("1", "rating")], [closure(["1"], by=None)])
+    assert only(result.notes).status is NoteStatus.UNCLEAR
+
+
+def test_later_still_open_reply_from_anyone_reopens() -> None:
+    result = run(
+        [note("1", "rating")],
+        [
+            closure(["1"], day=date(2026, 8, 20), doc="email-eor"),
+            closure(["1"], by=SUPPLIER, day=date(2026, 8, 25), closes=False, doc="email-sup"),
+        ],
+    )
+    assert only(result.notes).status is NoteStatus.OPEN

@@ -18,11 +18,14 @@ revised sheets or RFI answers, matched by note number, revision and submittal nu
 A response counts only when all of these hold:
 - it is dated on or after the review day and no later than ``as_of``;
 - it says the note is closed;
-- it covers the whole note.
+- it covers the whole note;
+- its author held a closure role (policy ``notes.closure_roles``, by default the
+  engineer of record) on that date, through the authority matrix or a delegation, as
+  :func:`~releasegate_rules.authority.check_act` decides.
 
 The latest valid response decides, so a note reopened after a closure is ``open`` again.
-A response whose wording, coverage or date order cannot be settled leaves the note
-``unclear``.
+A closure by anyone else does not close the note. A response whose wording, coverage,
+date order or author authority cannot be settled leaves the note ``unclear``.
 """
 
 from __future__ import annotations
@@ -30,14 +33,20 @@ from __future__ import annotations
 import re
 from collections.abc import Sequence
 from datetime import date
+from decimal import Decimal
 from enum import StrEnum
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
-from releasegate_core.enums import PackageType, RuleStatus
+from releasegate_core.enums import (
+    AuthorityAction,
+    PackageType,
+    RuleStatus,
+)
 from releasegate_core.evidence import Evidence
 from releasegate_core.policy import Policy
 from releasegate_core.records import NoteClosure, PackageRecords, ReviewNote
+from releasegate_rules.authority import Act, ActKind, AuthorityCheck, Verdict, check_act
 from releasegate_rules.controlling import ControllingRecords
 from releasegate_rules.revisions import same_revision
 
@@ -58,7 +67,7 @@ class ResponseUse(StrEnum):
     CLOSES = "closes"
     KEEPS_OPEN = "keeps_open"
     REJECTED = "rejected"
-    """Does not count: partial, dated before the review or after as_of."""
+    """Does not count: wrong author, partial, dated before the review or after as_of."""
     UNCLEAR = "unclear"
 
 
@@ -71,6 +80,7 @@ class Response(_Model):
     by: str | None = None
     reason: str
     evidence: list[Evidence] = Field(default_factory=list[Evidence])
+    authority: AuthorityCheck | None = None
 
 
 class TrackedNote(_Model):
@@ -188,14 +198,33 @@ def _cited(closure: NoteClosure) -> list[Evidence]:
     return [p.evidence for p in parts if p is not None]
 
 
-def _weigh(closure: NoteClosure, reviewed_on: date | None, as_of: date, policy: Policy) -> Response:
+def _weigh(
+    closure: NoteClosure,
+    reviewed_on: date | None,
+    as_of: date,
+    records: PackageRecords,
+    policy: Policy,
+    value: Decimal | None,
+) -> Response:
     day = _closure_day(closure, policy)
     by = closure.closed_by.value if closure.closed_by else None
     cited = _cited(closure)
 
-    def respond(use: ResponseUse, reason: str) -> Response:
+    def respond(
+        use: ResponseUse,
+        reason: str,
+        check: AuthorityCheck | None = None,
+        extra: Sequence[Evidence] = (),
+    ) -> Response:
+        evidence = [*cited, *[e for e in extra if e not in cited]]
         return Response(
-            doc_id=closure.doc_id, day=day, by=by, use=use, reason=reason, evidence=cited
+            doc_id=closure.doc_id,
+            day=day,
+            by=by,
+            use=use,
+            reason=reason,
+            authority=check,
+            evidence=evidence,
         )
 
     if day is not None and day > as_of:
@@ -213,9 +242,55 @@ def _weigh(closure: NoteClosure, reviewed_on: date | None, as_of: date, policy: 
         return respond(
             ResponseUse.UNCLEAR, "answers several notes without saying each is fully resolved"
         )
+    act = Act(
+        kind=ActKind.NOTE_CLOSURE,
+        action=AuthorityAction.APPROVE_SUBMITTAL,
+        doc_id=closure.doc_id,
+        signer=by,
+        signer_evidence=closure.closed_by.evidence if closure.closed_by else None,
+        printed_role=closure.closer_role.value if closure.closer_role else None,
+        day=day,
+        day_evidence=(
+            closure.closure_date.evidence
+            if closure.closure_date
+            else closure.closed_at.evidence
+            if closure.closed_at
+            else None
+        ),
+        package_type=records.package_type,
+        value=value,
+    )
+    check = check_act(act, records, policy)
+    allowed = policy.notes.closure_roles
+    names = " or ".join(r.value.replace("_", " ") for r in allowed)
+    fit = [p for p in check.paths if p.verdict is Verdict.AUTHORIZED and p.role in allowed]
+    maybe = [
+        p
+        for p in check.paths
+        if p.verdict is Verdict.UNKNOWN and (p.role is None or p.role in allowed)
+    ]
+    if check.verdict is Verdict.UNKNOWN or (not fit and maybe):
+        return respond(
+            ResponseUse.UNCLEAR,
+            f"the closer's authority could not be confirmed: {check.detail}",
+            check,
+        )
+    if not fit:
+        held = (
+            f"{by} held authority only as {check.role.value.replace('_', ' ')}"
+            if check.verdict is Verdict.AUTHORIZED and check.role
+            else check.detail
+        )
+        return respond(
+            ResponseUse.REJECTED,
+            f"{held}; only the {names} may close a release-blocking note",
+            check,
+        )
     if day is None:
-        return respond(ResponseUse.UNCLEAR, "the closure is undated")
-    return respond(ResponseUse.CLOSES, f"closed by {by} on {day}")
+        return respond(ResponseUse.UNCLEAR, "the closure is undated", check)
+    role = fit[0].role.value.replace("_", " ") if fit[0].role else "an unstated role"
+    grants = [e for p in fit for e in p.evidence]
+    return respond(ResponseUse.CLOSES, f"closed by {by} on {day} as {role}", check, grants)
 
 
 def _status(responses: Sequence[Response]) -> tuple[NoteStatus, str]:
@@ -256,6 +331,13 @@ def _review_day(controlling: ControllingRecords) -> tuple[date | None, list[Evid
     return first.value, [first.evidence]
 
 
+def _order_value(controlling: ControllingRecords) -> Decimal | None:
+    for revision in (controlling.po.controlling, controlling.po.latest):
+        if revision is not None and revision.total_value is not None:
+            return revision.total_value.value
+    return None
+
+
 def _placement(
     note: ReviewNote, reviewed: str | None, order: Sequence[str]
 ) -> tuple[bool | None, str]:
@@ -285,6 +367,7 @@ def track_review_notes(
     )
     earlier = order[:cut]
     as_of = records.as_of.astimezone(policy.zone).date()
+    value = _order_value(controlling)
     problems: list[str] = []
     if reviewed is None:
         problems.append("no submittal revision has a review stamp, so no notes are in force")
@@ -295,7 +378,7 @@ def track_review_notes(
         blocking, basis = classify(note, policy)
         placed, why = _placement(note, reviewed_label, earlier)
         responses = [
-            _weigh(c, reviewed_on, as_of, policy)
+            _weigh(c, reviewed_on, as_of, records, policy, value)
             for c in records.note_closures
             if _answers(c, note)
         ]
