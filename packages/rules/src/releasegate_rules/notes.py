@@ -40,15 +40,19 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from releasegate_core.enums import (
     AuthorityAction,
+    EnvelopeStatus,
     PackageType,
+    Role,
     RuleStatus,
+    ToolName,
 )
-from releasegate_core.evidence import Evidence
+from releasegate_core.envelope import Envelope
+from releasegate_core.evidence import Evidence, Finding, Handoff
 from releasegate_core.policy import Policy
 from releasegate_core.records import NoteClosure, PackageRecords, ReviewNote
 from releasegate_rules.authority import Act, ActKind, AuthorityCheck, Verdict, check_act
 from releasegate_rules.controlling import ControllingRecords
-from releasegate_rules.revisions import same_revision
+from releasegate_rules.revisions import normalize_label, same_revision
 
 
 class _Model(BaseModel):
@@ -421,6 +425,131 @@ def track_review_notes(
     )
 
 
+# --- Envelope -------------------------------------------------------------------------
+
+_BLOCKING_STATUS = {
+    NoteStatus.CLOSED: RuleStatus.PASS,
+    NoteStatus.OPEN: RuleStatus.FAIL,
+    NoteStatus.UNCLEAR: RuleStatus.UNRESOLVED,
+}
+
+
+def _findings(result: NotesResult) -> list[Finding]:
+    findings: list[Finding] = []
+    for note in result.current:
+        status = _BLOCKING_STATUS[note.status] if note.blocking else RuleStatus.PASS
+        findings.append(
+            Finding(
+                rule=f"notes.{note.revision or 'unplaced'}.{normalize_label(note.note_number)}",
+                status=status,
+                code=f"notes.{'blocking' if note.blocking else 'non_blocking'}.{note.status.value}",
+                detail=note.detail + ("" if note.blocking else "; it does not block release"),
+                evidence=note.evidence,
+            )
+        )
+    if result.reviewed_revision is None:
+        findings.append(
+            Finding(
+                rule="notes",
+                status=RuleStatus.UNRESOLVED,
+                code="notes.no_review",
+                detail="; ".join(result.problems),
+            )
+        )
+    elif not result.current and result.review_evidence:
+        findings.append(
+            Finding(
+                rule="notes",
+                status=RuleStatus.PASS,
+                code="notes.none",
+                detail=f"revision {result.reviewed_revision} has no review notes",
+                evidence=result.review_evidence,
+            )
+        )
+    return findings
+
+
+def _handoffs(result: NotesResult, policy: Policy) -> list[Handoff]:
+    closer = policy.notes.closure_roles[0]
+    handoffs: list[Handoff] = []
+    for note in result.blocking_open:
+        handoffs.append(
+            Handoff(
+                role=closer,
+                reason=note.detail,
+                evidence_needed=f"written confirmation from the "
+                f"{closer.value.replace('_', ' ')} that note {note.note_number} on revision "
+                f"{note.revision} is fully resolved, or a revised submittal",
+                question=f"Is note {note.note_number} ({note.text!r}) resolved?",
+                rule="R4",
+            )
+        )
+    for note in result.blocking_unclear:
+        handoffs.append(
+            Handoff(
+                role=closer,
+                reason=note.detail,
+                evidence_needed=f"a dated, signed statement that closes note "
+                f"{note.note_number} in full, from a person in a closure role",
+                question=f"Is note {note.note_number} ({note.text!r}) closed, and by whom?",
+                rule="R4",
+            )
+        )
+    if result.reviewed_revision is None:
+        handoffs.append(
+            Handoff(
+                role=Role.DOCUMENT_CONTROLLER,
+                reason="; ".join(result.problems),
+                evidence_needed="the stamped submittal and its review notes",
+                rule="R4",
+            )
+        )
+    return handoffs
+
+
+def notes_envelope(
+    result: NotesResult, policy: Policy, *, run_id: str, synthetic_data: bool
+) -> Envelope:
+    """Tool 5's ``releasegate/1.0`` envelope: ``ok`` when every release-blocking note is
+    decided (closed or open), ``needs_human`` when any is unclear."""
+    findings = _findings(result)
+    handoffs = _handoffs(result, policy)
+    decided = not any(f.status is RuleStatus.UNRESOLVED for f in findings)
+    blocking = [n for n in result.current if n.blocking]
+    match result.status:
+        case RuleStatus.PASS:
+            summary = (
+                f"All {len(blocking)} release-blocking notes on revision "
+                f"{result.reviewed_revision} are closed."
+                if blocking
+                else f"No release-blocking notes on revision {result.reviewed_revision}."
+            )
+        case RuleStatus.FAIL:
+            summary = "Open release-blocking notes: " + "; ".join(
+                n.detail for n in result.blocking_open
+            )
+        case RuleStatus.UNRESOLVED:
+            summary = "Review notes need a person: " + "; ".join(h.reason for h in handoffs)
+    return Envelope(
+        tool=ToolName.TRACK_REVIEW_NOTES,
+        run_id=run_id,
+        as_of=result.as_of,
+        project_id=result.project_id,
+        package_id=result.package_id,
+        synthetic_data=synthetic_data,
+        status=EnvelopeStatus.OK if decided else EnvelopeStatus.NEEDS_HUMAN,
+        confidence=1.0 if decided else 0.0,
+        confidence_basis=["deterministic_rules", "policy_classification"]
+        if decided
+        else ["abstained"],
+        summary=summary,
+        findings=findings,
+        handoff=handoffs[0] if handoffs else None,
+        handoffs=handoffs,
+        result=result.model_dump(mode="json"),
+    )
+
+
 __all__ = [
     "NoteStatus",
     "NotesResult",
@@ -428,5 +557,6 @@ __all__ = [
     "ResponseUse",
     "TrackedNote",
     "classify",
+    "notes_envelope",
     "track_review_notes",
 ]
