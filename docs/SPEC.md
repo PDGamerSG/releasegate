@@ -369,7 +369,7 @@ releasegate/
 ## 16. Deployment
 
 1. **Local, one command:** `docker compose up` starts api, mcp, worker, web, postgres, redis and minio, with seed data loaded.
-2. **Cloud demo URL:** web on Vercel, API, MCP and workers on Fly.io, Render or Cloud Run, Neon Postgres, and R2 or S3. The MCP endpoint is public, using streamable HTTP with a token.
+2. **Cloud demo URL:** web on Render (or Vercel), API, MCP and workers on Fly.io, Render or Cloud Run, Neon Postgres, and R2 or S3. The MCP endpoint is public, using streamable HTTP with a token.
 3. **Private / air-gapped:** local open-weight models through Ollama or vLLM, with no outbound network enforced in compose. This mode includes an accuracy comparison against cloud models, which covers the brief's "Private deployment" specialist.
 4. **Kubernetes (Round 2):** a Helm chart.
 5. **CI/CD:** GitHub Actions runs lint, types, unit and property tests, end-to-end smoke tests, and the **evaluation gate**. A merge fails if the false-ready count rises or decision accuracy drops.
