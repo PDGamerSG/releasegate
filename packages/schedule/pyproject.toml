@@ -5,6 +5,7 @@ description = "Calendars, release windows, critical path, priority ranking and s
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "pydantic>=2.9",
     "releasegate-core",
 ]
 

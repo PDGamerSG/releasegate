@@ -1,4 +1,4 @@
-"""Working-day calendars (SPEC §4.12, §7.1).
+"""Working-day calendars and lead times in weeks (SPEC §4.11, §4.12, §7.1).
 
 A :class:`WorkCalendar` knows which weekdays are worked and which dates are holidays, and
 does exact integer date arithmetic on that basis. Every function here is deterministic; no
@@ -10,6 +10,15 @@ the n-th workday before it, so a Saturday plus one workday is Monday and a Satur
 one is Friday. ``workdays_between(a, b)`` counts the workdays in ``(a, b]`` (negated when
 ``b`` comes first), which makes ``workdays_between(d, add_workdays(d, n)) == n`` whenever
 ``d`` is a workday.
+
+Lead times in weeks need a week type. A calendar week is seven days, holidays included. A
+working week is as many workdays as the calendar works in a week (five, or six for a
+six-day factory), counted on that calendar so holidays push it out. Working-week results
+always land on a workday: counting forward starts from the first workday on or after the
+start, counting back from the last workday on or before the end. Fractions of a week are
+rounded up to a whole day (or workday), which makes a lead time longer, so a backward
+release date only moves earlier and a forward ship date only moves later. A quote that
+does not state its week type gets :class:`BasisNeeded`, never a date.
 """
 
 from __future__ import annotations
@@ -17,7 +26,13 @@ from __future__ import annotations
 import dataclasses
 from bisect import bisect_left, bisect_right
 from datetime import date, timedelta
+from decimal import ROUND_CEILING, Decimal
+from typing import Annotated, Literal
 
+from pydantic import BaseModel, ConfigDict, Field
+
+from releasegate_core.enums import Role, WeekType
+from releasegate_core.evidence import Handoff
 from releasegate_core.policy import CalendarPolicy
 
 DAYS_PER_WEEK = 7
@@ -25,6 +40,33 @@ DAYS_PER_WEEK = 7
 
 class CalendarError(ValueError):
     """A calendar or an offset that date arithmetic cannot use."""
+
+
+class BasisNeeded(BaseModel):
+    """Returned instead of a date when a conversion needs a basis nobody has stated.
+
+    Being a different type from ``date`` means a caller cannot use it as a date without
+    checking first, and the type checker makes them check. Nothing here falls back to a
+    default basis: if a project policy supplies one, the caller chooses it and cites it as
+    an assumption.
+    """
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    field: Literal["week_type"]
+    """The input that is missing."""
+    reason: Annotated[str, Field(min_length=1)]
+    question: Annotated[str, Field(min_length=1)]
+    evidence_needed: Annotated[str, Field(min_length=1)]
+
+    def handoff(self, role: Role) -> Handoff:
+        """A hand-off asking ``role`` for the missing basis."""
+        return Handoff(
+            role=role,
+            reason=self.reason,
+            evidence_needed=self.evidence_needed,
+            question=self.question,
+        )
 
 
 @dataclasses.dataclass(frozen=True, slots=True)
@@ -96,6 +138,42 @@ class WorkCalendar:
             return self._count_after(start, end)
         return -self._count_after(end, start)
 
+    def add_weeks(
+        self, start: date, weeks: Decimal | int, week_type: WeekType | None
+    ) -> date | BasisNeeded:
+        """When a lead time of ``weeks`` that starts at ``start`` runs out (forward, as ARO).
+
+        Raises :class:`CalendarError` for a negative or non-finite number of weeks.
+        """
+        _check_weeks(weeks)
+        match week_type:
+            case WeekType.CALENDAR:
+                return _shift(start, _whole(weeks * DAYS_PER_WEEK))
+            case WeekType.WORKING:
+                workdays = _whole(weeks * self.workdays_per_week)
+                return self.add_workdays(self.roll_forward(start), workdays)
+            case WeekType.UNSTATED | None:
+                return _week_type_needed(weeks)
+
+    def subtract_weeks(
+        self, end: date, weeks: Decimal | int, week_type: WeekType | None
+    ) -> date | BasisNeeded:
+        """The latest start for a lead time of ``weeks`` to run out by ``end`` (backward).
+
+        For working weeks this is the latest workday from which :meth:`add_weeks` still
+        finishes on or before ``end``. Raises :class:`CalendarError` for a negative or
+        non-finite number of weeks.
+        """
+        _check_weeks(weeks)
+        match week_type:
+            case WeekType.CALENDAR:
+                return _shift(end, -_whole(weeks * DAYS_PER_WEEK))
+            case WeekType.WORKING:
+                workdays = _whole(weeks * self.workdays_per_week)
+                return self.add_workdays(self.roll_back(end), -workdays)
+            case WeekType.UNSTATED | None:
+                return _week_type_needed(weeks)
+
     def _step_forward(self, day: date, n: int) -> date:
         # Any seven consecutive days hold exactly one of each weekday, so whole weeks can be
         # skipped at once; holidays inside the skipped span are then made up one by one.
@@ -138,3 +216,23 @@ def _shift(day: date, days: int) -> date:
         raise CalendarError(
             f"{day.isoformat()} shifted by {days} days is outside the supported date range"
         ) from exc
+
+
+def _check_weeks(weeks: Decimal | int) -> None:
+    exact = Decimal(weeks)
+    if not exact.is_finite() or exact < 0:
+        raise CalendarError(f"a lead time must be zero or more weeks, got {weeks}")
+
+
+def _whole(days: Decimal | int) -> int:
+    """Round a non-negative day count up: a longer lead time is the conservative one."""
+    return int(Decimal(days).to_integral_value(rounding=ROUND_CEILING))
+
+
+def _week_type_needed(weeks: Decimal | int) -> BasisNeeded:
+    return BasisNeeded(
+        field="week_type",
+        reason="Lead-time week type is not stated",
+        question=f"Are the {weeks} weeks of lead time calendar weeks or working weeks?",
+        evidence_needed="Written confirmation of the lead-time week type",
+    )
