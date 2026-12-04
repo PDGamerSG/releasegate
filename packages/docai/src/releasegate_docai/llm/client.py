@@ -1,0 +1,272 @@
+"""The one way ReleaseGate calls a language model.
+
+Every call goes through :class:`ModelClient`, which
+
+- picks the model for the task (classify with Haiku, extract with Sonnet, settle conflicts
+  with Opus), from settings so a model change needs no code change;
+- asks for structured output with a JSON schema (``output_config.format``) and validates
+  the reply against the same Pydantic model, so callers get typed data or an error, never
+  free text;
+- sets a timeout and lets the SDK retry rate limits and server errors with backoff;
+- meters tokens, cost and latency into a :class:`~releasegate_core.envelope.ModelUsage`
+  record for every call; and
+- records and replays responses (:mod:`releasegate_docai.llm.cassettes`), so tests and
+  evaluation runs need no network and no API key.
+
+Structured output uses ``output_config.format`` rather than a forced tool call: the
+current Sonnet and Opus models reject a forced ``tool_choice``, and the JSON-schema format
+gives the same guarantee of one parseable JSON object. No temperature is sent; the models
+reject it. A refusal, a reply cut off at ``max_tokens``, or a reply that fails validation
+raises :class:`~releasegate_docai.llm.errors.ModelError`, and the caller turns that into an
+``unresolved`` value, never a guess (AGENTS.md §2).
+"""
+
+from __future__ import annotations
+
+import time
+from collections.abc import Callable
+from enum import StrEnum
+from pathlib import Path
+from typing import Any, Literal, Protocol
+
+import anthropic
+from anthropic.types import Message
+from pydantic import BaseModel, ConfigDict, ValidationError
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from releasegate_core.envelope import ModelUsage
+from releasegate_docai.llm.cassettes import Cassette, CassetteStore, RawResponse, request_key
+from releasegate_docai.llm.errors import ModelError
+from releasegate_docai.llm.prices import PriceTable, TokenCounts
+
+LlmMode = Literal["live", "replay", "record"]
+Effort = Literal["low", "medium", "high"]
+DEFAULT_MAX_TOKENS = 8192
+"""Below the size at which the SDK insists on streaming."""
+
+
+class Task(StrEnum):
+    CLASSIFY = "classify"
+    EXTRACT = "extract"
+    ADJUDICATE = "adjudicate"
+
+
+class LlmSettings(BaseSettings):
+    """Model settings from ``RG_*`` environment variables (see ``.env.example``)."""
+
+    model_config = SettingsConfigDict(env_prefix="RG_", extra="ignore", protected_namespaces=())
+
+    llm_mode: LlmMode = "replay"
+    model_classify: str = "claude-haiku-5-5"
+    model_extract: str = "claude-sonnet-5-5"
+    model_adjudicate: str = "claude-opus-5-5"
+    llm_timeout_s: float = 60.0
+    llm_max_retries: int = 3
+    cassette_dir: Path = Path("packages/docai/cassettes")
+    price_table: Path | None = None
+
+    def model_for(self, task: Task) -> str:
+        return {
+            Task.CLASSIFY: self.model_classify,
+            Task.EXTRACT: self.model_extract,
+            Task.ADJUDICATE: self.model_adjudicate,
+        }[task]
+
+
+class PromptRef(BaseModel):
+    """Which registered prompt a call used, copied into its usage record."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    id: str
+    version: str
+    hash: str
+
+
+class ModelResult[T: BaseModel](BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    data: T
+    usage: ModelUsage
+
+
+class Transport(Protocol):
+    """Sends one request to the API. Tests use a fake; production uses the SDK."""
+
+    def send(self, params: dict[str, Any]) -> RawResponse: ...
+
+
+class AnthropicTransport:
+    def __init__(self, timeout_s: float, max_retries: int) -> None:
+        # The SDK reads ANTHROPIC_API_KEY from the environment and retries 408, 409, 429
+        # and 5xx responses with exponential backoff.
+        self._client = anthropic.Anthropic(timeout=timeout_s, max_retries=max_retries)
+
+    def send(self, params: dict[str, Any]) -> RawResponse:
+        try:
+            message: Message = self._client.messages.create(
+                model=params["model"],
+                max_tokens=params["max_tokens"],
+                system=params["system"],
+                messages=params["messages"],
+                output_config=params["output_config"],
+                stream=False,
+            )
+        except anthropic.APIError as error:
+            raise ModelError(f"{params['model']} call failed: {type(error).__name__}") from error
+        text = next((block.text for block in message.content if block.type == "text"), "")
+        usage = message.usage
+        return RawResponse(
+            model=message.model,
+            text=text,
+            stop_reason=message.stop_reason,
+            tokens=TokenCounts(
+                input_tokens=usage.input_tokens,
+                output_tokens=usage.output_tokens,
+                cache_read_tokens=usage.cache_read_input_tokens or 0,
+                cache_write_tokens=usage.cache_creation_input_tokens or 0,
+            ),
+        )
+
+
+class UsageMeter:
+    """Collects the usage record of every call, for the envelope and the run metrics."""
+
+    def __init__(self) -> None:
+        self.records: list[ModelUsage] = []
+
+    def add(self, usage: ModelUsage) -> None:
+        self.records.append(usage)
+
+    @property
+    def cost_usd(self) -> float:
+        return round(sum(r.cost_usd for r in self.records), 8)
+
+    @property
+    def latency_ms(self) -> int:
+        return sum(r.latency_ms for r in self.records)
+
+
+def text_block(text: str) -> dict[str, Any]:
+    return {"type": "text", "text": text}
+
+
+def output_schema(output: type[BaseModel]) -> dict[str, Any]:
+    """The JSON schema sent for ``output``, in the subset structured output accepts.
+
+    Constraints the API does not enforce (lengths, ranges, patterns) move into the field
+    descriptions; Pydantic still enforces them when the reply is validated.
+    """
+    return anthropic.transform_schema(output)
+
+
+class ModelClient:
+    def __init__(
+        self,
+        settings: LlmSettings | None = None,
+        *,
+        transport: Transport | None = None,
+        store: CassetteStore | None = None,
+        prices: PriceTable | None = None,
+        meter: UsageMeter | None = None,
+        clock: Callable[[], float] = time.perf_counter,
+    ) -> None:
+        self.settings = settings or LlmSettings()
+        self.mode: LlmMode = self.settings.llm_mode
+        self.store = store or CassetteStore(self.settings.cassette_dir)
+        if prices is None and self.settings.price_table is not None:
+            prices = PriceTable.from_file(self.settings.price_table)
+        self.prices = prices or PriceTable()
+        self.meter = meter or UsageMeter()
+        self._transport = transport
+        self._clock = clock
+
+    def _live(self) -> Transport:
+        if self._transport is None:
+            self._transport = AnthropicTransport(
+                self.settings.llm_timeout_s, self.settings.llm_max_retries
+            )
+        return self._transport
+
+    def params(
+        self,
+        task: Task,
+        system: str,
+        content: list[dict[str, Any]],
+        output: type[BaseModel],
+        max_tokens: int = DEFAULT_MAX_TOKENS,
+        effort: Effort | None = None,
+    ) -> dict[str, Any]:
+        """The exact request body. Its hash names the cassette."""
+        config: dict[str, Any] = {
+            "format": {"type": "json_schema", "schema": output_schema(output)}
+        }
+        if effort is not None:
+            config["effort"] = effort
+        return {
+            "model": self.settings.model_for(task),
+            "max_tokens": max_tokens,
+            "system": system,
+            "messages": [{"role": "user", "content": content}],
+            "output_config": config,
+        }
+
+    def call[T: BaseModel](
+        self,
+        task: Task,
+        *,
+        purpose: str,
+        system: str,
+        content: list[dict[str, Any]],
+        output: type[T],
+        max_tokens: int = DEFAULT_MAX_TOKENS,
+        effort: Effort | None = None,
+        prompt: PromptRef | None = None,
+    ) -> ModelResult[T]:
+        """One structured call. Raises :class:`ModelError` instead of returning a guess."""
+        params = self.params(task, system, content, output, max_tokens, effort)
+        key = request_key(params)
+        if self.mode == "replay":
+            cassette = self.store.load(key)
+            response, latency_ms, cached = cassette.response, cassette.latency_ms, True
+        else:
+            started = self._clock()
+            response = self._live().send(params)
+            latency_ms = max(0, round((self._clock() - started) * 1000))
+            cached = False
+            if self.mode == "record":
+                self.store.save(
+                    Cassette(key=key, purpose=purpose, response=response, latency_ms=latency_ms)
+                )
+        usage = ModelUsage(
+            model=response.model,
+            purpose=purpose,
+            input_tokens=_all_input(response.tokens),
+            output_tokens=response.tokens.output_tokens,
+            cost_usd=self.prices.cost_usd(params["model"], response.tokens),
+            latency_ms=latency_ms,
+            cached=cached,
+            prompt_id=prompt.id if prompt else None,
+            prompt_version=prompt.version if prompt else None,
+            prompt_hash=prompt.hash if prompt else None,
+        )
+        self.meter.add(usage)
+        return ModelResult[output](data=_parse(response, output), usage=usage)
+
+
+def _all_input(tokens: TokenCounts) -> int:
+    """Uncached, cache-read and cache-write input tokens together."""
+    return tokens.input_tokens + tokens.cache_read_tokens + tokens.cache_write_tokens
+
+
+def _parse[T: BaseModel](response: RawResponse, output: type[T]) -> T:
+    if response.stop_reason == "refusal":
+        raise ModelError(f"{response.model} declined the request")
+    if response.stop_reason == "max_tokens":
+        raise ModelError(f"{response.model} reply was cut off at max_tokens")
+    try:
+        return output.model_validate_json(response.text)
+    except ValidationError as error:
+        raise ModelError(
+            f"{response.model} reply does not match {output.__name__}: {error.error_count()} errors"
+        ) from error
