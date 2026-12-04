@@ -174,7 +174,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): answer-key schema (expected status, failing rules, hand-off role, release date range) · authoring CLI that shows only the documents, never the scenario labels · split manifest (dev, calibration and held-out, split by project and author) with a sha256 freeze file
   - Done when: changing a frozen key fails a check. **Held-out keys are written by someone who does not write rules code.** Dev and calibration may use generator labels.
 
-- [ ] **RG-026 · Data documentation**
+- [x] **RG-026 · Data documentation**
   - Branch: `docs/data` · Depends: RG-022 to RG-025
   - Commits (1): `docs/DATA.md`, covering how the data is generated, its labeling, the deny-list, the splits, how keys stay independent, and the public sources used
   - Done when: a reader can regenerate every dataset from the commands in the document.
