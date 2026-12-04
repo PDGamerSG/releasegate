@@ -9,8 +9,10 @@ from typing import Any
 
 import pytest
 
-from releasegate_core.records import Grounded, SubmittalRevision
+from releasegate_core.enums import Disposition
+from releasegate_core.records import Grounded, SubmittalRevision, Transmittal
 from releasegate_docai.extract.submittal import read_submittal
+from releasegate_docai.extract.transmittal import read_transmittal
 from releasegate_docai.grounding import is_grounded_in
 from releasegate_docai.pages import read_pdf
 
@@ -29,6 +31,11 @@ def _documents(project: str, doc_type: str) -> list[dict[str, Any]]:
     ]
 
 
+def _read(function: Any, path: str) -> Any:
+    data = (DATA / path).read_bytes()
+    return function(data, doc_id="doc_x", sha256=hashlib.sha256(data).hexdigest())
+
+
 def _grounded_submittal(record: SubmittalRevision) -> list[Grounded[Any]]:
     return [
         value
@@ -42,6 +49,22 @@ def _grounded_submittal(record: SubmittalRevision) -> list[Grounded[Any]]:
         )
         if value is not None
     ] + list(record.attributes.values())
+
+
+def _grounded_transmittal(record: Transmittal) -> list[Grounded[Any]]:
+    return [
+        value
+        for value in (
+            record.transmittal_number,
+            record.transmittal_date,
+            record.submittal_number,
+            record.revision,
+            record.disposition,
+            record.sender,
+            record.recipient,
+        )
+        if value is not None
+    ]
 
 
 @pytest.mark.parametrize("project", DEV_AND_CALIBRATION)
@@ -91,3 +114,27 @@ def test_every_submittal_value_is_grounded() -> None:
             for value in _grounded_submittal(result.record):
                 assert value.evidence.doc_id == "doc_x"
                 assert is_grounded_in(value.evidence, pages), value.evidence.quote
+
+
+@pytest.mark.parametrize("project", DEV_AND_CALIBRATION)
+def test_native_transmittals_match_printed_facts(project: str) -> None:
+    for document in _documents(project, "transmittal"):
+        result = _read(read_transmittal, document["path"])
+        record = result.record
+        assert record is not None, document["path"]
+        facts = document["facts"]
+        assert result.issues == [], (document["path"], result.issues)
+        assert record.transmittal_number is not None
+        assert record.transmittal_number.value == facts["number"]
+        assert record.transmittal_date is not None
+        assert record.transmittal_date.value == date.fromisoformat(facts["sent"])
+        assert record.submittal_number is not None
+        assert record.submittal_number.value == facts["submittal_number"]
+        assert record.revision is not None
+        assert record.revision.value == facts["revision"]
+        pages = read_pdf((DATA / document["path"]).read_bytes())
+        for value in _grounded_transmittal(result.record):
+            assert is_grounded_in(value.evidence, pages), value.evidence.quote
+        if "action" in facts:
+            assert record.disposition is not None
+            assert record.disposition.value is Disposition.parse(facts["action"])
