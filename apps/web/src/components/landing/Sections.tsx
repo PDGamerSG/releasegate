@@ -1,0 +1,271 @@
+import Link from "next/link";
+import type { PackageView, PdfDocument } from "@/lib/releasegate/view";
+import { DocumentPage } from "@/components/ui/DocumentPage";
+import { JsonBlock } from "@/components/ui/JsonBlock";
+import { SlackChart, WindowRuler } from "@/components/ui/WindowRuler";
+import { Brand } from "@/components/ui/Brand";
+import { documents } from "@/preview/documents";
+import { DECISION, ROLE_LABEL } from "@/lib/status";
+import { longDate, shortDate } from "@/lib/format";
+
+/* ---------------------------------------------------------------- Window */
+
+export function WindowSection({ packages, asOf }: { packages: PackageView[]; asOf: string }) {
+  const swgrA = packages.find((p) => p.tag === "SWGR-A")!;
+  const rows = [...packages]
+    .sort((a, b) => (a.window.result.slack_days ?? 999) - (b.window.result.slack_days ?? 999))
+    .map((p) => ({
+      tag: p.tag,
+      href: `/packages/${p.tag.toLowerCase()}`,
+      slack: p.window.result.slack_days,
+      latest: p.window.result.latest_release,
+      note: p.window.result.latest_release ? `Release by ${shortDate(p.window.result.latest_release)}` : "Ask the supplier",
+    }));
+
+  return (
+    <section id="window" className="bg-switchroom text-paper" aria-labelledby="window-title">
+      <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,28rem)_1fr]">
+          <div>
+            <h2 id="window-title" className="type-display text-[clamp(2.2rem,4.2vw,4rem)]">Count back from the day it must be on site.</h2>
+            <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-paper/75">
+              Required-on-site date, minus site buffer, minus transit, minus the longest quoted lead time. Each input carries its source, and a policy default is labeled as an assumption. When a quote does not say what starts the clock, there is no date, only a question.
+            </p>
+          </div>
+          <div className="space-y-14">
+            <div>
+              <p className="mb-5 text-[15px] text-paper/85">
+                <span className="nameplate mr-2 h-6 px-2 text-[12px]">SWGR-A</span>
+                Latest safe release {longDate(swgrA.window.result.latest_release!)}, {swgrA.window.result.slack_days} days from today.
+              </p>
+              <WindowRuler result={swgrA.window.result} asOf={asOf} />
+            </div>
+            <SlackChart rows={rows} />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------- Hand-offs */
+
+export function HandoffSection({ packages }: { packages: PackageView[] }) {
+  const get = (t: string) => packages.find((p) => p.tag === t)!;
+  const xfmr = get("XFMR-2");
+  const swbd = get("SWBD-1");
+  const swgrB = get("SWGR-B");
+
+  return (
+    <section id="handoffs" className="bg-paper text-[#15191c]" aria-labelledby="handoffs-title">
+      <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
+        <h2 id="handoffs-title" className="type-display max-w-[18ch] text-[clamp(2.2rem,4.2vw,4rem)]">
+          When the evidence runs out, it asks the right person.
+        </h2>
+        <p className="mt-5 max-w-[60ch] text-[17px] leading-relaxed text-[#4a5257]">
+          A wrong “ready” is the worst mistake a release tool can make. So nothing defaults to ready. Missing, unreadable or ambiguous evidence becomes a hand-off that names the role, the reason and the exact document that would settle it.
+        </p>
+
+        <div className="mt-16 divide-y divide-[#cdd2d0] border-y border-[#cdd2d0]">
+          <HandoffRow
+            pkg={xfmr}
+            evidence={
+              <DocumentPage
+                doc={documents["quote-q-7731"] as PdfDocument}
+                page={1}
+                frame={[56, 238, 530, 280]}
+                marks={[{ bbox: [62, 246, 523, 273], tone: "warn" }]}
+                aspect={0.36}
+                fill={0.94}
+              />
+            }
+            source="Q-7731.pdf, page 1"
+          />
+          <HandoffRow
+            pkg={swbd}
+            evidence={
+              <div className="rounded-md bg-white p-5 text-[15px] leading-relaxed shadow-[0_1px_0_#cdd2d0]">
+                <p className="text-[13px] text-[#6d757a]">From Bram Zielinski, Engineer of Record. 24 August 2026.</p>
+                <p className="mt-2">
+                  Sheet E-101 does not yet address comment 1 on 26 24 13-001 Rev A. <mark className="evidence-mark rounded-[2px] px-0.5 text-inherit">The comment remains open.</mark>
+                </p>
+              </div>
+            }
+            source="swbd-1-comment-1-2.eml"
+          />
+          <HandoffRow
+            pkg={swgrB}
+            evidence={
+              <div className="rounded-md bg-white p-5 shadow-[0_1px_0_#cdd2d0]">
+                <div className="grid grid-cols-5 gap-1.5" role="img" aria-label="Sections 1 and 2 released; sections 3 to 5 on hold">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <div key={n} className="flex aspect-[3/5] flex-col justify-between rounded-[3px] border border-[#9da4a2] bg-[#e3e6e4] p-1.5">
+                      <span className="h-2 w-2 rounded-full" style={{ background: n <= 2 ? "#3fcf8e" : "#f0524f", boxShadow: `0 0 8px ${n <= 2 ? "#3fcf8e" : "#f0524f"}` }} />
+                      <span className="type-condensed text-[12px] font-semibold text-[#4a5257]">Sec {n}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-3 text-[14px] leading-relaxed">
+                  “You are authorized to release <mark className="evidence-mark rounded-[2px] px-0.5 text-inherit">sections 1-2 of SWGR-B</mark> to manufacture, effective December 1, 2026 through January 15, 2027.”
+                </p>
+              </div>
+            }
+            source="swgr-b-early-release-2.eml"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HandoffRow({ pkg, evidence, source }: { pkg: PackageView; evidence: React.ReactNode; source: string }) {
+  const d = DECISION[pkg.readiness.status];
+  const h = pkg.readiness.handoff;
+  return (
+    <article className="grid gap-8 py-12 lg:grid-cols-[14rem_minmax(0,1fr)_minmax(0,22rem)] lg:gap-12">
+      <div>
+        <Link href={`/packages/${pkg.tag.toLowerCase()}`} className="nameplate h-9 px-3 text-[16px]">
+          {pkg.tag}
+        </Link>
+        <p className="mt-3 text-[15px] text-[#4a5257]">{pkg.description}</p>
+        <p className="mt-3 inline-flex items-center gap-2 text-[14px] font-semibold" style={{ color: d.color }}>
+          <span className="lamp lamp-sm" style={{ "--lamp": d.lamp } as React.CSSProperties} aria-hidden />
+          {d.label}
+        </p>
+      </div>
+      <div>
+        {evidence}
+        <p className="mt-2 font-mono text-[12px] text-[#6d757a]">{source}</p>
+      </div>
+      {h && (
+        <div className="text-[15px] leading-relaxed">
+          <p className="text-[13px] text-[#6d757a]">Goes to</p>
+          <p className="text-[18px] font-semibold">{ROLE_LABEL[h.role]}</p>
+          <p className="mt-3 text-[#15191c]">{h.question ?? h.evidence_needed}</p>
+          {h.due_date && <p className="mt-3 text-[13px] text-[#6d757a]">Needed by {longDate(h.due_date)}</p>}
+        </div>
+      )}
+    </article>
+  );
+}
+
+/* ------------------------------------------------------------------ Amber */
+
+const CHAIN = [
+  { tool: "ingest_documents", does: "Reads PDFs, scans, emails, spreadsheets and schedules into cited fields" },
+  { tool: "resolve_controlling_records", does: "Finds the PO and submittal revisions that control" },
+  { tool: "match_configuration", does: "Compares every release-critical attribute", parallel: true },
+  { tool: "check_authority", does: "Checks each signer against the matrix and delegations", parallel: true },
+  { tool: "track_review_notes", does: "Tracks each review note to its closure", parallel: true },
+  { tool: "check_release_readiness", does: "Applies rules R1 to R10 and decides" },
+  { tool: "compute_release_window", does: "Counts back from the required-on-site date" },
+  { tool: "rank_release_priority", does: "Orders the portfolio by what to chase first" },
+];
+
+export function AmberSection({ packages }: { packages: PackageView[] }) {
+  const swgrA = packages.find((p) => p.tag === "SWGR-A")!;
+  const r5 = swgrA.readiness.findings?.find((f) => f.rule === "R5");
+  const envelope = {
+    schema: swgrA.readiness.schema,
+    tool: swgrA.readiness.tool,
+    as_of: swgrA.readiness.as_of,
+    project_id: swgrA.readiness.project_id,
+    package_id: swgrA.readiness.package_id,
+    synthetic_data: swgrA.readiness.synthetic_data,
+    status: swgrA.readiness.status,
+    confidence: swgrA.readiness.confidence,
+    confidence_basis: swgrA.readiness.confidence_basis,
+    findings: r5 ? [{ ...r5, evidence: r5.evidence?.slice(0, 2).map((e) => ({ ...e, sha256: `${e.sha256?.slice(0, 12)}…` })) }] : [],
+    handoff: { role: swgrA.readiness.handoff?.role, reason: swgrA.readiness.handoff?.reason, due_date: swgrA.readiness.handoff?.due_date },
+  };
+
+  return (
+    <section id="amber" className="bg-[#15181b] text-paper" aria-labelledby="amber-title">
+      <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,30rem)_1fr]">
+          <div>
+            <h2 id="amber-title" className="type-display text-[clamp(2.2rem,4.2vw,4rem)]">Eight specialists Amber can call.</h2>
+            <p className="mt-5 max-w-[48ch] text-[17px] leading-relaxed text-paper/75">
+              Each specialist is an MCP tool. Amber can call one, or chain them. Every one returns the same <span className="font-mono text-[15px]">releasegate/1.0</span> envelope: a status, findings with evidence, a confidence built from that evidence, and a hand-off when a person must act.
+            </p>
+            <ol className="mt-10 space-y-0.5">
+              {CHAIN.map((c, i) => (
+                <li key={c.tool} className="grid grid-cols-[2rem_1fr] items-baseline gap-3 py-2">
+                  <span className="type-condensed text-[14px] tabular text-ansi61">{i + 1}</span>
+                  <span>
+                    <span className="font-mono text-[14px] text-paper">{c.tool}</span>
+                    {c.parallel && <span className="ml-2 rounded-full bg-white/[0.07] px-2 py-0.5 text-[11px] text-ansi61">runs alongside 3 to 5</span>}
+                    <span className="block text-[14px] text-paper/60">{c.does}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="min-w-0">
+            <div className="rounded-xl border border-white/10 bg-[#1c2024]">
+              <div className="flex items-center justify-between border-b border-white/10 px-5 py-3 text-[13px] text-ansi61">
+                <span className="font-mono">check_release_readiness(project_id=&quot;ALPHA&quot;, package_id=&quot;SWGR-A&quot;)</span>
+              </div>
+              <JsonBlock value={envelope} className="max-h-[560px] overflow-auto p-5" />
+            </div>
+            <p className="mt-3 text-[13px] text-ansi61">Trimmed for the page. Hashes shortened. Preview envelope for synthetic Project Alpha.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------- Principles */
+
+const PRINCIPLES = [
+  { head: "The model reads. The code decides.", body: "Language models classify documents and extract fields. Rules, unit conversion, date arithmetic and ranking are deterministic code with tests." },
+  { head: "Nothing defaults to ready.", body: "Missing, unreadable or ambiguous evidence gives “needs a person”, never “ready”. A false ready is tracked as the primary safety metric." },
+  { head: "Every reason has a page.", body: "Each finding carries the document hash, the page, the region and the exact words. A value that is not in the source is dropped." },
+];
+
+export function Principles() {
+  return (
+    <section className="bg-paper text-[#15191c]" aria-label="How ReleaseGate decides">
+      <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
+        <div className="grid gap-y-14 md:grid-cols-3 md:gap-x-10">
+          {PRINCIPLES.map((p) => (
+            <div key={p.head} className="border-t-2 border-[#15191c] pt-6">
+              <h3 className="type-wide text-[clamp(1.5rem,2.2vw,2rem)] font-bold leading-[1.1]">{p.head}</h3>
+              <p className="mt-4 max-w-[38ch] text-[16px] leading-relaxed text-[#4a5257]">{p.body}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-28 flex flex-col items-start gap-8 rounded-2xl bg-switchroom p-8 text-paper md:flex-row md:items-end md:justify-between md:p-14">
+          <h2 className="type-display max-w-[16ch] text-[clamp(2rem,4vw,3.6rem)]">See all six Alpha packages with their proof.</h2>
+          <Link href="/board" className="inline-flex h-12 shrink-0 items-center rounded-full bg-paper px-6 text-[15px] font-semibold text-switchroom transition-colors hover:bg-white">
+            Open the release board
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="bg-[#15181b] text-paper/70">
+      <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-14 md:grid-cols-[1fr_auto] md:px-10">
+        <div className="max-w-[62ch] space-y-3 text-[14px] leading-relaxed">
+          <Brand tone="light" />
+          <p>
+            Synthetic data. Project Alpha and every company, person and document on this site are fictional, generated for evaluation. The verdicts shown are preview envelopes written to design the interface; they are not output of the rules engine.
+          </p>
+          <p>Built for Track 03 of the Kaya AI Grand Challenge, Edition 2.</p>
+        </div>
+        <ul className="flex gap-6 text-[14px] md:flex-col md:gap-2 md:text-right">
+          <li><Link className="hover:text-paper" href="/board">Release board</Link></li>
+          <li><Link className="hover:text-paper" href="/review">Review queue</Link></li>
+          <li><Link className="hover:text-paper" href="/policy">Policy</Link></li>
+          <li><a className="hover:text-paper" href="https://github.com/PDGamerSG/releasegate">GitHub</a></li>
+        </ul>
+      </div>
+    </footer>
+  );
+}
