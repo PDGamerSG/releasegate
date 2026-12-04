@@ -248,16 +248,15 @@
     }
   }
 
-  /* Callout pinned to the main section in the hero scene. */
+  /* Callout pinned to the main breaker in the hero scene. */
+  /* The leader runs down from the breaker to just below the lineup, then the label. */
   .lineup-callout {
     display: flex;
-    flex-direction: column-reverse;
-    align-items: center;
-    gap: 0;
-    margin-left: -90px;
-    translate: 0 -100%;
+    flex-direction: column;
+    align-items: flex-start;
+    translate: -3px -3px;
     opacity: 0;
-    transition: opacity 600ms var(--ease-gate);
+    transition: opacity 700ms var(--ease-gate);
     will-change: transform;
   }
 
@@ -266,29 +265,54 @@
   }
 
   .lineup-callout-line {
+    position: relative;
     width: 1px;
-    height: 44px;
-    background: linear-gradient(0deg, #f0524f, rgb(240 82 79 / 0.15));
+    height: var(--leader, 120px);
+    margin-left: 3px;
+    background: linear-gradient(180deg, #ff5a52, rgb(255 90 82 / 0.25));
+  }
+
+  .lineup-callout-line::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #ff5a52;
+    box-shadow: 0 0 12px #ff5a52;
   }
 
   .lineup-callout-text {
     display: grid;
-    gap: 2px;
-    width: 180px;
-    padding: 8px 10px;
-    border-radius: 6px;
-    border: 1px solid rgb(240 82 79 / 0.45);
-    background: rgb(21 24 27 / 0.8);
-    backdrop-filter: blur(8px);
-    color: #b8bec1;
-    font-size: 12px;
-    line-height: 1.35;
+    margin-top: 10px;
+    gap: 3px;
+    min-width: 188px;
+    padding: 10px 12px 11px;
+    border-radius: 8px;
+    border: 1px solid rgb(255 255 255 / 0.1);
+    background: rgb(16 18 20 / 0.72);
+    backdrop-filter: blur(12px) saturate(140%);
+    box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.8);
+    color: #9aa2a6;
+    font-size: 12.5px;
+    line-height: 1.4;
     white-space: nowrap;
   }
 
-  .lineup-callout-text b {
+  .lineup-callout-title {
+    margin-bottom: 2px;
     color: #eef0ee;
     font-weight: 600;
+    font-stretch: 112%;
+  }
+
+  .lineup-callout-text b {
+    margin-left: 4px;
+    color: #eef0ee;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
 }
 
