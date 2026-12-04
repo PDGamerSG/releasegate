@@ -13,9 +13,15 @@ stays ``unclear``.
 A note the extractor already marked blocking stays blocking. The basis of every decision
 is reported.
 
-**Lifecycle.** A note is ``open`` until a response closes it. Responses are matched by
-note number and revision. The latest response decides, so a note reopened after a
-closure is ``open`` again. A response whose wording does not settle it leaves the note
+**Lifecycle.** A note is ``open`` until a response closes it. Responses are emails,
+revised sheets or RFI answers, matched by note number, revision and submittal number.
+A response counts only when all of these hold:
+- it is dated on or after the review day and no later than ``as_of``;
+- it says the note is closed;
+- it covers the whole note.
+
+The latest valid response decides, so a note reopened after a closure is ``open`` again.
+A response whose wording, coverage or date order cannot be settled leaves the note
 ``unclear``.
 """
 
@@ -52,7 +58,7 @@ class ResponseUse(StrEnum):
     CLOSES = "closes"
     KEEPS_OPEN = "keeps_open"
     REJECTED = "rejected"
-    """Does not count."""
+    """Does not count: partial, dated before the review or after as_of."""
     UNCLEAR = "unclear"
 
 
@@ -149,13 +155,32 @@ def classify(note: ReviewNote, policy: Policy) -> tuple[bool, str]:
 # --- Responses -----------------------------------------------------------------------
 
 
+def _number(text: str) -> str:
+    """``"Comment 1"``, ``"#1"`` and ``"1."`` all name note ``"1"``."""
+    digits = re.findall(r"\d+[a-z]?", text.lower())
+    return digits[-1] if digits else " ".join(text.lower().split())
+
+
+def _same_submittal(a: str | None, b: str | None) -> bool:
+    return a is None or b is None or " ".join(a.split()) == " ".join(b.split())
+
+
 def _answers(closure: NoteClosure, note: ReviewNote) -> bool:
-    numbers = {" ".join(n.split()) for n in closure.note_numbers}
-    if " ".join(note.note_number.split()) not in numbers:
+    if _number(note.note_number) not in {_number(n) for n in closure.note_numbers}:
+        return False
+    if not _same_submittal(closure.submittal_number, note.submittal_number):
         return False
     if closure.revision is not None and note.revision is not None:
         return same_revision(closure.revision, note.revision)
     return True
+
+
+def _closure_day(closure: NoteClosure, policy: Policy) -> date | None:
+    if closure.closure_date is not None:
+        return closure.closure_date.value
+    if closure.closed_at is not None:
+        return closure.closed_at.value.astimezone(policy.zone).date()
+    return None
 
 
 def _cited(closure: NoteClosure) -> list[Evidence]:
@@ -163,25 +188,33 @@ def _cited(closure: NoteClosure) -> list[Evidence]:
     return [p.evidence for p in parts if p is not None]
 
 
-def _weigh(closure: NoteClosure) -> Response:
-    day = closure.closure_date.value if closure.closure_date else None
+def _weigh(closure: NoteClosure, reviewed_on: date | None, as_of: date, policy: Policy) -> Response:
+    day = _closure_day(closure, policy)
     by = closure.closed_by.value if closure.closed_by else None
+    cited = _cited(closure)
 
     def respond(use: ResponseUse, reason: str) -> Response:
         return Response(
-            doc_id=closure.doc_id,
-            day=day,
-            by=by,
-            use=use,
-            reason=reason,
-            evidence=_cited(closure),
+            doc_id=closure.doc_id, day=day, by=by, use=use, reason=reason, evidence=cited
         )
 
+    if day is not None and day > as_of:
+        return respond(ResponseUse.REJECTED, f"dated {day}, after as_of")
+    if day is not None and reviewed_on is not None and day < reviewed_on:
+        return respond(ResponseUse.REJECTED, f"dated {day}, before the review on {reviewed_on}")
     if closure.closes is False:
         who = f" by {by}" if by else ""
         return respond(ResponseUse.KEEPS_OPEN, f"says the note is still open{who}")
     if closure.closes is None:
         return respond(ResponseUse.UNCLEAR, "does not say clearly whether the note is closed")
+    if closure.full_coverage is False:
+        return respond(ResponseUse.REJECTED, "addresses only part of the note")
+    if closure.full_coverage is None and len(closure.note_numbers) != 1:
+        return respond(
+            ResponseUse.UNCLEAR, "answers several notes without saying each is fully resolved"
+        )
+    if day is None:
+        return respond(ResponseUse.UNCLEAR, "the closure is undated")
     return respond(ResponseUse.CLOSES, f"closed by {by} on {day}")
 
 
@@ -251,14 +284,21 @@ def track_review_notes(
         len(order),
     )
     earlier = order[:cut]
+    as_of = records.as_of.astimezone(policy.zone).date()
     problems: list[str] = []
     if reviewed is None:
         problems.append("no submittal revision has a review stamp, so no notes are in force")
     tracked: list[TrackedNote] = []
     for note in records.review_notes:
+        if not _same_submittal(note.submittal_number, controlling.submittal.submittal_number):
+            continue
         blocking, basis = classify(note, policy)
         placed, why = _placement(note, reviewed_label, earlier)
-        responses = [_weigh(c) for c in records.note_closures if _answers(c, note)]
+        responses = [
+            _weigh(c, reviewed_on, as_of, policy)
+            for c in records.note_closures
+            if _answers(c, note)
+        ]
         if placed is False:
             status, detail = NoteStatus.SUPERSEDED, f"on revision {note.revision}, superseded"
         elif placed is None:
