@@ -1,0 +1,17 @@
+# Evaluation splits (SPEC §18). Cases are split by project, so no package of one project
+# can leak into another split, and by author: held-out keys come from someone who does
+# not write rules code. Tune prompts, rules and thresholds on dev and calibration only.
+schema: releasegate-splits/1
+synthetic: true
+rules_authors: [author-a]
+splits:
+  - name: dev
+    purpose: Build and debug against these cases; regression cases for fixes go here.
+    projects: [ALPHA, BETA, DELTA]
+  - name: calibration
+    purpose: Fit confidence bins and thresholds; never used to debug a single case.
+    projects: [GAMMA, EPSILON]
+  - name: held_out
+    purpose: Sealed. Run only for the published evaluation, misses included.
+    projects: [ZETA]
+    independent_authors: true
