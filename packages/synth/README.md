@@ -93,3 +93,35 @@ The same schedule exports in three formats, each carrying the generator's dates 
 | `documents.pd_log.render_pd_log` | P&D log workbook | package log with float to ROS, activity sheet with predecessors, calendar sheet; title rows above each header |
 
 Tests read the XER back with `xerparser` (a test-only dependency) and check every activity's float, dates and constraint against `compute_cpm`, including a Hypothesis property over random networks.
+
+## Scenarios
+
+A scenario file describes one package's history in YAML; a project file lists the scenarios and holds what they share. Render a project with:
+
+```bash
+uv run python -m releasegate_synth.scenario path/to/project.yaml \
+  --documents <documents root> --labels <labels root>
+```
+
+`packages/synth/tests/scenarios/` has a worked example that uses every section.
+
+**Project file** (`schema: releasegate-project/1`): the project code, the as-of date (the schedule data date), the time zone for email times, the contract (clause wordings and whether early release is allowed), the authority matrix entries, the site and factory calendars, and the list of package scenario files.
+
+**Package scenario** (`schema: releasegate-scenario/1`):
+
+| Section | What it describes |
+|---|---|
+| `package` | tag, type, short description, spec section, submittal number, vendor (index into the world's manufacturers), OFCI flag, attribute changes from the type's presets, price, and the schedule chain (ROS date and working-day durations) |
+| `purchase_order` | number, layout, status, signer, and each revision's date, attribute changes and status |
+| `submittals` | each revision with its attribute differences, deviations and transmittal, and an optional review: reviewer, date, disposition, stamp (style, wording, ink, the revision it names, handwriting), numbered comments with categories, and the return transmittal |
+| `quote` | lead-time range, clock basis, week type and wording, transit time, terms |
+| `threads` | email threads of note closures, early release authorizations, return-date claims and free messages, with attachments taken from the scenario's own documents |
+| `delegations` | delegations built relative to the act they will be tested against (valid, expired, future-dated, out of scope, over value), as a letter, an email or both |
+| `addenda` | requirement changes issued after the fact |
+| `duplicates` | the same document uploaded again under another name |
+
+People are named by party references, `<side>.<role>[.<n>]`, for example `engineer.engineer_of_record.2` or `contractor.document_controller`, so a scenario works with any generated world. Any document can come in several copies: `native`, or `flatbed-`, `fax-` or `photo-` with `mild`, `moderate` or `severe`.
+
+Documents have ids that attachments and duplicates refer to: `po-rev<n>`, `transmittal-<rev>`, `submittal-<rev>`, `return-<rev>`, `comments-<rev>`, `quote`, `delegation-<reference>`, `delegation-<reference>-email`, `addendum-<n>` and `<thread>-<n>`, with revision letters in lower case.
+
+**Output.** Documents go to `<documents root>/<PROJECT>/<TAG>/` and `<documents root>/<PROJECT>/project/`, with a `manifest.json` that lists file names, sizes and hashes only. Generator labels go to `<labels root>/<PROJECT>.json`; the two roots may not overlap. Each label gives a file's document type, package, copy kind, expected readability, the original of a duplicate, and the facts the document prints (`attribute.<key>` for package attributes, `note.<n>.category` for review comments, and so on). Labels never state a release decision; answer keys are written separately.
