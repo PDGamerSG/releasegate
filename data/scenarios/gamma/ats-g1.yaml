@@ -1,0 +1,73 @@
+# SYNTHETIC scenario. The owner approval was signed under a delegation that had expired.
+schema: releasegate-scenario/1
+id: gamma-ats-g1
+synthetic: true
+project: GAMMA
+description: >
+  The engineer of record approved the transfer switch. The owner's approval was signed
+  by the second owner's representative under a delegation that ended the day before.
+cases: [5]
+seed: 25
+package:
+  tag: ATS-G1
+  type: ats
+  description: 2500 A automatic transfer switch
+  spec_section: 26 36 23
+  submittal_number: 26 36 23-030
+  vendor: 7
+  ofci: true
+  price: 118000
+  currency: EUR
+  schedule:
+    ros_date: 2027-05-24
+    lead_time_days: 95
+purchase_order:
+  number: OPO-G-0427
+  issued: 2026-06-15
+  layout: b
+  buyer: owner.project_manager
+  signer: owner.project_manager
+submittals:
+  - revision: A
+    issued: 2026-08-03
+    layout: b
+    transmittal: GT-0224
+    transmittal_layout: b
+    review:
+      reviewed_on: 2026-08-17
+      disposition: approved
+      stamp:
+        style: single
+      transmittal_layout: b
+delegations:
+  - reference: OWN-DEL-07
+    role: owner_representative
+    delegator: owner.owner_representative
+    delegate: owner.owner_representative.2
+    case: expired
+    act_date: 2026-08-20
+    actions: [approve_submittal]
+    format: both
+quote:
+  number: AQ-1187
+  issued: 2026-05-11
+  valid_until: 2026-08-11
+  layout: b
+  customer: owner.project_manager
+  lead_time:
+    min_weeks: 16
+    max_weeks: 20
+    basis: aro
+    week_type: calendar
+  transit_days: 10
+  incoterm: DAP site
+threads:
+  - id: ats-g1-owner-approval
+    subject: ATS-G1 owner approval
+    messages:
+      - kind: approval
+        sent: 2026-08-20 12:05
+        sender: owner.owner_representative.2
+        to: [contractor.project_engineer]
+        revision: A
+        variant: 0

@@ -1,0 +1,96 @@
+# SYNTHETIC scenario. A documentation comment that Gamma treats as blocking, closed by the owner.
+schema: releasegate-scenario/1
+id: gamma-ups-g1
+synthetic: true
+project: GAMMA
+description: >
+  Approved as noted with a documentation comment, which Gamma's policy treats as
+  blocking. The owner's representative, a closure role in Gamma, closes it in writing,
+  and approves the submittal.
+cases: [3]
+seed: 23
+package:
+  tag: UPS-G1
+  type: ups
+  description: 800 kVA UPS
+  spec_section: 26 33 53
+  submittal_number: 26 33 53-030
+  vendor: 5
+  ofci: true
+  price: 512000
+  currency: EUR
+  attributes:
+    kva_rating: 800 kVA
+    kw_rating: 800 kW
+    input_voltage: 400 V, 3-phase, 3-wire
+    output_voltage: 400 V, 3-phase, 4-wire
+    frequency: 50 Hz
+    module_count: "4"
+    ul_standard: IEC 62040-3
+  schedule:
+    ros_date: 2027-07-19
+    lead_time_days: 140
+purchase_order:
+  number: OPO-G-0419
+  issued: 2026-05-18
+  layout: b
+  buyer: owner.project_manager
+  signer: owner.project_manager
+submittals:
+  - revision: A
+    issued: 2026-07-06
+    layout: b
+    transmittal: GT-0213
+    transmittal_layout: b
+    review:
+      reviewed_on: 2026-07-24
+      disposition: approved_as_noted
+      stamp:
+        wording: FURNISH AS CORRECTED
+        ink: red
+      comments_layout: b
+      transmittal_layout: b
+      notes:
+        - number: 1
+          category: documentation
+          text: Provide the battery discharge test procedure before factory acceptance testing.
+quote:
+  number: UP-4471
+  issued: 2026-04-20
+  valid_until: 2026-07-20
+  layout: b
+  customer: owner.project_manager
+  lead_time:
+    min_weeks: 24
+    max_weeks: 28
+    basis: from_drawing_approval
+    week_type: calendar
+  transit_days: 12
+  incoterm: DAP site
+threads:
+  - id: ups-g1-comment-1
+    subject: UPS-G1 comment 1, battery test procedure
+    messages:
+      - kind: message
+        sent: 2026-08-11 09:00
+        sender: contractor.project_engineer
+        to: [owner.owner_representative]
+        cc: [engineer.engineer_of_record]
+        body: The supplier's battery discharge test procedure is now on file. Please confirm comment 1 is closed.
+      - kind: note_closure
+        sent: 2026-08-13 15:30
+        sender: owner.owner_representative
+        to: [contractor.project_engineer]
+        note: 1
+        revision: A
+        sheet: E-101
+        variant: 2
+  - id: ups-g1-owner-approval
+    subject: UPS-G1 owner approval
+    messages:
+      - kind: approval
+        sent: 2026-08-14 11:45
+        sender: owner.owner_representative
+        to: [contractor.project_engineer]
+        revision: A
+        variant: 2
