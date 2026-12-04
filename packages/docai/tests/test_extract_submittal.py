@@ -10,7 +10,8 @@ from typing import Any
 import pytest
 
 from releasegate_core.enums import Disposition
-from releasegate_core.records import Grounded, SubmittalRevision, Transmittal
+from releasegate_core.records import Grounded, Stamp, SubmittalRevision, Transmittal
+from releasegate_docai.extract.stamp import extract_stamp, read_stamp
 from releasegate_docai.extract.submittal import read_submittal
 from releasegate_docai.extract.transmittal import read_transmittal
 from releasegate_docai.grounding import is_grounded_in
@@ -49,6 +50,21 @@ def _grounded_submittal(record: SubmittalRevision) -> list[Grounded[Any]]:
         )
         if value is not None
     ] + list(record.attributes.values())
+
+
+def _grounded_stamp(record: Stamp) -> list[Grounded[Any]]:
+    return [
+        value
+        for value in (
+            record.submittal_number,
+            record.applies_to_revision,
+            record.disposition,
+            record.reviewer_name,
+            record.reviewer_role,
+            record.stamp_date,
+        )
+        if value is not None
+    ]
 
 
 def _grounded_transmittal(record: Transmittal) -> list[Grounded[Any]]:
@@ -103,7 +119,7 @@ def test_native_submittals_match_printed_facts(project: str) -> None:
     assert right / (right + wrong) >= 0.98
 
 
-def test_every_submittal_value_is_grounded() -> None:
+def test_every_submittal_value_and_stamp_is_grounded() -> None:
     for project in ("ALPHA", "BETA", "GAMMA"):
         for document in _documents(project, "submittal"):
             data = (DATA / document["path"]).read_bytes()
@@ -114,6 +130,34 @@ def test_every_submittal_value_is_grounded() -> None:
             for value in _grounded_submittal(result.record):
                 assert value.evidence.doc_id == "doc_x"
                 assert is_grounded_in(value.evidence, pages), value.evidence.quote
+            if "disposition" in document["facts"]:
+                stamp = read_stamp(data, doc_id="doc_x", sha256=sha256)
+                assert stamp.record is not None
+                for value in _grounded_stamp(stamp.record):
+                    assert is_grounded_in(value.evidence, pages), value.evidence.quote
+
+
+@pytest.mark.parametrize("project", DEV_AND_CALIBRATION)
+def test_native_stamps_match_every_disposition(project: str) -> None:
+    for document in _documents(project, "submittal"):
+        facts = document["facts"]
+        if "disposition" not in facts:
+            continue
+        result = _read(read_stamp, document["path"])
+        assert result.record is not None, document["path"]
+        assert result.issues == [], (document["path"], result.issues)
+        assert result.record.disposition is not None
+        assert result.record.disposition.value is Disposition(facts["disposition"])
+        assert result.record.applies_to_revision is not None
+        assert result.record.applies_to_revision.value == facts["stamp_revision"]
+        assert result.record.reviewer_name is not None
+        assert result.record.reviewer_name.value == facts["reviewer"]
+        assert result.record.stamp_date is not None
+        assert result.record.stamp_date.value == date.fromisoformat(facts["reviewed_on"])
+        assert result.record.reviewer_role is not None
+        assert result.record.reviewer_role.value.value == (
+            result.record.reviewer_role.evidence.quote.lower().replace(" ", "_")
+        )
 
 
 @pytest.mark.parametrize("project", DEV_AND_CALIBRATION)
@@ -138,3 +182,64 @@ def test_native_transmittals_match_printed_facts(project: str) -> None:
         if "action" in facts:
             assert record.disposition is not None
             assert record.disposition.value is Disposition.parse(facts["action"])
+
+
+def test_missing_stamp_is_not_guessed() -> None:
+    path = "ALPHA/SWGR-B/262300-004_RevB.pdf"
+    result = _read(read_stamp, path)
+    assert result.record is not None
+    assert result.record.disposition is None
+    assert any(issue.field == "stamp.disposition" for issue in result.issues)
+
+
+@pytest.mark.parametrize("selection", ["missing", "conflicting"])
+def test_stamp_requires_exactly_one_checked_box(selection: str) -> None:
+    path = DATA / "ALPHA/SWGR-A/262300-003_RevA_reviewed.pdf"
+    data = path.read_bytes()
+    pages = read_pdf(data)
+    first = pages[0]
+    if selection == "missing":
+        words = [word for word in first.words if word.text != "[X]"]
+    else:
+        words = [
+            word.model_copy(update={"text": "[X]"}) if word.text == "[" else word
+            for word in first.words
+        ]
+        assert sum(word.text == "[X]" for word in words) > 1
+    pages[0] = first.model_copy(update={"words": words})
+    result = extract_stamp(pages, doc_id="doc_x", sha256=hashlib.sha256(data).hexdigest())
+    assert result.record.disposition is None
+    assert any(
+        issue.field == "stamp.disposition" and issue.reason == selection for issue in result.issues
+    )
+
+
+def test_native_stamp_can_read_checked_rejected() -> None:
+    path = DATA / "ALPHA/SWGR-A/262300-003_RevA_reviewed.pdf"
+    data = path.read_bytes()
+    pages = read_pdf(data)
+    first = pages[0]
+    rejected = next(word for word in first.words if word.text == "REJECTED")
+    pages[0] = first.model_copy(
+        update={
+            "words": [
+                word.model_copy(update={"text": "[X]"})
+                if word.text == "["
+                and word.block == rejected.block
+                and word.source_line == rejected.source_line
+                else word
+                for word in first.words
+                if word.text != "[X]"
+                and not (
+                    word.text == "]"
+                    and word.block == rejected.block
+                    and word.source_line == rejected.source_line
+                )
+            ],
+        }
+    )
+    result = extract_stamp(pages, doc_id="doc_x", sha256=hashlib.sha256(data).hexdigest())
+    assert result.issues == []
+    assert result.record.disposition is not None
+    assert result.record.disposition.value is Disposition.REJECTED
+    assert is_grounded_in(result.record.disposition.evidence, pages)
