@@ -82,6 +82,18 @@ Whoever continues this work, person or coding agent, should first read **[`HANDO
 
 **The next action** is the first-session setup in [BUILD_GUIDE §4](docs/BUILD_GUIDE.md#4-first-session-setup), followed by backlog item **RG-001 · Workspace scaffold**.
 
+## Web app preview (runs today)
+
+The web app runs on its own while the API is being built. Its views read hand-written `releasegate/1.0` envelopes for synthetic Project Alpha, cited to the committed Alpha documents and labeled as preview, not engine output.
+
+```bash
+pnpm --dir apps/web install
+pnpm --dir apps/web dev          # http://localhost:3000
+```
+
+- `/` is the overview: the SWGR-A hold, its proof trace on the cited pages, the release window, the hand-offs and the envelope Amber reads.
+- `/board`, `/packages/swgr-a`, `/review`, `/priority` and `/policy` are the app views. Any citation opens its page in the evidence viewer.
+
 ## Running it (planned)
 
 These commands describe the target. They will work once the scaffold from the build plan exists.
@@ -111,6 +123,7 @@ Every pull request runs these checks in CI, and each one is required before merg
 | Lint | `just lint` | `ruff check` and `ruff format --check` over the Python workspace |
 | Type check | `just typecheck` | `pyright`, strict for everything under `packages/` |
 | Test | `just test` | `pytest`, including property tests |
+| Web | `pnpm --dir apps/web lint`, `typecheck` and `build` | ESLint, strict TypeScript and a production build of the web app |
 | No AI attribution | `scripts/check_attribution.sh` | No commit, pull request text or added line credits an AI tool |
 
 Run the same checks locally before pushing:
@@ -165,6 +178,13 @@ ReleaseGate is built on these open-source projects:
 | [xerparser](https://github.com/jjCode01/xerparser) | reading synthetic P6 XER files in tests | GPL-3.0 |
 | [pytest](https://pytest.org) and [Hypothesis](https://hypothesis.readthedocs.io) | unit and property tests | MIT, MPL-2.0 |
 | [Ruff](https://docs.astral.sh/ruff/), [Pyright](https://github.com/microsoft/pyright) and [uv](https://docs.astral.sh/uv/) | linting, type checking and packaging | MIT, MIT, MIT or Apache-2.0 |
+| [Next.js](https://nextjs.org), [React](https://react.dev) and [Tailwind CSS](https://tailwindcss.com) | web app | MIT |
+| [GSAP](https://gsap.com) | scroll and text animation on the overview | GSAP standard no-charge license |
+| [Lenis](https://lenis.darkroom.engineering) | smooth scrolling on the overview | MIT |
+| [three.js](https://threejs.org), [React Three Fiber](https://r3f.docs.pmnd.rs) and [drei](https://github.com/pmndrs/drei) | the 3D switchgear lineup | MIT |
+| [yaml](https://eemeli.org/yaml/) | reading policies in the web app | ISC |
+| [json-schema-to-typescript](https://github.com/bcherny/json-schema-to-typescript) | envelope types for the web app | MIT |
+| [Archivo](https://github.com/Omnibus-Type/Archivo) and [IBM Plex Mono](https://github.com/IBM/plex) | typefaces | SIL Open Font License 1.1 |
 
 ## Repository map
 
@@ -181,6 +201,7 @@ docs/PROGRESS.md     where work stopped; updated every pull request
 docs/EXPANSION.md    how to grow the product, with ranked ideas
 docs/decisions/      architecture decision records
 research/            official brief, independent reviews, competitor research
+apps/web/            Next.js web app; reads preview envelopes until the API lands
 scripts/             repository tooling (attribution check)
 .githooks/           commit-msg hook (enable with git config core.hooksPath .githooks)
 .github/             pull request template and CI workflows
