@@ -35,7 +35,15 @@ def _layouts(scenario: PackageScenario) -> set[tuple[str, str]]:
 
 
 def test_project_files_are_found() -> None:
-    assert {p.parent.name for p in PROJECT_FILES} >= {"alpha"}
+    assert {p.parent.name for p in PROJECT_FILES} >= {"alpha", "beta", "gamma"}
+
+
+@pytest.mark.parametrize("project_file", PROJECT_FILES, ids=lambda p: p.parent.name)
+def test_each_project_has_four_to_eight_packages(project_file: Path) -> None:
+    _, scenarios = load_project(project_file)
+    tags = {scenario.package.tag for scenario in scenarios}
+    assert len(tags) == len(scenarios)
+    assert 4 <= len(scenarios) <= 8
 
 
 @pytest.mark.parametrize("project_file", PROJECT_FILES, ids=lambda p: p.parent.name)

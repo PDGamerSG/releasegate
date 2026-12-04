@@ -31,3 +31,32 @@ A 96 MW data center campus with six long-lead packages, as of 7 December 2026. I
 | SWGR-B | Rev B is still under review; the owner's representative releases sections 1 and 2 early |
 | SWBD-1 | A release-blocking comment is still open |
 | GEN-1 | Everything is in order, but the release window closed six days before the as-of date |
+
+## Project Beta
+
+A colocation hall expansion in Arizona with six packages, as of 7 December 2026, on three manufacturers that Alpha does not use. Its policy ([`policies/beta.yaml`](../policies/beta.yaml)) differs from Alpha's: For Record Only permits release, generators also need the project manager's approval, every order needs a confirmed deposit, dimensional comments are non-blocking, and the owner's project manager may authorize early release.
+
+| Package | Story |
+|---|---|
+| SWBD-B1 | Returned "Reviewed for general conformance", which Beta treats as permitting release; the deposit is confirmed |
+| GEN-B1 | The engineer approved it, but the project manager approval that Beta requires for generators is missing |
+| XFMR-B1 | Approved at 5.75 % impedance before Addendum 3 required 6.5 %; the quote's weeks are not called calendar or working weeks |
+| SWGR-B1 | Approved as noted with dimensional and editorial comments, both non-blocking in Beta; the stamped return was also faxed |
+| UPS-B1 | Rev 0 came back revise and resubmit and Rev 1 is under review; the owner's project manager releases part of the order early |
+| ATS-B1 | Approved and in order, but there is no evidence of the deposit Beta requires |
+
+## Project Gamma
+
+An owner-furnished critical power build in Ireland with five packages, as of 7 December 2026. The owner buys every package, so the purchase orders and quotes are addressed to the owner. Its policy ([`policies/gamma.yaml`](../policies/gamma.yaml)) requires both the engineer of record and the owner's representative, treats documentation comments as blocking, and lets only the owner's representative close notes alongside the engineer or authorize early release.
+
+| Package | Story |
+|---|---|
+| SWGR-G1 | Approved by the engineer of record and, in writing, by the owner's representative |
+| XFMR-G1 | The engineer approved it; the owner's approval is missing |
+| UPS-G1 | A documentation comment, blocking in Gamma, is closed in writing by the owner's representative, who also approves |
+| GEN-G1 | The only copy of the stamped submittal is a badly degraded scan |
+| ATS-G1 | The owner approval was signed under a delegation that ended the day before |
+
+## Layouts
+
+Every generator has two layouts. Alpha uses layout A for purchase orders, submittals, transmittals, review comments and quotes; Beta and Gamma use layout B for all of them, so a reader tuned on Alpha meets new layouts on the other projects. A test enforces this. The contract excerpt, authority matrix, delegation letter and addendum each have a single layout, which all three projects share.
