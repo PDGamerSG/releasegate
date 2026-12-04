@@ -120,7 +120,7 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[58%] bg-gradient-to-r from-[#14171a] via-[#14171a]/75 to-transparent lg:block" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-switchroom to-transparent lg:block" />
 
-      <div data-hero-copy className="relative mx-auto flex max-w-[1400px] flex-col px-5 pb-16 md:px-10 lg:min-h-[100svh] lg:justify-end lg:pb-24 lg:pt-28">
+      <div data-hero-copy className="relative mx-auto -mt-12 flex max-w-[1400px] flex-col px-5 pb-16 md:px-10 lg:mt-0 lg:min-h-[100svh] lg:justify-center lg:pb-16 lg:pt-24">
         <div className="max-w-[40rem] lg:max-w-[42%]">
           <p data-hero-meta className="mb-5 text-[14px] text-ansi61">
             Project Alpha, a synthetic 96 MW campus. Board as of 7 December 2026.
