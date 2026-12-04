@@ -27,6 +27,7 @@ dev = [
     "types-boto3[s3]>=1.35",
     "types-openpyxl>=3.1.5.20261122",
     "types-pyyaml>=6.0",
+    "xerparser>=0.13.9",
 ]
 
 [tool.uv]

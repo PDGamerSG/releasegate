@@ -9,9 +9,9 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Next
 
-1. RG-020 · Schedule artifacts
-2. RG-021 · Scenario language
-3. RG-022 · Project Alpha
+1. RG-021 · Scenario language
+2. RG-022 · Project Alpha
+3. RG-023 · Projects Beta and Gamma
 
 ## Blocked
 
@@ -22,7 +22,7 @@ This file is the memory between working sessions. Read it first in every session
 - Please provide an `ANTHROPIC_API_KEY` for the local `.env` (never committed).
 - Division: Students or Professionals?
 - Names and affiliations of all team members, for the Devpost submission.
-- License for the code.
+- License for the code. Note: `xerparser`, which SPEC §12 and RG-042 plan to use for P6 import, is GPL-3.0 (today it is only a test dependency), and PyMuPDF is AGPL-3.0. If the chosen license is not GPL-compatible, RG-042 will need its own XER reader.
 - Who writes the held-out answer keys (RG-025)? It must not be whoever writes the rules code.
 - Which cloud hosts to use (Fly.io, Render or Cloud Run, plus Vercel, Neon and R2), and who owns those accounts.
 
@@ -31,7 +31,7 @@ This file is the memory between working sessions. Read it first in every session
 | Milestone | Items | Merged | Notes |
 |---|---|---|---|
 | M0 Foundation | 13 | 13 | Complete on 2026-12-03. |
-| M1 Synthetic data and answer keys | 13 | 6 | |
+| M1 Synthetic data and answer keys | 13 | 7 | |
 | M2 Document AI | 17 | 0 | |
 | M3 Decision engine | 12 | 0 | |
 | M4 Schedule and priority | 4 | 0 | |
@@ -70,3 +70,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-03 | RG-017 Degraded scan variants | #19 | 3 | flatbed and fax scans and phone photos in three severities (severe expects needs_human); handwritten initials, dates, revisions and ticks on stamps |
 | 2026-12-03 | RG-018 Authority, delegation and contract documents | #20 | 3 | authority matrix xlsx, delegation letters (PDF and email) for valid, expired, future-dated, out-of-scope and over-value cases, contract excerpts and addenda |
 | 2026-12-03 | RG-019 Quotes and emails | #21 | 4 | quotes with lead-time ranges and all clock bases in three wordings, threaded .eml with quoted replies and attachments, closure, early release and conflicting date emails |
+| 2026-12-03 | RG-020 Schedule artifacts | #22 | 4 | P6 XER, MS Project XML and P&D log writers share one generator CPM; xerparser reads back every float. |

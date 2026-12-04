@@ -77,3 +77,19 @@ Each variant comes in three severities. The generator label (`ScanLabel`) record
 - `documents.scenario_emails` writes note closures (and notes discussed but not closed), early release authorizations with a scope and validity window, and emails that state a submittal return date, each in three wordings.
 
 Every message parses with the standard library `email` package, uses `.example` addresses, and carries `X-Synthetic-Data: true`.
+
+## Schedules
+
+`releasegate_synth.schedule` models the slice of a master schedule the release window needs: activities with working-day durations, finish-to-start relationships with lags, a working calendar with holidays, and "finish on or before" constraints at each package's required-on-site (ROS) date. `package_schedule` builds a chain per long-lead package (submit, engineer review, release to manufacture, manufacture, ship, delivered to site, install) followed by commissioning and energization.
+
+`compute_cpm` is the generator's own critical path calculation: a forward pass, then a backward pass that honours the ROS constraints, so total float goes negative when a lead time cannot meet its ROS date. `dated` turns working-day indexes into dates and times (work runs from 08:00 in two shifts; milestones sit at the end of the previous working day).
+
+The same schedule exports in three formats, each carrying the generator's dates and float:
+
+| Writer | Output | Notes |
+|---|---|---|
+| `documents.xer.render_xer` | Primavera P6 XER (cp1252) | calendars with shifts and holiday exceptions, project, scheduling options, WBS, activities, relationships; ROS as `CS_MEOB` constraints |
+| `documents.msp.render_msp_xml` | Microsoft Project XML (MSPDI) | slack and lag in tenths of a minute; ROS as "finish no later than"; activity code in Text1 aliased "Activity ID" |
+| `documents.pd_log.render_pd_log` | P&D log workbook | package log with float to ROS, activity sheet with predecessors, calendar sheet; title rows above each header |
+
+Tests read the XER back with `xerparser` (a test-only dependency) and check every activity's float, dates and constraint against `compute_cpm`, including a Hypothesis property over random networks.

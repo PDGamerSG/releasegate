@@ -19,6 +19,7 @@ from releasegate_synth.documents.po import (
 from releasegate_synth.documents.submittal import Sheet, Submittal, SubmittalRevisionEntry
 from releasegate_synth.presets import PACKAGE_TITLES, preset
 from releasegate_synth.registry import World
+from releasegate_synth.schedule import PackagePlan, Schedule, ScheduleCalendar, package_schedule
 from releasegate_synth.world import generate_world
 
 
@@ -151,3 +152,37 @@ def make_submittal(
     }
     fields.update(overrides)
     return Submittal(**fields)
+
+
+SCHEDULE_START = date(2026, 9, 7)
+PROJECT_CALENDAR = ScheduleCalendar(
+    id="1",
+    name="Project 5x8",
+    holidays=frozenset({date(2026, 11, 26), date(2026, 12, 25)}),
+)
+FACTORY_CALENDAR = ScheduleCalendar(id="2", name="Factory 6x8", workdays=frozenset(range(6)))
+
+
+def sample_schedule() -> Schedule:
+    """Two packages: switchgear with float, and a transformer whose ROS it cannot meet."""
+    return package_schedule(
+        project_code="ALPHA",
+        project_name="Synthetic Project Alpha",
+        data_date=SCHEDULE_START,
+        calendar=PROJECT_CALENDAR,
+        other_calendars=(FACTORY_CALENDAR,),
+        packages=[
+            PackagePlan(
+                tag="SWGR-A",
+                description="480V switchgear",
+                ros_date=date(2027, 6, 30),
+                lead_time_days=150,
+            ),
+            PackagePlan(
+                tag="XFMR-1",
+                description="Pad-mounted transformer",
+                ros_date=date(2027, 3, 1),
+                lead_time_days=160,
+            ),
+        ],
+    )

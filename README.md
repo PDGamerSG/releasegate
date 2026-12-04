@@ -160,6 +160,8 @@ ReleaseGate is built on these open-source projects:
 | [boto3](https://github.com/boto/boto3) | S3-compatible object storage | Apache-2.0 |
 | [reportlab](https://www.reportlab.com/opensource/) | rendering synthetic PDFs | BSD |
 | [PyMuPDF](https://pymupdf.readthedocs.io) | reading PDF text layers | AGPL-3.0 |
+| [openpyxl](https://openpyxl.readthedocs.io) | writing synthetic xlsx workbooks | MIT |
+| [xerparser](https://github.com/jjCode01/xerparser) | reading synthetic P6 XER files in tests | GPL-3.0 |
 | [pytest](https://pytest.org) and [Hypothesis](https://hypothesis.readthedocs.io) | unit and property tests | MIT, MPL-2.0 |
 | [Ruff](https://docs.astral.sh/ruff/), [Pyright](https://github.com/microsoft/pyright) and [uv](https://docs.astral.sh/uv/) | linting, type checking and packaging | MIT, MIT, MIT or Apache-2.0 |
 
