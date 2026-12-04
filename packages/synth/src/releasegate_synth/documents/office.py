@@ -8,6 +8,7 @@ fixed or taken from the scenario.
 from __future__ import annotations
 
 import io
+import re
 import zipfile
 from collections.abc import Sequence
 from datetime import datetime
@@ -26,8 +27,20 @@ SYNTHETIC_EMAIL_FOOTER = (
 )
 
 
+_CREATED = re.compile(rb"<dcterms:created [^>]*>([^<]*)</dcterms:created>")
+_MODIFIED = re.compile(rb"(<dcterms:modified [^>]*>)[^<]*(</dcterms:modified>)")
+
+
+def _pin_modified(core: bytes) -> bytes:
+    """Set the modified time to the created time. openpyxl stamps the save time."""
+    created = _CREATED.search(core)
+    if created is None:
+        return core
+    return _MODIFIED.sub(lambda m: m.group(1) + created.group(1) + m.group(2), core)
+
+
 def normalize_zip(data: bytes) -> bytes:
-    """Rewrite a zip archive (xlsx, docx) with fixed entry times and order."""
+    """Rewrite a zip archive (xlsx, docx) with fixed entry times, order and modified date."""
     source = zipfile.ZipFile(io.BytesIO(data))
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as target:
@@ -35,7 +48,10 @@ def normalize_zip(data: bytes) -> bytes:
             info = zipfile.ZipInfo(name, date_time=FIXED_ZIP_TIME)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
-            target.writestr(info, source.read(name))
+            content = source.read(name)
+            if name == "docProps/core.xml":
+                content = _pin_modified(content)
+            target.writestr(info, content)
     return out.getvalue()
 
 

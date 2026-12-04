@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import email
 import io
+import re
+import zipfile
 from datetime import date, datetime
 from decimal import Decimal
 from email import policy
@@ -104,6 +106,17 @@ def test_authority_matrix_workbook_reads_back(world: World) -> None:
 def test_authority_matrix_workbook_is_deterministic(world: World) -> None:
     matrix = _matrix(world)
     assert render_authority_xlsx(matrix) == render_authority_xlsx(matrix)
+
+
+def test_workbook_modified_time_is_pinned_to_the_issue_date(world: World) -> None:
+    # openpyxl stamps the save time as "modified"; the bytes must not depend on it.
+    data = render_authority_xlsx(_matrix(world))
+    core = zipfile.ZipFile(io.BytesIO(data)).read("docProps/core.xml").decode()
+    created = re.search(r"<dcterms:created [^>]*>([^<]*)<", core)
+    modified = re.search(r"<dcterms:modified [^>]*>([^<]*)<", core)
+    assert created is not None
+    assert modified is not None
+    assert modified.group(1) == created.group(1)
 
 
 def test_cases_place_the_act_where_intended(world: World) -> None:

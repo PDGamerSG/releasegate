@@ -149,7 +149,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): P6 XER writer for activities, relationships, calendars and required-on-site dates · MS Project XML writer · P&D log spreadsheet writer
   - Done when: the XER output opens with `xerparser`, and the float values match the generator's CPM calculation.
 
-- [ ] **RG-021 · Scenario language**
+- [x] **RG-021 · Scenario language**
   - Branch: `data/scenario-dsl` · Depends: RG-015 to RG-020
   - Commits (3): YAML scenario schema describing a package's history · renderer that turns a scenario into a document folder · generator labels written to a separate folder that product code cannot read
   - Done when: one scenario file produces a complete document set, and its labels are stored apart from the documents.
