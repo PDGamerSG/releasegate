@@ -1038,6 +1038,16 @@ requires-dist = [
 name = "releasegate-schedule"
 version = "0.1.0"
 source = { editable = "packages/schedule" }
+dependencies = [
+    { name = "pydantic" },
+    { name = "releasegate-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "pydantic", specifier = ">=2.9" },
+    { name = "releasegate-core", editable = "packages/core" },
+]
 
 [[package]]
 name = "releasegate-synth"
