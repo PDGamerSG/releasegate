@@ -13,7 +13,7 @@ export function Brand({ href = "/", className, tone = "auto" }: { href?: string;
         </svg>
         RG
       </span>
-      <span className={cn("type-wide text-[17px] font-semibold", tone === "light" ? "text-paper" : "text-text")}>ReleaseGate</span>
+      <span className={cn("type-title text-[17px] font-semibold", tone === "light" ? "text-paper" : "text-text")}>ReleaseGate</span>
     </Link>
   );
 }

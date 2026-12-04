@@ -129,7 +129,7 @@ export function SlackChart({
           {rows.map((r) => (
             <li key={r.tag}>
               <a href={r.href} className="group grid h-9 grid-cols-[6.5rem_1fr_9rem] items-center rounded-md sm:grid-cols-[6.5rem_1fr_12rem]">
-                <span className={cn("type-condensed text-[15px] font-semibold", ink)}>{r.tag}</span>
+                <span className={cn("type-index text-[15px] font-semibold", ink)}>{r.tag}</span>
                 <span className="relative h-full">
                   {r.slack === null ? (
                     <span className={cn("absolute top-1/2 h-3 -translate-y-1/2 rounded-[4px] border border-dashed", tone === "dark" ? "border-[#f2a93b]" : "border-st-human")} style={{ left: `${zero}%`, width: "18%" }} />

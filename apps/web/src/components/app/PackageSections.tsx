@@ -67,7 +67,7 @@ export function PackageHeader({ pkg: p }: { pkg: PackageView }) {
           <div className="mt-5 border-t border-line pt-4">
             <div className="flex items-baseline justify-between">
               <span className="text-[13px] text-text-2">Confidence from evidence</span>
-              <span className="type-wide text-[20px] font-semibold tabular">{Math.round(r.confidence * 100)}%</span>
+              <span className="type-title text-[20px] font-semibold tabular">{Math.round(r.confidence * 100)}%</span>
             </div>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line" aria-hidden>
               <div className="h-full rounded-full bg-text" style={{ width: `${r.confidence * 100}%` }} />
@@ -96,7 +96,7 @@ export function HandoffPanel({ pkg: p, asOf }: { pkg: PackageView; asOf: string 
       <div className="grid gap-6 p-5 md:grid-cols-[14rem_1fr] md:p-6">
         <div>
           <p className="text-[12px] text-text-3">Who must act</p>
-          <h2 id="handoff-title" className="type-wide mt-1 text-[22px] font-semibold">
+          <h2 id="handoff-title" className="type-title mt-1 text-[22px] font-semibold">
             {ROLE_LABEL[h.role]}
           </h2>
           {h.due_date && (
