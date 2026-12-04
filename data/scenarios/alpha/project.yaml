@@ -1,0 +1,45 @@
+# SYNTHETIC: Project Alpha is a fictional 96 MW data center campus created for this
+# repository. Every organization, person and document is generated and labeled synthetic.
+schema: releasegate-project/1
+synthetic: true
+project: ALPHA
+as_of: 2026-12-07
+timezone: Asia/Kolkata
+seed: 101
+contract:
+  number: ALPHA-GC-001
+  effective: 2026-03-02
+  early_release_allowed: true
+authority:
+  issued: 2026-03-16
+  entries:
+    - person: engineer.engineer_of_record
+      actions: [approve_submittal]
+      effective_from: 2026-03-16
+    - person: engineer.engineer_of_record.2
+      actions: [approve_submittal]
+      effective_from: 2026-03-16
+    - person: owner.owner_representative
+      actions: [early_release, release_to_manufacture]
+      max_value: 5000000
+      effective_from: 2026-03-16
+    - person: contractor.procurement_manager
+      actions: [approve_change_order]
+      max_value: 2000000
+      effective_from: 2026-03-16
+schedule:
+  calendar:
+    name: Alpha site (synthetic)
+    workdays: [0, 1, 2, 3, 4, 5]
+    holidays: [2026-12-25, 2027-01-01, 2027-01-26]
+  factory_calendar:
+    name: Alpha factory (synthetic)
+    workdays: [0, 1, 2, 3, 4]
+    holidays: [2026-12-25, 2027-01-01, 2027-01-26, 2027-05-31, 2027-07-05]
+packages:
+  - swgr-a.yaml
+  - xfmr-2.yaml
+  - ups-1.yaml
+  - swgr-b.yaml
+  - swbd-1.yaml
+  - gen-1.yaml

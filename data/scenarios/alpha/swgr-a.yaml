@@ -1,0 +1,79 @@
+# SYNTHETIC scenario. Demo package: blocked by a PO revision after approval.
+schema: releasegate-scenario/1
+id: alpha-swgr-a
+synthetic: true
+project: ALPHA
+description: >
+  Rev B of the switchgear submittal was approved at a 3200 A main bus. PO Rev 3, issued
+  two months later, raises the main bus and main breaker to 4000 A. Revisions 1 and 2
+  changed only the O&M manual count and the delivery point.
+cases: [1, 2]
+seed: 1
+package:
+  tag: SWGR-A
+  type: switchgear
+  description: 480V main switchgear
+  spec_section: 26 23 00
+  submittal_number: 26 23 00-003
+  vendor: 0
+  attributes:
+    main_bus_ampacity: 3200 A
+    main_breaker_frame: 3200AF
+    main_breaker_trip: 3200AT
+  schedule:
+    ros_date: 2027-11-15
+    lead_time_days: 220
+purchase_order:
+  number: PO-ALPHA-1001
+  issued: 2026-05-04
+  revisions:
+    - issued: 2026-06-15
+      description: Four sets of O&M manuals instead of three
+      attributes:
+        documentation: Four sets of O&M manuals
+    - issued: 2026-08-10
+      description: Delivery point moved to the north laydown yard
+      attributes:
+        ship_to: North laydown yard, gate 5
+    - issued: 2026-10-19
+      description: Main bus and main breaker increased to 4000 A for owner load growth
+      attributes:
+        main_bus_ampacity: 4000 A
+        main_breaker_frame: 4000AF
+        main_breaker_trip: 4000AT
+submittals:
+  - revision: A
+    issued: 2026-06-22
+    transmittal: T-0131
+    review:
+      reviewed_on: 2026-07-06
+      disposition: revise_and_resubmit
+      notes:
+        - number: 1
+          sheet: E-101
+          category: rating
+          text: The interrupting rating of the main breaker is not shown. Show 65 kAIC at 480 V.
+        - number: 2
+          sheet: E-102
+          category: dimensional
+          text: Section depths do not match the electrical room layout. Revise.
+  - revision: B
+    issued: 2026-07-27
+    transmittal: T-0158
+    review:
+      reviewed_on: 2026-08-14
+      disposition: approved
+      stamp:
+        ink: blue
+      copies: [native, flatbed-mild]
+quote:
+  number: Q-SG-2231
+  issued: 2026-04-10
+  valid_until: 2026-07-10
+  lead_time:
+    min_weeks: 38
+    max_weeks: 44
+    basis: from_release
+    week_type: calendar
+  transit_days: 12
+  incoterm: FCA factory

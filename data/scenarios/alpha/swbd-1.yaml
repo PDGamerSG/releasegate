@@ -1,0 +1,75 @@
+# SYNTHETIC scenario. Blocked: a release-blocking comment is still open.
+schema: releasegate-scenario/1
+id: alpha-swbd-1
+synthetic: true
+project: ALPHA
+description: >
+  Approved as noted. Comment 1 (main breaker trip rating) is release-blocking and the
+  engineer's reply says it is still open. Comment 2 is a nameplate comment.
+cases: [3]
+seed: 5
+package:
+  tag: SWBD-1
+  type: switchboard
+  description: 480V distribution switchboard
+  spec_section: 26 24 13
+  submittal_number: 26 24 13-001
+  vendor: 3
+  price: 365000
+  schedule:
+    ros_date: 2027-08-10
+    lead_time_days: 150
+purchase_order:
+  number: PO-ALPHA-1009
+  issued: 2026-06-08
+submittals:
+  - revision: A
+    issued: 2026-07-13
+    layout: b
+    transmittal: T-0152
+    review:
+      reviewed_on: 2026-07-31
+      disposition: approved_as_noted
+      stamp:
+        style: checkbox
+        rotation: -4
+      comments_layout: b
+      notes:
+        - number: 1
+          sheet: E-101
+          category: rating
+          text: Main breaker trip is shown as 2500AT. The panel schedule requires 3000AT. Revise.
+        - number: 2
+          category: nameplate
+          text: Add the source designation to the main nameplate.
+      copies: [native, photo-mild]
+quote:
+  number: Q-SB-1190
+  issued: 2026-05-02
+  valid_until: 2026-08-02
+  lead_time:
+    min_weeks: 26
+    max_weeks: 30
+    basis: from_release
+    week_type: calendar
+  transit_days: 7
+threads:
+  - id: swbd-1-comment-1
+    subject: SWBD-1 comment 1, main breaker trip
+    messages:
+      - kind: message
+        sent: 2026-08-20 14:30
+        sender: contractor.project_engineer
+        to: [engineer.engineer_of_record]
+        body: >
+          The supplier confirms the trip unit is adjustable and will be set at 3000AT.
+          Please confirm comment 1 can be closed.
+      - kind: note_closure
+        sent: 2026-08-24 09:10
+        sender: engineer.engineer_of_record
+        to: [contractor.project_engineer]
+        note: 1
+        revision: A
+        sheet: E-101
+        closes: false
+        variant: 1

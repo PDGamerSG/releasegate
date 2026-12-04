@@ -1,0 +1,48 @@
+# SYNTHETIC scenario. Demo package: the quote does not say what starts the clock.
+schema: releasegate-scenario/1
+id: alpha-xfmr-2
+synthetic: true
+project: ALPHA
+description: >
+  Everything else is in order, but the transformer quote gives "30 to 36 wks" without
+  saying whether the clock starts at order, drawing approval or release, or whether the
+  weeks are calendar or working weeks.
+cases: [8]
+seed: 2
+package:
+  tag: XFMR-2
+  type: transformer
+  description: 2500 kVA pad-mounted transformer
+  spec_section: 26 12 19
+  submittal_number: 26 12 19-002
+  vendor: 1
+  price: 410000
+  schedule:
+    ros_date: 2027-09-15
+    lead_time_days: 180
+purchase_order:
+  number: PO-ALPHA-1007
+  issued: 2026-05-18
+  layout: b
+submittals:
+  - revision: A
+    issued: 2026-06-29
+    layout: b
+    transmittal: T-0144
+    transmittal_layout: b
+    review:
+      reviewed_on: 2026-07-17
+      disposition: approved
+      stamp:
+        style: single
+quote:
+  number: Q-7731
+  issued: 2026-04-27
+  valid_until: 2026-07-27
+  layout: b
+  lead_time:
+    min_weeks: 30
+    max_weeks: 36
+    basis: unstated
+    week_type: unstated
+    wording: 2

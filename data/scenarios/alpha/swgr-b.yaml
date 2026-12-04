@@ -1,0 +1,75 @@
+# SYNTHETIC scenario. ready_partial: the owner releases two sections early.
+schema: releasegate-scenario/1
+id: alpha-swgr-b
+synthetic: true
+project: ALPHA
+description: >
+  Rev A came back revise and resubmit. Rev B is still under review. The owner's
+  representative, who holds early-release authority, releases sections 1 and 2 to
+  manufacture for a stated period so the factory slot is not lost.
+cases: [6]
+seed: 4
+package:
+  tag: SWGR-B
+  type: switchgear
+  description: 480V distribution switchgear
+  spec_section: 26 23 00
+  submittal_number: 26 23 00-004
+  vendor: 0
+  price: 1580000
+  attributes:
+    number_of_sections: "5"
+    section_layout: Two incoming mains with tie breaker, three distribution sections
+  schedule:
+    ros_date: 2028-01-03
+    lead_time_days: 260
+purchase_order:
+  number: PO-ALPHA-1004
+  issued: 2026-05-11
+submittals:
+  - revision: A
+    issued: 2026-09-07
+    transmittal: T-0171
+    review:
+      reviewed_on: 2026-09-25
+      disposition: revise_and_resubmit
+      notes:
+        - number: 1
+          sheet: E-101
+          category: configuration
+          text: The tie breaker arrangement does not match the one-line diagram. Revise sections 3 to 5.
+  - revision: B
+    issued: 2026-11-09
+    transmittal: T-0190
+quote:
+  number: Q-SG-2240
+  issued: 2026-04-24
+  valid_until: 2026-07-24
+  lead_time:
+    min_weeks: 46
+    max_weeks: 52
+    basis: from_release
+    week_type: calendar
+  transit_days: 11
+threads:
+  - id: swgr-b-early-release
+    subject: SWGR-B early release of sections 1 and 2
+    messages:
+      - kind: message
+        sent: 2026-11-27 10:20
+        sender: contractor.project_manager
+        to: [owner.owner_representative]
+        cc: [contractor.buyer]
+        body: >
+          The factory needs a release by 10 December to hold the SWGR-B production slot.
+          Sections 1 and 2 are not affected by the open comments on Rev A. Could the
+          Owner release those two sections early?
+      - kind: early_release
+        sent: 2026-11-30 15:05
+        sender: owner.owner_representative
+        to: [contractor.project_manager]
+        cc: [contractor.buyer, engineer.engineer_of_record]
+        scope: sections 1-2
+        start: 2026-12-01
+        end: 2027-01-15
+        variant: 0

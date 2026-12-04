@@ -1,0 +1,66 @@
+# SYNTHETIC scenario. Ready: the only change after approval is not release-critical.
+schema: releasegate-scenario/1
+id: alpha-ups-1
+synthetic: true
+project: ALPHA
+description: >
+  Approved as noted with two non-blocking comments (editorial and nameplate). PO Rev 1,
+  issued after approval, changes only the delivery point. The revised PO was uploaded
+  twice under different names.
+cases: [2, 12]
+seed: 3
+package:
+  tag: UPS-1
+  type: ups
+  description: 1250 kVA modular UPS
+  spec_section: 26 33 53
+  submittal_number: 26 33 53-001
+  vendor: 2
+  price: 980000
+  attributes:
+    finish: ANSI 61 light gray
+    nameplate: Engraved phenolic, white on black
+    ship_to: UPS room 1.06, level 1
+  schedule:
+    ros_date: 2027-08-11
+    lead_time_days: 140
+purchase_order:
+  number: PO-ALPHA-1012
+  issued: 2026-06-01
+  revisions:
+    - issued: 2026-09-21
+      description: Delivery point changed to UPS room 2.06
+      attributes:
+        ship_to: UPS room 2.06, level 2
+submittals:
+  - revision: A
+    issued: 2026-07-06
+    transmittal: T-0149
+    review:
+      reviewed_on: 2026-07-24
+      disposition: approved_as_noted
+      stamp:
+        wording: FURNISH AS CORRECTED
+        ink: green
+      notes:
+        - number: 1
+          category: editorial
+          text: The project name is misspelled in the title block of every sheet.
+        - number: 2
+          sheet: E-102
+          category: nameplate
+          text: Nameplate legend should read UPS-1, not UPS-A.
+quote:
+  number: Q-UPS-0418
+  issued: 2026-05-12
+  valid_until: 2026-08-12
+  lead_time:
+    min_weeks: 24
+    max_weeks: 28
+    basis: from_release
+    week_type: calendar
+    wording: 1
+  transit_days: 7
+duplicates:
+  - of: po-rev1
+    file: PO1012 revised delivery.pdf
