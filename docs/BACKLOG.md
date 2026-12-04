@@ -164,7 +164,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (2): Beta (different vendors, layouts and policy) · Gamma (an OFCI-heavy project with owner approvals)
   - Done when: each project has 4–8 packages, and no layout is shared with Alpha.
 
-- [ ] **RG-024 · Adversarial case catalog**
+- [x] **RG-024 · Adversarial case catalog**
   - Branch: `data/adversarial-cases` · Depends: RG-021
   - Commits (3): cases 1–4 from SPEC §18 · cases 5–8 · cases 9–12, each in at least three formats
   - Done when: 36 or more case folders exist, each with a one-line description of what it tests.
