@@ -173,11 +173,31 @@ def _b64(hex_digest: str) -> str:
 
 
 def make_s3_client(
-    endpoint_url: str | None, access_key_id: str, secret_access_key: str, region: str
+    endpoint_url: str | None,
+    access_key_id: str,
+    secret_access_key: str,
+    region: str,
+    *,
+    timeout_s: float | None = None,
 ) -> S3Client:
+    """An S3 client with path-style addressing, which MinIO and R2 both accept.
+
+    ``timeout_s`` bounds the connect and read time of each call and turns off retries.
+    Health probes use it so that a dead endpoint fails fast instead of retrying for
+    minutes under botocore's defaults.
+    """
     import boto3
     from botocore.config import Config
 
+    config = Config(signature_version="s3v4", s3={"addressing_style": "path"})
+    if timeout_s is not None:
+        config = config.merge(
+            Config(
+                connect_timeout=timeout_s,
+                read_timeout=timeout_s,
+                retries={"total_max_attempts": 1, "mode": "standard"},
+            )
+        )
     # boto3's overloads cover every AWS service; only the s3 stubs are installed.
     client: S3Client = boto3.client(  # pyright: ignore[reportUnknownMemberType]
         "s3",
@@ -185,7 +205,7 @@ def make_s3_client(
         aws_access_key_id=access_key_id,
         aws_secret_access_key=secret_access_key,
         region_name=region,
-        config=Config(signature_version="s3v4", s3={"addressing_style": "path"}),
+        config=config,
     )
     return client
 
