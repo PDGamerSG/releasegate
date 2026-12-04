@@ -15,3 +15,28 @@ All logic here is deterministic and tested. No language model is called.
 | `trace.py` | `ProofTrace`, one `TraceEntry` per rule in order, with helpers for the status of each rule and the envelope findings. |
 
 Rules never load a policy themselves; it is injected through the context, so one run decides under one policy. There is no switch that turns a rule off: a policy-optional check such as R8 passes only with a citation of the policy setting that makes it optional.
+
+## Controlling records (tool 2, `resolve_controlling_records`)
+
+`resolve_controlling_records(records, policy)` says which purchase order and submittal revisions control a package as of `records.as_of`. `controlling_envelope(...)` wraps the answer in the `releasegate/1.0` envelope: `ok` when both chains resolve, otherwise `needs_human` with one hand-off per ambiguity or missing record.
+
+**Order of a revision chain** (`revisions.py`), strongest signal first:
+1. explicit supersession ("supersedes Rev 2"), when the links form a single line;
+2. revision labels (`Rev 03` = `3`; `A < B < … < Z < AA`), only when every label has the same kind;
+3. revision dates, when the labels cannot be compared and every date is distinct.
+
+Dates always check the order. When a later revision is dated before an earlier one, the chain is ambiguous. So are two documents claiming the same revision, and mixed labels without dates.
+
+**Purchase order.**
+- The *latest* revision is the last in order.
+- The *controlling* revision is the latest *executed* one (SPEC §4.2). When the latest revision is unsigned, an earlier revision controls and R1 fails. When the latest revision's signature could not be read, the chain is ambiguous.
+- Revisions dated after `as_of` are not known yet.
+- Two live PO numbers for one package are ambiguous. A fully cancelled PO does not compete.
+- `stopped` reports `on_hold` or `cancelled`.
+
+**Submittal.**
+- The *reviewed* revision is the latest one that a stamp names. A stamp counts only for its own revision and submittal number.
+- `superseded_without_review` is set when a newer revision has no review. This is the "stamp on Rev B while Rev C controls" case, and it makes R2 fail.
+- A stamp that names no revision on file is ambiguous and goes to the engineer of record.
+
+**Precedence.** The policy's contract order of precedence is returned with its policy citation, for the tools that settle conflicts between documents.
