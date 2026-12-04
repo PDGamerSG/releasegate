@@ -13,6 +13,7 @@ from releasegate_docai.mail.models import (
     MailFormat,
     MailMessage,
 )
+from releasegate_docai.mail.quotes import new_spans
 
 __all__ = [
     "BodySource",
@@ -23,6 +24,7 @@ __all__ = [
     "MailFormat",
     "MailMessage",
     "has_reply_prefix",
+    "new_spans",
     "read_date",
     "thread_subject",
 ]
