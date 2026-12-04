@@ -221,7 +221,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): span matcher (normalized whitespace and unit-aware equivalence) · bounding-box resolution for matched spans · drop-and-flag behavior that turns the affected value into `unresolved`, with metrics
   - Done when: a value missing from the page is never kept. Tests include values the model invented on purpose.
 
-- [ ] **RG-035 · Purchase order extractor**
+- [x] **RG-035 · Purchase order extractor**
   - Branch: `feat/docai-po` · Depends: RG-029, RG-031, RG-034
   - Commits (3): PO header, revision and execution status · line items mapped to catalog attributes · tests on both layouts and all revision series
   - Done when: field accuracy on Alpha POs is 98% or more, and every field is grounded.

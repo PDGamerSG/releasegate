@@ -1,0 +1,506 @@
+"""Purchase order extraction: one :class:`PoRevision` per PO document.
+
+Fields are found by the labels buyers print (``PO Number``, ``Order No.``, ``Amendment
+No.``, ``Status``, ``Seller``), never by position on one known form, and every value goes
+through the grounding guard before it is kept. A value that is missing, unreadable or
+printed two different ways is left empty with an issue: rules read that as missing
+evidence (AGENTS.md, principles 2 and 4).
+
+Execution and status are read from every signal the document prints and must agree:
+
+* ``executed`` is ``True`` for a signature (``/s/ Name``) or a status of "Executed", and
+  ``False`` for "not signed", "unsigned draft", "NOT EXECUTED" or "Issued unsigned". Both
+  kinds of signal on one document leave it ``None``.
+* ``status`` comes from the status field, the revision history row of this revision and
+  any hold or cancellation notice. Disagreement leaves it ``None``.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Sequence
+from dataclasses import dataclass, field
+from datetime import date
+from decimal import Decimal, InvalidOperation
+
+from releasegate_core.catalog import load_catalog
+from releasegate_core.enums import PackageType
+from releasegate_core.records import ExtractionIssue, Grounded, PoLine, PoRevision, PoStatus
+from releasegate_docai.dates import find_dates
+from releasegate_docai.extract.attributes import choose_catalog, read_attributes
+from releasegate_docai.extract.labels import Located, normalize_label
+from releasegate_docai.extract.reader import FieldReader, Signal, inside_any, located
+from releasegate_docai.grounding import GroundingReport
+from releasegate_docai.pages import Page, read_pdf
+from releasegate_docai.table_headers import ColumnRole, TableKind
+from releasegate_docai.tables import Table, extract_tables, page_tables
+
+PO_NUMBER_LABELS = (
+    "PO Number",
+    "PO No",
+    "PO #",
+    "Purchase Order",
+    "Purchase Order Number",
+    "Purchase Order No",
+    "Order Number",
+    "Order No",
+)
+REVISION_LABELS = (
+    "Revision",
+    "Rev",
+    "Revision No",
+    "Rev No",
+    "Amendment",
+    "Amendment No",
+    "Amendment Number",
+    "Change Order No",
+)
+DATE_LABELS = (
+    "Date issued",
+    "Issue date",
+    "Date of issue",
+    "PO date",
+    "Order date",
+    "Revision date",
+    "Amendment date",
+    "Dated",
+    "Date",
+)
+STATUS_LABELS = ("Status", "PO status", "Order status")
+SUPPLIER_LABELS = ("Vendor", "Seller", "Supplier", "Vendor name", "Supplier name", "Manufacturer")
+PACKAGE_LABELS = ("Package", "Equipment", "Package tag", "Equipment tag")
+TOTAL_LABELS = (
+    "Order total",
+    "Total order value",
+    "PO total",
+    "Total value",
+    "Grand total",
+    "Total",
+)
+OTHER_LABELS = (
+    "Buyer contact",
+    "Buyer",
+    "Site",
+    "Project",
+    "Required on site",
+    "Delivery required by",
+    "Seller's representative",
+    "Buyer's representative",
+    "Title",
+    "By",
+)
+KNOWN_LABELS = (
+    *PO_NUMBER_LABELS,
+    *REVISION_LABELS,
+    *DATE_LABELS,
+    *STATUS_LABELS,
+    *SUPPLIER_LABELS,
+    *PACKAGE_LABELS,
+    *TOTAL_LABELS,
+    *OTHER_LABELS,
+)
+
+_LABEL = r"(?i:{})"
+_INLINE_PO = re.compile(
+    _LABEL.format(r"\b(?:P\.?\s?O\.?|purchase\s+order|order)\s*(?:number|no\.?|#)\s*:?")
+    + r"\s*(?P<value>[A-Z0-9][A-Z0-9/-]*\d[A-Z0-9/-]*)"
+)
+_INLINE_REVISION = re.compile(
+    _LABEL.format(r"\b(?:revision|rev\.?|amendment)\s*(?:number|no\.?|#)?\s*:?")
+    + r"\s*(?P<value>\d{1,3}|[A-Z])\b(?![\w-])"
+)
+_INLINE_DATED = re.compile(
+    _LABEL.format(r"\b(?:dated|date issued|issue date)\s*:?") + r"\s*(?P<value>.+)"
+)
+_INLINE_STATUS = re.compile(
+    _LABEL.format(r"^(?:po\s+|order\s+)?status\s*:") + r"\s*(?P<value>[A-Za-z][A-Za-z ]*?)\s*$"
+)
+_SUPERSEDES = re.compile(
+    _LABEL.format(r"\bsupersed(?:es|ing)\s+(?:revision|rev\.?|amendment)(?:\s*no\.?)?\s*")
+    + r"(?P<value>\d{1,3}|[A-Z])\b"
+)
+_REFERS_BACK = re.compile(r"(?i:\b(?:supersed(?:es|ing)|replac(?:es|ing)|cancels)\s*)$")
+_HISTORY_LINE = re.compile(
+    _LABEL.format(r"^(?:revision|rev\.?|amendment)") + r"\s+(?P<rev>\d{1,3}|[A-Z])\s+(?P<rest>.+)$"
+)
+_TAG = re.compile(r"^(?P<value>[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)\b")
+_AMOUNT = re.compile(
+    r"(?P<printed>(?P<currency>USD|EUR|INR|GBP|[$€₹£])?\s*(?P<number>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?))"
+)
+_CURRENCY_SYMBOLS = {"$": "USD", "€": "EUR", "₹": "INR", "£": "GBP"}
+
+_STATUS_WORDS: dict[str, tuple[PoStatus, bool | None]] = {
+    "executed": (PoStatus.ACTIVE, True),
+    "signed": (PoStatus.ACTIVE, True),
+    "issued": (PoStatus.ACTIVE, None),
+    "active": (PoStatus.ACTIVE, None),
+    "open": (PoStatus.ACTIVE, None),
+    "released": (PoStatus.ACTIVE, None),
+    "issued unsigned": (PoStatus.ACTIVE, False),
+    "unsigned": (PoStatus.ACTIVE, False),
+    "draft": (PoStatus.ACTIVE, False),
+    "not executed": (PoStatus.ACTIVE, False),
+    "on hold": (PoStatus.ON_HOLD, None),
+    "hold": (PoStatus.ON_HOLD, None),
+    "suspended": (PoStatus.ON_HOLD, None),
+    "cancelled": (PoStatus.CANCELLED, None),
+    "canceled": (PoStatus.CANCELLED, None),
+    "void": (PoStatus.CANCELLED, None),
+    "voided": (PoStatus.CANCELLED, None),
+}
+"""Status words: the commercial state they print and what they say about execution."""
+
+_NOTICES = re.compile(
+    r"^(?P<value>NOTICE OF HOLD|ON HOLD|NOTICE OF CANCELLATION|CANCELLED|CANCELED|VOID)\b"
+)
+_NOTICE_STATUS = {
+    "NOTICE OF HOLD": PoStatus.ON_HOLD,
+    "ON HOLD": PoStatus.ON_HOLD,
+    "NOTICE OF CANCELLATION": PoStatus.CANCELLED,
+    "CANCELLED": PoStatus.CANCELLED,
+    "CANCELED": PoStatus.CANCELLED,
+    "VOID": PoStatus.CANCELLED,
+}
+_UNSIGNED = re.compile(
+    r"(?i:\((?:not signed|unsigned(?: draft)?)\)|\bnot executed\b|\bunsigned\b|\bdraft\b)"
+)
+_SIGNATURE = re.compile(r"/s/\s*[A-Z][\w.'-]*(?:\s+[A-Z][\w.'-]*)+")
+
+
+@dataclass(slots=True)
+class PoExtraction:
+    """The record read from one PO document, or ``None`` when its number or revision
+    could not be read, with every issue met and the grounding counts."""
+
+    record: PoRevision | None
+    issues: list[ExtractionIssue] = field(default_factory=list[ExtractionIssue])
+    report: GroundingReport = field(default_factory=GroundingReport)
+    package_type: PackageType | None = None
+
+
+def normalize_revision(text: str) -> str:
+    """``"00"`` and ``"0"`` are revision 0; letters are kept in upper case."""
+    value = text.strip()
+    return str(int(value)) if value.isdigit() else value.upper()
+
+
+def _po_numbers(reader: FieldReader) -> list[Signal[str]]:
+    signals: list[Signal[str]] = []
+    for value in reader.text.cell_values(PO_NUMBER_LABELS):
+        token = value.text.split()[0] if value.text.split() else ""
+        if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9/-]*\d[A-Za-z0-9/-]*", token):
+            signals.append(Signal(token, token, value))
+    for match, line in reader.text.line_matches(_INLINE_PO):
+        printed = match.group("value")
+        signals.append(Signal(printed, printed, line.located))
+    return signals
+
+
+def _revisions(reader: FieldReader) -> list[Signal[str]]:
+    signals: list[Signal[str]] = []
+    for value in reader.text.cell_values(REVISION_LABELS):
+        printed = value.text.strip()
+        if re.fullmatch(r"\d{1,3}|[A-Za-z]", printed):
+            signals.append(Signal(normalize_revision(printed), printed, value))
+    for match, line in reader.text.line_matches(_INLINE_REVISION):
+        if _HISTORY_LINE.match(line.text) and not line.text.lower().startswith("revision "):
+            continue
+        if _REFERS_BACK.search(line.text[: match.start()]):
+            continue  # "Supersedes revision 1" names an earlier revision, not this one
+        printed = match.group("value")
+        signals.append(Signal(normalize_revision(printed), printed, line.located))
+    return signals
+
+
+def _first_date(where: Located) -> Signal[date] | None:
+    for printed, value in find_dates(where.text):
+        if isinstance(value, date):
+            return Signal(value, printed, where)
+    return None
+
+
+def _revision_date(reader: FieldReader) -> Grounded[date] | None:
+    candidates = [_first_date(v) for v in reader.text.cell_values(DATE_LABELS)]
+    candidates += [
+        _first_date(Located(m.group("value"), line.page, line.located.bbox))
+        for m, line in reader.text.line_matches(_INLINE_DATED)
+    ]
+    found = [c for c in candidates if c is not None]
+    if not found:
+        reader.issue("revision_date", "missing")
+        return None
+    first = found[0]
+    return reader.keep(first.value, first.printed, first.where, "revision_date")
+
+
+def _history_rows(reader: FieldReader, revision: str) -> list[tuple[str, str, Located]]:
+    """``(description, status word, where)`` for this revision's row in the revision
+    history, from a revisions table or from history lines (``Amendment 00 ...``)."""
+    rows: list[tuple[str, str, Located]] = []
+    for table in reader.text.tables:
+        rev_col = next(
+            (c.index for c in table.columns if c.role and c.role.value == "revision"), None
+        )
+        if rev_col is None or table.header_rows == 0:
+            continue
+        desc_col = next(
+            (c.index for c in table.columns if c.role and c.role.value == "description"), None
+        )
+        status_col = next(
+            (c.index for c in table.columns if c.role and c.role.value == "status"), None
+        )
+        for row in table.body():
+            rev = row[rev_col]
+            if rev is None or not rev.text or normalize_revision(rev.text) != revision:
+                continue
+            desc = row[desc_col] if desc_col is not None else None
+            status = row[status_col] if status_col is not None else None
+            where = Located(
+                desc.text if desc else "",
+                table.page,
+                (desc.text_bbox or desc.bbox) if desc else rev.bbox,
+            )
+            rows.append((desc.text if desc else "", status.text if status else "", where))
+    for line in reader.text.lines:
+        match = _HISTORY_LINE.match(line.text)
+        if match is None or normalize_revision(match.group("rev")) != revision:
+            continue
+        rest = match.group("rest")
+        dates = find_dates(rest)
+        if not dates or not rest.startswith(dates[0][0]):
+            continue
+        body = rest[len(dates[0][0]) :].strip(" ,")
+        word = next(
+            (
+                w
+                for w in sorted(_STATUS_WORDS, key=len, reverse=True)
+                if body.lower().endswith(" " + w)
+            ),
+            None,
+        )
+        description = body[: len(body) - len(word)].strip() if word else body
+        status = body[len(body) - len(word) :] if word else ""
+        rows.append((description, status, line.located))
+    return rows
+
+
+def _status_and_execution(
+    reader: FieldReader, history: list[tuple[str, str, Located]]
+) -> tuple[Grounded[PoStatus] | None, Grounded[bool] | None]:
+    statuses: list[Signal[PoStatus]] = []
+    executions: list[Signal[bool]] = []
+
+    def word_signal(printed: str, where: Located) -> None:
+        meaning = _STATUS_WORDS.get(normalize_label(printed))
+        if meaning is None:
+            return
+        state, executed = meaning
+        statuses.append(Signal(state, printed, where))
+        if executed is not None:
+            executions.append(Signal(executed, printed, where))
+
+    for value in reader.text.cell_values(STATUS_LABELS):
+        word_signal(value.text.strip(), value)
+    for match, line in reader.text.line_matches(_INLINE_STATUS):
+        word_signal(match.group("value"), line.located)
+    for _, status_word, where in history:
+        if status_word:
+            word_signal(status_word, Located(status_word, where.page, where.bbox))
+    history_regions = [
+        (table.page, table.bbox)
+        for table in reader.text.tables
+        if table.kind is TableKind.REVISIONS
+    ]
+    for line in reader.text.lines:
+        # Rows of earlier revisions ("2 ... Issued unsigned") describe other documents.
+        if _HISTORY_LINE.match(line.text) or inside_any(line.located, history_regions):
+            continue
+        if match := _NOTICES.match(line.text):
+            printed = match.group("value")
+            statuses.append(Signal(_NOTICE_STATUS[printed], printed, line.located))
+        for match in _SIGNATURE.finditer(line.text):
+            executions.append(Signal(True, match.group(0), line.located))
+        for match in _UNSIGNED.finditer(line.text):
+            executions.append(Signal(False, match.group(0), line.located))
+
+    status = reader.agreed("status", statuses)
+    executed = reader.agreed("executed", executions)
+    return status, executed
+
+
+def _first_cell(
+    reader: FieldReader, name: str, values: list[Located], parse: re.Pattern[str]
+) -> Grounded[str] | None:
+    for value in values:
+        if match := parse.match(value.text.strip()):
+            printed = match.group("value")
+            return reader.keep(printed, printed, value, name)
+    reader.issue(name, "missing")
+    return None
+
+
+def _total(reader: FieldReader) -> Grounded[Decimal] | None:
+    for value in reader.text.cell_values(TOTAL_LABELS):
+        match = _AMOUNT.search(value.text)
+        if match is None:
+            continue
+        try:
+            amount = Decimal(match.group("number").replace(",", ""))
+        except InvalidOperation:
+            continue
+        currency = match.group("currency")
+        unit = _CURRENCY_SYMBOLS.get(currency or "", currency)
+        return reader.keep(amount, match.group("printed").strip(), value, "total_value", unit=unit)
+    reader.issue("total_value", "missing")
+    return None
+
+
+def _supersedes(reader: FieldReader) -> Grounded[str] | None:
+    for match, line in reader.text.line_matches(_SUPERSEDES):
+        printed = match.group("value")
+        return reader.keep(normalize_revision(printed), printed, line.located, "supersedes")
+    return None
+
+
+_QUANTITY = re.compile(r"^(?P<value>\d+(?:\.\d+)?)(?:\s+(?P<unit>[A-Za-z]{1,6}))?$")
+
+
+def _lines(reader: FieldReader) -> list[PoLine]:
+    """Numbered rows of the line item tables; total and subtotal rows have no number."""
+    lines: list[PoLine] = []
+    for table in reader.text.tables:
+        if table.kind is not TableKind.PO_LINES:
+            continue
+        number_col = table.column_of(ColumnRole.LINE)
+        desc_col = table.column_of(ColumnRole.DESCRIPTION)
+        qty_col = table.column_of(ColumnRole.QUANTITY)
+        unit_col = table.column_of(ColumnRole.UNIT)
+        if number_col is None:
+            continue
+        for row in table.body():
+            number_cell = row[number_col]
+            if number_cell is None or not re.fullmatch(r"\d{1,4}", number_cell.text):
+                continue
+            number = int(number_cell.text)
+            name = f"lines[{number}]"
+            desc = row[desc_col] if desc_col is not None else None
+            qty = row[qty_col] if qty_col is not None else None
+            unit_cell = row[unit_col] if unit_col is not None else None
+            description = (
+                reader.keep(desc.text, desc.text, located(table, desc), f"{name}.description")
+                if desc is not None and desc.text
+                else None
+            )
+            quantity = None
+            if qty is not None and (match := _QUANTITY.match(qty.text.strip())):
+                unit = match.group("unit") or (
+                    unit_cell.text if unit_cell and unit_cell.text else None
+                )
+                quantity = reader.keep(
+                    match.group("value"),
+                    qty.text.strip(),
+                    located(table, qty),
+                    f"{name}.quantity",
+                    unit=unit,
+                )
+            lines.append(PoLine(line_number=number, description=description, quantity=quantity))
+    return lines
+
+
+def extract_purchase_order(
+    pages: Sequence[Page],
+    *,
+    doc_id: str,
+    sha256: str,
+    tables: Sequence[Table] | None = None,
+    package_type: PackageType | None = None,
+) -> PoExtraction:
+    """Read one PO revision from its pages (native text or OCR words).
+
+    ``package_type`` picks the attribute catalog. Without it, the catalog whose labels
+    the document matches best is used; when none matches clearly, attributes are left
+    empty with an issue.
+    """
+    found_tables = list(tables) if tables is not None else _tables_of(pages)
+    reader = FieldReader(pages, found_tables, doc_id, sha256, KNOWN_LABELS)
+    po_number = reader.agreed("po_number", _po_numbers(reader))
+    revision = reader.agreed("revision", _revisions(reader))
+    if po_number is None or revision is None:
+        return PoExtraction(record=None, issues=reader.issues, report=reader.report)
+
+    context = (
+        " ".join(v.text for v in reader.text.cell_values((*PACKAGE_LABELS, "Description")))
+        + " "
+        + " ".join(
+            cell.text
+            for table in found_tables
+            if table.kind is TableKind.PO_LINES
+            and (col := table.column_of(ColumnRole.DESCRIPTION)) is not None
+            for row in table.body()
+            if (cell := row[col]) is not None
+        )
+    )
+    catalog = load_catalog(package_type) if package_type else choose_catalog(found_tables, context)
+    if catalog is None:
+        reader.issue("attributes", "no_catalog", "no attribute catalog matches the labels")
+    history = _history_rows(reader, revision.value)
+    status, executed = _status_and_execution(reader, history)
+    summary = next(((d, w) for d, _, w in history if d), None)
+    record = PoRevision(
+        doc_id=doc_id,
+        po_number=po_number,
+        revision=revision,
+        revision_date=_revision_date(reader),
+        executed=executed,
+        status=status,
+        supersedes=_supersedes(reader),
+        change_summary=reader.keep(summary[0], summary[0], summary[1], "change_summary")
+        if summary
+        else None,
+        supplier_name=_first_cell(
+            reader,
+            "supplier_name",
+            reader.text.cell_values(SUPPLIER_LABELS, first_line_only=True),
+            re.compile(r"(?P<value>.+)"),
+        ),
+        package_tag=_first_cell(
+            reader, "package_tag", reader.text.cell_values(PACKAGE_LABELS), _TAG
+        ),
+        total_value=_total(reader),
+        lines=_lines(reader),
+        attributes=read_attributes(reader, catalog) if catalog is not None else {},
+    )
+    return PoExtraction(
+        record=record,
+        issues=reader.issues,
+        report=reader.report,
+        package_type=catalog.package_type if catalog is not None else None,
+    )
+
+
+def _tables_of(pages: Sequence[Page]) -> list[Table]:
+    return [table for page in pages for table in page_tables(page)]
+
+
+def read_purchase_order(
+    data: bytes, *, doc_id: str, sha256: str, package_type: PackageType | None = None
+) -> PoExtraction:
+    """Read a PO from PDF bytes with a text layer."""
+    pages = read_pdf(data)
+    return extract_purchase_order(
+        pages,
+        doc_id=doc_id,
+        sha256=sha256,
+        tables=extract_tables(data, pages),
+        package_type=package_type,
+    )
+
+
+__all__ = [
+    "KNOWN_LABELS",
+    "PoExtraction",
+    "choose_catalog",
+    "extract_purchase_order",
+    "normalize_revision",
+    "read_purchase_order",
+]

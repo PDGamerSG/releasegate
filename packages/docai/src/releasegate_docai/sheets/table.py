@@ -22,6 +22,7 @@ from typing import Annotated
 from pydantic import BaseModel, ConfigDict, Field
 
 from releasegate_core.records import ExtractionIssue, Grounded
+from releasegate_docai.dates import written_date
 from releasegate_docai.sheets.model import Cell, CellKind, Sheet
 
 MIN_HEADER_LABELS = 2
@@ -29,31 +30,6 @@ MIN_HEADER_LABELS = 2
 
 _TRUE = frozenset({"y", "yes", "true", "x", "✓", "✔", "1"})
 _FALSE = frozenset({"n", "no", "false", "0", "-", "\u2013"})
-_MONTHS = {
-    name: number
-    for number, names in enumerate(
-        [
-            ("jan", "january"),
-            ("feb", "february"),
-            ("mar", "march"),
-            ("apr", "april"),
-            ("may",),
-            ("jun", "june"),
-            ("jul", "july"),
-            ("aug", "august"),
-            ("sep", "sept", "september"),
-            ("oct", "october"),
-            ("nov", "november"),
-            ("dec", "december"),
-        ],
-        start=1,
-    )
-    for name in names
-}
-_ISO_DATE = re.compile(r"^(\d{4})-(\d{1,2})-(\d{1,2})$")
-_SLASH_DATE = re.compile(r"^(\d{1,2})[/.](\d{1,2})[/.](\d{4})$")
-_DAY_MONTH_YEAR = re.compile(r"^(\d{1,2})[ -]([A-Za-z]{3,9})\.?[ ,-]*(\d{4})$")
-_MONTH_DAY_YEAR = re.compile(r"^([A-Za-z]{3,9})\.? (\d{1,2}),? (\d{4})$")
 _NUMBER = re.compile(r"^[-+]?\d+(?:\.\d+)?$")
 
 
@@ -231,36 +207,6 @@ def read_int(
     return Grounded[int](value=int(number.value), unit=unit, evidence=number.evidence)
 
 
-def _written_date(text: str) -> date | str:
-    """A date from text, or the reason it is not one."""
-    if match := _ISO_DATE.match(text):
-        year, month, day = (int(g) for g in match.groups())
-        return _safe_date(year, month, day)
-    if match := _SLASH_DATE.match(text):
-        first, second, year = (int(g) for g in match.groups())
-        if first <= 12 and second <= 12 and first != second:
-            return "ambiguous: day and month could be swapped"
-        if first > 12:
-            return _safe_date(year, second, first)
-        return _safe_date(year, first, second)
-    if match := _DAY_MONTH_YEAR.match(text):
-        day, month_name, year = match.groups()
-        month = _MONTHS.get(month_name.lower())
-        return _safe_date(int(year), month, int(day)) if month else "unknown month name"
-    if match := _MONTH_DAY_YEAR.match(text):
-        month_name, day, year = match.groups()
-        month = _MONTHS.get(month_name.lower())
-        return _safe_date(int(year), month, int(day)) if month else "unknown month name"
-    return "not a date"
-
-
-def _safe_date(year: int, month: int, day: int) -> date | str:
-    try:
-        return date(year, month, day)
-    except ValueError:
-        return "not a calendar date"
-
-
 def read_date(cell: Cell | None, field: str) -> Grounded[date] | ExtractionIssue | None:
     """A real date cell, an ISO date, or an unambiguous written date.
 
@@ -273,7 +219,7 @@ def read_date(cell: Cell | None, field: str) -> Grounded[date] | ExtractionIssue
     if usable.kind is CellKind.DATE and isinstance(usable.value, date):
         value = usable.value.date() if isinstance(usable.value, datetime) else usable.value
         return Grounded[date](value=value, evidence=usable.evidence())
-    parsed = _written_date(usable.text.strip())
+    parsed = written_date(usable.text.strip())
     if isinstance(parsed, str):
         reason = "ambiguous" if parsed.startswith("ambiguous") else "not_a_date"
         return _issue(usable, field, reason, f"{usable.text.strip()!r}: {parsed}")

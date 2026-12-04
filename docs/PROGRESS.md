@@ -52,6 +52,11 @@ Decision-engine lane, in order. Each item is one pull request.
   - RG-041 · Authority and delegation extractor;
   - RG-037 · Review note extractor, together with the email closures from RG-033.
 
+Document AI lane, in order. Each item is one pull request.
+1. RG-036 · Submittal and transmittal extractor
+2. RG-040 · Quote extractor
+3. RG-041 · Authority and delegation extractor
+
 ## Blocked
 
 - Live model extraction and live evaluation runs need an `ANTHROPIC_API_KEY` in a local `.env`. It was requested on 2026-12-03 and not yet provided. Everything else runs offline from recorded responses, so building continues.
@@ -71,7 +76,7 @@ Decision-engine lane, in order. Each item is one pull request.
 |---|---|---|---|
 | M0 Foundation | 13 | 13 | Complete on 2026-12-03. |
 | M1 Synthetic data and answer keys | 13 | 13 | Complete on 2026-12-04. Six projects (Alpha, Beta, Gamma and the case catalog Delta, Epsilon, Zeta), 444 files, labels kept apart, and the key, split and freeze tooling. No answer keys are written yet. |
-| M2 Document AI | 18 | 9 | RG-027 to RG-034 and RG-124 merged. RG-035 is open as PR #47. |
+| M2 Document AI | 18 | 10 | RG-027 to RG-035 and RG-124 merged. |
 | M3 Decision engine | 12 | 5 | RG-044 to RG-048 merged: the rule framework and tools 2 to 5. RG-049 is in progress. |
 | M4 Schedule and priority | 4 | 1 | RG-056 calendar engine merged. |
 | M5 Platform | 10 | 1 | RG-060 API skeleton merged. |
@@ -138,3 +143,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-04 | RG-047 check_authority | #49 | 6 | Tool 4 check_authority: matrix rows by action, type, value and dates; delegations in their own time zone with delegator authority; required roles (EOR, owner for OFCI); unknown on missing matrix or unclear identity |
 | 2026-12-04 | RG-048 track_review_notes | #50 | 8 | Tool 5 tracks review notes: policy classification, open, closed and superseded, response linking, and closer authority through check_act. Dev projects checked from labels. |
 | 2026-12-04 | (web) Type, logo, favicon and navbars | #52 | 7 | Geist and Geist Mono replace Archivo and IBM Plex Mono; a barrier-gate logo mark with matching icon.svg, favicon.ico and apple-icon.png; the landing navbar keeps only the logo, GitHub and Open the board; the app side rail becomes a slim top bar. No backlog item; web preview only. |
+| 2026-12-04 | RG-035 Purchase order extractor | #47 | 7 | Label-driven PO extraction (not tied to one layout): header, revision, status and execution from signals that must agree, lines, catalog attributes with shared-label splits; 255/255 header fields and 884/884 attributes on the 53 native dev and calibration POs, full unsigned/hold/release/cancel series in both layouts. Rotated watermark words no longer merge text lines. |

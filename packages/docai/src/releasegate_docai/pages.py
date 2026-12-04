@@ -78,14 +78,31 @@ def _same_line(word: pdf.RawWord, line: list[pdf.RawWord]) -> bool:
     return shorter > 0 and overlap >= LINE_OVERLAP * shorter
 
 
+TALL_WORD = 3.0
+"""A word more than this many times the page's median word height is rotated or
+oversized text, such as a diagonal "ON HOLD" watermark. Its box spans many text lines,
+so it gets a line of its own instead of joining, and merging, the lines it crosses."""
+
+
+def _middle(words: list[pdf.RawWord]) -> float:
+    return sum((w[1] + w[3]) / 2 for w in words) / len(words)
+
+
 def _lines(words: list[pdf.RawWord]) -> list[list[pdf.RawWord]]:
     """Words grouped into lines top to bottom, each line left to right."""
+    heights = sorted(w[3] - w[1] for w in words)
+    median = heights[len(heights) // 2] if heights else 0.0
+    tall = [w for w in words if median > 0 and w[3] - w[1] > TALL_WORD * median]
     lines: list[list[pdf.RawWord]] = []
-    for word in sorted(words, key=lambda w: ((w[1] + w[3]) / 2, w[0])):
+    for word in sorted(
+        (w for w in words if w not in tall), key=lambda w: ((w[1] + w[3]) / 2, w[0])
+    ):
         if lines and _same_line(word, lines[-1]):
             lines[-1].append(word)
         else:
             lines.append([word])
+    lines += [[word] for word in tall]
+    lines.sort(key=_middle)
     return [sorted(line, key=lambda w: w[0]) for line in lines]
 
 
