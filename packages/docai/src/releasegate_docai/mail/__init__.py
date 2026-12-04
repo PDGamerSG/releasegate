@@ -14,8 +14,10 @@ from releasegate_docai.mail.models import (
     MailMessage,
 )
 from releasegate_docai.mail.quotes import new_spans
+from releasegate_docai.mail.read import MAX_ATTACHMENT_DEPTH, parse_eml, parse_mail, parse_msg
 
 __all__ = [
+    "MAX_ATTACHMENT_DEPTH",
     "BodySource",
     "MailAddress",
     "MailAttachment",
@@ -25,6 +27,9 @@ __all__ = [
     "MailMessage",
     "has_reply_prefix",
     "new_spans",
+    "parse_eml",
+    "parse_mail",
+    "parse_msg",
     "read_date",
     "thread_subject",
 ]
