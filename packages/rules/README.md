@@ -146,3 +146,48 @@ A role is covered only by an authorized approval made in that role. That is the 
 | Missing matrix, action list or delegation dates | Project manager |
 | A signer to confirm or a date to read | Document controller |
 | The order value | Buyer |
+
+## Review notes (tool 5, `track_review_notes`)
+
+`track_review_notes(records, controlling, policy)` tracks every review note on the package's submittal and decides rule R4: is every release-blocking note closed? `notes_envelope(...)` wraps the result in the `releasegate/1.0` envelope.
+
+**Which notes.**
+- Notes on the reviewed revision (tool 2) are tracked.
+- Notes on an earlier revision are `superseded`. The resubmittal answered them, and its own review decides.
+- A note that does not say its revision, or names a revision that is not on file, is `unclear`.
+- Notes and responses for another submittal number are ignored.
+
+**Blocking.** The project policy decides, never a model. The first match wins:
+1. a word or phrase from `notes.blocking_keywords` in the note text blocks;
+2. a category in `notes.categories.blocking` blocks;
+3. a note the extractor already marked blocking stays blocking;
+4. a word from `notes.non_blocking_keywords` does not block;
+5. a category in `notes.categories.non_blocking` does not block;
+6. anything else blocks, including a note with no category.
+
+Each note reports the policy rule that decided it, for example `notes.categories.blocking: rating`. Policies differ by project: Beta treats dimensional notes as non-blocking.
+
+**Responses.** Emails, revised sheets and RFI answers are linked to a note by note number ("Comment #1" names note 1), revision and submittal number. A response closes the note only when all of these hold:
+- it is dated on or after the review and on or before `as_of`. An email's send time is read in the project's time zone;
+- it says the note is closed. A reply that says the note is still open keeps it open, whoever sent it;
+- it covers the whole note. A response to several notes must say each one is fully resolved;
+- its author held a closure role (`notes.closure_roles`, by default the engineer of record) on that date. `check_act` decides this through the authority matrix or a delegation, so a project engineer acting under a delegation of the engineer of record's authority can close a note.
+
+A closure by anyone else, such as the supplier, does not close the note.
+
+**Status.** The latest counted response decides, so a note reopened after a closure is open again.
+
+| Status | When |
+|---|---|
+| `open` | No response closes it, or the latest response keeps it open. |
+| `closed` | The latest counted response is a valid closure. |
+| `superseded` | The note is on an earlier revision than the reviewed one. |
+| `unclear` | The wording, coverage, date or author's authority cannot be settled; responses on the same day, or undated ones, disagree; or the note cannot be placed. |
+
+R4 fails when a release-blocking note is open. It is unresolved when one is unclear or when no revision has a review stamp. Otherwise it passes.
+
+**Envelope.**
+- Each tracked note is a finding (`notes.<revision>.<number>`). A blocking note passes when closed, fails when open, and is unresolved when unclear. A non-blocking note always passes, with the reason it does not block.
+- A reviewed revision without notes passes and cites the review stamp.
+- The envelope is `ok` when every blocking note is decided, and `needs_human` with confidence 0 when any is unclear.
+- Hand-offs for open or unclear notes go to the first closure role. A package with no review goes to the document controller.
