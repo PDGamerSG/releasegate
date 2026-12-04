@@ -24,7 +24,7 @@ This file is the memory between working sessions. Read it first in every session
 - Names and affiliations of all team members, for the Devpost submission.
 - License for the code. Note: `xerparser`, which SPEC §12 and RG-042 plan to use for P6 import, is GPL-3.0 (today it is only a test dependency), and PyMuPDF is AGPL-3.0. If the chosen license is not GPL-compatible, RG-042 will need its own XER reader.
 - Who writes the held-out answer keys for Project Zeta (RG-025)? It must not be whoever writes the rules code. They run `uv run python -m eval.author` for each Zeta package (see `eval/README.md`), and a check rejects held-out keys from a rules author.
-- Which cloud hosts to use (Fly.io, Render or Cloud Run, plus Vercel, Neon and R2), and who owns those accounts.
+- Cloud hosts: on 2026-12-04 the owner chose Render, on the owner's account, and the web preview is live there. Still open for RG-091: the Postgres host (Neon or Render Postgres) and object storage (R2 or S3), and who owns those accounts.
 
 ## Status by milestone
 

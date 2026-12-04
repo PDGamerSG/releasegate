@@ -94,6 +94,8 @@ pnpm --dir apps/web dev          # http://localhost:3000
 - `/` is the overview: the SWGR-A hold, its proof trace on the cited pages, the release window, the hand-offs and the envelope Amber reads.
 - `/board`, `/packages/swgr-a`, `/review`, `/priority` and `/policy` are the app views. Any citation opens its page in the evidence viewer.
 
+The same preview is deployed at **<https://releasegate-web.onrender.com>**. It runs on Render's free plan, so the first request after an idle spell can take up to a minute while the service wakes. [`render.yaml`](render.yaml) is the Blueprint: Render redeploys each commit on `main` once its CI checks pass, and only when `apps/web/`, `policies/` or the Blueprint changed. The API, MCP and worker services join it under RG-091.
+
 ## Running it (planned)
 
 These commands describe the target. They will work once the scaffold from the build plan exists.

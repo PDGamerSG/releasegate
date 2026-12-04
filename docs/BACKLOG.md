@@ -523,7 +523,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
 
 - [ ] **RG-091 · Cloud deployment**
   - Branch: `deploy/cloud` · Depends: RG-090
-  - Commits (3): API, MCP and worker on Fly.io (or Render or Cloud Run), with Neon Postgres and R2 · web on Vercel · deploy workflow triggered on merges to `main`, with a smoke test
+  - Commits (3): API, MCP and worker on Fly.io (or Render or Cloud Run), with Neon Postgres and R2 · web on Render, from the `render.yaml` Blueprint that already serves the preview · deploy workflow triggered on merges to `main`, with a smoke test
   - Done when: a public URL and a public MCP endpoint work, and the README lists them.
 
 - [ ] **RG-092 · Upload and API hardening**
