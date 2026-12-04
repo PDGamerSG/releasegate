@@ -91,6 +91,8 @@ class ActKind(StrEnum):
     """A review stamp on the reviewed submittal revision."""
     RELEASE = "release"
     """A written early or partial release authorization."""
+    NOTE_CLOSURE = "note_closure"
+    """A response that closes a release-blocking review note (tool 5)."""
 
 
 class Unknown(StrEnum):
@@ -780,7 +782,9 @@ _UNKNOWN_HANDOFF: dict[Unknown, tuple[Role, str]] = {
 
 
 def _rule_for(check: AuthorityCheck) -> str:
-    return "R6" if check.act.kind is ActKind.APPROVAL else "R9"
+    return {ActKind.APPROVAL: "R6", ActKind.RELEASE: "R9", ActKind.NOTE_CLOSURE: "R4"}[
+        check.act.kind
+    ]
 
 
 def _findings(result: AuthorityResult) -> list[Finding]:

@@ -202,14 +202,23 @@ class ReviewNote(_Record):
 
 
 class NoteClosure(_Record):
-    """Evidence that closes one or more review notes."""
+    """A response to one or more review notes: usually one that closes them.
+
+    ``closes`` is ``False`` for a response that says a note stays open ("comment 1 is
+    still open"), and ``None`` when the wording does not settle it.
+    """
 
     doc_id: Annotated[str, Field(min_length=1)]
     submittal_number: str | None = None
+    revision: str | None = None
+    """The submittal revision whose notes this answers, when stated."""
     note_numbers: list[str] = Field(default_factory=list[str])
+    closes: bool | None = True
     closed_by: Grounded[str] | None = None
     closer_role: Grounded[Role] | None = None
     closure_date: Grounded[date] | None = None
+    closed_at: Grounded[AwareDatetime] | None = None
+    """Send time of an email response, when known."""
     full_coverage: bool | None = None
     """True when the closure addresses the whole note; ``None`` when that is unclear."""
     source: ClosureSource = ClosureSource.OTHER
