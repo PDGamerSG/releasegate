@@ -1,30 +1,40 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/app/Status";
-import { ReviewQueue, type QueueItem } from "@/components/app/ReviewQueue";
+import { ReviewQueue } from "@/components/app/ReviewQueue";
+import type { QueueItem } from "@/lib/review";
 import { alpha } from "@/preview/alpha";
 import { citationsOf, evidenceHref } from "@/lib/evidence";
 
 export const metadata: Metadata = { title: "Review queue" };
 
-function itemFor(pkg: (typeof alpha.packages)[number]): QueueItem {
-  const h = pkg.readiness.handoff!;
+function itemFor(pkg: (typeof alpha.packages)[number]): QueueItem[] {
+  const h = pkg.readiness.handoff;
+  if (!h) return [];
   const cited = citationsOf(pkg).filter((c) => c.evidence.doc_id);
-  const pick = cited.find((c) => c.rule === h.rule && c.status !== "pass") ?? cited.find((c) => c.status !== "pass") ?? cited[0];
+  const relevant = h.rule
+    ? cited.filter((c) => c.rule === h.rule)
+    : cited.filter((c) => c.tool === "window");
+  const pick = relevant.find((c) => c.status !== "pass") ?? relevant[0];
   const href = pick ? evidenceHref(pkg.tag, pick.evidence) : null;
-  return { pkg, evidenceHref: href ?? `/packages/${pkg.tag.toLowerCase()}` };
+  return [{
+    tag: pkg.tag,
+    decision: pkg.readiness.status,
+    handoff: h,
+    releasedScope: pkg.released_scope,
+    evidenceHref: href ?? `/packages/${pkg.tag.toLowerCase()}`,
+  }];
 }
 
 export default function ReviewPage() {
   const items = alpha.packages
-    .filter((p) => p.readiness.handoff)
-    .map(itemFor)
-    .sort((a, b) => (a.pkg.readiness.handoff!.due_date ?? "9999").localeCompare(b.pkg.readiness.handoff!.due_date ?? "9999"));
+    .flatMap(itemFor)
+    .sort((a, b) => (a.handoff.due_date ?? "9999").localeCompare(b.handoff.due_date ?? "9999"));
 
   return (
     <>
       <PageHeader
         title="Review queue"
-        lead="Every hold and every open question names who must act, why, and the exact evidence that would settle it. Soonest first. To resolve one, add that evidence to the package and the gate checks it again."
+        lead="See who needs to act, when each follow-up is due, and what evidence would settle it. Filter the queue to download a review brief for your meeting."
       />
       <ReviewQueue items={items} asOf={alpha.as_of} />
     </>

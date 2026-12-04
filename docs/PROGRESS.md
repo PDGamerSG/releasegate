@@ -44,6 +44,8 @@ Decision-engine lane, in order. Each item is one pull request.
 6. **RG-057 to RG-059.** These are the release window, critical path and float, and priority.
 7. **RG-061 to RG-069.** These are the platform items. Also add the MCP server and the worker to `render.yaml`, on paid plans only (see RG-091).
 
+**Review queue preview.** The `feat/web-review-brief` branch adds owner and deadline filters and a CSV export with source links. RG-075 remains open for live resolution and reruns.
+
 **End-to-end target for Alpha.** It should give 2 `ready` (UPS-1, GEN-1), 1 `ready_partial` (SWGR-B), 2 `blocked` (SWGR-A, SWBD-1) and 1 `needs_human` (XFMR-2). Each label scenario's description states the expected outcome. Product code never reads the labels.
 
 **Carry-overs.**
