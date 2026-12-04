@@ -28,13 +28,13 @@ This is every planned pull request, in build order. **Each item is exactly one p
 | M3 Decision engine | Fri 4 Dec | 12 | 35 |
 | M4 Schedule and priority | Fri 4 – Sat 5 Dec | 4 | 12 |
 | M5 Platform: API, workers, MCP | Fri 4 – Sat 5 Dec | 10 | 26 |
-| M6 Web app | Sat 5 Dec | 12 | 31 |
+| M6 Web app | Sat 5 Dec | 13 | 57 |
 | M7 Evaluation lab | Fri 4 – Sun 6 Dec | 7 | 16 |
 | M8 Deployment and security | Sat 5 Dec | 5 | 14 |
 | M9 Submission | Sun 6 Dec | 5 | 8 |
-| **Round 1 total** | **by 6 Dec 20:00 IST** | **98** | **252** |
+| **Round 1 total** | **by 6 Dec 20:00 IST** | **99** | **278** |
 | R2 Round 2 | 7–17 Dec | 22 | 55 |
-| **All planned** | | **120** | **307** |
+| **All planned** | | **121** | **333** |
 
 Even if the cut order in [SPEC §20](SPEC.md#20-build-plan) is applied, Round 1 stays well above 150 commits.
 
@@ -408,6 +408,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Branch: `feat/web-scaffold` · Depends: RG-060
   - Commits (3): Next.js with strict TypeScript, Tailwind and shadcn/ui · typed API client generated with `openapi-typescript` · app shell with navigation, a synthetic-data banner, and light and dark themes
   - Done when: `pnpm build` passes, and the banner appears on every page.
+  - Status: the scaffold, app shell, banner and themes landed with RG-123 on this branch. What remains is the typed API client once RG-060 exists; build it on `feat/web-api-client`.
 
 - [ ] **RG-071 · Release board**
   - Branch: `feat/web-release-board` · Depends: RG-070, RG-064
@@ -463,6 +464,13 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Branch: `test/web-e2e` · Depends: RG-080
   - Commits (2): Playwright tests for the board, detail, evidence and review flows · the sandbox upload flow, run in CI against the Compose stack
   - Done when: the end-to-end suite passes in CI.
+
+- [x] **RG-123 · Interface preview on preview envelopes**
+  - Branch: `feat/web-scaffold` · Depends: RG-022
+  - Commits (26): Next.js scaffold, envelope types, tokens and themes · Alpha preview envelopes cited to rendered pages · overview page with a 3D switchgear hero, split-flap board, pinned proof trace, window, hand-off and envelope sections · app shell · board · evidence viewer · package page · review queue · priority · policy · web CI job · docs
+  - Builds: the web app ahead of the API. Every view reads hand-written `releasegate/1.0` envelopes for Project Alpha in `apps/web/src/preview`, each quote and box taken from the committed Alpha documents and every page labeled as preview data.
+  - Done when: `pnpm lint`, `pnpm typecheck` and `pnpm build` pass in CI, every preview citation's quote lies inside its box in the committed PDF, and the preview notice shows on every app page.
+  - Note: added during M6 so the interface could be built and reviewed before RG-064. RG-070 stays open for the typed API client and shadcn/ui. RG-071 to RG-079 stay open until their views read live envelopes and add the flows that need the API (resolve, re-run, delegations).
 
 ## M7 · Evaluation lab (Fri 4 – Sun 6 Dec)
 

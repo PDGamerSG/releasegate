@@ -351,6 +351,7 @@ releasegate/
 7. **Ask Amber panel.** Natural-language questions answered only by calling the MCP tools, for example "What must we release this week?"
 8. **Judge sandbox.** Upload your own documents and get a live verdict, with cost and latency shown.
 9. **Run metrics.** Cost, latency and model mix per run.
+10. **Overview page.** A public page that walks one real decision end to end: the SWGR-A hold, its proof trace on the cited pages, the release window, the hand-offs, and the envelope Amber reads. Until the decision endpoints exist, it and the app views read preview envelopes that are labeled as such.
 
 ## 15. Integrations
 
