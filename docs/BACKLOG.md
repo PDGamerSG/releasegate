@@ -478,6 +478,11 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Done when: `pnpm lint`, `pnpm typecheck` and `pnpm build` pass in CI, every preview citation's quote lies inside its box in the committed PDF, and the preview notice shows on every app page.
   - Note: added during M6 so the interface could be built and reviewed before RG-064. RG-070 stays open for the typed API client and shadcn/ui. RG-071 to RG-079 stay open until their views read live envelopes and add the flows that need the API (resolve, re-run, delegations).
 
+- [x] **RG-125 · Evidence register**
+  - Branch: `feat/web-evidence-register` · Depends: RG-123
+  - Commits (2): search and filter cited documents with links to the source · document the evidence index
+  - Done when: a buyer can find a citation by filename, quoted text, rule, or package and open its cited page, row, or email.
+
 ## M7 · Evaluation lab (Fri 4 – Sun 6 Dec)
 
 - [ ] **RG-082 · Evaluation runner**

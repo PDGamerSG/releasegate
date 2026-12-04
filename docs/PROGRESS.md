@@ -70,6 +70,10 @@ Document AI lane, in order. Each item is one pull request.
 - Who writes the held-out answer keys for Project Zeta (RG-025)? It must not be whoever writes the rules code. They run `uv run python -m eval.author` for each Zeta package (see `eval/README.md`), and a check rejects held-out keys from a rules author.
 - Cloud hosts: on 2026-12-04 the owner chose Render, on the owner's account, with paid plans only (never the free plan, about $450 of credit). The web app, the API and Render Postgres 16 run there (PR #45). Still open for RG-091: object storage (R2 or S3), and who owns that account.
 
+## Web preview
+
+- RG-125 adds the Evidence register on `feat/web-evidence-register`. It indexes cited Project Alpha documents and links their quotes to the existing package viewer.
+
 ## Status by milestone
 
 | Milestone | Items | Merged | Notes |

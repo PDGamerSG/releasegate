@@ -45,3 +45,4 @@ The cases or measurements that will show the decision was right, or wrong.
 |---|---|---|
 | [0001](0001-core-architecture.md) | Core architecture: models read, code decides | Accepted |
 | [0002](0002-table-extraction.md) | Table extraction with PyMuPDF and word alignment, not Docling | Accepted |
+| [0003](0003-evidence-register.md) | Index cited documents across the project | Accepted |
