@@ -6,6 +6,7 @@ import { ProofSequence } from "@/components/landing/ProofSequence";
 import { AmberSection, Footer, HandoffSection, Principles, WindowSection } from "@/components/landing/Sections";
 import { alpha, byPriority, getPackage } from "@/preview/alpha";
 import { DECISION, DECISION_ORDER } from "@/lib/status";
+import { Annunciator } from "@/components/ui/Annunciator";
 
 export default function Home() {
   const ranked = byPriority();
@@ -28,14 +29,11 @@ export default function Home() {
                   Six long-lead packages on Project Alpha, ranked by what to chase first: blocked work before questions, questions before partial releases, and the tightest windows first.
                 </p>
               </div>
-              <dl className="flex gap-6">
+              <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-4 md:w-auto md:min-w-[34rem]">
                 {counts.map(({ d, n }) => (
-                  <div key={d}>
-                    <dt className="text-[13px] text-ansi61">{DECISION[d].label}</dt>
-                    <dd className="type-display mt-1 text-[2.4rem] tabular" style={{ color: DECISION[d].lamp }}>{n}</dd>
-                  </div>
+                  <Annunciator key={d} label={DECISION[d].label} count={n} lamp={DECISION[d].lamp} className="min-h-[92px]" />
                 ))}
-              </dl>
+              </div>
             </div>
             <FlapBoard packages={ranked} />
           </div>
