@@ -21,11 +21,23 @@ export function LogoMark({ size = 28, className }: { size?: number; className?: 
   );
 }
 
-export function Brand({ href = "/", className, tone = "auto" }: { href?: string; className?: string; tone?: "auto" | "light" }) {
+export function Brand({
+  href = "/",
+  className,
+  tone = "auto",
+  size = "md",
+}: {
+  href?: string;
+  className?: string;
+  tone?: "auto" | "light";
+  size?: "sm" | "md";
+}) {
   return (
-    <Link href={href} className={cn("inline-flex items-center gap-2.5", className)} aria-label="ReleaseGate home">
-      <LogoMark />
-      <span className={cn("text-[17px] font-semibold tracking-[-0.03em]", tone === "light" ? "text-paper" : "text-text")}>ReleaseGate</span>
+    <Link href={href} className={cn("inline-flex items-center", size === "sm" ? "gap-2" : "gap-2.5", className)} aria-label="ReleaseGate home">
+      <LogoMark size={size === "sm" ? 24 : 28} />
+      <span className={cn("font-semibold tracking-[-0.03em]", size === "sm" ? "text-[15px]" : "text-[17px]", tone === "light" ? "text-paper" : "text-text")}>
+        ReleaseGate
+      </span>
     </Link>
   );
 }

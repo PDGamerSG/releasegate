@@ -46,6 +46,13 @@
   --st-blocked-bg: rgb(240 82 79 / 0.12);
   --st-human-bg: rgb(242 169 59 / 0.16);
 
+  --ann-face: linear-gradient(180deg, #fbfcfb 0%, #eef0ef 100%);
+  --ann-edge: #cdd2d0;
+  --ann-ink: #15191c;
+  --ann-lit-mix: 14%;
+  --ann-glow-mix: 22%;
+  --ann-ink-mix: 55%;
+
   color-scheme: light;
 }
 
@@ -71,6 +78,13 @@
   --st-partial-bg: rgb(108 184 245 / 0.12);
   --st-blocked-bg: rgb(240 82 79 / 0.14);
   --st-human-bg: rgb(242 169 59 / 0.13);
+
+  --ann-face: linear-gradient(180deg, #252a2e 0%, #1b1f22 100%);
+  --ann-edge: rgb(255 255 255 / 0.07);
+  --ann-ink: #ffffff;
+  --ann-lit-mix: 24%;
+  --ann-glow-mix: 38%;
+  --ann-ink-mix: 70%;
 
   color-scheme: dark;
 }
@@ -106,6 +120,7 @@
   --color-st-human: var(--st-human);
 
   --ease-gate: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swing: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @layer base {
@@ -205,6 +220,188 @@
   .lamp-sm {
     width: 9px;
     height: 9px;
+  }
+
+  /* Buttons press in, and the primary one carries a pilot lamp that lights when armed. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 160ms var(--ease-gate),
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-paper {
+    background: var(--paper);
+    color: var(--switchroom);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 1px 2px rgb(0 0 0 / 0.25),
+      0 8px 20px -10px rgb(0 0 0 / 0.5);
+  }
+
+  .btn-paper:hover {
+    background: #fff;
+  }
+
+  .btn-ghost {
+    border: 1px solid rgb(255 255 255 / 0.18);
+    background: rgb(255 255 255 / 0.03);
+    color: var(--paper);
+  }
+
+  .btn-ghost:hover {
+    border-color: rgb(255 255 255 / 0.5);
+  }
+
+  .btn-lamp {
+    width: 8px;
+    height: 8px;
+    flex: none;
+    border-radius: 999px;
+    background: #9aa1a5;
+    box-shadow: inset 0 1px 1.5px rgb(0 0 0 / 0.45);
+    transition:
+      background-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .btn:focus-visible .btn-lamp {
+    background: #3fcf8e;
+    box-shadow:
+      0 0 0 3px rgb(63 207 142 / 0.2),
+      0 1px 8px rgb(63 207 142 / 0.85);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover .btn-lamp {
+      background: #3fcf8e;
+      box-shadow:
+        0 0 0 3px rgb(63 207 142 / 0.2),
+        0 1px 8px rgb(63 207 142 / 0.85);
+    }
+  }
+
+  /* An annunciator window: an engraved legend that lights from behind in its status color. */
+  .annunciator {
+    --lamp: #8b9398;
+    position: relative;
+    display: grid;
+    align-content: space-between;
+    gap: 14px;
+    min-height: 88px;
+    padding: 12px 14px 11px;
+    border-radius: 7px;
+    border: 1px solid var(--ann-edge);
+    background: var(--ann-face);
+    color: var(--text-3);
+    text-align: left;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.06),
+      inset 0 -12px 20px rgb(0 0 0 / 0.12),
+      0 1px 2px rgb(0 0 0 / 0.2);
+    transition:
+      transform 160ms var(--ease-gate),
+      border-color 300ms ease,
+      color 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  .annunciator[data-lit="true"] {
+    border-color: color-mix(in oklab, var(--lamp) 50%, transparent);
+    background:
+      radial-gradient(120% 130% at 50% -10%, color-mix(in oklab, var(--lamp) var(--ann-glow-mix), transparent) 0%, transparent 70%),
+      color-mix(in oklab, var(--lamp) var(--ann-lit-mix), var(--surface));
+    color: color-mix(in oklab, var(--lamp) var(--ann-ink-mix), var(--ann-ink));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      0 1px 2px rgb(0 0 0 / 0.25),
+      0 10px 28px -14px color-mix(in oklab, var(--lamp) 70%, transparent);
+  }
+
+  button.annunciator {
+    cursor: pointer;
+  }
+
+  button.annunciator:active {
+    transform: scale(0.98);
+  }
+
+  button.annunciator[aria-pressed="true"] {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    button.annunciator[data-lit="false"]:hover {
+      border-color: var(--line-strong);
+      color: var(--text-2);
+    }
+  }
+
+  .annunciator-count {
+    font-family: var(--font-mono);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .annunciator[data-lit="true"] .annunciator-count {
+    text-shadow: 0 0 18px color-mix(in oklab, var(--lamp) 60%, transparent);
+  }
+
+  /* The barrier gate in the closing call to action: closed and red until the button is armed. */
+  .gate-arm {
+    transform-box: view-box;
+    transform-origin: 60px 220px;
+    transition: transform 900ms var(--ease-swing);
+  }
+
+  .gate-lamp-go {
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+
+  .gate:has(.gate-cta:focus-visible) .gate-arm {
+    transform: rotate(-34deg);
+  }
+
+  .gate:has(.gate-cta:focus-visible) .gate-lamp-go {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .gate:has(.gate-cta:hover) .gate-arm {
+      transform: rotate(-34deg);
+    }
+
+    .gate:has(.gate-cta:hover) .gate-lamp-go {
+      opacity: 1;
+    }
+  }
+
+  @media (hover: none) {
+    .gate-arm {
+      transform: rotate(-34deg);
+    }
+
+    .gate-lamp-go {
+      opacity: 1;
+    }
   }
 
   /* Split-flap board characters. */

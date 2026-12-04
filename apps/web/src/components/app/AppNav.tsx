@@ -4,9 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/format";
 
+export type NavIcon = "board" | "review" | "priority" | "policy";
+
 export interface NavItem {
   href: string;
   label: string;
+  icon: NavIcon;
 }
 
 function isActive(pathname: string, href: string) {
@@ -14,13 +17,41 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Section links for the top bar. On narrow screens the row scrolls sideways. */
-export function AppNav({ items, className }: { items: NavItem[]; className?: string }) {
+/** Section icons, drawn on one 16 px grid with a 1.5 px stroke. */
+function Icon({ name }: { name: NavIcon }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      {name === "board" && (
+        <>
+          <rect x="1.75" y="2.25" width="12.5" height="11.5" rx="2" />
+          <path d="M1.75 6.25h12.5M1.75 10h12.5M5.5 2.25v11.5" />
+        </>
+      )}
+      {name === "review" && (
+        <>
+          <path d="M1.75 9.25h3.5l1 1.75h3.5l1-1.75h3.5" />
+          <path d="M3.4 3.25h9.2l1.65 6v4.5H1.75v-4.5z" />
+        </>
+      )}
+      {name === "priority" && <path d="M3 13.5v-4M8 13.5V6M13 13.5V2.5" />}
+      {name === "policy" && (
+        <>
+          <path d="M8 1.75 13.25 3.6v4.1c0 3-2.2 5.3-5.25 6.55C4.95 13 2.75 10.7 2.75 7.7V3.6z" />
+          <path d="m5.75 7.9 1.6 1.6 2.9-3.1" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+/** Section links: a vertical list in the sidebar, a sideways-scrolling row on narrow screens. */
+export function AppNav({ items, variant, className }: { items: NavItem[]; variant: "sidebar" | "strip"; className?: string }) {
   const pathname = usePathname();
+  const strip = variant === "strip";
 
   return (
-    <nav aria-label="Sections" className={cn("overflow-x-auto", className)}>
-      <ul className="flex gap-1">
+    <nav aria-label="Sections" className={cn(strip && "overflow-x-auto", className)}>
+      <ul className={cn(strip ? "flex gap-1" : "space-y-0.5")}>
         {items.map((item) => {
           const active = isActive(pathname, item.href);
           return (
@@ -29,10 +60,16 @@ export function AppNav({ items, className }: { items: NavItem[]; className?: str
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex h-8 items-center whitespace-nowrap rounded-full px-3 text-[14px] transition-colors",
-                  active ? "bg-surface-2 font-medium text-text" : "text-text-2 hover:text-text",
+                  "flex items-center gap-2.5 whitespace-nowrap transition-colors",
+                  strip ? "h-8 rounded-full px-3 text-[14px]" : "h-9 rounded-lg px-2.5 text-[14.5px]",
+                  active
+                    ? "bg-surface-2 font-medium text-text shadow-[inset_0_1px_0_rgb(255_255_255/0.04),0_1px_2px_rgb(0_0_0/0.12)]"
+                    : "text-text-2 hover:bg-surface-2/60 hover:text-text",
                 )}
               >
+                <span className={cn("shrink-0", active ? "text-text" : "text-text-3", strip && "hidden")}>
+                  <Icon name={item.icon} />
+                </span>
                 {item.label}
               </Link>
             </li>

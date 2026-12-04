@@ -7,6 +7,7 @@ import { DECISION, DECISION_ORDER, ROLE_LABEL } from "@/lib/status";
 import { cn, shortDate, slackLabel } from "@/lib/format";
 import { blockerFor } from "@/lib/summary";
 import { DecisionBadge, Nameplate } from "@/components/app/Status";
+import { AnnunciatorButton } from "@/components/ui/Annunciator";
 
 type Filter = Decision | "all";
 
@@ -18,10 +19,10 @@ export function BoardView({ packages }: { packages: PackageView[] }) {
 
   return (
     <div>
-      <div role="group" aria-label="Filter by decision" className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-5">
-        <FilterButton active={filter === "all"} onClick={() => setFilter("all")} label="All packages" count={packages.length} />
+      <div role="group" aria-label="Filter by decision" className="mb-6 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+        <AnnunciatorButton pressed={filter === "all"} onClick={() => setFilter("all")} label="All packages" count={packages.length} className="col-span-2 sm:col-span-1" />
         {DECISION_ORDER.map((d) => (
-          <FilterButton key={d} active={filter === d} onClick={() => setFilter(d)} label={DECISION[d].label} count={count(d)} lamp={DECISION[d].lamp} />
+          <AnnunciatorButton key={d} pressed={filter === d} onClick={() => setFilter(d)} label={DECISION[d].label} count={count(d)} lamp={DECISION[d].lamp} />
         ))}
       </div>
 
@@ -48,26 +49,6 @@ export function BoardView({ packages }: { packages: PackageView[] }) {
         </p>
       )}
     </div>
-  );
-}
-
-function FilterButton({ active, onClick, label, count, lamp }: { active: boolean; onClick: () => void; label: string; count: number; lamp?: string }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={active}
-      onClick={onClick}
-      className={cn(
-        "flex items-center justify-between gap-3 rounded-lg border px-3.5 py-3 text-left transition-colors",
-        active ? "border-text bg-surface" : "border-line bg-surface/50 hover:border-line-strong",
-      )}
-    >
-      <span className="flex items-center gap-2 text-[14px] text-text-2">
-        {lamp && <span className="lamp lamp-sm" style={{ "--lamp": lamp } as React.CSSProperties} aria-hidden />}
-        {label}
-      </span>
-      <span className="type-title text-[22px] font-semibold tabular">{count}</span>
-    </button>
   );
 }
 

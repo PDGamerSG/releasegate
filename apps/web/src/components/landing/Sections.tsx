@@ -151,16 +151,78 @@ function HandoffRow({ pkg, evidence, source }: { pkg: PackageView; evidence: Rea
 
 /* ------------------------------------------------------------------ Amber */
 
-const CHAIN = [
+interface Step {
+  tool: string;
+  does: string;
+}
+
+/** The specialists in calling order. The middle three run side by side. */
+const CHAIN: (Step | Step[])[] = [
   { tool: "ingest_documents", does: "Reads PDFs, scans, emails, spreadsheets and schedules into cited fields" },
   { tool: "resolve_controlling_records", does: "Finds the PO and submittal revisions that control" },
-  { tool: "match_configuration", does: "Compares every release-critical attribute", parallel: true },
-  { tool: "check_authority", does: "Checks each signer against the matrix and delegations", parallel: true },
-  { tool: "track_review_notes", does: "Tracks each review note to its closure", parallel: true },
+  [
+    { tool: "match_configuration", does: "Compares every release-critical attribute" },
+    { tool: "check_authority", does: "Checks each signer against the matrix and delegations" },
+    { tool: "track_review_notes", does: "Tracks each review note to its closure" },
+  ],
   { tool: "check_release_readiness", does: "Applies rules R1 to R10 and decides" },
   { tool: "compute_release_window", does: "Counts back from the required-on-site date" },
   { tool: "rank_release_priority", does: "Orders the portfolio by what to chase first" },
 ];
+
+function StepText({ step }: { step: Step }) {
+  return (
+    <span className="min-w-0">
+      <span className="block font-mono text-[13.5px] text-paper">{step.tool}</span>
+      <span className="mt-0.5 block text-[14px] leading-snug text-paper/60">{step.does}</span>
+    </span>
+  );
+}
+
+/** A breaker on the bus: a small square node. The decision node is lit. */
+function Node({ lit }: { lit?: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className="relative z-10 mt-[5px] block h-[11px] w-[11px] rounded-[2px] border bg-[#15181b]"
+      style={
+        lit
+          ? { borderColor: "#f0524f", background: "#f0524f", boxShadow: "0 0 0 3px rgb(240 82 79 / 0.18), 0 1px 10px rgb(240 82 79 / 0.7)" }
+          : { borderColor: "#8b9398" }
+      }
+    />
+  );
+}
+
+/** The tool chain drawn like a one-line diagram: a vertical bus with a parallel feeder for tools 3 to 5. */
+function ToolChain() {
+  return (
+    <ol className="relative mt-10" aria-label="Specialists in calling order">
+      <span aria-hidden className="absolute bottom-[14px] left-[5px] top-[10px] w-px bg-gradient-to-b from-white/25 via-white/20 to-white/5" />
+      {CHAIN.map((step) =>
+        Array.isArray(step) ? (
+          <li key="parallel" className="relative py-2 pl-[38px]">
+            <span aria-hidden className="absolute bottom-[26px] left-[5px] top-[19px] w-[34px] rounded-r-md border border-l-0 border-white/20" />
+            <p className="mb-1 pl-5 text-[12px] text-ansi61">These three run side by side.</p>
+            <ol className="space-y-0">
+              {step.map((s) => (
+                <li key={s.tool} className="grid grid-cols-[11px_1fr] gap-4 py-2 -ml-[5px]">
+                  <Node />
+                  <StepText step={s} />
+                </li>
+              ))}
+            </ol>
+          </li>
+        ) : (
+          <li key={step.tool} className="grid grid-cols-[11px_1fr] gap-4 py-2.5">
+            <Node lit={step.tool === "check_release_readiness"} />
+            <StepText step={step} />
+          </li>
+        ),
+      )}
+    </ol>
+  );
+}
 
 export function AmberSection({ packages }: { packages: PackageView[] }) {
   const swgrA = packages.find((p) => p.tag === "SWGR-A")!;
@@ -188,18 +250,7 @@ export function AmberSection({ packages }: { packages: PackageView[] }) {
             <p className="mt-5 max-w-[48ch] text-[17px] leading-relaxed text-paper/75">
               Each specialist is an MCP tool. Amber can call one, or chain them. Every one returns the same <span className="font-mono text-[15px]">releasegate/1.0</span> envelope: a status, findings with evidence, a confidence built from that evidence, and a hand-off when a person must act.
             </p>
-            <ol className="mt-10 space-y-0.5">
-              {CHAIN.map((c, i) => (
-                <li key={c.tool} className="grid grid-cols-[2rem_1fr] items-baseline gap-3 py-2">
-                  <span className="type-index text-[14px] tabular text-ansi61">{i + 1}</span>
-                  <span>
-                    <span className="font-mono text-[14px] text-paper">{c.tool}</span>
-                    {c.parallel && <span className="ml-2 rounded-full bg-white/[0.07] px-2 py-0.5 text-[11px] text-ansi61">runs alongside 3 to 5</span>}
-                    <span className="block text-[14px] text-paper/60">{c.does}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
+            <ToolChain />
           </div>
           <div className="min-w-0">
             <div className="rounded-xl border border-white/10 bg-[#1c2024]">
@@ -237,14 +288,56 @@ export function Principles() {
           ))}
         </div>
 
-        <div className="mt-28 flex flex-col items-start gap-8 rounded-2xl bg-switchroom p-8 text-paper md:flex-row md:items-end md:justify-between md:p-14">
-          <h2 className="type-display max-w-[16ch] text-[clamp(2rem,4vw,3.6rem)]">See all six Alpha packages with their proof.</h2>
-          <Link href="/board" className="inline-flex h-12 shrink-0 items-center rounded-full bg-paper px-6 text-[15px] font-semibold text-switchroom transition-colors hover:bg-white">
-            Open the release board
-          </Link>
+        <div className="gate relative mt-28 grid overflow-hidden rounded-[20px] bg-switchroom text-paper shadow-[0_30px_60px_-30px_rgb(21_25_28/0.6)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <div className="relative z-10 flex flex-col items-start justify-between gap-10 p-8 md:p-14">
+            <h2 className="type-display max-w-[14ch] text-[clamp(2rem,4vw,3.6rem)]">See all six Alpha packages with their proof.</h2>
+            <Link href="/board" className="gate-cta btn btn-paper h-12 pl-6 pr-5 text-[15px]">
+              Open the release board
+              <span className="btn-lamp" aria-hidden />
+            </Link>
+          </div>
+          <BarrierGate />
         </div>
       </div>
     </section>
+  );
+}
+
+/** A barrier gate drawn like the logo. It stays down until the button is armed, then lifts. */
+function BarrierGate() {
+  const stripes = [0, 1, 2, 3, 4, 5];
+  return (
+    <div aria-hidden className="relative min-h-[240px] md:min-h-0">
+      <svg viewBox="0 0 440 300" className="absolute bottom-0 left-0 h-full max-h-[340px] w-full" preserveAspectRatio="xMinYMax meet">
+        <defs>
+          <filter id="lamp-glow" x="-200%" y="-200%" width="500%" height="500%">
+            <feGaussianBlur stdDeviation="6" />
+          </filter>
+        </defs>
+        <line x1="0" y1="290.5" x2="440" y2="290.5" stroke="rgb(255 255 255 / 0.14)" strokeDasharray="2 6" />
+        <rect x="404" y="226" width="8" height="64" rx="2" fill="#2c3237" />
+        <rect x="398" y="222" width="20" height="8" rx="2" fill="#3a4147" />
+        <g className="gate-arm">
+          <rect x="52" y="212" width="370" height="16" rx="8" fill="#eef0ee" />
+          {stripes.map((i) => (
+            <rect key={i} x={118 + i * 50} y="212" width="24" height="16" fill="#f0524f" />
+          ))}
+          <rect x="52" y="212" width="370" height="16" rx="8" fill="none" stroke="rgb(0 0 0 / 0.25)" />
+        </g>
+        <rect x="26" y="208" width="68" height="82" rx="12" fill="#2c3237" stroke="#434b52" />
+        <circle cx="60" cy="220" r="11" fill="#434b52" />
+        <circle cx="60" cy="252" r="10" fill="#15181b" />
+        <g>
+          <circle cx="60" cy="252" r="13" fill="#f0524f" opacity="0.55" filter="url(#lamp-glow)" />
+          <circle cx="60" cy="252" r="7" fill="#f0524f" />
+        </g>
+        <g className="gate-lamp-go">
+          <circle cx="60" cy="252" r="14" fill="#3fcf8e" opacity="0.6" filter="url(#lamp-glow)" />
+          <circle cx="60" cy="252" r="7" fill="#3fcf8e" />
+        </g>
+        <circle cx="57.5" cy="249.5" r="2" fill="#fff" opacity="0.7" />
+      </svg>
+    </div>
   );
 }
 

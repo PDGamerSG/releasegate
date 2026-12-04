@@ -136,18 +136,11 @@ export function Hero() {
             <CiteChip href="/packages/swgr-a?evidence=sub-262300-003-rb:2" label="26 23 00-003 Rev B" where="page 2" />
           </div>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link
-              data-hero-cta
-              href="/board"
-              className="inline-flex h-12 items-center rounded-full bg-paper px-6 text-[15px] font-semibold text-switchroom transition-colors hover:bg-white"
-            >
+            <Link data-hero-cta href="/board" className="btn btn-paper h-12 pl-6 pr-5 text-[15px]">
               Open the release board
+              <span className="btn-lamp" aria-hidden />
             </Link>
-            <a
-              data-hero-cta
-              href="#proof"
-              className="inline-flex h-12 items-center rounded-full border border-white/20 bg-white/[0.03] px-6 text-[15px] font-medium text-paper backdrop-blur-sm transition-colors hover:border-white/55"
-            >
+            <a data-hero-cta href="#proof" className="btn btn-ghost h-12 px-6 text-[15px] font-medium backdrop-blur-sm">
               See how it decided
             </a>
           </div>
