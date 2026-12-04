@@ -42,3 +42,24 @@ def test_session_scope_commits_and_rolls_back() -> None:
 def test_constraint_names_follow_the_convention() -> None:
     assert NAMING_CONVENTION["fk"].startswith("fk_")
     assert Base.metadata.naming_convention == NAMING_CONVENTION
+
+
+@pytest.mark.parametrize(
+    ("url", "expected"),
+    [
+        ("postgresql+psycopg://u:p@db.invalid:5432/x", {"connect_timeout": 3}),
+        ("sqlite+pysqlite:///:memory:", {}),
+    ],
+)
+def test_connect_timeout_reaches_postgres_only(
+    monkeypatch: pytest.MonkeyPatch, url: str, expected: dict[str, object]
+) -> None:
+    seen: dict[str, object] = {}
+
+    def fake_create_engine(target: str, **kwargs: object) -> object:
+        seen.update(kwargs)
+        return object()
+
+    monkeypatch.setattr("releasegate_core.db.session.create_engine", fake_create_engine)
+    make_engine(url, echo=False, connect_timeout_s=3)
+    assert seen["connect_args"] == expected

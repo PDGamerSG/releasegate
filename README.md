@@ -94,7 +94,7 @@ pnpm --dir apps/web dev          # http://localhost:3000
 - `/` is the overview: the SWGR-A hold, its proof trace on the cited pages, the release window, the hand-offs and the envelope Amber reads.
 - `/board`, `/packages/swgr-a`, `/review`, `/priority` and `/policy` are the app views. Any citation opens its page in the evidence viewer.
 
-The same preview is deployed at **<https://releasegate.pallabdas.me>** (Render's own address, <https://releasegate-web.onrender.com>, serves the same service). It runs on Render's free plan, so the first request after an idle spell can take up to a minute while the service wakes. [`render.yaml`](render.yaml) is the Blueprint: Render redeploys each commit on `main` once its CI checks pass, and only when `apps/web/`, `policies/` or the Blueprint changed. The API, MCP and worker services join it under RG-091.
+The same preview is deployed at **<https://releasegate.pallabdas.me>** (Render's own address, <https://releasegate-web.onrender.com>, serves the same service). [`render.yaml`](render.yaml) is the Blueprint. Every service runs on a paid plan, so nothing sleeps between visits: the web app on 1 CPU and 2 GB, the API (<https://releasegate-api.onrender.com>, probes at `/healthz` and `/readyz`, documentation at `/docs`) on 2 CPU and 4 GB with a 10 GB disk for uploads, and Postgres 16 on 0.5 CPU and 1 GB, reachable only from Render's private network. Migrations run before each API deploy. Render redeploys a service for each commit on `main` once its CI checks pass, and only when that service's files or the Blueprint changed. The MCP server and the worker join the Blueprint under RG-065 and RG-063.
 
 ## Running it (planned)
 
