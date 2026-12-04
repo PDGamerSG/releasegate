@@ -1,0 +1,89 @@
+# SYNTHETIC scenario. Case 6: Partial early release by email from the owner's representative.
+schema: releasegate-scenario/1
+id: delta-swgr-d101
+synthetic: true
+project: DELTA
+description: Rev B is under review; the owner's representative, who holds early-release authority, releases
+  the sections 1-2 early by email.
+cases:
+- 6
+seed: 201
+package:
+  tag: SWGR-D101
+  type: switchgear
+  description: main switchgear
+  spec_section: 26 23 00
+  submittal_number: 26 23 00-101
+  vendor: 1
+  price: 1189000
+  currency: USD
+  schedule:
+    ros_date: 2028-02-14
+    lead_time_days: 160
+purchase_order:
+  number: PO-DEL-2303
+  issued: 2026-04-27
+  layout: a
+submittals:
+- revision: A
+  issued: 2026-08-24
+  layout: a
+  transmittal: DT-502
+  transmittal_layout: a
+  review:
+    reviewed_on: 2026-09-11
+    disposition: revise_and_resubmit
+    notes:
+    - number: 1
+      sheet: E-130
+      category: configuration
+      text: Controls interface does not match the sequence of operations. Revise.
+    stamp:
+      style: single
+      ink: blue
+    comments_layout: a
+    transmittal_layout: a
+- revision: B
+  issued: 2026-11-16
+  layout: a
+  transmittal: DT-503
+  transmittal_layout: a
+quote:
+  number: SQ-4807
+  issued: 2026-04-06
+  valid_until: 2026-07-06
+  layout: a
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 24
+    max_weeks: 32
+    basis: from_release
+    week_type: calendar
+    wording: 2
+  transit_days: 11
+  incoterm: CPT site
+threads:
+- id: swgr-d101-early-release
+  subject: SWGR-D101 early release request
+  messages:
+  - kind: message
+    sent: 2026-11-24 10:15:00
+    sender: contractor.project_manager
+    to:
+    - owner.owner_representative
+    cc:
+    - contractor.buyer
+    body: The factory needs a release by mid-December to hold the SWGR-D101 slot. The sections 1-2 is
+      not affected by the open comment on Rev A. Could the Owner release it early?
+  - kind: early_release
+    sent: 2026-11-27 16:30:00
+    sender: owner.owner_representative
+    to:
+    - contractor.project_manager
+    cc:
+    - contractor.buyer
+    - engineer.engineer_of_record
+    scope: sections 1-2
+    start: 2026-11-28
+    end: 2027-01-11
+    variant: 0

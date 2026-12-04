@@ -1,0 +1,60 @@
+# SYNTHETIC scenario. Case 10: Unreadable scanned stamp.
+schema: releasegate-scenario/1
+id: zeta-swgr-z113
+synthetic: true
+project: ZETA
+description: The only copy of the stamped Rev A return is a badly degraded phone photo, so the disposition
+  and reviewer cannot be read.
+cases:
+- 10
+seed: 213
+package:
+  tag: SWGR-Z113
+  type: switchgear
+  description: main switchgear
+  spec_section: 26 23 00
+  submittal_number: 26 23 00-113
+  vendor: 5
+  price: 1185000
+  currency: USD
+  attributes:
+    system_voltage: 400/230V
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2028-03-24
+    lead_time_days: 170
+purchase_order:
+  number: ZPO-2341
+  issued: 2026-06-07
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-07-19
+  layout: a
+  transmittal: ZT-526
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-08-04
+    disposition: approved
+    stamp:
+      style: checkbox
+      ink: blue
+      handwriting: scribbled
+      rotation: 8
+    transmittal_layout: b
+    copies:
+    - photo-severe
+quote:
+  number: QUO-4893
+  issued: 2026-05-17
+  valid_until: 2026-08-16
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 28
+    max_weeks: 34
+    basis: from_release
+    week_type: calendar
+    wording: 0
+  transit_days: 16
+  incoterm: FCA factory

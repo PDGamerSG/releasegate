@@ -1,0 +1,74 @@
+# SYNTHETIC scenario. Case 9: Transmittal and email disagree on the return date.
+schema: releasegate-scenario/1
+id: zeta-ats-z111
+synthetic: true
+project: ZETA
+description: The return transmittal is dated 2026-07-29, but an email from the engineer says Rev A was
+  returned on 2026-08-07.
+cases:
+- 9
+seed: 211
+package:
+  tag: ATS-Z111
+  type: ats
+  description: automatic transfer switch
+  spec_section: 26 36 23
+  submittal_number: 26 36 23-111
+  vendor: 3
+  price: 107000
+  currency: USD
+  attributes:
+    system_voltage: 400/230V
+  schedule:
+    ros_date: 2028-03-17
+    lead_time_days: 200
+purchase_order:
+  number: ZPO-2335
+  issued: 2026-05-31
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-07-12
+  layout: a
+  transmittal: ZT-522
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-07-28
+    disposition: approved
+    returned_on: 2026-07-29
+    stamp:
+      style: single
+      ink: black
+    transmittal_layout: b
+    copies:
+    - native
+    - photo-moderate
+quote:
+  number: ZQ-4879
+  issued: 2026-05-10
+  valid_until: 2026-08-09
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 36
+    max_weeks: 40
+    basis: from_release
+    week_type: calendar
+    wording: 2
+  transit_days: 13
+  incoterm: CPT site
+threads:
+- id: ats-z111-return-date
+  subject: ATS-Z111 Rev A return
+  messages:
+  - kind: returned_on
+    sent: 2026-08-09 11:20:00
+    sender: engineer.engineer_of_record.2
+    to:
+    - contractor.project_engineer
+    cc:
+    - contractor.document_controller
+    revision: A
+    returned: 2026-08-07
+    disposition: approved
+    variant: 2

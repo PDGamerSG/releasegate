@@ -196,8 +196,26 @@ PROJECTS: tuple[ProjectSpec, ...] = (
         "Project Gamma, owner-furnished critical power (synthetic)",
         "Plot 9, Lowmoor Campus",
     ),
+    ProjectSpec(
+        "DELTA",
+        "Project Delta, adversarial case catalog in native documents (synthetic)",
+        "Substation yard 2, Thistlecombe Logistics Park",
+    ),
+    ProjectSpec(
+        "EPSILON",
+        "Project Epsilon, adversarial case catalog in scans and faxes (synthetic)",
+        "Block C, Wrenholt Technology Estate",
+    ),
+    ProjectSpec(
+        "ZETA",
+        "Project Zeta, adversarial case catalog in photos and emails (synthetic)",
+        "Energy centre, Quillfield Research Campus",
+    ),
 )
-"""Project names match the ``project_name`` of the policies in ``policies/``."""
+"""Project names match the ``project_name`` of the policies in ``policies/``. Alpha, Beta
+and Gamma are the demonstration projects. Delta, Epsilon and Zeta hold the adversarial case
+catalog of SPEC §18, one project per family of document formats. They come last so that
+adding them left the earlier projects' parties unchanged."""
 
 STAFF: dict[OrgKind, tuple[Role, ...]] = {
     OrgKind.MANUFACTURER: (Role.SUPPLIER, Role.SUPPLIER),

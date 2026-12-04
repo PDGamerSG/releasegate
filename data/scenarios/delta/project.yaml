@@ -1,0 +1,79 @@
+# SYNTHETIC: Project Delta is a fictional project that holds part of the adversarial
+# case catalog (SPEC §18), with its documents as native digital documents in layout A.
+# Every organization, person and document is generated and labeled synthetic.
+schema: releasegate-project/1
+synthetic: true
+project: DELTA
+as_of: 2026-12-07
+timezone: America/Chicago
+seed: 404
+contract:
+  number: DELTA-GC-004
+  effective: 2026-01-12
+  title: General Conditions (excerpt)
+  early_release_allowed: true
+authority:
+  issued: 2026-01-26
+  entries:
+  - person: engineer.engineer_of_record
+    actions:
+    - approve_submittal
+    effective_from: 2026-01-26
+  - person: engineer.engineer_of_record.2
+    actions:
+    - approve_submittal
+    effective_from: 2026-01-26
+  - person: owner.owner_representative
+    actions:
+    - early_release
+    - release_to_manufacture
+    max_value: 6000000
+    effective_from: 2026-01-26
+  - person: contractor.procurement_manager
+    actions:
+    - approve_change_order
+    max_value: 2000000
+    effective_from: 2026-01-26
+schedule:
+  calendar:
+    name: Delta site (synthetic)
+    workdays:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    holidays:
+    - 2026-12-25
+    - 2027-01-01
+    - 2027-05-31
+    - 2027-07-05
+  factory_calendar:
+    name: Delta factory (synthetic)
+    workdays:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    holidays:
+    - 2026-12-24
+    - 2026-12-25
+    - 2027-01-01
+    - 2027-05-31
+    - 2027-07-05
+    - 2027-09-06
+packages:
+- swgr-d107.yaml
+- swbd-d103.yaml
+- ups-d106.yaml
+- xfmr-d111.yaml
+- gen-d105.yaml
+- swgr-d101.yaml
+- ats-d108.yaml
+- swbd-d113.yaml
+- xfmr-d110.yaml
+- swgr-d112.yaml
+- gen-d109.yaml
+- ups-d104.yaml
+- ats-d102.yaml

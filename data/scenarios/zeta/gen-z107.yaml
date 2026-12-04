@@ -1,0 +1,57 @@
+# SYNTHETIC scenario. Case 8: Quote with an ambiguous lead-time basis.
+schema: releasegate-scenario/1
+id: zeta-gen-z107
+synthetic: true
+project: ZETA
+description: The quote gives a lead time in weeks but does not say what event starts the clock.
+cases:
+- 8
+seed: 207
+package:
+  tag: GEN-Z107
+  type: generator
+  description: standby generator
+  spec_section: 26 32 13
+  submittal_number: 26 32 13-107
+  vendor: 1
+  price: 724000
+  currency: USD
+  attributes:
+    system_voltage: 400/230V
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2028-03-10
+    lead_time_days: 210
+purchase_order:
+  number: ZPO-2323
+  issued: 2026-05-24
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-07-05
+  layout: a
+  transmittal: ZT-514
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-07-21
+    disposition: approved
+    stamp:
+      style: checkbox
+      ink: green
+    transmittal_layout: b
+quote:
+  number: RFQ-4851
+  issued: 2026-05-03
+  valid_until: 2026-08-02
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 34
+    max_weeks: 42
+    basis: unstated
+    week_type: calendar
+    wording: 2
+  transit_days: 10
+  incoterm: DAP site
+  copies:
+  - photo-mild

@@ -1,0 +1,90 @@
+# SYNTHETIC scenario. Case 3: Approved as noted with one blocking note, closed later by an authorized email.
+schema: releasegate-scenario/1
+id: epsilon-swgr-e101
+synthetic: true
+project: EPSILON
+description: Rev A is approved as noted with one release-blocking comment, which the engineer of record
+  later closes by email.
+cases:
+- 3
+seed: 201
+package:
+  tag: SWGR-E101
+  type: switchgear
+  description: main switchgear
+  spec_section: 26 23 00
+  submittal_number: 26 23 00-101
+  vendor: 6
+  price: 94401000
+  currency: INR
+  attributes:
+    system_voltage: 415/240V
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2028-01-26
+    lead_time_days: 190
+purchase_order:
+  number: EPO-2304
+  issued: 2026-04-09
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-05-21
+  layout: b
+  transmittal: ET-502
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-06-06
+    disposition: approved_as_noted
+    notes:
+    - number: 1
+      sheet: E-201
+      category: coordination
+      text: Ground fault settings do not coordinate with the upstream relay. Revise the settings table.
+    - number: 2
+      sheet: E-202
+      category: editorial
+      text: Correct the drawing title on sheet E-202.
+    stamp:
+      style: single
+      ink: black
+    comments_layout: b
+    transmittal_layout: b
+    copies:
+    - flatbed-mild
+quote:
+  number: PQ-4808
+  issued: 2026-03-19
+  valid_until: 2026-06-18
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 30
+    max_weeks: 38
+    basis: from_release
+    week_type: calendar
+    wording: 0
+  transit_days: 15
+  incoterm: FCA factory
+threads:
+- id: swgr-e101-note-1
+  subject: SWGR-E101 comment 1 response
+  messages:
+  - kind: message
+    sent: 2026-06-18 09:40:00
+    sender: contractor.project_engineer
+    to:
+    - engineer.engineer_of_record
+    body: The supplier's response to comment 1 on SWGR-E101 Rev A is now on file. Please confirm the comment
+      is closed.
+  - kind: note_closure
+    sent: 2026-06-22 14:05:00
+    sender: engineer.engineer_of_record
+    to:
+    - contractor.project_engineer
+    cc:
+    - contractor.buyer
+    note: 1
+    revision: A
+    sheet: E-201
+    variant: 1

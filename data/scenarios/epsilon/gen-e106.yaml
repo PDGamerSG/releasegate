@@ -1,0 +1,74 @@
+# SYNTHETIC scenario. Case 9: Transmittal and email disagree on the return date.
+schema: releasegate-scenario/1
+id: epsilon-gen-e106
+synthetic: true
+project: EPSILON
+description: The return transmittal is dated 2026-07-26, but an email from the engineer says Rev A was
+  returned on 2026-07-22.
+cases:
+- 9
+seed: 206
+package:
+  tag: GEN-E106
+  type: generator
+  description: standby generator
+  spec_section: 26 32 13
+  submittal_number: 26 32 13-106
+  vendor: 5
+  price: 57611000
+  currency: INR
+  attributes:
+    system_voltage: 415/240V
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2028-03-15
+    lead_time_days: 190
+purchase_order:
+  number: EPO-2319
+  issued: 2026-05-28
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-07-09
+  layout: b
+  transmittal: ET-512
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-07-25
+    disposition: approved
+    returned_on: 2026-07-26
+    stamp:
+      style: checkbox
+      ink: green
+    transmittal_layout: b
+    copies:
+    - fax-mild
+quote:
+  number: OFFER-4843
+  issued: 2026-05-07
+  valid_until: 2026-08-06
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 34
+    max_weeks: 38
+    basis: from_release
+    week_type: calendar
+    wording: 1
+  transit_days: 12
+  incoterm: DAP site
+threads:
+- id: gen-e106-return-date
+  subject: GEN-E106 Rev A return
+  messages:
+  - kind: returned_on
+    sent: 2026-07-28 11:20:00
+    sender: engineer.project_engineer
+    to:
+    - contractor.project_engineer
+    cc:
+    - contractor.document_controller
+    revision: A
+    returned: 2026-07-22
+    disposition: approved
+    variant: 1

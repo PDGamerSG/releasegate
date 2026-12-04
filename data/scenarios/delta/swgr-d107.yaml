@@ -1,0 +1,66 @@
+# SYNTHETIC scenario. Case 1: PO revised after approval with a release-critical change.
+schema: releasegate-scenario/1
+id: delta-swgr-d107
+synthetic: true
+project: DELTA
+description: PO Rev 1, issued after Rev A was approved, changes a release-critical rating (main bus and
+  main breaker increased to 4000 a).
+cases:
+- 1
+seed: 207
+package:
+  tag: SWGR-D107
+  type: switchgear
+  description: main switchgear
+  spec_section: 26 23 00
+  submittal_number: 26 23 00-107
+  vendor: 0
+  price: 1180000
+  currency: USD
+  attributes:
+    main_bus_ampacity: 3200 A
+    main_breaker_frame: 3200AF
+    main_breaker_trip: 3200AT
+  schedule:
+    ros_date: 2028-01-10
+    lead_time_days: 140
+purchase_order:
+  number: PO-DEL-2321
+  issued: 2026-03-23
+  layout: a
+  revisions:
+  - issued: 2026-07-04
+    description: Main bus and main breaker increased to 4000 A
+    attributes:
+      main_bus_ampacity: 4000 A
+      main_breaker_frame: 4000AF
+      main_breaker_trip: 4000AT
+    copies:
+    - native
+submittals:
+- revision: A
+  issued: 2026-05-04
+  layout: a
+  transmittal: DT-514
+  transmittal_layout: a
+  review:
+    reviewed_on: 2026-05-20
+    disposition: approved
+    stamp:
+      style: checkbox
+      ink: red
+    transmittal_layout: a
+quote:
+  number: Q-4849
+  issued: 2026-03-02
+  valid_until: 2026-06-01
+  layout: a
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 24
+    max_weeks: 28
+    basis: from_release
+    week_type: calendar
+    wording: 0
+  transit_days: 8
+  incoterm: FCA factory

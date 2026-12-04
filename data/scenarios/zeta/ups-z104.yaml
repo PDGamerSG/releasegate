@@ -1,0 +1,68 @@
+# SYNTHETIC scenario. Case 7: Addendum issued after approval changes the kAIC requirement.
+schema: releasegate-scenario/1
+id: zeta-ups-z104
+synthetic: true
+project: ZETA
+description: Rev A was approved at 65 kAIC; a later addendum raises the required interrupting rating to
+  100 kAIC.
+cases:
+- 7
+seed: 204
+package:
+  tag: UPS-Z104
+  type: ups
+  description: UPS
+  spec_section: 26 33 53
+  submittal_number: 26 33 53-104
+  vendor: 7
+  price: 550000
+  currency: USD
+  attributes:
+    input_voltage: 400 V, 3-phase, 3-wire
+    output_voltage: 400 V, 3-phase, 4-wire
+    frequency: 50 Hz
+    interrupting_rating: 65 kAIC
+  schedule:
+    ros_date: 2028-03-03
+    lead_time_days: 190
+purchase_order:
+  number: ZPO-2314
+  issued: 2026-05-17
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-06-28
+  layout: a
+  transmittal: ZT-508
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-07-14
+    disposition: approved
+    stamp:
+      style: single
+      ink: blue
+    transmittal_layout: b
+quote:
+  number: QUO-4830
+  issued: 2026-04-26
+  valid_until: 2026-07-26
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 32
+    max_weeks: 38
+    basis: from_release
+    week_type: calendar
+    wording: 0
+  transit_days: 19
+  incoterm: FCA factory
+addenda:
+- number: 4
+  issued: 2026-09-14
+  attributes:
+    interrupting_rating: 100 kAIC
+  narrative: The updated short-circuit study shows higher available fault current at this equipment. The
+    minimum interrupting rating is raised accordingly.
+  copies:
+  - native
+  - photo-moderate

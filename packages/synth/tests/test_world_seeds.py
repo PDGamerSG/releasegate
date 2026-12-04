@@ -11,7 +11,7 @@ from releasegate_synth.denylist import is_real
 from releasegate_synth.registry import World
 from releasegate_synth.world import DEFAULT_SEED, generate_world, main, world_fingerprint
 
-DEFAULT_WORLD_FINGERPRINT = "188cefb1315a7db8b19b672e90f7bf4ff1f6eaf588c950b2d3ac835f50bfc85f"
+DEFAULT_WORLD_FINGERPRINT = "f87233b85679b3eec01f2499c10fc180de81eb52bfe491fbf60deef7d2c0db2d"
 """Pinned so that a change to the generator that reshuffles the committed projects is
 noticed. Update it only together with regenerating ``data/synthetic``."""
 

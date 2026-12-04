@@ -1,0 +1,53 @@
+# SYNTHETIC scenario. Case 11: Negative slack: the release window has already closed.
+schema: releasegate-scenario/1
+id: delta-ups-d104
+synthetic: true
+project: DELTA
+description: Everything is in order, but the latest release date for the required-on-site date passed
+  before the as-of date.
+cases:
+- 11
+seed: 204
+package:
+  tag: UPS-D104
+  type: ups
+  description: UPS
+  spec_section: 26 33 53
+  submittal_number: 26 33 53-104
+  vendor: 3
+  price: 552000
+  currency: USD
+  schedule:
+    ros_date: 2027-08-24
+    lead_time_days: 170
+purchase_order:
+  number: PO-DEL-2312
+  issued: 2026-06-08
+  layout: a
+submittals:
+- revision: A
+  issued: 2026-07-20
+  layout: a
+  transmittal: DT-508
+  transmittal_layout: a
+  review:
+    reviewed_on: 2026-08-05
+    disposition: approved
+    stamp:
+      style: single
+      ink: black
+    transmittal_layout: a
+quote:
+  number: SQ-4828
+  issued: 2026-05-18
+  valid_until: 2026-08-17
+  layout: a
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 26
+    max_weeks: 34
+    basis: from_release
+    week_type: calendar
+    wording: 2
+  transit_days: 17
+  incoterm: CPT site

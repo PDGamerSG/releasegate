@@ -1,0 +1,66 @@
+# SYNTHETIC scenario. Case 7: Addendum issued after approval changes the kAIC requirement.
+schema: releasegate-scenario/1
+id: epsilon-swgr-e110
+synthetic: true
+project: EPSILON
+description: Rev A was approved at 50 kA; a later addendum raises the required interrupting rating to
+  65 kA.
+cases:
+- 7
+seed: 210
+package:
+  tag: SWGR-E110
+  type: switchgear
+  description: main switchgear
+  spec_section: 26 23 00
+  submittal_number: 26 23 00-110
+  vendor: 7
+  price: 94410000
+  currency: INR
+  attributes:
+    system_voltage: 415/240V
+    frequency: 50 Hz
+    interrupting_rating: 50 kA
+  schedule:
+    ros_date: 2028-03-01
+    lead_time_days: 180
+purchase_order:
+  number: EPO-2331
+  issued: 2026-05-14
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-06-25
+  layout: b
+  transmittal: ET-520
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-07-11
+    disposition: approved
+    stamp:
+      style: checkbox
+      ink: red
+    transmittal_layout: b
+quote:
+  number: QTN-4871
+  issued: 2026-04-23
+  valid_until: 2026-07-23
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 30
+    max_weeks: 36
+    basis: from_release
+    week_type: calendar
+    wording: 2
+  transit_days: 18
+  incoterm: CPT site
+addenda:
+- number: 3
+  issued: 2026-09-05
+  attributes:
+    interrupting_rating: 65 kA
+  narrative: The updated short-circuit study shows higher available fault current at this equipment. The
+    minimum interrupting rating is raised accordingly.
+  copies:
+  - fax-mild

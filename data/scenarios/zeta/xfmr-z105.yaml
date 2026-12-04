@@ -1,0 +1,70 @@
+# SYNTHETIC scenario. Case 12: Duplicate upload under a different file name.
+schema: releasegate-scenario/1
+id: zeta-xfmr-z105
+synthetic: true
+project: ZETA
+description: Everything is in order; the supplier's acknowledgement email was uploaded twice under different
+  file names.
+cases:
+- 12
+seed: 205
+package:
+  tag: XFMR-Z105
+  type: transformer
+  description: pad-mounted transformer
+  spec_section: 26 12 19
+  submittal_number: 26 12 19-105
+  vendor: 1
+  price: 271000
+  currency: USD
+  attributes:
+    primary_voltage: 22 kV delta
+    secondary_voltage: 400/230V
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2028-04-07
+    lead_time_days: 180
+purchase_order:
+  number: ZPO-2317
+  issued: 2026-06-21
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-08-02
+  layout: a
+  transmittal: ZT-510
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-08-18
+    disposition: approved
+    stamp:
+      style: checkbox
+      ink: green
+    transmittal_layout: b
+quote:
+  number: ZQ-4837
+  issued: 2026-05-31
+  valid_until: 2026-08-30
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 32
+    max_weeks: 36
+    basis: from_release
+    week_type: calendar
+    wording: 2
+  transit_days: 10
+  incoterm: CPT site
+threads:
+- id: xfmr-z105-order-acknowledgement
+  subject: XFMR-Z105 order acknowledgement
+  messages:
+  - kind: message
+    sent: 2026-06-26 08:55:00
+    sender: vendor.supplier
+    to:
+    - contractor.buyer
+    body: We acknowledge the purchase order for XFMR-Z105 and confirm the quoted lead time and price.
+duplicates:
+- of: xfmr-z105-order-acknowledgement-1
+  file: FW XFMR-Z105 order acknowledgement.eml

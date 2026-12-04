@@ -1,0 +1,56 @@
+# SYNTHETIC scenario. Case 8: Quote with an ambiguous lead-time basis.
+schema: releasegate-scenario/1
+id: epsilon-ats-e108
+synthetic: true
+project: EPSILON
+description: The quote gives a lead time in weeks but does not say what event starts the clock.
+cases:
+- 8
+seed: 208
+package:
+  tag: ATS-E108
+  type: ats
+  description: automatic transfer switch
+  spec_section: 26 36 23
+  submittal_number: 26 36 23-108
+  vendor: 4
+  price: 7684000
+  currency: INR
+  attributes:
+    system_voltage: 415/240V
+  schedule:
+    ros_date: 2028-03-08
+    lead_time_days: 200
+purchase_order:
+  number: EPO-2325
+  issued: 2026-05-21
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-07-02
+  layout: b
+  transmittal: ET-516
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-07-18
+    disposition: approved
+    stamp:
+      style: single
+      ink: blue
+    transmittal_layout: b
+quote:
+  number: PQ-4857
+  issued: 2026-04-30
+  valid_until: 2026-07-30
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 32
+    max_weeks: 40
+    basis: unstated
+    week_type: working
+    wording: 1
+  transit_days: 9
+  incoterm: FCA factory
+  copies:
+  - flatbed-mild

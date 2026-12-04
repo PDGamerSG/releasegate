@@ -1,0 +1,106 @@
+# SYNTHETIC scenario. Case 6: Partial early release by email under an invalid delegation.
+schema: releasegate-scenario/1
+id: zeta-xfmr-z102
+synthetic: true
+project: ZETA
+description: Rev B is under review; a second owner's representative releases the core and coil assembly
+  early by email under a delegation not yet in force.
+cases:
+- 6
+seed: 202
+package:
+  tag: XFMR-Z102
+  type: transformer
+  description: pad-mounted transformer
+  spec_section: 26 12 19
+  submittal_number: 26 12 19-102
+  vendor: 5
+  price: 268000
+  currency: USD
+  attributes:
+    primary_voltage: 22 kV delta
+    secondary_voltage: 400/230V
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2028-02-25
+    lead_time_days: 170
+purchase_order:
+  number: ZPO-2308
+  issued: 2026-05-10
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-09-06
+  layout: a
+  transmittal: ZT-504
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-09-24
+    disposition: revise_and_resubmit
+    notes:
+    - number: 1
+      sheet: E-130
+      category: configuration
+      text: Controls interface does not match the sequence of operations. Revise.
+    stamp:
+      style: checkbox
+      ink: red
+    comments_layout: a
+    transmittal_layout: b
+- revision: B
+  issued: 2026-11-18
+  layout: a
+  transmittal: ZT-505
+  transmittal_layout: b
+quote:
+  number: ZQ-4816
+  issued: 2026-04-19
+  valid_until: 2026-07-19
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 30
+    max_weeks: 34
+    basis: from_release
+    week_type: calendar
+    wording: 2
+  transit_days: 16
+  incoterm: CPT site
+threads:
+- id: xfmr-z102-early-release
+  subject: XFMR-Z102 early release request
+  messages:
+  - kind: message
+    sent: 2026-11-26 10:15:00
+    sender: contractor.project_manager
+    to:
+    - owner.owner_representative.2
+    cc:
+    - contractor.buyer
+    body: The factory needs a release by mid-December to hold the XFMR-Z102 slot. The core and coil assembly
+      is not affected by the open comment on Rev A. Could the Owner release it early?
+  - kind: early_release
+    sent: 2026-11-29 16:30:00
+    sender: owner.owner_representative.2
+    to:
+    - contractor.project_manager
+    cc:
+    - contractor.buyer
+    - engineer.engineer_of_record
+    scope: core and coil assembly
+    start: 2026-11-30
+    end: 2027-01-13
+    variant: 2
+delegations:
+- reference: OWN-DEL-Z102
+  role: owner_representative
+  delegator: owner.owner_representative
+  delegate: owner.owner_representative.2
+  case: future_dated
+  act_date: 2026-11-29
+  actions:
+  - early_release
+  format: both
+  copies:
+  - native
+  - photo-moderate

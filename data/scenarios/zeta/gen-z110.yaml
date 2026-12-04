@@ -1,0 +1,85 @@
+# SYNTHETIC scenario. Case 4: Stamp applies to an earlier revision than the controlling one.
+schema: releasegate-scenario/1
+id: zeta-gen-z110
+synthetic: true
+project: ZETA
+description: Rev 1 carries the approval stamp, but the supplier later issued Rev 2, which has not been
+  reviewed and is the controlling revision.
+cases:
+- 4
+seed: 210
+package:
+  tag: GEN-Z110
+  type: generator
+  description: standby generator
+  spec_section: 26 32 13
+  submittal_number: 26 32 13-110
+  vendor: 7
+  price: 728000
+  currency: USD
+  attributes:
+    system_voltage: 400/230V
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2028-02-04
+    lead_time_days: 190
+purchase_order:
+  number: ZPO-2332
+  issued: 2026-04-19
+  layout: b
+submittals:
+- revision: '0'
+  issued: 2026-05-24
+  layout: a
+  transmittal: ZT-520
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-06-09
+    disposition: revise_and_resubmit
+    notes:
+    - number: 1
+      sheet: E-110
+      category: configuration
+      text: Revise the section arrangement to match the electrical room layout.
+    stamp:
+      style: single
+      ink: blue
+    comments_layout: a
+    transmittal_layout: b
+- revision: '1'
+  issued: 2026-06-30
+  layout: a
+  transmittal: ZT-521
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-07-15
+    disposition: approved
+    stamp:
+      style: single
+      ink: blue
+    transmittal_layout: b
+    copies:
+    - native
+    - photo-moderate
+- revision: '2'
+  issued: 2026-08-26
+  layout: a
+  transmittal: ZT-522
+  transmittal_layout: b
+  description: Resubmitted with supplier changes
+  attributes:
+    fuel_tank: 48-hour sub-base tank
+quote:
+  number: ZQ-4872
+  issued: 2026-03-29
+  valid_until: 2026-06-28
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 34
+    max_weeks: 38
+    basis: from_release
+    week_type: calendar
+    wording: 2
+  transit_days: 19
+  incoterm: CPT site
