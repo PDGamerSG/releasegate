@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "gen:envelope": "json2ts -i ../../packages/core/schemas/releasegate-1.0/envelope.schema.json -o src/lib/releasegate/envelope.ts --bannerComment \"/* Generated from packages/core/schemas/releasegate-1.0/envelope.schema.json by pnpm gen:envelope. Do not edit. */\" --additionalProperties false"
   },
   "dependencies": {

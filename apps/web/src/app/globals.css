@@ -1,26 +1,220 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+  ReleaseGate tokens.
+  The palette comes from the equipment itself: switch-room graphite, ANSI 61 enclosure
+  gray, drawing paper, the reviewer's stamp ink, and the four pilot-light colors that
+  carry release status.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --switchroom: #1c2024;
+  --enclosure: #262b30;
+  --enclosure-2: #30363c;
+  --ansi61: #a9aeb1;
+  --paper: #eef0ee;
+  --paper-2: #e3e6e4;
+  --stamp: #3346d8;
+  --copper: #c4875c;
+
+  --pilot-green: #3fcf8e;
+  --pilot-red: #f0524f;
+  --pilot-amber: #f2a93b;
+  --pilot-sky: #6cb8f5;
+
+  /* Light theme: drawing paper. */
+  --bg: var(--paper);
+  --surface: #f8f9f8;
+  --surface-2: var(--paper-2);
+  --line: #cdd2d0;
+  --line-strong: #9da4a2;
+  --text: #15191c;
+  --text-2: #4a5257;
+  --text-3: #6d757a;
+  --accent: var(--stamp);
+  --accent-text: #2b3cc0;
+  --highlight: rgb(255 214 64 / 0.38);
+  --highlight-line: #d39b00;
+
+  --st-ready: #13794a;
+  --st-partial: #1b64a6;
+  --st-blocked: #c0302d;
+  --st-human: #9a5a00;
+  --st-ready-bg: rgb(63 207 142 / 0.14);
+  --st-partial-bg: rgb(108 184 245 / 0.16);
+  --st-blocked-bg: rgb(240 82 79 / 0.12);
+  --st-human-bg: rgb(242 169 59 / 0.16);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: var(--switchroom);
+  --surface: var(--enclosure);
+  --surface-2: var(--enclosure-2);
+  --line: #3a4147;
+  --line-strong: #59626a;
+  --text: #eef0ee;
+  --text-2: #b8bec1;
+  --text-3: #8b9398;
+  --accent: #7d8cff;
+  --accent-text: #9aa6ff;
+  --highlight: rgb(255 214 64 / 0.3);
+  --highlight-line: #ffd640;
+
+  --st-ready: var(--pilot-green);
+  --st-partial: var(--pilot-sky);
+  --st-blocked: #ff6d69;
+  --st-human: var(--pilot-amber);
+  --st-ready-bg: rgb(63 207 142 / 0.12);
+  --st-partial-bg: rgb(108 184 245 / 0.12);
+  --st-blocked-bg: rgb(240 82 79 / 0.14);
+  --st-human-bg: rgb(242 169 59 / 0.13);
+
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-switchroom: var(--switchroom);
+  --color-enclosure: var(--enclosure);
+  --color-enclosure-2: var(--enclosure-2);
+  --color-ansi61: var(--ansi61);
+  --color-paper: var(--paper);
+  --color-stamp: var(--stamp);
+  --color-copper: var(--copper);
+  --color-pilot-green: var(--pilot-green);
+  --color-pilot-red: var(--pilot-red);
+  --color-pilot-amber: var(--pilot-amber);
+  --color-pilot-sky: var(--pilot-sky);
+  --color-st-ready: var(--st-ready);
+  --color-st-partial: var(--st-partial);
+  --color-st-blocked: var(--st-blocked);
+  --color-st-human: var(--st-human);
+
+  --ease-gate: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-stretch: 100%;
+    font-feature-settings: "ss01", "tnum" 0;
+  }
+
+  ::selection {
+    background: var(--stamp);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Expanded display type, like an engraved equipment nameplate. */
+  .type-display {
+    font-stretch: 125%;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+
+  .type-wide {
+    font-stretch: 112%;
+    letter-spacing: -0.015em;
+  }
+
+  /* Condensed type for dense boards and tables. */
+  .type-condensed {
+    font-stretch: 75%;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* An engraved phenolic tag: white letters on black. */
+  .nameplate {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #23272b 0%, #0f1113 100%);
+    color: #f2f3f1;
+    font-stretch: 118%;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      inset 0 -1px 0 rgb(0 0 0 / 0.6),
+      0 1px 2px rgb(0 0 0 / 0.25);
+  }
+
+  .hairline {
+    border-color: var(--line);
+  }
+
+  .evidence-mark {
+    background: var(--highlight);
+    box-shadow: inset 0 -2px 0 var(--highlight-line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Lenis recommended CSS. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }
