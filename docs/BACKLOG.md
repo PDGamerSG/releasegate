@@ -358,7 +358,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
 
 ## M5 · Platform: API, workers, MCP (Fri 4 – Sat 5 Dec)
 
-- [ ] **RG-060 · API skeleton**
+- [x] **RG-060 · API skeleton**
   - Branch: `feat/api-skeleton` · Depends: RG-009
   - Commits (2): FastAPI app with settings, health and readiness endpoints, and request IDs · RFC 9457 problem-details error handling, with the OpenAPI document committed
   - Done when: `/healthz` and `/readyz` work, and the OpenAPI document is published at `/docs`.
