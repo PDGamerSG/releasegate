@@ -18,17 +18,17 @@ Every model call goes through `releasegate_docai.llm.client.ModelClient`:
 
 ```python
 client = ModelClient()  # settings from RG_* environment variables
+prompts = PromptRegistry()  # packages/docai/prompts, checked against prompts.lock
 result = client.call(
-    Task.CLASSIFY,
-    purpose="classify",
-    system=system_prompt,
+    prompts.get("classify"),
     content=[text_block(page_text)],
     output=Classification,  # a Pydantic model
 )
 result.data  # a validated Classification
-result.usage  # a ModelUsage record: model, tokens, cost, latency, prompt
+result.usage  # a ModelUsage record: model, tokens, cost, latency, prompt id, version, hash
 ```
 
+- **Prompts.** A call always names a registered prompt (see [`prompts/README.md`](prompts/README.md)). The prompt is the system prompt, its task picks the model, and its id, version and hash go into the usage record. Editing a released prompt without raising its version fails the check and CI.
 - **Routing.** `classify` uses `RG_MODEL_CLASSIFY` (Haiku), `extract` uses `RG_MODEL_EXTRACT` (Sonnet) and `adjudicate` uses `RG_MODEL_ADJUDICATE` (Opus).
 - **Structured output.** The request carries the output model's JSON schema in `output_config.format`, and the reply is validated against the same model. This replaces the forced tool call named in the backlog: the current Sonnet and Opus models reject a forced `tool_choice`. No temperature is sent.
 - **Failures.** A refusal, a reply cut off at `max_tokens`, a reply that fails validation, or an API error raises `ModelError`. Callers turn it into an unresolved value; nothing is guessed.

@@ -191,7 +191,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): Anthropic client wrapper with a model router, timeouts, retries with backoff, and structured output through tool use · usage, cost and latency metering into `ModelUsage`, using a configurable price table · record-and-replay cassettes, so tests never call the live API
   - Done when: tests run offline from cassettes, and every call produces a `ModelUsage` record.
 
-- [ ] **RG-029 · Prompt registry**
+- [x] **RG-029 · Prompt registry**
   - Branch: `feat/docai-prompt-registry` · Depends: RG-028
   - Commits (2): versioned prompt files under `packages/docai/prompts/`, with metadata · prompt hash recorded on every call, plus a check that a changed prompt has a new version
   - Done when: editing a prompt without bumping its version fails CI.

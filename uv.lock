@@ -998,6 +998,7 @@ dependencies = [
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "pymupdf" },
+    { name = "pyyaml" },
     { name = "releasegate-core" },
 ]
 
@@ -1007,6 +1008,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.9" },
     { name = "pydantic-settings", specifier = ">=2.6" },
     { name = "pymupdf", specifier = ">=2.2" },
+    { name = "pyyaml", specifier = ">=6.0" },
     { name = "releasegate-core", editable = "packages/core" },
 ]
 

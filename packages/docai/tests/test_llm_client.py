@@ -20,12 +20,25 @@ from releasegate_docai.llm.client import (
     LlmMode,
     LlmSettings,
     ModelClient,
-    PromptRef,
     Task,
     text_block,
 )
 from releasegate_docai.llm.errors import CassetteMissingError, ModelError
 from releasegate_docai.llm.prices import TokenCounts
+from releasegate_docai.llm.prompts import Prompt, parse_prompt
+
+PROMPT = """---
+id: classify
+version: 3
+task: classify
+description: Decide which kind of project document a file is.
+---
+Classify the document.
+"""
+
+
+def prompt(text: str = PROMPT) -> Prompt:
+    return parse_prompt(text.encode())
 
 
 class Label(BaseModel):
@@ -64,14 +77,7 @@ def client(tmp_path: Path, mode: LlmMode, transport: FakeTransport | None = None
 
 
 def classify(model_client: ModelClient) -> Any:
-    return model_client.call(
-        Task.CLASSIFY,
-        purpose="classify",
-        system="Classify the document.",
-        content=[text_block("PURCHASE ORDER 4471")],
-        output=Label,
-        prompt=PromptRef(id="classify", version="1", hash="ab" * 32),
-    )
+    return model_client.call(prompt(), content=[text_block("PURCHASE ORDER 4471")], output=Label)
 
 
 def test_each_task_uses_its_configured_model() -> None:
@@ -120,7 +126,8 @@ def test_a_live_call_returns_typed_data_and_a_usage_record(tmp_path: Path) -> No
     assert usage.cost_usd == pytest.approx(0.000205)
     assert usage.latency_ms == 250
     assert usage.cached is False
-    assert (usage.prompt_id, usage.prompt_version) == ("classify", "1")
+    assert (usage.prompt_id, usage.prompt_version) == ("classify", "3")
+    assert usage.prompt_hash == prompt().sha256
     assert model_client.meter.records == [usage]
 
 
@@ -147,9 +154,7 @@ def test_a_changed_prompt_is_a_different_cassette(tmp_path: Path) -> None:
     replaying = client(tmp_path, "replay")
     with pytest.raises(CassetteMissingError):
         replaying.call(
-            Task.CLASSIFY,
-            purpose="classify",
-            system="Classify the document carefully.",
+            prompt(PROMPT.replace("the document.", "the document carefully.")),
             content=[text_block("PURCHASE ORDER 4471")],
             output=Label,
         )
@@ -258,3 +263,20 @@ def test_an_api_failure_becomes_a_model_error(monkeypatch: pytest.MonkeyPatch) -
     model_client = ModelClient(LlmSettings(llm_mode="live"), transport=transport)
     with pytest.raises(ModelError, match="call failed: APIConnectionError"):
         classify(model_client)
+
+
+def test_the_prompt_sets_model_tokens_and_effort_unless_overridden(tmp_path: Path) -> None:
+    transport = FakeTransport()
+    model_client = client(tmp_path, "live", transport)
+    extract = prompt(
+        PROMPT.replace("task: classify", "task: extract\neffort: medium\nmax_tokens: 2000")
+    )
+    model_client.call(extract, content=[text_block("x")], output=Label)
+    model_client.call(
+        extract, content=[text_block("x")], output=Label, max_tokens=500, effort="high"
+    )
+    first, second = transport.sent
+    assert first["model"] == "claude-sonnet-5-5"
+    assert (first["max_tokens"], first["output_config"]["effort"]) == (2000, "medium")
+    assert (second["max_tokens"], second["output_config"]["effort"]) == (500, "high")
+    assert first["system"] == "Classify the document."
