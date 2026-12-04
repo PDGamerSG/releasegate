@@ -1,0 +1,81 @@
+# SYNTHETIC scenario. Case 4: Stamp applies to an earlier revision than the controlling one.
+schema: releasegate-scenario/1
+id: delta-xfmr-d111
+synthetic: true
+project: DELTA
+description: Rev B carries the approval stamp, but the supplier later issued Rev C, which has not been
+  reviewed and is the controlling revision.
+cases:
+- 4
+seed: 211
+package:
+  tag: XFMR-D111
+  type: transformer
+  description: pad-mounted transformer
+  spec_section: 26 12 19
+  submittal_number: 26 12 19-111
+  vendor: 3
+  price: 273000
+  currency: USD
+  schedule:
+    ros_date: 2028-01-31
+    lead_time_days: 170
+purchase_order:
+  number: PO-DEL-2333
+  issued: 2026-04-13
+  layout: a
+submittals:
+- revision: A
+  issued: 2026-05-18
+  layout: a
+  transmittal: DT-522
+  transmittal_layout: a
+  review:
+    reviewed_on: 2026-06-03
+    disposition: revise_and_resubmit
+    notes:
+    - number: 1
+      sheet: E-110
+      category: configuration
+      text: Revise the section arrangement to match the electrical room layout.
+    stamp:
+      style: single
+      ink: black
+    comments_layout: a
+    transmittal_layout: a
+- revision: B
+  issued: 2026-06-24
+  layout: a
+  transmittal: DT-523
+  transmittal_layout: a
+  review:
+    reviewed_on: 2026-07-09
+    disposition: approved
+    stamp:
+      style: single
+      ink: black
+    transmittal_layout: a
+    copies:
+    - native
+- revision: C
+  issued: 2026-08-20
+  layout: a
+  transmittal: DT-524
+  transmittal_layout: a
+  description: Resubmitted with supplier changes
+  attributes:
+    taps: Four 2.5% taps, two above and two below nominal
+quote:
+  number: Q-4877
+  issued: 2026-03-23
+  valid_until: 2026-06-22
+  layout: a
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 30
+    max_weeks: 34
+    basis: from_release
+    week_type: calendar
+    wording: 0
+  transit_days: 17
+  incoterm: FCA factory

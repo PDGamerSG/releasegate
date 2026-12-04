@@ -1,0 +1,72 @@
+# SYNTHETIC: Project Zeta is a fictional project that holds part of the adversarial
+# case catalog (SPEC §18), with its documents as phone photos, emails and mixed layouts.
+# Every organization, person and document is generated and labeled synthetic.
+schema: releasegate-project/1
+synthetic: true
+project: ZETA
+as_of: 2026-12-07
+timezone: Australia/Sydney
+seed: 606
+contract:
+  number: ZETA-DC-006
+  effective: 2026-02-02
+  precedence_variant: 1
+  early_release_variant: 1
+  title: General Conditions (excerpt)
+  early_release_allowed: true
+authority:
+  issued: 2026-02-16
+  entries:
+  - person: engineer.engineer_of_record
+    actions:
+    - approve_submittal
+    effective_from: 2026-02-16
+  - person: engineer.engineer_of_record.2
+    actions:
+    - approve_submittal
+    effective_from: 2026-02-16
+  - person: owner.owner_representative
+    actions:
+    - early_release
+    - release_to_manufacture
+    max_value: 6000000
+    effective_from: 2026-02-16
+  - person: contractor.procurement_manager
+    actions:
+    - approve_change_order
+    max_value: 2000000
+    effective_from: 2026-02-16
+schedule:
+  calendar:
+    name: Zeta site (synthetic)
+    workdays:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    holidays:
+    - 2026-12-25
+    - 2026-12-28
+    - 2027-01-01
+    - 2027-01-26
+  factory_calendar:
+    name: Zeta factory (synthetic)
+    workdays:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    holidays:
+    - 2026-12-25
+    - 2026-12-28
+    - 2027-01-01
+    - 2027-01-26
+    - 2027-03-26
+    - 2027-04-26
+packages:
+- ups-z109.yaml
+- swgr-z106.yaml
+- xfmr-z112.yaml
+- gen-z110.yaml

@@ -19,6 +19,9 @@ from releasegate_synth.scenario.render import render_project
 
 ROOT = Path(__file__).resolve().parents[3]
 PROJECT_FILES = sorted((ROOT / "data" / "scenarios").glob("*/project.yaml"))
+DEMO_PROJECTS = ("alpha", "beta", "gamma")
+"""The demonstration projects of SPEC §18. The other projects hold the case catalog."""
+DEMO_FILES = [p for p in PROJECT_FILES if p.parent.name in DEMO_PROJECTS]
 MAX_SET_BYTES = 10_000_000
 PHOTO_SUFFIX = ".jpg"
 MAX_PHOTO_PIXEL_DIFFERENCE = 2.0
@@ -28,7 +31,7 @@ last bits between platforms, so photos rendered on macOS and on Linux can differ
 few pixel values. A photo of another page or seed differs by tens."""
 
 
-def _layouts(scenario: PackageScenario) -> set[tuple[str, str]]:
+def layouts_of(scenario: PackageScenario) -> set[tuple[str, str]]:
     used: set[tuple[str, str]] = {
         ("purchase_order", scenario.purchase_order.layout.value),
     }
@@ -48,7 +51,7 @@ def test_project_files_are_found() -> None:
     assert {p.parent.name for p in PROJECT_FILES} >= {"alpha", "beta", "gamma"}
 
 
-@pytest.mark.parametrize("project_file", PROJECT_FILES, ids=lambda p: p.parent.name)
+@pytest.mark.parametrize("project_file", DEMO_FILES, ids=lambda p: p.parent.name)
 def test_each_project_has_four_to_eight_packages(project_file: Path) -> None:
     _, scenarios = load_project(project_file)
     tags = {scenario.package.tag for scenario in scenarios}
@@ -104,16 +107,16 @@ def _photo_difference(first: bytes, second: bytes) -> float:
 
 @pytest.mark.parametrize(
     "project_file",
-    [p for p in PROJECT_FILES if p.parent.name != "alpha"],
+    [p for p in DEMO_FILES if p.parent.name != "alpha"],
     ids=lambda p: p.parent.name,
 )
 def test_no_layout_is_shared_with_alpha(project_file: Path) -> None:
     alpha = {
         layout
         for scenario in load_project(ROOT / "data/scenarios/alpha/project.yaml")[1]
-        for layout in _layouts(scenario)
+        for layout in layouts_of(scenario)
     }
     _, scenarios = load_project(project_file)
     for scenario in scenarios:
-        shared = _layouts(scenario) & alpha
+        shared = layouts_of(scenario) & alpha
         assert not shared, f"{scenario.id} reuses Alpha layouts {sorted(shared)}"

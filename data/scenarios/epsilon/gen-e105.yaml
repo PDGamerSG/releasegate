@@ -1,0 +1,63 @@
+# SYNTHETIC scenario. Case 2: PO revised after approval with non-critical changes only.
+schema: releasegate-scenario/1
+id: epsilon-gen-e105
+synthetic: true
+project: EPSILON
+description: PO Rev 1, issued after Rev A was approved, changes only non-critical terms (delivery point
+  changed to the east gate of the generator yard).
+cases:
+- 2
+seed: 205
+package:
+  tag: GEN-E105
+  type: generator
+  description: standby generator
+  spec_section: 26 32 13
+  submittal_number: 26 32 13-105
+  vendor: 5
+  price: 57607000
+  currency: INR
+  attributes:
+    system_voltage: 415/240V
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2028-01-19
+    lead_time_days: 170
+purchase_order:
+  number: EPO-2316
+  issued: 2026-04-02
+  layout: b
+  revisions:
+  - issued: 2026-07-18
+    description: Delivery point changed to the east gate of the generator yard
+    attributes:
+      ship_to: Generator yard, east gate
+    copies:
+    - fax-mild
+submittals:
+- revision: A
+  issued: 2026-05-14
+  layout: b
+  transmittal: ET-510
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-05-30
+    disposition: approved
+    stamp:
+      style: checkbox
+      ink: green
+    transmittal_layout: b
+quote:
+  number: QTN-4836
+  issued: 2026-03-12
+  valid_until: 2026-06-11
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 28
+    max_weeks: 34
+    basis: from_release
+    week_type: calendar
+    wording: 2
+  transit_days: 12
+  incoterm: CPT site

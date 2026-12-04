@@ -1,0 +1,69 @@
+# SYNTHETIC scenario. Case 1: PO revised after approval with a release-critical change.
+schema: releasegate-scenario/1
+id: zeta-ups-z109
+synthetic: true
+project: ZETA
+description: PO Rev 1, issued after Rev A was approved, changes a release-critical rating (ups rating
+  increased to 1000 kva with a fourth power module).
+cases:
+- 1
+seed: 209
+package:
+  tag: UPS-Z109
+  type: ups
+  description: UPS
+  spec_section: 26 33 53
+  submittal_number: 26 33 53-109
+  vendor: 1
+  price: 540000
+  currency: USD
+  attributes:
+    input_voltage: 400 V, 3-phase, 3-wire
+    output_voltage: 400 V, 3-phase, 4-wire
+    frequency: 50 Hz
+    kva_rating: 750 kVA
+    kw_rating: 750 kW
+    module_count: '3'
+  schedule:
+    ros_date: 2028-01-14
+    lead_time_days: 160
+purchase_order:
+  number: ZPO-2329
+  issued: 2026-03-29
+  layout: b
+  revisions:
+  - issued: 2026-07-28
+    description: UPS rating increased to 1000 kVA with a fourth power module
+    attributes:
+      kva_rating: 1000 kVA
+      kw_rating: 1000 kW
+      module_count: '4'
+    copies:
+    - photo-mild
+submittals:
+- revision: A
+  issued: 2026-05-10
+  layout: a
+  transmittal: ZT-518
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-05-26
+    disposition: approved
+    stamp:
+      style: checkbox
+      ink: green
+    transmittal_layout: b
+quote:
+  number: ZQ-4865
+  issued: 2026-03-08
+  valid_until: 2026-06-07
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 28
+    max_weeks: 32
+    basis: from_release
+    week_type: calendar
+    wording: 2
+  transit_days: 10
+  incoterm: CPT site

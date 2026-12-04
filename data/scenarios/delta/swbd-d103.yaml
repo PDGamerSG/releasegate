@@ -1,0 +1,60 @@
+# SYNTHETIC scenario. Case 2: PO revised after approval with non-critical changes only.
+schema: releasegate-scenario/1
+id: delta-swbd-d103
+synthetic: true
+project: DELTA
+description: PO Rev 1, issued after Rev A was approved, changes only non-critical terms (delivery point
+  moved to electrical room 2.03).
+cases:
+- 2
+seed: 203
+package:
+  tag: SWBD-D103
+  type: switchboard
+  description: distribution switchboard
+  spec_section: 26 24 13
+  submittal_number: 26 24 13-103
+  vendor: 1
+  price: 417000
+  currency: USD
+  schedule:
+    ros_date: 2028-01-17
+    lead_time_days: 160
+purchase_order:
+  number: PO-DEL-2309
+  issued: 2026-03-30
+  layout: a
+  revisions:
+  - issued: 2026-07-04
+    description: Delivery point moved to electrical room 2.03
+    attributes:
+      ship_to: Electrical room 2.03, level 2
+    copies:
+    - native
+submittals:
+- revision: A
+  issued: 2026-05-11
+  layout: a
+  transmittal: DT-506
+  transmittal_layout: a
+  review:
+    reviewed_on: 2026-05-27
+    disposition: approved
+    stamp:
+      style: single
+      ink: blue
+    transmittal_layout: a
+quote:
+  number: QT-4821
+  issued: 2026-03-09
+  valid_until: 2026-06-08
+  layout: a
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 26
+    max_weeks: 32
+    basis: from_release
+    week_type: calendar
+    wording: 1
+  transit_days: 11
+  incoterm: DAP site

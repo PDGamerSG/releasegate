@@ -1,0 +1,65 @@
+# SYNTHETIC scenario. Case 1: PO revised after approval with a release-critical change.
+schema: releasegate-scenario/1
+id: epsilon-xfmr-e113
+synthetic: true
+project: EPSILON
+description: PO Rev 1, issued after Rev A was approved, changes a release-critical rating (transformer
+  rating increased to 3000 kva for the added cooling load).
+cases:
+- 1
+seed: 213
+package:
+  tag: XFMR-E113
+  type: transformer
+  description: pad-mounted transformer
+  spec_section: 26 12 19
+  submittal_number: 26 12 19-113
+  vendor: 4
+  price: 21200000
+  currency: INR
+  attributes:
+    primary_voltage: 11 kV delta
+    secondary_voltage: 433/250V
+    frequency: 50 Hz
+    kva_rating: 2500 kVA
+  schedule:
+    ros_date: 2028-01-12
+    lead_time_days: 150
+purchase_order:
+  number: EPO-2340
+  issued: 2026-03-26
+  layout: b
+  revisions:
+  - issued: 2026-07-16
+    description: Transformer rating increased to 3000 kVA for the added cooling load
+    attributes:
+      kva_rating: 3000 kVA
+    copies:
+    - flatbed-mild
+submittals:
+- revision: A
+  issued: 2026-05-07
+  layout: b
+  transmittal: ET-526
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-05-23
+    disposition: approved
+    stamp:
+      style: single
+      ink: blue
+    transmittal_layout: b
+quote:
+  number: OFFER-4892
+  issued: 2026-03-05
+  valid_until: 2026-06-04
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 26
+    max_weeks: 30
+    basis: from_release
+    week_type: calendar
+    wording: 1
+  transit_days: 9
+  incoterm: DAP site

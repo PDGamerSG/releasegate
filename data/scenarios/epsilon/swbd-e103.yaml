@@ -1,0 +1,95 @@
+# SYNTHETIC scenario. Case 4: Stamp applies to an earlier revision than the controlling one.
+schema: releasegate-scenario/1
+id: epsilon-swbd-e103
+synthetic: true
+project: EPSILON
+description: The approval stamp on the Rev C submittal names Rev B, so it does not apply to the controlling
+  revision.
+cases:
+- 4
+seed: 203
+package:
+  tag: SWBD-E103
+  type: switchboard
+  description: distribution switchboard
+  spec_section: 26 24 13
+  submittal_number: 26 24 13-103
+  vendor: 7
+  price: 32808000
+  currency: INR
+  attributes:
+    system_voltage: 415/240V
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2028-02-02
+    lead_time_days: 180
+purchase_order:
+  number: EPO-2310
+  issued: 2026-04-16
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-05-21
+  layout: b
+  transmittal: ET-506
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-06-06
+    disposition: revise_and_resubmit
+    notes:
+    - number: 1
+      sheet: E-110
+      category: configuration
+      text: Revise the section arrangement to match the electrical room layout.
+    stamp:
+      style: checkbox
+      ink: red
+    comments_layout: b
+    transmittal_layout: b
+- revision: B
+  issued: 2026-06-27
+  layout: b
+  transmittal: ET-507
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-07-12
+    disposition: revise_and_resubmit
+    notes:
+    - number: 1
+      sheet: E-111
+      category: dimensional
+      text: Section depths still exceed the room clearance. Revise.
+    stamp:
+      style: checkbox
+      ink: red
+    comments_layout: b
+    transmittal_layout: b
+- revision: C
+  issued: 2026-08-03
+  layout: b
+  transmittal: ET-508
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-08-19
+    disposition: approved
+    stamp:
+      style: single
+      ink: blue
+      revision: B
+    transmittal_layout: b
+    copies:
+    - fax-mild
+quote:
+  number: OFFER-4822
+  issued: 2026-03-26
+  valid_until: 2026-06-25
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 32
+    max_weeks: 36
+    basis: from_release
+    week_type: calendar
+    wording: 1
+  transit_days: 18
+  incoterm: DAP site

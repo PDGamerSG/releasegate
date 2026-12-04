@@ -1,0 +1,87 @@
+# SYNTHETIC scenario. Case 3: Approved as noted with one blocking note, closed later by an authorized email.
+schema: releasegate-scenario/1
+id: zeta-xfmr-z112
+synthetic: true
+project: ZETA
+description: Rev A is approved as noted with one release-blocking comment, which the engineer of record
+  later closes by email.
+cases:
+- 3
+seed: 212
+package:
+  tag: XFMR-Z112
+  type: transformer
+  description: pad-mounted transformer
+  spec_section: 26 12 19
+  submittal_number: 26 12 19-112
+  vendor: 5
+  price: 266000
+  currency: USD
+  attributes:
+    primary_voltage: 22 kV delta
+    secondary_voltage: 400/230V
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2028-01-28
+    lead_time_days: 200
+purchase_order:
+  number: ZPO-2338
+  issued: 2026-04-12
+  layout: b
+submittals:
+- revision: A
+  issued: 2026-05-24
+  layout: a
+  transmittal: ZT-524
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-06-09
+    disposition: approved_as_noted
+    notes:
+    - number: 1
+      sheet: E-201
+      category: configuration
+      text: Secondary winding configuration does not match the one-line diagram. Confirm the vector group.
+    stamp:
+      style: checkbox
+      ink: red
+    comments_layout: a
+    transmittal_layout: b
+    copies:
+    - photo-mild
+quote:
+  number: RFQ-4886
+  issued: 2026-03-22
+  valid_until: 2026-06-21
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 32
+    max_weeks: 40
+    basis: from_release
+    week_type: calendar
+    wording: 1
+  transit_days: 16
+  incoterm: DAP site
+threads:
+- id: xfmr-z112-note-1
+  subject: XFMR-Z112 comment 1 response
+  messages:
+  - kind: message
+    sent: 2026-06-21 09:40:00
+    sender: contractor.project_engineer
+    to:
+    - engineer.engineer_of_record.2
+    body: The supplier's response to comment 1 on XFMR-Z112 Rev A is now on file. Please confirm the comment
+      is closed.
+  - kind: note_closure
+    sent: 2026-06-26 14:05:00
+    sender: engineer.engineer_of_record.2
+    to:
+    - contractor.project_engineer
+    cc:
+    - contractor.buyer
+    note: 1
+    revision: A
+    sheet: E-201
+    variant: 2

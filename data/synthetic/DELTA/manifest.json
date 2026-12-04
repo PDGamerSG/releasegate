@@ -1,0 +1,189 @@
+{
+  "schema": "releasegate-manifest/1",
+  "generator": "releasegate-synth",
+  "synthetic": true,
+  "project": "DELTA",
+  "as_of": "2026-12-07",
+  "files": [
+    {
+      "path": "SWBD-D103/262413-103_RevA_reviewed.pdf",
+      "sha256": "03a7f150c6312193551d95a9bc8a3ae15a38fada8e9a666582142416d23a0515",
+      "bytes": 7876
+    },
+    {
+      "path": "SWBD-D103/DT-506.pdf",
+      "sha256": "fca7e9bc3ed0b681213fb87ec880ef750c6c81068448a1ffb4c6e21bc5f7ff26",
+      "bytes": 3126
+    },
+    {
+      "path": "SWBD-D103/PO-DEL-2309_rev0.pdf",
+      "sha256": "301ba17c288097f3995a05cd7fa17a1f1a9effa7a57d11bc609d8f7297e0bc2c",
+      "bytes": 5925
+    },
+    {
+      "path": "SWBD-D103/PO-DEL-2309_rev1.pdf",
+      "sha256": "6ae963ffbb85338e4152bb0f52b1c19a6dbae7c14715090103561a85adf9668d",
+      "bytes": 6083
+    },
+    {
+      "path": "SWBD-D103/QT-4821.pdf",
+      "sha256": "ca1e5c4b937135fc63d1e87772c89f9d4a0c0bdeac8fb8922d8c3b9611c3406b",
+      "bytes": 3186
+    },
+    {
+      "path": "SWBD-D103/RT-SWBD-D103-A.pdf",
+      "sha256": "497c73e3da819f7de459f8780d976f288d9c56bd53c8152e155193156951b61e",
+      "bytes": 3141
+    },
+    {
+      "path": "SWGR-D107/262300-107_RevA_reviewed.pdf",
+      "sha256": "b2710714e7b770359a05434e78df61b0836971d355b3931ccf851dd2aa6ae63d",
+      "bytes": 9245
+    },
+    {
+      "path": "SWGR-D107/DT-514.pdf",
+      "sha256": "8a498d202f6cf2766e0a339ce442bea514e9d5c2375664092d49d5777fccff6f",
+      "bytes": 3131
+    },
+    {
+      "path": "SWGR-D107/PO-DEL-2321_rev0.pdf",
+      "sha256": "66a0b501d96d0db6d3f4b211f3f2704b5413299629fdc6d0f702feb26267b9d7",
+      "bytes": 6098
+    },
+    {
+      "path": "SWGR-D107/PO-DEL-2321_rev1.pdf",
+      "sha256": "042e975e0dec94e66b258e496ffd7c7dee735d045b9579caabca982c18b0f55b",
+      "bytes": 6308
+    },
+    {
+      "path": "SWGR-D107/Q-4849.pdf",
+      "sha256": "2193e840fe2aaa7e33ae6f0154e82c8b946c40eeb80a91aa6a8b6d8cab276dca",
+      "bytes": 3223
+    },
+    {
+      "path": "SWGR-D107/RT-SWGR-D107-A.pdf",
+      "sha256": "b9783eadde1ae4fc52e523fb25fe2d2c48cb6d6491e7acca47240a3289f200cf",
+      "bytes": 3150
+    },
+    {
+      "path": "UPS-D106/263353-106_RevA_comments.pdf",
+      "sha256": "08f01c718918bbb98e9b3a364a46da6480be5d562af1e4d7bb0f4cbb77694bc9",
+      "bytes": 2877
+    },
+    {
+      "path": "UPS-D106/263353-106_RevA_reviewed.pdf",
+      "sha256": "c16fe2018e4f27fa88e88efb4fe59fc9ea88e9c2cc31852be5d5128475116caa",
+      "bytes": 7174
+    },
+    {
+      "path": "UPS-D106/DT-512.pdf",
+      "sha256": "dac660f8163ab084687e044034974bac942c159788985992ae4f60d2a5ef7eff",
+      "bytes": 3120
+    },
+    {
+      "path": "UPS-D106/PO-DEL-2318_rev0.pdf",
+      "sha256": "043ed8334d8e0380b1a3b1268af37165aa352ae40ef8fe242b128e441c415ecc",
+      "bytes": 5165
+    },
+    {
+      "path": "UPS-D106/RT-UPS-D106-A.pdf",
+      "sha256": "a71affb76109e75464ddbd1a666eea8dabb8d8ba712754dc1eb7c706992fce08",
+      "bytes": 3197
+    },
+    {
+      "path": "UPS-D106/SQ-4842.pdf",
+      "sha256": "f883ef9edf5f88b734baaec7b9aefb95ae783582df9ef3d64fe4a2801d44eff0",
+      "bytes": 3186
+    },
+    {
+      "path": "UPS-D106/ups-d106-note-1-1.eml",
+      "sha256": "58f61c83db83f7bf3c49708a50a2fbca8084e340744ad523b7b222e623a34853",
+      "bytes": 668
+    },
+    {
+      "path": "UPS-D106/ups-d106-note-1-2.eml",
+      "sha256": "f9abf8c25632ffc978c03115acffa6c3fa2bfb4a41b531a65bbab9ad16756196",
+      "bytes": 1174
+    },
+    {
+      "path": "XFMR-D111/261219-111_RevA_comments.pdf",
+      "sha256": "e16a22fc38367f5085b3b5d7e4769b2101f72fbf31621d387e090155c92ec26b",
+      "bytes": 2859
+    },
+    {
+      "path": "XFMR-D111/261219-111_RevA_reviewed.pdf",
+      "sha256": "47e20507c369db7602682404d2ff8bbf95b3bc65a0b4822bf1aa2f57a01f5601",
+      "bytes": 7534
+    },
+    {
+      "path": "XFMR-D111/261219-111_RevB_reviewed.pdf",
+      "sha256": "296c2f4df234770efc2bf555f45e0f3d838429f49d1e2ef4229cbc7bde6c4fc7",
+      "bytes": 7506
+    },
+    {
+      "path": "XFMR-D111/261219-111_RevC.pdf",
+      "sha256": "86612bfcf17e266f1e5f099fe3873d592ceb3642a440c3f94c0dfbdefb3b1f9a",
+      "bytes": 6871
+    },
+    {
+      "path": "XFMR-D111/DT-522.pdf",
+      "sha256": "bb3173d8e88398beeb6df21f4d277162147025cd50fc22db7415082d6d55f03a",
+      "bytes": 3126
+    },
+    {
+      "path": "XFMR-D111/DT-523.pdf",
+      "sha256": "7336468b0839fe2d93256039fa1153c9abaeafaf75cd61ec740560231118acf0",
+      "bytes": 3125
+    },
+    {
+      "path": "XFMR-D111/DT-524.pdf",
+      "sha256": "2b541b0d2441eaf16f52ba0bfcca5ccdb34039bf3bf67423e2f0419d73aeb4a0",
+      "bytes": 3125
+    },
+    {
+      "path": "XFMR-D111/PO-DEL-2333_rev0.pdf",
+      "sha256": "46fa9d8d60d227b6ac92536ca82e046669a3c3471d80b26269d5f2bcb7c205e7",
+      "bytes": 5794
+    },
+    {
+      "path": "XFMR-D111/Q-4877.pdf",
+      "sha256": "995401ab67452b6871e87e7a9dbc65744db89fd95558efd2a7b9b825e0f310ef",
+      "bytes": 3214
+    },
+    {
+      "path": "XFMR-D111/RT-XFMR-D111-A.pdf",
+      "sha256": "8e728350ffa2b4960d701648c7b7a4c1827131bc64386f798f9616d8cd309508",
+      "bytes": 3198
+    },
+    {
+      "path": "XFMR-D111/RT-XFMR-D111-B.pdf",
+      "sha256": "e8c2579ed44d9314941747b0c64452cabe20fd3b8441104d3aced5c0ff576439",
+      "bytes": 3141
+    },
+    {
+      "path": "project/DELTA-GC-004_excerpt.pdf",
+      "sha256": "f2a73b1517f5d8219429a883ea648547425f511d6525e9bbb92a10fc5de587db",
+      "bytes": 3527
+    },
+    {
+      "path": "project/DELTA_PD_log.xlsx",
+      "sha256": "121fc6913c48fa894c6db4eccd0a47b6b2eb0ad4ae26cd5fc8aedb8e8462a2ab",
+      "bytes": 10451
+    },
+    {
+      "path": "project/DELTA_authority_matrix_rev0.xlsx",
+      "sha256": "21b49c6f28cf0ebb19b2d63e3119b04655a0cbd837d20e098361769705915c62",
+      "bytes": 6001
+    },
+    {
+      "path": "project/DELTA_schedule.xer",
+      "sha256": "a8bf100d111bf79e248228c79d4c7721857da0d5e54bf7812d84f68ec802a93b",
+      "bytes": 15185
+    },
+    {
+      "path": "project/DELTA_schedule.xml",
+      "sha256": "9aa46bd43dfa73a9f67c760aa868cf3196128c3d0a19257428a6ed3a999d8a6b",
+      "bytes": 43877
+    }
+  ]
+}

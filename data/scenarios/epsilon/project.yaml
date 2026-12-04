@@ -1,0 +1,75 @@
+# SYNTHETIC: Project Epsilon is a fictional project that holds part of the adversarial
+# case catalog (SPEC §18), with its documents as scanned and faxed copies in layout B.
+# Every organization, person and document is generated and labeled synthetic.
+schema: releasegate-project/1
+synthetic: true
+project: EPSILON
+as_of: 2026-12-07
+timezone: Asia/Kolkata
+seed: 505
+contract:
+  number: EPSILON-EPC-005
+  effective: 2026-01-19
+  precedence_variant: 1
+  shop_drawing_variant: 1
+  deviation_variant: 1
+  early_release_variant: 1
+  title: General Conditions (excerpt)
+  early_release_allowed: true
+authority:
+  issued: 2026-02-02
+  entries:
+  - person: engineer.engineer_of_record
+    actions:
+    - approve_submittal
+    effective_from: 2026-02-02
+  - person: engineer.engineer_of_record.2
+    actions:
+    - approve_submittal
+    effective_from: 2026-02-02
+  - person: owner.owner_representative
+    actions:
+    - early_release
+    - release_to_manufacture
+    max_value: 600000000
+    effective_from: 2026-02-02
+  - person: contractor.procurement_manager
+    actions:
+    - approve_change_order
+    max_value: 150000000
+    effective_from: 2026-02-02
+schedule:
+  calendar:
+    name: Epsilon site (synthetic)
+    workdays:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    holidays:
+    - 2026-12-25
+    - 2027-01-01
+    - 2027-01-26
+    - 2027-08-15
+  factory_calendar:
+    name: Epsilon factory (synthetic)
+    workdays:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    holidays:
+    - 2026-12-25
+    - 2027-01-01
+    - 2027-01-26
+    - 2027-03-22
+    - 2027-08-15
+    - 2027-10-02
+packages:
+- xfmr-e113.yaml
+- gen-e105.yaml
+- swgr-e101.yaml
+- swbd-e103.yaml

@@ -1,0 +1,81 @@
+# SYNTHETIC scenario. Case 3: Approved as noted with one blocking note, closed later by an authorized email.
+schema: releasegate-scenario/1
+id: delta-ups-d106
+synthetic: true
+project: DELTA
+description: Rev A is approved as noted with one release-blocking comment, which the engineer of record
+  later closes by email.
+cases:
+- 3
+seed: 206
+package:
+  tag: UPS-D106
+  type: ups
+  description: UPS
+  spec_section: 26 33 53
+  submittal_number: 26 33 53-106
+  vendor: 2
+  price: 541000
+  currency: USD
+  schedule:
+    ros_date: 2028-01-24
+    lead_time_days: 180
+purchase_order:
+  number: PO-DEL-2318
+  issued: 2026-04-06
+  layout: a
+submittals:
+- revision: A
+  issued: 2026-05-18
+  layout: a
+  transmittal: DT-512
+  transmittal_layout: a
+  review:
+    reviewed_on: 2026-06-03
+    disposition: approved_as_noted
+    notes:
+    - number: 1
+      sheet: E-201
+      category: rating
+      text: Output breaker interrupting rating is not shown. Confirm 65 kAIC at the output bus.
+    stamp:
+      style: checkbox
+      ink: green
+    comments_layout: a
+    transmittal_layout: a
+quote:
+  number: SQ-4842
+  issued: 2026-03-16
+  valid_until: 2026-06-15
+  layout: a
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 28
+    max_weeks: 36
+    basis: from_release
+    week_type: calendar
+    wording: 2
+  transit_days: 14
+  incoterm: CPT site
+threads:
+- id: ups-d106-note-1
+  subject: UPS-D106 comment 1 response
+  messages:
+  - kind: message
+    sent: 2026-06-15 09:40:00
+    sender: contractor.project_engineer
+    to:
+    - engineer.engineer_of_record
+    body: The supplier's response to comment 1 on UPS-D106 Rev A is now on file. Please confirm the comment
+      is closed.
+  - kind: note_closure
+    sent: 2026-06-18 14:05:00
+    sender: engineer.engineer_of_record
+    to:
+    - contractor.project_engineer
+    cc:
+    - contractor.buyer
+    note: 1
+    revision: A
+    sheet: E-201
+    variant: 0

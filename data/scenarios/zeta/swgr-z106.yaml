@@ -1,0 +1,65 @@
+# SYNTHETIC scenario. Case 2: PO revised after approval with non-critical changes only.
+schema: releasegate-scenario/1
+id: zeta-swgr-z106
+synthetic: true
+project: ZETA
+description: PO Rev 1, issued after Rev A was approved, changes only non-critical terms (four sets of
+  O&M manuals, and delivery to gate 7).
+cases:
+- 2
+seed: 206
+package:
+  tag: SWGR-Z106
+  type: switchgear
+  description: main switchgear
+  spec_section: 26 23 00
+  submittal_number: 26 23 00-106
+  vendor: 3
+  price: 1187000
+  currency: USD
+  attributes:
+    system_voltage: 400/230V
+    frequency: 50 Hz
+  schedule:
+    ros_date: 2028-01-21
+    lead_time_days: 180
+purchase_order:
+  number: ZPO-2320
+  issued: 2026-04-05
+  layout: b
+  revisions:
+  - issued: 2026-08-01
+    description: Four sets of O&M manuals, and delivery to gate 7
+    attributes:
+      documentation: Four sets of O&M manuals
+      ship_to: Laydown yard, gate 7
+    copies:
+    - native
+    - photo-moderate
+submittals:
+- revision: A
+  issued: 2026-05-17
+  layout: a
+  transmittal: ZT-512
+  transmittal_layout: b
+  review:
+    reviewed_on: 2026-06-02
+    disposition: approved
+    stamp:
+      style: single
+      ink: black
+    transmittal_layout: b
+quote:
+  number: QUO-4844
+  issued: 2026-03-15
+  valid_until: 2026-06-14
+  layout: b
+  customer: contractor.buyer
+  lead_time:
+    min_weeks: 30
+    max_weeks: 36
+    basis: from_release
+    week_type: calendar
+    wording: 0
+  transit_days: 13
+  incoterm: FCA factory
