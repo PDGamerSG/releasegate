@@ -1,0 +1,83 @@
+# SYNTHETIC scenario. The owner's project manager releases part of the UPS early.
+schema: releasegate-scenario/1
+id: beta-ups-b1
+synthetic: true
+project: BETA
+description: >
+  Revision 0 came back revise and resubmit, and revision 1 is under review. The owner's
+  project manager, whom Beta's policy allows to authorize early release, releases the
+  power modules and battery cabinets for a stated period.
+cases: [6]
+seed: 15
+package:
+  tag: UPS-B1
+  type: ups
+  description: 1000 kVA UPS, hall 3
+  spec_section: 26 33 53
+  submittal_number: 26 33 53-009
+  vendor: 6
+  price: 760000
+  attributes:
+    kva_rating: 1000 kVA
+    kw_rating: 1000 kW
+    module_count: "4"
+  schedule:
+    ros_date: 2027-08-02
+    lead_time_days: 150
+purchase_order:
+  number: PO-BETA-2008
+  issued: 2026-06-15
+  layout: b
+submittals:
+  - revision: "0"
+    issued: 2026-08-17
+    layout: b
+    transmittal: TX-3327
+    transmittal_layout: b
+    review:
+      reviewed_on: 2026-09-02
+      disposition: revise_and_resubmit
+      comments_layout: b
+      transmittal_layout: b
+      notes:
+        - number: 1
+          category: configuration
+          text: The bypass cabinet arrangement does not match the one-line. Provide a separate maintenance bypass.
+  - revision: "1"
+    issued: 2026-11-16
+    layout: b
+    transmittal: TX-3349
+    transmittal_layout: b
+quote:
+  number: UQ-3390
+  issued: 2026-05-22
+  valid_until: 2026-08-22
+  layout: b
+  lead_time:
+    min_weeks: 22
+    max_weeks: 26
+    basis: from_release
+    week_type: calendar
+    wording: 2
+  transit_days: 5
+threads:
+  - id: ups-b1-deposit
+    subject: Deposit received, PO-BETA-2008
+    messages:
+      - kind: message
+        sent: 2026-06-23 11:20
+        sender: vendor.supplier
+        to: [contractor.buyer]
+        body: This is to confirm the 10 percent deposit on PO-BETA-2008 reached our account today.
+  - id: ups-b1-early-release
+    subject: UPS-B1 early release
+    messages:
+      - kind: early_release
+        sent: 2026-12-01 14:10
+        sender: owner.project_manager
+        to: [contractor.project_manager]
+        cc: [contractor.buyer]
+        scope: power modules and battery cabinets only
+        start: 2026-12-02
+        end: 2027-01-29
+        variant: 1

@@ -23,13 +23,10 @@ package:
 purchase_order:
   number: PO-ALPHA-1007
   issued: 2026-05-18
-  layout: b
 submittals:
   - revision: A
     issued: 2026-06-29
-    layout: b
     transmittal: T-0144
-    transmittal_layout: b
     review:
       reviewed_on: 2026-07-17
       disposition: approved
@@ -39,7 +36,6 @@ quote:
   number: Q-7731
   issued: 2026-04-27
   valid_until: 2026-07-27
-  layout: b
   lead_time:
     min_weeks: 30
     max_weeks: 36

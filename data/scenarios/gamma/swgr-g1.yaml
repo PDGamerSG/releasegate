@@ -1,0 +1,70 @@
+# SYNTHETIC scenario. Owner-furnished switchgear with both approvals in place.
+schema: releasegate-scenario/1
+id: gamma-swgr-g1
+synthetic: true
+project: GAMMA
+description: >
+  The owner buys the switchgear. The engineer of record approves the submittal and the
+  owner's representative approves it in writing, as Gamma's policy requires.
+cases: []
+seed: 21
+package:
+  tag: SWGR-G1
+  type: switchgear
+  description: 400V main switchgear
+  spec_section: 26 23 00
+  submittal_number: 26 23 00-031
+  vendor: 1
+  ofci: true
+  price: 1190000
+  currency: EUR
+  attributes:
+    system_voltage: 400/230V
+    frequency: 50 Hz
+    ul_standard: IEC 61439-2
+  schedule:
+    ros_date: 2027-09-06
+    lead_time_days: 190
+purchase_order:
+  number: OPO-G-0412
+  issued: 2026-04-13
+  layout: b
+  buyer: owner.project_manager
+  signer: owner.project_manager
+submittals:
+  - revision: A
+    issued: 2026-06-08
+    layout: b
+    transmittal: GT-0201
+    transmittal_layout: b
+    review:
+      reviewed_on: 2026-06-26
+      disposition: approved
+      stamp:
+        style: single
+        ink: blue
+      transmittal_layout: b
+quote:
+  number: QS-9081
+  issued: 2026-03-23
+  valid_until: 2026-06-23
+  layout: b
+  customer: owner.project_manager
+  lead_time:
+    min_weeks: 34
+    max_weeks: 38
+    basis: from_release
+    week_type: calendar
+  transit_days: 18
+  incoterm: DAP site
+threads:
+  - id: swgr-g1-owner-approval
+    subject: SWGR-G1 submittal owner approval
+    messages:
+      - kind: approval
+        sent: 2026-06-30 10:15
+        sender: owner.owner_representative
+        to: [contractor.project_engineer]
+        cc: [engineer.engineer_of_record]
+        revision: A
+        variant: 0

@@ -9,9 +9,9 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Next
 
-1. RG-023 · Projects Beta and Gamma
-2. RG-024 · Adversarial case catalog
-3. RG-025 · Answer keys, splits and freezing
+1. RG-024 · Adversarial case catalog
+2. RG-025 · Answer keys, splits and freezing
+3. RG-026 · Data documentation
 
 ## Blocked
 
@@ -31,7 +31,7 @@ This file is the memory between working sessions. Read it first in every session
 | Milestone | Items | Merged | Notes |
 |---|---|---|---|
 | M0 Foundation | 13 | 13 | Complete on 2026-12-03. |
-| M1 Synthetic data and answer keys | 13 | 9 | |
+| M1 Synthetic data and answer keys | 13 | 10 | |
 | M2 Document AI | 17 | 0 | |
 | M3 Decision engine | 12 | 0 | |
 | M4 Schedule and priority | 4 | 0 | |
@@ -74,3 +74,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-04 | RG-021 Scenario language | #23 | 6 | Package scenarios and project files in YAML render to a document folder with a hash manifest; labels go to a separate root. |
 | 2026-12-04 | RG-022 Project Alpha | #24 | 4 | Six Alpha package scenarios rendered to 58 files (2.6 MB) with a manifest and separate labels; a test keeps the committed set current. |
 | 2026-12-04 | RG-123 Interface preview | #26 | 26 | Next.js app in apps/web: 3D overview, board, package proof trace with evidence viewer, config diff, review, priority and policy views on preview envelopes cited to the committed Alpha set; web CI job; apps/web excluded from the uv workspace. |
+| 2026-12-04 | RG-023 Projects Beta and Gamma | #25 | 7 | Beta (6 packages, vendors 5-7, layout B, its own policy) and Gamma (5 owner-furnished packages, owner approvals, layout B). Alpha moved to layout A throughout so no layout is shared. Single-layout documents (contract, authority matrix, delegation, addendum) are shared by all projects. |

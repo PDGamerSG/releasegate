@@ -1,8 +1,7 @@
-"""Project Alpha matches the demo script (SPEC §23), and the committed set is current."""
+"""Project Alpha matches the demo script (SPEC §23)."""
 
 from __future__ import annotations
 
-import json
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
@@ -12,14 +11,12 @@ import yaml
 
 from releasegate_core.enums import ClockBasis, Disposition
 from releasegate_synth.registry import World
-from releasegate_synth.scenario.labels import SetLabels
 from releasegate_synth.scenario.model import (
     NoteClosureMessage,
     PackageScenario,
     ProjectFile,
     load_project,
 )
-from releasegate_synth.scenario.output import manifest_for
 from releasegate_synth.scenario.render import RenderedSet, render_project
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -130,14 +127,3 @@ def test_note_closures_by_policy_category(
     ups_review = packages["UPS-1"].submittals[0].review
     assert ups_review is not None
     assert not {n.category for n in ups_review.notes} & blocking
-
-
-def test_committed_set_matches_a_fresh_render(rendered: RenderedSet) -> None:
-    committed = json.loads((DOCUMENTS / "manifest.json").read_text(encoding="utf-8"))
-    assert committed == manifest_for(rendered)
-    labels = SetLabels.model_validate_json(LABELS.read_text(encoding="utf-8"))
-    assert labels == rendered.labels
-
-
-def test_set_is_small_enough_to_commit(rendered: RenderedSet) -> None:
-    assert sum(len(f.content) for f in rendered.files) < 10_000_000

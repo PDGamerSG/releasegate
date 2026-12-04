@@ -1,0 +1,73 @@
+# SYNTHETIC scenario. The only copy of the stamped submittal is an unreadable scan.
+schema: releasegate-scenario/1
+id: gamma-gen-g1
+synthetic: true
+project: GAMMA
+description: >
+  The stamped generator submittal exists only as a badly degraded scan, so the
+  disposition and reviewer cannot be read. The owner's approval email is in order.
+cases: [10]
+seed: 24
+package:
+  tag: GEN-G1
+  type: generator
+  description: 1600 kVA standby generator
+  spec_section: 26 32 13
+  submittal_number: 26 32 13-030
+  vendor: 6
+  ofci: true
+  price: 640000
+  currency: EUR
+  attributes:
+    kw_rating: 1280 kW
+    kva_rating: 1600 kVA
+    system_voltage: 400/230V
+    frequency: 50 Hz
+    emissions_tier: EU Stage V
+    ul_standard: ISO 8528-5
+  schedule:
+    ros_date: 2027-10-18
+    lead_time_days: 210
+purchase_order:
+  number: OPO-G-0422
+  issued: 2026-05-25
+  layout: b
+  buyer: owner.project_manager
+  signer: owner.project_manager
+submittals:
+  - revision: A
+    issued: 2026-07-27
+    layout: b
+    transmittal: GT-0219
+    transmittal_layout: b
+    review:
+      reviewed_on: 2026-08-12
+      disposition: approved
+      stamp:
+        handwriting: scribbled
+        ink: blue
+      transmittal_layout: b
+      copies: [flatbed-severe]
+quote:
+  number: GQ-2208
+  issued: 2026-05-01
+  valid_until: 2026-08-01
+  layout: b
+  customer: owner.project_manager
+  lead_time:
+    min_weeks: 38
+    max_weeks: 42
+    basis: from_release
+    week_type: calendar
+  transit_days: 20
+  incoterm: DAP site
+threads:
+  - id: gen-g1-owner-approval
+    subject: GEN-G1 owner approval
+    messages:
+      - kind: approval
+        sent: 2026-08-18 16:20
+        sender: owner.owner_representative
+        to: [contractor.project_engineer]
+        revision: A
+        variant: 1

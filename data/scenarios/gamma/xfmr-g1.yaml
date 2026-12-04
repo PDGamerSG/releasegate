@@ -1,0 +1,63 @@
+# SYNTHETIC scenario. The owner's approval is missing.
+schema: releasegate-scenario/1
+id: gamma-xfmr-g1
+synthetic: true
+project: GAMMA
+description: >
+  The engineer of record approved the owner-furnished transformer, but the owner's
+  representative never approved it, and Gamma's policy requires both.
+cases: []
+seed: 22
+package:
+  tag: XFMR-G1
+  type: transformer
+  description: 2000 kVA cast resin transformer
+  spec_section: 26 12 19
+  submittal_number: 26 12 19-030
+  vendor: 3
+  ofci: true
+  price: 286000
+  currency: EUR
+  attributes:
+    kva_rating: 2000 kVA
+    primary_voltage: 10 kV delta
+    secondary_voltage: 400/230V
+    frequency: 50 Hz
+    transformer_type: Cast resin
+    cooling_class: AN
+    ul_standard: IEC 60076-11
+  schedule:
+    ros_date: 2027-06-21
+    lead_time_days: 130
+purchase_order:
+  number: OPO-G-0415
+  issued: 2026-05-04
+  layout: b
+  buyer: owner.project_manager
+  signer: owner.project_manager
+submittals:
+  - revision: A
+    issued: 2026-06-22
+    layout: b
+    transmittal: GT-0207
+    transmittal_layout: b
+    review:
+      reviewed_on: 2026-07-10
+      disposition: approved
+      stamp:
+        style: checkbox
+        ink: black
+      transmittal_layout: b
+quote:
+  number: TR-6620
+  issued: 2026-04-06
+  valid_until: 2026-07-06
+  layout: b
+  customer: owner.project_manager
+  lead_time:
+    min_weeks: 22
+    max_weeks: 26
+    basis: from_release
+    week_type: working
+  transit_days: 14
+  incoterm: DAP site

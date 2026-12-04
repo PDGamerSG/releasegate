@@ -55,6 +55,7 @@ from releasegate_synth.documents.review_comments import ReviewComments, render_r
 from releasegate_synth.documents.scenario_emails import (
     EarlyReleaseEmail,
     NoteClosureEmail,
+    OwnerApprovalEmail,
     ReturnedOnEmail,
 )
 from releasegate_synth.documents.stamp import ReviewStamp
@@ -77,6 +78,7 @@ from releasegate_synth.registry import (
 from releasegate_synth.scans import ScanKind, Severity, photograph, scan_pdf
 from releasegate_synth.scenario.labels import DocumentLabel, ScenarioLabels, SetLabels
 from releasegate_synth.scenario.model import (
+    ApprovalMessage,
     EarlyReleaseMessage,
     Message,
     NoteClosureMessage,
@@ -313,6 +315,7 @@ class _PackageRenderer:
         spec = self.scenario.purchase_order
         signed = spec.status is not POStatus.UNSIGNED
         signer = self.parties.person(spec.signer)
+        buyer = self.parties.person(spec.buyer)
         original = PurchaseOrder(
             po_number=spec.number,
             revision=0,
@@ -320,8 +323,8 @@ class _PackageRenderer:
             project_code=self.project.code,
             project_name=self.project.name,
             site=self.project.site,
-            buyer_org=self.contractor,
-            buyer=self.parties.person(spec.buyer),
+            buyer_org=self.world.organization(buyer.organization_id),
+            buyer=buyer,
             vendor=self.vendor,
             vendor_contact=self.parties.person("vendor.supplier"),
             package_tag=self.package.tag,
@@ -580,6 +583,7 @@ class _PackageRenderer:
         spec = self.scenario.quote
         if spec is None:
             return
+        customer = self.parties.person(spec.customer)
         quote = Quote(
             number=spec.number,
             revision=spec.revision,
@@ -587,8 +591,8 @@ class _PackageRenderer:
             valid_until=spec.valid_until,
             vendor=self.vendor,
             vendor_contact=self.parties.person(spec.contact),
-            customer=self.contractor,
-            customer_contact=self.parties.person("contractor.buyer"),
+            customer=self.world.organization(customer.organization_id),
+            customer_contact=customer,
             project_name=self.project.name,
             package_tag=self.package.tag,
             package_type=self.package.type,
@@ -755,6 +759,18 @@ class _PackageRenderer:
                 disposition=spec.disposition,
             ).message()
             facts |= {"revision": spec.revision, "returned": spec.returned.isoformat()}
+        elif isinstance(spec, ApprovalMessage):
+            message = OwnerApprovalEmail(
+                sender=sender,
+                to=to,
+                cc=cc,
+                sent=sent,
+                variant=variant,
+                tag=self.package.tag,
+                submittal=number,
+                revision=spec.revision,
+            ).message()
+            facts |= {"revision": spec.revision, "approves": number}
         else:
             message = ThreadMessage(
                 sender=sender,

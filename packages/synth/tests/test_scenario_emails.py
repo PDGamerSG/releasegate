@@ -14,9 +14,11 @@ from releasegate_synth.documents.scenario_emails import (
     EARLY_RELEASE,
     NOTE_CLOSED,
     NOTE_NOT_CLOSED,
+    OWNER_APPROVAL,
     RETURNED_ON,
     EarlyReleaseEmail,
     NoteClosureEmail,
+    OwnerApprovalEmail,
     ReturnedOnEmail,
 )
 from releasegate_synth.registry import World
@@ -42,7 +44,7 @@ def _people(world: World) -> dict[str, Any]:
 
 
 def test_every_scenario_type_has_three_distinct_wordings() -> None:
-    for templates in (NOTE_CLOSED, NOTE_NOT_CLOSED, EARLY_RELEASE, RETURNED_ON):
+    for templates in (NOTE_CLOSED, NOTE_NOT_CLOSED, EARLY_RELEASE, RETURNED_ON, OWNER_APPROVAL):
         assert len(set(templates)) >= 3
 
 
@@ -144,3 +146,22 @@ def test_a_closure_can_be_a_reply_in_a_thread(world: World) -> None:
     raws = render_thread(build_thread("note3", "Comment 3", [question, closure]))
     reply = _body(raws[1])
     assert reply.index("can be considered resolved") < reply.index("> We are still reviewing")
+
+
+@pytest.mark.parametrize("variant", [0, 1, 2])
+def test_owner_approval_emails_name_the_revision(world: World, variant: int) -> None:
+    people = _people(world)
+    scenario = OwnerApprovalEmail(
+        sender=people["rep"],
+        to=(people["pe"],),
+        sent=SENT,
+        variant=variant,
+        tag="SWGR-G1",
+        submittal="26 23 00-010",
+        revision="A",
+    )
+    body = _body(render_thread(build_thread(f"ok-{variant}", "Approval", [scenario.message()]))[0])
+    assert "26 23 00-010" in body
+    assert "Rev A" in body or "revision A" in body
+    assert "Owner" in body
+    assert people["rep"].name in body

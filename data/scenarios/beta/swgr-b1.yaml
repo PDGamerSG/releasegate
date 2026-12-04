@@ -1,0 +1,74 @@
+# SYNTHETIC scenario. A dimensional comment that Beta's policy treats as non-blocking.
+schema: releasegate-scenario/1
+id: beta-swgr-b1
+synthetic: true
+project: BETA
+description: >
+  Approved as noted with a dimensional comment and an editorial comment. Beta's policy
+  treats both categories as non-blocking. The stamped return was also faxed.
+cases: []
+seed: 14
+package:
+  tag: SWGR-B1
+  type: switchgear
+  description: 480V switchgear, hall 3
+  spec_section: 26 23 00
+  submittal_number: 26 23 00-018
+  vendor: 5
+  price: 1340000
+  attributes:
+    interrupting_rating: 100 kAIC
+    sccr: 100 kA SCCR
+    bus_bracing: 100 kA short-time withstand
+  schedule:
+    ros_date: 2027-10-04
+    lead_time_days: 200
+purchase_order:
+  number: PO-BETA-2002
+  issued: 2026-05-18
+  layout: b
+submittals:
+  - revision: "0"
+    issued: 2026-07-13
+    layout: b
+    transmittal: TX-3311
+    transmittal_layout: b
+    review:
+      reviewed_on: 2026-07-29
+      disposition: approved_as_noted
+      stamp:
+        wording: EXCEPTIONS NOTED
+        ink: red
+        rotation: 3
+      comments_layout: b
+      transmittal_layout: b
+      notes:
+        - number: 1
+          sheet: E-102
+          category: dimensional
+          text: Overall lineup length differs from the room drawing by 150 mm. Confirm clearances on site.
+        - number: 2
+          category: editorial
+          text: Revision cloud missing on sheet E-101.
+      copies: [native, fax-mild]
+quote:
+  number: SG-24-1180
+  issued: 2026-04-20
+  valid_until: 2026-07-20
+  layout: b
+  lead_time:
+    min_weeks: 36
+    max_weeks: 40
+    basis: from_release
+    week_type: calendar
+  transit_days: 6
+threads:
+  - id: swgr-b1-deposit
+    subject: PO-BETA-2002 deposit
+    messages:
+      - kind: message
+        sent: 2026-05-27 09:30
+        sender: vendor.supplier
+        to: [contractor.buyer]
+        cc: [contractor.procurement_manager]
+        body: We acknowledge receipt of the 10 percent deposit (USD 134,000.00) for PO-BETA-2002.

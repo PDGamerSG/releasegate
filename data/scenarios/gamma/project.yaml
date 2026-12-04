@@ -1,0 +1,46 @@
+# SYNTHETIC: Project Gamma is a fictional owner-furnished critical power build created for
+# this repository. Every organization, person and document is generated and labeled
+# synthetic.
+schema: releasegate-project/1
+synthetic: true
+project: GAMMA
+as_of: 2026-12-07
+timezone: Europe/Dublin
+seed: 303
+contract:
+  number: GAMMA-OFCI-003
+  effective: 2026-01-19
+  title: Owner-furnished equipment conditions (excerpt)
+  shop_drawing_variant: 1
+  early_release_allowed: true
+authority:
+  issued: 2026-02-02
+  issuer: owner
+  entries:
+    - person: engineer.engineer_of_record
+      actions: [approve_submittal]
+      effective_from: 2026-02-02
+    - person: engineer.engineer_of_record.2
+      actions: [approve_submittal]
+      effective_from: 2026-02-02
+    - person: owner.owner_representative
+      actions: [approve_submittal, early_release, release_to_manufacture]
+      max_value: 4000000
+      effective_from: 2026-02-02
+    - person: owner.project_manager
+      actions: [approve_change_order]
+      max_value: 1000000
+      effective_from: 2026-02-02
+schedule:
+  calendar:
+    name: Gamma site (synthetic)
+    holidays: [2026-12-25, 2026-12-26, 2027-01-01, 2027-03-17]
+  factory_calendar:
+    name: Gamma factory (synthetic)
+    holidays: [2026-12-25, 2026-12-26, 2027-01-01, 2027-03-17, 2027-04-05]
+packages:
+  - swgr-g1.yaml
+  - xfmr-g1.yaml
+  - ups-g1.yaml
+  - gen-g1.yaml
+  - ats-g1.yaml

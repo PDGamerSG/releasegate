@@ -1,0 +1,69 @@
+# SYNTHETIC scenario. An addendum after approval changes the transformer impedance.
+schema: releasegate-scenario/1
+id: beta-xfmr-b1
+synthetic: true
+project: BETA
+description: >
+  The transformer was approved at 5.75 percent impedance. Addendum 3, issued two months
+  later after a utility fault study, requires 6.5 percent. The quote's weeks are not
+  called calendar or working weeks.
+cases: [7]
+seed: 13
+package:
+  tag: XFMR-B1
+  type: transformer
+  description: 3000 kVA pad-mounted transformer
+  spec_section: 26 12 19
+  submittal_number: 26 12 19-011
+  vendor: 7
+  price: 455000
+  attributes:
+    kva_rating: 3000 kVA
+  schedule:
+    ros_date: 2027-07-12
+    lead_time_days: 160
+purchase_order:
+  number: PO-BETA-2006
+  issued: 2026-06-01
+  layout: b
+submittals:
+  - revision: "0"
+    issued: 2026-07-06
+    layout: b
+    transmittal: TX-3309
+    transmittal_layout: b
+    review:
+      reviewer: engineer.engineer_of_record.2
+      reviewed_on: 2026-08-03
+      disposition: approved
+      stamp:
+        style: checkbox
+        ink: green
+      transmittal_layout: b
+addenda:
+  - number: 3
+    issued: 2026-10-05
+    attributes:
+      impedance: 6.5%
+    narrative: The utility fault study requires a higher transformer impedance to limit fault current at the main switchboard.
+quote:
+  number: TQ-5521
+  issued: 2026-05-08
+  valid_until: 2026-08-08
+  layout: b
+  lead_time:
+    min_weeks: 28
+    max_weeks: 32
+    basis: from_drawing_approval
+    week_type: unstated
+    wording: 1
+  transit_days: 6
+threads:
+  - id: xfmr-b1-deposit
+    subject: PO-BETA-2006 down payment
+    messages:
+      - kind: message
+        sent: 2026-06-09 10:05
+        sender: vendor.supplier
+        to: [contractor.buyer]
+        body: Payment received. The 10 percent deposit on PO-BETA-2006 is confirmed.

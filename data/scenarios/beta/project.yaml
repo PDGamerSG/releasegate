@@ -1,0 +1,55 @@
+# SYNTHETIC: Project Beta is a fictional colocation hall expansion created for this
+# repository. Every organization, person and document is generated and labeled synthetic.
+schema: releasegate-project/1
+synthetic: true
+project: BETA
+as_of: 2026-12-07
+timezone: America/Phoenix
+seed: 202
+contract:
+  number: BETA-DB-014
+  effective: 2026-02-16
+  title: Design-build agreement (excerpt)
+  precedence_variant: 1
+  shop_drawing_variant: 1
+  deviation_variant: 1
+  early_release_allowed: true
+  early_release_variant: 1
+authority:
+  issued: 2026-03-02
+  issuer: contractor
+  revision: 1
+  entries:
+    - person: engineer.engineer_of_record
+      actions: [approve_submittal]
+      effective_from: 2026-03-02
+    - person: engineer.engineer_of_record.2
+      actions: [approve_submittal]
+      effective_from: 2026-03-02
+    - person: contractor.project_manager
+      package_types: [generator]
+      actions: [approve_submittal]
+      effective_from: 2026-03-02
+    - person: owner.owner_representative
+      actions: [early_release, release_to_manufacture]
+      max_value: 3000000
+      effective_from: 2026-03-02
+    - person: owner.project_manager
+      actions: [early_release]
+      max_value: 1500000
+      effective_from: 2026-03-02
+schedule:
+  calendar:
+    name: Beta site (synthetic)
+    holidays: [2026-12-25, 2027-01-01]
+  factory_calendar:
+    name: Beta factory (synthetic)
+    workdays: [0, 1, 2, 3, 4, 5]
+    holidays: [2026-12-25, 2027-01-01, 2027-07-05, 2027-09-06]
+packages:
+  - swbd-b1.yaml
+  - gen-b1.yaml
+  - xfmr-b1.yaml
+  - swgr-b1.yaml
+  - ups-b1.yaml
+  - ats-b1.yaml

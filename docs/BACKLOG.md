@@ -159,7 +159,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (2): six package scenarios (SWGR-A blocked by a PO revision, XFMR-2 with an ambiguous lead-time basis, a ready package, a ready_partial package, an open-note package, a package past its window) · rendered set with a manifest
   - Done when: the set matches the demo script in [SPEC §23](SPEC.md#23-demo-script-5-minutes-or-less).
 
-- [ ] **RG-023 · Projects Beta and Gamma**
+- [x] **RG-023 · Projects Beta and Gamma**
   - Branch: `data/projects-beta-gamma` · Depends: RG-021
   - Commits (2): Beta (different vendors, layouts and policy) · Gamma (an OFCI-heavy project with owner approvals)
   - Done when: each project has 4–8 packages, and no layout is shared with Alpha.

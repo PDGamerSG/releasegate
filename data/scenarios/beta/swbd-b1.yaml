@@ -1,0 +1,61 @@
+# SYNTHETIC scenario. Beta's policy lets "For Record Only" permit release.
+schema: releasegate-scenario/1
+id: beta-swbd-b1
+synthetic: true
+project: BETA
+description: >
+  The switchboard submittal is returned "REVIEWED FOR GENERAL CONFORMANCE", which Beta's
+  policy treats as permitting release. The deposit is confirmed by the supplier.
+cases: []
+seed: 11
+package:
+  tag: SWBD-B1
+  type: switchboard
+  description: 480V switchboard, hall 3
+  spec_section: 26 24 13
+  submittal_number: 26 24 13-021
+  vendor: 5
+  price: 298000
+  schedule:
+    ros_date: 2027-06-14
+    lead_time_days: 120
+purchase_order:
+  number: PO-BETA-2001
+  issued: 2026-05-26
+  layout: b
+submittals:
+  - revision: "0"
+    issued: 2026-06-29
+    layout: b
+    transmittal: TX-3301
+    transmittal_layout: b
+    review:
+      reviewed_on: 2026-07-14
+      disposition: for_record_only
+      stamp:
+        wording: REVIEWED FOR GENERAL CONFORMANCE
+        ink: black
+        style: single
+      transmittal_layout: b
+quote:
+  number: SB-24-0611
+  issued: 2026-05-04
+  valid_until: 2026-08-04
+  layout: b
+  lead_time:
+    min_weeks: 20
+    max_weeks: 24
+    basis: aro
+    week_type: calendar
+  transit_days: 5
+threads:
+  - id: swbd-b1-deposit
+    subject: PO-BETA-2001 deposit received
+    messages:
+      - kind: message
+        sent: 2026-06-04 08:40
+        sender: vendor.supplier
+        to: [contractor.buyer]
+        body: >
+          We confirm receipt of your deposit of USD 29,800.00, 10 percent of the order
+          value, against PO-BETA-2001 on 3 June 2026.

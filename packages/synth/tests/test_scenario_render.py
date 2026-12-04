@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import email
 import json
-from datetime import date
+from datetime import date, datetime
 from email import policy
 from pathlib import Path
 from typing import Any, cast
@@ -12,9 +12,11 @@ import pytest
 from releasegate_core.enums import DocType
 from releasegate_synth.registry import World
 from releasegate_synth.scenario.model import (
+    ApprovalMessage,
     PackageScenario,
     ProjectFile,
     ScenarioError,
+    ThreadSpec,
     load_project,
 )
 from releasegate_synth.scenario.render import RenderedSet, render_project, sha256
@@ -198,3 +200,36 @@ def test_unknown_people_and_documents_are_errors(
     )
     with pytest.raises(ScenarioError, match="po-rev7"):
         render_project(world, project, [bad_duplicate])
+
+
+def test_owner_furnished_packages_have_owner_pos_and_approvals(
+    world: World, loaded: tuple[ProjectFile, list[PackageScenario]]
+) -> None:
+    project, packages = loaded
+    xfmr = packages[1]
+    approval = ApprovalMessage(
+        kind="approval",
+        sent=datetime(2026, 7, 22, 10, 0),
+        sender="owner.owner_representative",
+        to=["contractor.project_engineer"],
+        revision="A",
+        variant=1,
+    )
+    ofci = xfmr.model_copy(
+        update={
+            "package": xfmr.package.model_copy(update={"ofci": True}),
+            "purchase_order": xfmr.purchase_order.model_copy(
+                update={"buyer": "owner.project_manager", "signer": "owner.project_manager"}
+            ),
+            "threads": [
+                ThreadSpec(id="owner-ok", subject="XFMR-2 owner approval", messages=[approval])
+            ],
+        }
+    )
+    rendered = render_project(world, project, [ofci])
+    owner = world.organization(world.project("ALPHA").owner_id)
+    po = pdf_text(rendered.file("ALPHA/XFMR-2/PO-ALPHA-1007_rev0.pdf").content)
+    assert owner.name.upper() in po.upper()
+    mail = rendered.file("ALPHA/XFMR-2/owner-ok-1.eml")
+    assert mail.label.facts["kind"] == "approval"
+    assert "26 12 19-001" in _body(mail.content)
