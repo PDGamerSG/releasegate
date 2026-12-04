@@ -22,7 +22,7 @@ const STEPS: Step[] = [
     upTo: 0,
     doc: "po-alpha-1001-r3",
     page: 1,
-    frame: [330, 70, 565, 145],
+    frame: [334, 10, 612, 194],
     marks: [
       { bbox: [500, 79, 555, 94], label: "R1" },
       { bbox: [424, 127, 459, 139] },
@@ -33,7 +33,7 @@ const STEPS: Step[] = [
     upTo: 3,
     doc: "sub-262300-003-rb",
     page: 1,
-    frame: [495, 40, 735, 170],
+    frame: [486, 34, 758, 226],
     marks: [
       { bbox: [506, 71, 607, 82], label: "R3" },
       { bbox: [506, 123, 594, 132] },
@@ -45,7 +45,7 @@ const STEPS: Step[] = [
     upTo: 4,
     doc: "po-alpha-1001-r3",
     page: 1,
-    frame: [48, 552, 330, 624],
+    frame: [44, 470, 330, 656],
     marks: [
       { bbox: [54, 558, 247, 569], tone: "fail", label: "R5" },
       { bbox: [54, 591, 250, 603], tone: "fail" },
@@ -57,7 +57,7 @@ const STEPS: Step[] = [
     upTo: 4,
     doc: "sub-262300-003-rb",
     page: 2,
-    frame: [38, 126, 300, 197],
+    frame: [30, 40, 394, 270],
     marks: [
       { bbox: [43, 131, 207, 142], tone: "fail", label: "R5" },
       { bbox: [43, 164, 210, 176], tone: "fail" },
@@ -144,7 +144,7 @@ export function ProofSequence({ pkg }: { pkg: PackageView }) {
         </div>
 
         <div className="relative">
-          <DocumentPage doc={doc} page={s.page} frame={s.frame} marks={s.marks} aspect={0.66} fill={0.7} maxZoom={2.2} className="shadow-[0_30px_80px_-30px_rgba(21,25,28,0.45)]" />
+          <DocumentPage doc={doc} page={s.page} frame={s.frame} marks={s.marks} aspect={0.66} fill={1} maxZoom={3} className="shadow-[0_30px_80px_-30px_rgba(21,25,28,0.45)]" />
           {/* Warm the cache so each step's page is ready before it is shown. */}
           <div className="hidden" aria-hidden>
             {Array.from(new Set(STEPS.map((st) => (documents[st.doc] as PdfDocument).images[st.page]))).map((src) =>
