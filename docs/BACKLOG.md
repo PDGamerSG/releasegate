@@ -206,7 +206,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (2): Docling table extraction mapped to the page model · header normalization for PO line and attribute tables
   - Done when: the PO tables from both layouts are recovered with cell bounding boxes.
 
-- [ ] **RG-032 · Spreadsheet ingestion**
+- [x] **RG-032 · Spreadsheet ingestion**
   - Branch: `feat/docai-spreadsheets` · Depends: RG-005
   - Commits (2): xlsx and csv reader with sheet, row and cell citations · header detection and type coercion, with errors for ambiguous cells
   - Done when: every extracted value cites its sheet, row and column.
@@ -274,7 +274,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
 
 ## M3 · Decision engine (Fri 4 Dec)
 
-- [ ] **RG-044 · Rule framework**
+- [x] **RG-044 · Rule framework**
   - Branch: `feat/rules-framework` · Depends: RG-005, RG-008
   - Commits (3): `Rule` interface and `RuleResult` with evidence · registry and proof-trace builder · policy injection and per-rule configuration
   - Done when: a rule cannot return `pass` or `fail` without evidence, which is enforced by type and by test.
