@@ -46,6 +46,8 @@ releasegate-synth = { workspace = true }
 
 [tool.uv.workspace]
 members = ["packages/*", "apps/*"]
+# The Next.js app is a pnpm project, not a Python package.
+exclude = ["apps/web"]
 
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib -q"
