@@ -24,7 +24,7 @@ This file is the memory between working sessions. Read it first in every session
 - Names and affiliations of all team members, for the Devpost submission.
 - License for the code. Note: `xerparser`, which SPEC §12 and RG-042 plan to use for P6 import, is GPL-3.0 (today it is only a test dependency), and PyMuPDF is AGPL-3.0. If the chosen license is not GPL-compatible, RG-042 will need its own XER reader.
 - Who writes the held-out answer keys for Project Zeta (RG-025)? It must not be whoever writes the rules code. They run `uv run python -m eval.author` for each Zeta package (see `eval/README.md`), and a check rejects held-out keys from a rules author.
-- Which cloud hosts to use (Fly.io, Render or Cloud Run, plus Vercel, Neon and R2), and who owns those accounts.
+- Cloud hosts: on 2026-12-04 the owner chose Render, on the owner's account, and the web preview is live there. Still open for RG-091: the Postgres host (Neon or Render Postgres) and object storage (R2 or S3), and who owns those accounts.
 
 ## Status by milestone
 
@@ -80,4 +80,5 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-04 | RG-026 Data documentation | #29 | 2 | docs/DATA.md: rebuild commands for all six sets, generator layers, labels, deny-list, splits, the five rules that keep keys independent, and public sources. |
 | 2026-12-04 | RG-027 Page model and native PDF text | #30 | 3 | Page and word model in PDF points (top-left origin) with lines grouped by vertical overlap; PyMuPDF text layer; page PNGs cached by sha256, page and dpi. |
 | 2026-12-04 | RG-028 Model client | #31 | 4 | ModelClient in packages/docai/llm: task router from RG_MODEL_* settings, JSON-schema structured output via output_config.format (forced tool_choice is rejected by current Sonnet and Opus), SDK timeout and retries, ModelUsage metering with a configurable price table, sha256-keyed record-and-replay cassettes; all tests use a fake transport. |
+| 2026-12-04 | (deploy) Web preview on Render | #32 | 4 | render.yaml Blueprint for the web app on Render's free plan, auto-deployed from `main` after CI; live at https://releasegate.pallabdas.me (a Namecheap CNAME to releasegate-web.onrender.com). Groundwork for RG-091, which stays open. |
 | 2026-12-04 | RG-029 Prompt registry | #33 | 3 | Prompts as packages/docai/prompts/<id>.md with YAML front matter (id, version, task, description, effort, max_tokens); prompts.lock holds the sha256 of every released version; check fails on an edit without a version bump (a test runs it, so CI fails); ModelClient.call requires a registered Prompt and records its id, version and hash. |
