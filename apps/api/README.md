@@ -1,3 +1,38 @@
 # releasegate-api
 
-FastAPI service exposing projects, documents, readiness, release windows, priority, verdicts and run metrics over REST. The OpenAPI document is generated from the code.
+FastAPI service exposing projects, documents, readiness, release windows, priority, verdicts and run metrics over REST. The OpenAPI document is generated from the code and committed as [`openapi.json`](openapi.json).
+
+## Run it
+
+```bash
+docker compose -f deploy/docker-compose.yml up -d postgres   # database on localhost:55432
+uv run python -m releasegate_core.db.migrate upgrade
+uv run python -m releasegate_api            # add --reload while developing
+```
+
+The interactive documentation is served at `http://localhost:8000/docs`.
+
+## Endpoints so far
+
+| Route | Purpose |
+|---|---|
+| `GET /healthz` | Liveness. Answers while the process can serve requests; checks no dependency. |
+| `GET /readyz` | Readiness. Runs `SELECT 1` on the database and writes a probe to the object store (or `HeadBucket` on S3), each bounded by `RG_READINESS_TIMEOUT_S`. Answers 503 with the failed checks when either fails. |
+| `GET /docs`, `GET /openapi.json` | Interactive documentation and the OpenAPI document. |
+
+`/v1` routes join as their backlog items land (RG-062 documents, RG-064 decisions, RG-067 run metrics).
+
+## Conventions
+
+- **Request ids.** Every response carries `X-Request-ID`. A caller may send its own; it is kept when it is at most 128 characters of `A-Z a-z 0-9 . _ : -`, and replaced by a new `req_` id otherwise, so a header cannot inject text into logs.
+- **Errors.** Every error is an RFC 9457 problem document (`application/problem+json`) with `type`, `title`, `status`, `detail`, `instance` and `request_id`, plus `errors` for invalid input. An unexpected failure answers 500 with a generic detail; the exception is logged with the request id and never sent to the caller. Routes raise `ProblemError(status, slug, detail)` for a specific problem type.
+- **Settings.** Environment variables with the `RG_` prefix (see [`.env.example`](../../.env.example)): `RG_API_HOST`, `RG_API_PORT`, `RG_CORS_ORIGINS` (comma-separated), `RG_LOG_LEVEL`, `RG_READINESS_TIMEOUT_S`, plus the database and storage settings shared with the worker and MCP server.
+
+## OpenAPI document
+
+```bash
+uv run python -m releasegate_api.openapi           # regenerate apps/api/openapi.json
+uv run python -m releasegate_api.openapi --check   # fail if it is stale
+```
+
+A test fails when the committed document differs from the app, so a route cannot change without its document.
