@@ -40,3 +40,57 @@ Dates always check the order. When a later revision is dated before an earlier o
 - A stamp that names no revision on file is ambiguous and goes to the engineer of record.
 
 **Precedence.** The policy's contract order of precedence is returned with its policy citation, for the tools that settle conflicts between documents.
+
+## Configuration match (tool 3, `match_configuration`)
+
+`match_configuration(records, controlling, policy)` compares the controlling PO revision (tool 2's latest executed revision) with the reviewed submittal revision (the latest one a stamp names), attribute by attribute, using the package type's catalog. `configuration_envelope(...)` wraps the result in the `releasegate/1.0` envelope.
+
+**Reading values** (`values.py`). Each catalog kind has one reader built on `releasegate_core.notation` and `releasegate_core.units`:
+- `65,000 A` and `65 kA` read the same value.
+- `480Y/277V` is a wye system.
+- `3200AF/3200AT` carries both a frame and a trip.
+- `UL 1558` and `ISO 8528-5` are standards.
+- A rating of another kind is a problem, not a value. For example, `65 kA SCCR` given as an interrupting rating.
+- Text that states two values is a problem too.
+
+**Comparing.** The catalog's mode decides what agrees:
+
+| Mode | Agrees when |
+|---|---|
+| `exact` | The normalized values are equal. A voltage system must state every component that the PO states. |
+| `at_least` | The submittal's rating is greater than or equal to the PO's. |
+| `at_most` | The submittal's value is less than or equal to the PO's. |
+| `set_equal` | The two sides list the same set of standards. |
+| `tolerance` | The difference is within the catalog's absolute or relative tolerance. |
+
+Free text matches when it is equal after normalizing case, punctuation and word order. Otherwise it needs a person's `review`.
+
+**Statuses.**
+
+| Status | Meaning |
+|---|---|
+| `match` | The two values agree. |
+| `mismatch` | The two values do not agree. |
+| `missing` | One side does not state the attribute. |
+| `unreadable` | The text cannot be read as its kind, or it states two values. |
+| `review` | Free text still differs after normalizing. |
+| `not_stated` | Neither side states the attribute. |
+
+Only release-critical attributes decide the outcome. The catalog says which attributes are release-critical, and `configuration.critical_overrides` in the policy can change that. Missing, unreadable and review make the outcome `unresolved`. An attribute that neither side states sets no requirement. The outcome is never `match` unless at least one release-critical attribute was stated on both sides.
+
+**PO revisions are restatements.** An attribute stated in an earlier revision but not in the controlling one is `missing`. The finding names the earlier value, so a person can confirm whether a change-only revision left it unchanged.
+
+**Changes after approval** (adversarial cases 1 and 2):
+- The approval date is the earliest date on the stamps that name the reviewed revision.
+- The PO revision in effect on that date is the latest executed revision dated on or before it.
+- Each attribute that differs between that revision and the controlling one is a change after approval.
+- A release-critical change fails unless the approved submittal already shows the new value.
+- A non-critical change, such as a new delivery point, is only noted.
+- Without a readable stamp date, changes are not checked. The direct comparison still decides.
+
+**Envelope.** Each release-critical attribute is a finding cited on both sides: the PO quote and the submittal quote. Each change after approval is a finding cited on the two PO revisions.
+- The envelope is `ok` when every release-critical attribute is decided. Mismatches are `fail` findings, with one hand-off to the engineer of record for an approved resubmittal.
+- The envelope is `needs_human` otherwise. Each hand-off names the role that must act:
+  - the buyer, for a PO value;
+  - the document controller, for a submittal sheet or a legible copy;
+  - the engineer of record, for wording that needs judgment.
