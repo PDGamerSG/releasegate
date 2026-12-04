@@ -28,6 +28,8 @@ class IdPrefix(StrEnum):
     EVENT = "evt"
     JOB = "job"
     TOKEN = "tok"
+    REQUEST = "req"
+    """An API request, echoed in the ``X-Request-ID`` header and in problem details."""
 
 
 _ULID_RE = re.compile(r"^[0-7][0-9A-HJKMNP-TV-Z]{25}$")
