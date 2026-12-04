@@ -9,7 +9,7 @@ Product code (`packages/core`, `docai`, `rules`, `schedule`, `connectors` and `a
 `releasegate_synth.world.generate_world(seed)` builds the fictional organizations, people and projects every synthetic document draws on:
 
 - eight manufacturers, each with two sales engineers;
-- for each of the projects Alpha, Beta and Gamma, an owner (two owner's representatives and a project manager), a general contractor (buyer, procurement manager, project manager, project engineer, contracts manager, document controller and scheduler) and an engineering firm (two engineers of record and a project engineer).
+- for each of the projects Alpha, Beta, Gamma, Delta, Epsilon and Zeta, an owner (two owner's representatives and a project manager), a general contractor (buyer, procurement manager, project manager, project engineer, contracts manager, document controller and scheduler) and an engineering firm (two engineers of record and a project engineer).
 
 Every entity has `synthetic: true`. Names are drawn from neutral word lists and checked against a deny-list of real manufacturers, contractors, engineers, data center owners and the challenge host (`releasegate_synth.denylist`). Email addresses and domains use the reserved `.example` top-level domain, so no generated address can reach a real mailbox.
 
