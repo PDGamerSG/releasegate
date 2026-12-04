@@ -8,6 +8,7 @@ dependencies = [
     "anthropic>=2.17",
     "pydantic>=2.9",
     "pydantic-settings>=2.6",
+    "openpyxl>=3.1",
     "pymupdf>=2.2",
     "pyyaml>=6.0",
     "releasegate-core",

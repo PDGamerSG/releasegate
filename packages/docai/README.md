@@ -35,3 +35,13 @@ result.usage  # a ModelUsage record: model, tokens, cost, latency, prompt id, ve
 - **Timeouts and retries.** `RG_LLM_TIMEOUT_S` and `RG_LLM_MAX_RETRIES` go to the SDK, which retries rate limits and server errors with exponential backoff.
 - **Metering.** Every call, including one whose reply is unusable, adds a `ModelUsage` record to the client's `UsageMeter`. Cost comes from the price table (`RG_PRICE_TABLE`, or the built-in published prices).
 - **Record and replay.** `RG_LLM_MODE=replay` (the default) answers from cassettes under `RG_CASSETTE_DIR` and never calls the API; a missing cassette is an error. `record` calls the API and saves each response; `live` calls without saving. A cassette is named by the sha256 of the exact request, so a changed prompt, document or schema needs a new recording. Replayed usage keeps the cost and latency measured when it was recorded, marked `cached`.
+
+## Document classifier
+
+`releasegate_docai.classify.Classifier().classify(name, data)` returns a `Classification`: the `DocType`, a confidence computed from evidence, the method (`format`, `cues`, `model` or `none`), the verbatim text that identified the type, and a reason when the answer is `unknown`.
+
+1. **Format.** Primavera P6 XER and Microsoft Project XML files are schedules.
+2. **Cues.** Weighted heading cues in the title zone (the first twelve lines, an email's subject, a workbook's sheet names and first rows) and vocabulary cues in the body. Confidence is the best type's strength (score over 8, capped at 1) times its lead over the runner-up. An email stays an email unless the cues for an early-release authorization or a delegation reach 6; quoted earlier messages are ignored.
+3. **Model.** With a `ModelClient` and the `classify` prompt, weak cues go to Haiku, which must quote the words that show the type. The answer is kept only if the quote is in the text, at 0.85 when the cues agree and 0.65 when they do not.
+
+Anything below 0.6 is `unknown`, never forced into a type. A file with no readable text (a scan or photo before OCR) is `unknown` too. On the dev and calibration sets, every one of the 323 documents with readable text is classified correctly, none is given a wrong type, and the 15 scans and photos are `unknown` until OCR (RG-038) supplies their text.
