@@ -1,6 +1,8 @@
 import { Brand } from "@/components/ui/Brand";
 import { AppNav, type NavItem } from "@/components/app/AppNav";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
+import { CommandMenu, CommandMenuTrigger } from "@/components/app/CommandMenu";
+import { menuEntries } from "@/lib/commands";
 
 const NAV: NavItem[] = [
   { href: "/board", label: "Board", icon: "board" },
@@ -14,7 +16,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-bg text-text lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
       <aside className="sticky top-0 hidden h-screen flex-col border-r border-line bg-surface px-3 pb-4 pt-5 lg:flex">
         <Brand className="px-2" />
-        <AppNav items={NAV} variant="sidebar" className="mt-8" />
+        <div className="mt-7">
+          <CommandMenuTrigger variant="sidebar" />
+        </div>
+        <AppNav items={NAV} variant="sidebar" className="mt-4" />
         <div className="mt-auto flex items-center justify-between gap-2 rounded-xl border border-line bg-bg/50 py-2.5 pl-3 pr-1.5">
           <div className="min-w-0">
             <p className="truncate text-[13.5px] font-medium">Project Alpha</p>
@@ -32,6 +37,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <Brand />
             <div className="ml-auto flex items-center gap-2">
               <span className="rounded-full border border-line px-2.5 py-1 text-[12px] font-medium text-text-2">Synthetic data</span>
+              <CommandMenuTrigger variant="icon" />
               <ThemeToggle />
             </div>
           </div>
@@ -39,6 +45,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </header>
 
         <PreviewNotice />
+        <CommandMenu entries={menuEntries()} />
         <main id="main" className="mx-auto max-w-[1320px] px-4 pb-24 pt-8 md:px-8 lg:pt-10">
           {children}
         </main>

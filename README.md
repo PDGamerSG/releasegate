@@ -188,6 +188,8 @@ ReleaseGate is built on these open-source projects:
 | [json-schema-to-typescript](https://github.com/bcherny/json-schema-to-typescript) | envelope types for the web app | MIT |
 | [Geist and Geist Mono](https://github.com/vercel/geist-font) | typefaces | SIL Open Font License 1.1 |
 
+Two web components are adapted from community components on [21st.dev](https://21st.dev) and restyled with the project's own tokens: the command menu from "Command Palette" by ebnsina, and the panel meter digits from "Segmented LCD Number Ticker" by shadcnspace.
+
 ## Repository map
 
 ```

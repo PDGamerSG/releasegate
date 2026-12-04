@@ -1,0 +1,65 @@
+import { byPriority } from "@/preview/alpha";
+import { documents } from "@/preview/documents";
+import { citationsOf, evidenceHref } from "@/lib/evidence";
+import { DECISION, ROLE_LABEL } from "@/lib/status";
+
+export type MenuGroup = "Packages" | "Documents" | "Pages";
+
+/** One place the command menu can go. Plain data, so a server layout can pass it to the client. */
+export interface MenuEntry {
+  id: string;
+  group: MenuGroup;
+  label: string;
+  hint?: string;
+  href: string;
+  keywords: string[];
+  /** Equipment tag, shown as a nameplate. */
+  tag?: string;
+  /** Pilot-lamp color of the package decision. */
+  lamp?: string;
+  status?: string;
+}
+
+const PAGES: MenuEntry[] = [
+  { id: "page-board", group: "Pages", label: "Release board", href: "/board", keywords: ["packages", "ranked", "board"] },
+  { id: "page-review", group: "Pages", label: "Review queue", href: "/review", keywords: ["hand-offs", "handoffs", "questions", "inbox"] },
+  { id: "page-priority", group: "Pages", label: "Priority", href: "/priority", keywords: ["rank", "order", "chase", "cost of delay"] },
+  { id: "page-policy", group: "Pages", label: "Policy and authority", href: "/policy", keywords: ["authority matrix", "rules", "settings", "yaml"] },
+  { id: "page-overview", group: "Pages", label: "Overview", href: "/", keywords: ["home", "landing"] },
+];
+
+/** Packages in priority order, then every cited document (opening at its first citation), then pages. */
+export function menuEntries(): MenuEntry[] {
+  const ranked = byPriority();
+
+  const packages: MenuEntry[] = ranked.map((p) => {
+    const d = DECISION[p.readiness.status];
+    const h = p.readiness.handoff;
+    return {
+      id: `pkg-${p.tag}`,
+      group: "Packages",
+      label: p.tag,
+      hint: p.description,
+      href: `/packages/${p.tag.toLowerCase()}`,
+      keywords: [p.description, d.label, ...(h ? [ROLE_LABEL[h.role]] : [])],
+      tag: p.tag,
+      lamp: d.lamp,
+      status: d.label,
+    };
+  });
+
+  const seen = new Set<string>();
+  const docs: MenuEntry[] = [];
+  for (const p of ranked) {
+    for (const c of citationsOf(p)) {
+      const id = c.evidence.doc_id;
+      const doc = id ? documents[id] : undefined;
+      const href = evidenceHref(p.tag, c.evidence);
+      if (!id || !doc || !href || seen.has(id)) continue;
+      seen.add(id);
+      docs.push({ id: `doc-${id}`, group: "Documents", label: doc.title, hint: doc.file, href, keywords: [doc.file, p.tag] });
+    }
+  }
+
+  return [...packages, ...docs, ...PAGES];
+}

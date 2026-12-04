@@ -6,7 +6,8 @@ import { SlackChart, WindowRuler } from "@/components/ui/WindowRuler";
 import { Brand } from "@/components/ui/Brand";
 import { documents } from "@/preview/documents";
 import { DECISION, ROLE_LABEL } from "@/lib/status";
-import { longDate, shortDate } from "@/lib/format";
+import { daysBetween, longDate, shortDate } from "@/lib/format";
+import { CountBackMeter, type MeterStep } from "@/components/landing/CountBackMeter";
 
 /* ---------------------------------------------------------------- Window */
 
@@ -21,6 +22,14 @@ export function WindowSection({ packages, asOf }: { packages: PackageView[]; asO
       latest: p.window.result.latest_release,
       note: p.window.result.latest_release ? `Release by ${shortDate(p.window.result.latest_release)}` : "Ask the supplier",
     }));
+  const w = swgrA.window.result;
+  const steps: MeterStep[] = [
+    { label: "Required on site", detail: shortDate(w.ros_date), delta: daysBetween(asOf.slice(0, 10), w.ros_date) },
+    { label: "Site buffer", detail: "receiving and setting", delta: -w.site_buffer_days },
+    { label: "Transit", detail: "from the quote", delta: -(w.transit_days ?? 0) },
+    { label: "Factory", detail: `${w.lead_time_weeks[1]} weeks, longest quote`, delta: -w.lead_time_weeks[1] * 7 },
+    { label: "Latest safe release", detail: shortDate(w.latest_release!), delta: 0 },
+  ];
 
   return (
     <section id="window" className="bg-switchroom text-paper" aria-labelledby="window-title">
@@ -31,6 +40,9 @@ export function WindowSection({ packages, asOf }: { packages: PackageView[]; asO
             <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-paper/75">
               Required-on-site date, minus site buffer, minus transit, minus the longest quoted lead time. Each input carries its source, and a policy default is labeled as an assumption. When a quote does not say what starts the clock, there is no date, only a question.
             </p>
+            <div className="mt-10">
+              <CountBackMeter steps={steps} />
+            </div>
           </div>
           <div className="space-y-14">
             <div>
