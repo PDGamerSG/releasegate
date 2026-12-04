@@ -206,7 +206,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (2): Docling table extraction mapped to the page model · header normalization for PO line and attribute tables
   - Done when: the PO tables from both layouts are recovered with cell bounding boxes.
 
-- [ ] **RG-032 · Spreadsheet ingestion**
+- [x] **RG-032 · Spreadsheet ingestion**
   - Branch: `feat/docai-spreadsheets` · Depends: RG-005
   - Commits (2): xlsx and csv reader with sheet, row and cell citations · header detection and type coercion, with errors for ambiguous cells
   - Done when: every extracted value cites its sheet, row and column.
