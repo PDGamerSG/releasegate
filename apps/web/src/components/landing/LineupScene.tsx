@@ -41,6 +41,9 @@ const CAMERA_START = new THREE.Vector3(5.5, 2.05, 7.5);
 const CAMERA_END = new THREE.Vector3(3.0, 1.5, 3.6);
 const LOOK_START = new THREE.Vector3(-0.15, 1.05, 0);
 const LOOK_END = new THREE.Vector3(1.05, 1.2, 0.35);
+const FOV = 30;
+/** Half the horizontal view, in tangent terms: the lineup keeps the same share of the width at any wide aspect. */
+const HALF_TAN_H = Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * 2.0;
 
 const scratch = {
   v: new THREE.Vector3(),
@@ -346,19 +349,23 @@ function Lineup({ progress, reduced, placeCallout, shift, onReady }: SceneProps)
   const scan = useRef<THREE.Mesh>(null);
   const scanMat = useRef<THREE.MeshBasicMaterial>(null);
   const start = useRef<number | null>(null);
-  const { camera, size } = useThree();
+  const size = useThree((s) => s.size);
+  const get = useThree((s) => s.get);
 
   useEffect(() => {
     onReady?.();
   }, [onReady]);
 
-  // Push the lineup into the right-hand part of the frame on wide screens.
+  // Push the lineup into the right-hand part of the frame on wide screens, and hold the
+  // horizontal field of view so the lineup takes the same share of the width at any aspect.
   useEffect(() => {
-    const cam = camera as THREE.PerspectiveCamera;
+    const cam = get().camera as THREE.PerspectiveCamera;
+    const aspect = size.width / size.height;
+    cam.fov = aspect < 1.05 ? FOV : THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(2 * Math.atan(HALF_TAN_H / aspect)), 26, 40);
     if (shift > 0) cam.setViewOffset(size.width, size.height, -size.width * shift, 0, size.width, size.height);
     else cam.clearViewOffset();
     cam.updateProjectionMatrix();
-  }, [camera, size, shift]);
+  }, [get, size, shift]);
 
   useEffect(() => {
     live.current = rig;
@@ -498,7 +505,7 @@ export default function LineupScene({ active, ...props }: SceneProps & { active:
       frameloop={active ? "always" : "never"}
       dpr={quality === "high" ? [1, 1.6] : 1}
       shadows
-      camera={{ position: CAMERA_START.toArray(), fov: 30, near: 0.1, far: 60 }}
+      camera={{ position: CAMERA_START.toArray(), fov: FOV, near: 0.1, far: 60 }}
       gl={{ antialias: false, powerPreference: "high-performance", stencil: false }}
       // Read the pointer from the whole page, so parallax works under the overlaid copy.
       eventSource={typeof document === "undefined" ? undefined : document.body}
