@@ -6,7 +6,7 @@ Models read documents here. They never decide whether a package is ready.
 
 ## Pages and words
 
-`releasegate_docai.pages.read_pdf(data)` returns one `Page` per PDF page with its words in reading order. Each `Word` has a bounding box in PDF points with the origin at the top-left (the `BBox` convention of citations), a line number and a confidence (1.0 for a text layer). Words are grouped into lines by vertical overlap, so a label and a value drawn separately still share a line. A page without words has no text layer and is routed to OCR.
+`releasegate_docai.pages.read_pdf(data)` returns one `Page` per PDF page with its words in reading order. Each `Word` has a bounding box in PDF points with the origin at the top-left (the `BBox` convention of citations), a line number and a confidence (1.0 for a text layer). Words are grouped into lines by vertical overlap, so a label and a value drawn separately still share a line. A word more than three times the page's median height (a diagonal ON HOLD watermark) gets a line of its own, so it never merges the lines it crosses. A page without words has no text layer and is routed to OCR.
 
 `releasegate_docai.images.PageImageCache(root).image(data, page, dpi)` renders a page to PNG once and keeps it under the document's sha256, page and resolution.
 
@@ -81,6 +81,32 @@ Unreadable values are `None` with an `ExtractionIssue`, never a guess.
 The first row is a header when it reads as headings. Headings normalize to a `ColumnRole` (`line`, `description`, `quantity`, `unit`, `unit_price`, `amount`, `attribute`, `value`, `po_value`, `submittal_value`, `revision`, `date`, `status`, `sheet`, `title`, ...), and the table gets a `TableKind`: `po_lines`, `attributes`, `revisions`, `sheet_index`, `key_value` (no header, label and value columns side by side) or `other`. Unknown headings keep their text and are listed in `unknown_headers`.
 
 `table_pairs.label_pairs(tables)` reads attribute and key-value tables into label/value cell pairs, and `attribute_pairs(tables, catalog)` maps each label to catalog attribute keys through the synonyms. A label shared by attributes of different kinds (a "main breaker" carries frame and trip) maps to all of them, and an unknown label to none.
+
+## Field extraction (`releasegate_docai.extract`)
+
+Extractors find fields by the labels forms print, never by position on one known layout, so a buyer's own form is read the same way as the synthetic ones.
+
+- **Labels** (`extract.labels`). `DocumentText` finds a value beside its label in a table (`PO Number | PO-ALPHA-1001`), below a heading (`Vendor` over an address block), or in a running line (`Order No. PO-BETA-2001 Amendment No. 00 Dated May 26, 2026`). Labels compare after `normalize_label` (case and punctuation ignored), never approximately. Column headings of a table with a header row name a column, not one value, and are skipped.
+- **Reader** (`extract.reader`). `FieldReader.agreed(name, signals)` keeps a value only when every signal for the field prints the same value; `keep` sends it through the grounding guard inside the region it was found in. A missing, conflicting or unprinted value is an `ExtractionIssue`.
+- **Attributes** (`extract.attributes`). `read_attributes(reader, catalog)` maps attribute and key-value tables to catalog keys. A label several attributes share (`Main circuit breaker: 3000AF / 2500AT`) is split by what each part prints; when that is unclear, or one key is printed with two values, it is reported and dropped. `choose_catalog(tables, context)` picks the catalog whose labels match best, breaking a switchgear and switchboard tie by the package words.
+
+### Purchase orders (`extract.po`)
+
+`read_purchase_order(data, doc_id=..., sha256=..., package_type=None)` returns a `PoExtraction`: a `PoRevision` (or `None` when the PO number or revision cannot be read), the issues and the grounding counts.
+
+| Field | Read from |
+|---|---|
+| `po_number`, `revision` | `PO Number`, `Order No.`, `Purchase Order No.`; `Revision`, `Rev.`, `Amendment No.` (`00` is revision `0`). Two different values leave no record. |
+| `revision_date` | `Date issued`, `Dated`, `Issue date`; ambiguous dates such as `03/04/2026` are not read |
+| `status` | the status field, this revision's row of the revision history, and hold or cancellation notices; they must agree |
+| `executed` | a signature (`/s/ Name`) or "Executed" against "not signed", "unsigned draft", "NOT EXECUTED" or "Issued unsigned"; both kinds leave it `None` |
+| `supersedes` | an explicit "Supersedes revision 1" only |
+| `change_summary` | this revision's row of the revision history |
+| `supplier_name`, `package_tag`, `total_value` | `Vendor`/`Seller`/`Supplier`, `Package`/`Equipment`, `Order total`/`Total order value` (with its currency) |
+| `lines` | numbered rows of line item tables, with description and quantity and unit |
+| `attributes` | catalog attributes, as above |
+
+Rows of earlier revisions in the history never count as signals for this one. On the 53 native POs of the dev and calibration projects, all 255 header fields and 884 attributes match their printed facts with no issue, and revision series with unsigned, held, released and cancelled revisions read correctly in both layouts. Scanned POs need the OCR path (RG-038).
 
 ## Grounding guard (`releasegate_docai.grounding`)
 

@@ -9,9 +9,9 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Next
 
-1. RG-035 · Purchase order extractor
-2. RG-036 · Submittal and transmittal extractor
-3. RG-060 · API skeleton
+1. RG-036 · Submittal and transmittal extractor
+2. RG-040 · Quote extractor
+3. RG-041 · Authority and delegation extractor
 
 ## Blocked
 
@@ -32,7 +32,7 @@ This file is the memory between working sessions. Read it first in every session
 |---|---|---|---|
 | M0 Foundation | 13 | 13 | Complete on 2026-12-03. |
 | M1 Synthetic data and answer keys | 13 | 13 | Complete on 2026-12-04. Six projects (Alpha, Beta, Gamma and the case catalog Delta, Epsilon, Zeta), 444 files, labels kept apart, and the key, split and freeze tooling. No answer keys are written yet. |
-| M2 Document AI | 17 | 9 | RG-027 to RG-034 and RG-124 merged. |
+| M2 Document AI | 17 | 10 | RG-027 to RG-035 and RG-124 merged. |
 | M3 Decision engine | 12 | 1 | RG-044 rule framework merged. |
 | M4 Schedule and priority | 4 | 1 | RG-056 calendar engine merged. |
 | M5 Platform | 10 | 0 | |
@@ -92,3 +92,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-04 | RG-031 Table extraction | #42 | 4 | Ruled tables from PyMuPDF and borderless ones from word alignment, cells built from page words with boxes, heading roles and table kinds, label pairs mapped to the catalog; 571/571 labelled attributes on native Alpha and Beta reach a key (ADR 0002). |
 | 2026-12-04 | RG-034 Grounding guard | #40 | 5 | Values kept only when printed: token matching that never fuzzes digits, unit-aware equivalence, exact quotes with union boxes and OCR confidence, label proximity, plain-text grounding, per-field kept and dropped counts; six invented values dropped on Alpha. |
 | 2026-12-04 | RG-033 Email ingestion | #43 | 5 | `.eml` and `.msg` with zone-aware dates (no zone is an issue, never a guess), new-text spans that exclude quoted replies, forward headers and signatures, recursive attachments linked to the parent, and threads rebuilt from reply links and UTC send time; all 46 synthetic emails read with no issue. |
+| 2026-12-04 | RG-035 Purchase order extractor | #44 | 6 | Label-driven PO extraction (not tied to one layout): header, revision, status and execution from signals that must agree, lines, catalog attributes with shared-label splits; 255/255 header fields and 884/884 attributes on the 53 native dev and calibration POs, full unsigned/hold/release/cancel series in both layouts. Rotated watermark words no longer merge text lines. |
