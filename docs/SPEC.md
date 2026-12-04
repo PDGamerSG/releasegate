@@ -345,7 +345,7 @@ releasegate/
 1. **Release board.** One card per package showing status, days left, blocker and owner, sorted by priority, with project and status filters.
 2. **Package detail.** The rule-by-rule proof trace. Clicking any evidence opens the PDF at the highlighted bounding box.
 3. **Configuration diff.** The controlling PO and the approved submittal, attribute by attribute.
-4. **Review queue.** Every `needs_human` item, with the exact evidence requested and a resolve action.
+4. **Review queue.** Every `needs_human` item, with the exact evidence requested and a resolve action. Filter follow-ups by owner and deadline and download the visible set as a CSV review brief with links to the source evidence.
 5. **Policy and authority editor.** Authority matrix, delegations, blocking-note rules and contract precedence.
 6. **Timeline.** Document events and the verdicts each one invalidated.
 7. **Ask Amber panel.** Natural-language questions answered only by calling the MCP tools, for example "What must we release this week?"

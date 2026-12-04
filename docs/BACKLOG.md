@@ -440,6 +440,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Branch: `feat/web-review-queue` · Depends: RG-072
   - Commits (3): list of `needs_human` items with the evidence requested · resolve flow (attach a document or record an answer) · re-running the verdict after a resolve
   - Done when: resolving the XFMR-2 lead-time basis re-runs the verdict and updates the board.
+  - Preview: role and deadline filters and filtered CSV export are available on `feat/web-review-brief`. Live resolution and reruns remain in scope for RG-075.
 
 - [ ] **RG-076 · Judge sandbox**
   - Branch: `feat/web-sandbox` · Depends: RG-075, RG-063
