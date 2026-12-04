@@ -1,0 +1,36 @@
+# Evaluation lab
+
+Answer keys, splits and, in later milestones, the runner, metrics and reports. Product code under `packages/` and `apps/` never imports this folder or reads the keys ([AGENTS.md §3](../AGENTS.md#3-data-and-evaluation-rules)).
+
+## Answer keys
+
+A key states what a person who read a case's documents expects: the release status, the rules that fail or stay unresolved, the role that must act, and the range of acceptable latest release dates. The schema is `AnswerKey` in [`keys.py`](keys.py). Keys live in `data/answer_keys/<PROJECT>/<TAG>.json`.
+
+Write a key with the authoring command. It shows only the files the documents manifest lists for the package and the project, never the generator's scenario or label files:
+
+```bash
+uv run python -m eval.author --documents data/synthetic --project ALPHA --tag SWGR-A \
+  --author author-b --print-emails
+```
+
+## Splits
+
+[`splits.yaml`](splits.yaml) assigns each project to one split:
+
+| Split | Projects | Use |
+|---|---|---|
+| dev | Alpha, Beta, Delta | Build and debug; regression cases for fixes |
+| calibration | Gamma, Epsilon | Fit confidence bins and thresholds |
+| held_out | Zeta | Sealed until the published run, misses included |
+
+Held-out keys must be written by someone who does not write rules code; the check rejects a held-out key whose author is listed in `rules_authors`. Never tune prompts, rules or thresholds on held-out cases.
+
+## Freezing
+
+```bash
+uv run python -m eval.freeze verify --all-frozen   # fails on any problem
+uv run python -m eval.freeze freeze                # freeze keys that are not frozen yet
+uv run python -m eval.freeze correct ALPHA/SWGR-A --reason "..."
+```
+
+`verify` fails when a frozen key changed or disappeared, a key sits outside every split, a held-out key comes from a rules author, a key is misplaced, or a document a key cites has changed since the key was written. A wrong frozen key is fixed only with `correct`, which re-freezes it and records the old hash, the new hash and the reason in `eval/CHANGELOG.md`. A test runs `verify --all-frozen` on the committed keys, so CI fails on any change to a frozen key.

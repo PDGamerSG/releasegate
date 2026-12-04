@@ -169,7 +169,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): cases 1–4 from SPEC §18 · cases 5–8 · cases 9–12, each in at least three formats
   - Done when: 36 or more case folders exist, each with a one-line description of what it tests.
 
-- [ ] **RG-025 · Answer keys, splits and freezing**
+- [x] **RG-025 · Answer keys, splits and freezing**
   - Branch: `eval/answer-keys` · Depends: RG-005
   - Commits (3): answer-key schema (expected status, failing rules, hand-off role, release date range) · authoring CLI that shows only the documents, never the scenario labels · split manifest (dev, calibration and held-out, split by project and author) with a sha256 freeze file
   - Done when: changing a frozen key fails a check. **Held-out keys are written by someone who does not write rules code.** Dev and calibration may use generator labels.

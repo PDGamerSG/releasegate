@@ -51,6 +51,8 @@ exclude = ["apps/web"]
 
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib -q"
+# The evaluation lab is a top-level package next to tests/, not a workspace member.
+pythonpath = ["."]
 testpaths = ["tests", "packages", "apps"]
 filterwarnings = [
     # PyMuPDF's SWIG bindings trigger this on import; it is not ours to fix.
@@ -93,10 +95,10 @@ known-first-party = [
 
 [tool.pyright]
 pythonVersion = "3.12"
-include = ["packages", "apps", "tests"]
+include = ["packages", "apps", "tests", "eval"]
 exclude = ["**/node_modules", "**/.venv", "**/__pycache__", "apps/web"]
 venvPath = "."
 venv = ".venv"
 typeCheckingMode = "standard"
-strict = ["packages"]
+strict = ["packages", "eval", "tests/eval_lab"]
 reportMissingModuleSource = false
