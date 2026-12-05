@@ -49,3 +49,4 @@ The cases or measurements that will show the decision was right, or wrong.
 | [0004](0004-evidence-graph-neo4j.md) | Evidence graph in Neo4j, with a snapshot fallback | Accepted |
 | [0005](0005-handoff-translation.md) | Hand-off translation through Sarvam, with a value guard | Accepted |
 | [0006](0006-mcp-server.md) | An MCP server on the official SDK, read-only, serving what exists today | Accepted |
+| [0007](0007-draft-actions.md) | Drafts from envelopes, by fixed templates, with no way to send | Accepted |
