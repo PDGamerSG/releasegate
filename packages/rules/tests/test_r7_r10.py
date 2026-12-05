@@ -9,8 +9,8 @@ import pytest
 
 from releasegate_core.enums import EvidenceKind, PackageType, Role, RuleStatus
 from releasegate_core.policy import Policy
-from releasegate_core.records import Addendum
-from releasegate_rules.checks import NoLaterAddenda
+from releasegate_core.records import Addendum, CommercialStatus, Grounded
+from releasegate_rules.checks import CommercialPrerequisitesMet, NoLaterAddenda
 from releasegate_rules.context import RuleContext
 from releasegate_rules.registry import run_rule
 
@@ -175,3 +175,105 @@ def test_predating_addendum_passes_on_document_citations() -> None:
     assert result.status is RuleStatus.PASS
     assert {e.doc_id for e in result.evidence} == {"addendum-3", stamp("B", D2).doc_id}
     assert all(e.kind is EvidenceKind.DOCUMENT for e in result.evidence)
+
+
+# --- R8: commercial prerequisites ------------------------------------------------------
+
+
+def commercial(
+    price: bool | None, deposit: bool | None, *, confidence: float = 1.0
+) -> CommercialStatus:
+    doc = "email-deposit-received"
+
+    def read(value: bool | None, quote: str) -> Grounded[bool] | None:
+        if value is None:
+            return None
+        return Grounded[bool](value=value, evidence=cite(quote, doc_id=doc), confidence=confidence)
+
+    return CommercialStatus(
+        doc_id=doc,
+        price_confirmed=read(price, "Price confirmed at USD 1,207,500"),
+        deposit_paid=read(deposit, "Deposit received"),
+    )
+
+
+def r8(policy: Policy, status: CommercialStatus | None) -> dict[str | None, tuple[RuleStatus, str]]:
+    results = run_rule(CommercialPrerequisitesMet(), make_context(policy, commercial=status))
+    return {result.subject: (result.status, result.code) for result in results}
+
+
+def requiring(price: bool, deposit: bool) -> Policy:
+    return make_policy(commercial={"require_confirmed_price": price, "require_deposit": deposit})
+
+
+def test_optional_prerequisites_pass_on_the_policy_line() -> None:
+    results = run_rule(CommercialPrerequisitesMet(), make_context())
+    assert [(r.subject, r.status, r.code) for r in results] == [
+        ("price", RuleStatus.PASS, "R8.price_not_required"),
+        ("deposit", RuleStatus.PASS, "R8.deposit_not_required"),
+    ]
+    for result in results:
+        (evidence,) = result.evidence
+        assert evidence.kind is EvidenceKind.POLICY
+        assert evidence.quote.endswith(": false")
+
+
+@pytest.mark.parametrize(
+    ("status", "expected"),
+    [
+        (None, {"price": "R8.price_missing", "deposit": "R8.deposit_missing"}),
+        (commercial(None, None), {"price": "R8.price_missing", "deposit": "R8.deposit_missing"}),
+        (
+            commercial(False, False),
+            {"price": "R8.price_not_confirmed", "deposit": "R8.deposit_not_paid"},
+        ),
+        (
+            commercial(True, True, confidence=0.4),
+            {"price": "R8.price_unverified", "deposit": "R8.deposit_unverified"},
+        ),
+    ],
+)
+def test_required_prerequisite_that_is_not_shown_fails(
+    status: CommercialStatus | None, expected: dict[str, str]
+) -> None:
+    results = run_rule(
+        CommercialPrerequisitesMet(), make_context(requiring(True, True), commercial=status)
+    )
+    assert {r.subject: (r.status, r.code) for r in results} == {
+        subject: (RuleStatus.FAIL, code) for subject, code in expected.items()
+    }
+    for result in results:
+        assert any(e.kind is EvidenceKind.POLICY for e in result.evidence)
+        assert result.handoff is not None
+
+
+def test_required_prerequisites_on_file_pass_with_both_citations() -> None:
+    results = run_rule(
+        CommercialPrerequisitesMet(),
+        make_context(requiring(True, True), commercial=commercial(True, True)),
+    )
+    assert [(r.status, r.code) for r in results] == [
+        (RuleStatus.PASS, "R8.price_confirmed"),
+        (RuleStatus.PASS, "R8.deposit_paid"),
+    ]
+    for result in results:
+        kinds = [e.kind for e in result.evidence]
+        assert kinds == [EvidenceKind.DOCUMENT, EvidenceKind.POLICY]
+
+
+def test_each_prerequisite_follows_its_own_setting() -> None:
+    assert r8(requiring(True, False), commercial(True, None)) == {
+        "price": (RuleStatus.PASS, "R8.price_confirmed"),
+        "deposit": (RuleStatus.PASS, "R8.deposit_not_required"),
+    }
+    assert r8(requiring(False, True), commercial(None, False)) == {
+        "price": (RuleStatus.PASS, "R8.price_not_required"),
+        "deposit": (RuleStatus.FAIL, "R8.deposit_not_paid"),
+    }
+
+
+def test_r8_is_never_unresolved() -> None:
+    for policy in (requiring(a, b) for a in (True, False) for b in (True, False)):
+        for status in (None, commercial(None, None), commercial(True, False, confidence=0.1)):
+            outcomes = r8(policy, status)
+            assert RuleStatus.UNRESOLVED not in {s for s, _ in outcomes.values()}
