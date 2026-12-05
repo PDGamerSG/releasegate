@@ -64,6 +64,16 @@ drafts-export:
     node apps/web/scripts/export-preview-envelopes.mjs > "$envelopes"
     uv run python -m releasegate_actions "$envelopes" --out apps/web/src/preview/drafts.json
 
+# Rebuild the web app's release calendar: preview envelopes into the agenda and the .ics feed
+calendar-export:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    envelopes="$(mktemp)"
+    trap 'rm -f "$envelopes"' EXIT
+    node apps/web/scripts/export-preview-envelopes.mjs > "$envelopes"
+    uv run python -m releasegate_actions.calendar_export "$envelopes" \
+        --json apps/web/src/preview/calendar.json --ics apps/web/public/calendar/alpha.ics
+
 # Start the whole stack locally
 up:
     docker compose -f deploy/docker-compose.yml up --build
