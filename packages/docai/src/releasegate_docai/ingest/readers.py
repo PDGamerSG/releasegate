@@ -42,9 +42,15 @@ from releasegate_core.records import (
     SubmittalRevision,
     Transmittal,
 )
+from releasegate_docai.extract.authority import read_authority_matrix
 from releasegate_docai.extract.closures import read_note_closures
+from releasegate_docai.extract.commercial import commercial_from_po
+from releasegate_docai.extract.delegation import read_delegation
+from releasegate_docai.extract.early_release import read_early_release
 from releasegate_docai.extract.po import read_purchase_order
+from releasegate_docai.extract.quote import read_quote
 from releasegate_docai.extract.review_notes import read_review_comments
+from releasegate_docai.extract.schedule import read_schedule
 from releasegate_docai.extract.stamp import extract_stamp, has_stamp
 from releasegate_docai.extract.submittal import read_submittal
 from releasegate_docai.extract.transmittal import read_transmittal
@@ -122,8 +128,11 @@ def _purchase_order(data: bytes, context: ReadContext) -> Extracted:
     result = read_purchase_order(
         data, doc_id=context.doc_id, sha256=context.sha256, package_type=context.package_type
     )
+    record = result.record
+    commercial = commercial_from_po(record) if record is not None else None
     return Extracted(
-        po_revisions=[result.record] if result.record is not None else [],
+        po_revisions=[record] if record is not None else [],
+        commercial=[commercial] if commercial is not None else [],
         issues=result.issues,
         package_types=[result.package_type]
         if context.package_type is None and result.package_type is not None
@@ -178,13 +187,66 @@ def _note_closures(data: bytes, context: ReadContext) -> Extracted:
     return Extracted(note_closures=result.closures, issues=result.issues)
 
 
+def _quote(data: bytes, context: ReadContext) -> Extracted:
+    result = read_quote(
+        data, doc_id=context.doc_id, sha256=context.sha256, file_name=context.file_name
+    )
+    return Extracted(
+        quotes=[result.quote] if result.quote is not None else [], issues=result.issues
+    )
+
+
+def _authority_matrix(data: bytes, context: ReadContext) -> Extracted:
+    result = read_authority_matrix(
+        data, doc_id=context.doc_id, sha256=context.sha256, file_name=context.file_name
+    )
+    return Extracted(authority_entries=result.entries, issues=result.issues)
+
+
+def _delegation(data: bytes, context: ReadContext) -> Extracted:
+    result = read_delegation(
+        data, doc_id=context.doc_id, sha256=context.sha256, file_name=context.file_name
+    )
+    if context.doc_type is not DocType.DELEGATION and not result.delegations:
+        # An ordinary email: that it delegates nothing is not an issue.
+        return Extracted()
+    return Extracted(delegations=result.delegations, issues=result.issues)
+
+
+def _early_release(data: bytes, context: ReadContext) -> Extracted:
+    result = read_early_release(
+        data, doc_id=context.doc_id, sha256=context.sha256, file_name=context.file_name
+    )
+    if context.doc_type is not DocType.EARLY_RELEASE and not result.authorizations:
+        # An ordinary email: that it releases nothing is not an issue.
+        return Extracted()
+    return Extracted(release_authorizations=result.authorizations, issues=result.issues)
+
+
+def _schedule(data: bytes, context: ReadContext) -> Extracted:
+    result = read_schedule(
+        data, doc_id=context.doc_id, sha256=context.sha256, file_name=context.file_name
+    )
+    return Extracted(schedule_activities=result.activities, issues=result.issues)
+
+
 PURCHASE_ORDER = Reader("purchase_order", _purchase_order)
+"""Adds the price confirmation of an executed order that prints its total."""
 SUBMITTAL = Reader("submittal", _submittal)
 STAMP = Reader("stamp", _stamp)
 """Adds a stamp record only when the document prints a review stamp heading."""
 TRANSMITTAL = Reader("transmittal", _transmittal)
 REVIEW_COMMENTS = Reader("review_comments", _review_comments)
 NOTE_CLOSURES = Reader("note_closures", _note_closures)
+QUOTE = Reader("quote", _quote)
+AUTHORITY_MATRIX = Reader("authority_matrix", _authority_matrix)
+DELEGATION = Reader("delegation", _delegation)
+"""Registered for delegations and for every email; an email that delegates nothing gives
+nothing, not an issue."""
+EARLY_RELEASE = Reader("early_release", _early_release)
+"""Registered for release authorizations and for every email; an email that releases
+nothing gives nothing, not an issue."""
+SCHEDULE = Reader("schedule", _schedule)
 
 
 DEFAULT_READERS: dict[DocType, tuple[Reader, ...]] = {
@@ -192,17 +254,17 @@ DEFAULT_READERS: dict[DocType, tuple[Reader, ...]] = {
     DocType.SUBMITTAL: (SUBMITTAL, STAMP),
     DocType.TRANSMITTAL: (TRANSMITTAL, STAMP),
     DocType.REVIEW_COMMENTS: (REVIEW_COMMENTS,),
-    DocType.EMAIL: (NOTE_CLOSURES,),
+    DocType.EMAIL: (NOTE_CLOSURES, DELEGATION, EARLY_RELEASE),
     DocType.RFI: (NOTE_CLOSURES,),
+    DocType.QUOTE: (QUOTE,),
+    DocType.AUTHORITY_MATRIX: (AUTHORITY_MATRIX,),
+    DocType.DELEGATION: (DELEGATION,),
+    DocType.SCHEDULE: (SCHEDULE,),
+    DocType.EARLY_RELEASE: (EARLY_RELEASE,),
     # Empty slots: classified and listed, each document reported as ``no_reader``.
-    DocType.QUOTE: (),  # quotes: lead time, clock basis, validity, transit, Incoterms
-    DocType.AUTHORITY_MATRIX: (),  # authority entries
-    DocType.DELEGATION: (),  # delegations (letters and emails)
     DocType.CONTRACT: (),  # contract clauses
     DocType.ADDENDUM: (),  # addenda
-    DocType.SCHEDULE: (),  # schedule activities from P6 XER or MS Project XML
     DocType.PD_LOG: (),  # procurement and delivery log rows
-    DocType.EARLY_RELEASE: (),  # early or partial release authorizations
 }
 """The registry :func:`~releasegate_docai.ingest.ingest_package` uses by default.
 

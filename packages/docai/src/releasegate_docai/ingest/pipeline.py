@@ -58,6 +58,7 @@ from releasegate_core.records import (
     ExtractionIssue,
     Grounded,
     PackageRecords,
+    ScheduleActivity,
     SourceDocument,
 )
 from releasegate_docai.classify import Classification, Classifier
@@ -439,6 +440,46 @@ def _commercial(
     )
 
 
+def _schedule(
+    found: Sequence[ScheduleActivity], issues: list[ExtractionIssue]
+) -> list[ScheduleActivity]:
+    """Activities from every schedule file, each activity code once.
+
+    The same schedule is often filed twice (a P6 XER and its Microsoft Project XML). An
+    activity whose code an earlier file already gave is left out, and each file that
+    repeats codes gets one issue naming how many and the file kept, so a person can see
+    which copy was read.
+    """
+    kept: dict[str, ScheduleActivity] = {}
+    repeated: dict[str, tuple[str, int]] = {}
+    for activity in found:
+        first = kept.get(activity.activity_code)
+        if first is None:
+            kept[activity.activity_code] = activity
+        elif first.doc_id != activity.doc_id:
+            _, count = repeated.get(activity.doc_id, (first.doc_id, 0))
+            repeated[activity.doc_id] = (first.doc_id, count + 1)
+        else:
+            issues.append(
+                _issue(
+                    activity.doc_id,
+                    "schedule.activity_code",
+                    "duplicate",
+                    f"activity {activity.activity_code} is listed twice; the first is kept",
+                )
+            )
+    for doc_id, (first_doc, count) in repeated.items():
+        issues.append(
+            _issue(
+                doc_id,
+                "schedule.activity_code",
+                "duplicate",
+                f"{count} activities are also in {first_doc}; that copy is used",
+            )
+        )
+    return list(kept.values())
+
+
 def ingest_package(
     files: Iterable[InputFile],
     *,
@@ -504,7 +545,7 @@ def ingest_package(
         release_authorizations=found.release_authorizations,
         commercial=commercial,
         quotes=found.quotes,
-        schedule_activities=found.schedule_activities,
+        schedule_activities=_schedule(found.schedule_activities, issues),
         issues=issues,
     )
     log.info(

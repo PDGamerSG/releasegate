@@ -34,6 +34,7 @@ from releasegate_docai.ingest import (
 from releasegate_docai.ingest.folder import main
 from releasegate_docai.mail import parse_mail
 from releasegate_docai.pages import read_pdf
+from releasegate_docai.sheets.read import read_spreadsheet
 
 from .conftest import DATA
 
@@ -63,8 +64,25 @@ def _assert_every_citation_holds(records: PackageRecords, folder: Path) -> int:
         document = by_id[evidence.doc_id]
         data = paths[str(document.file_name)].read_bytes()
         assert evidence.sha256 == document.sha256
+        suffix = Path(str(document.file_name)).suffix.lower()
         if evidence.page is not None:
             assert is_grounded_in(evidence, read_pdf(data)), evidence.quote
+        elif suffix in {".xlsx", ".csv"}:
+            book = read_spreadsheet(str(document.file_name), data)
+            row = " ".join(
+                c.text
+                for sheet in book.sheets
+                if evidence.sheet in (None, sheet.name)
+                for c in sheet.cells
+                if c.row == evidence.row
+            )
+            assert evidence.quote in row, evidence
+        elif suffix == ".xer":
+            assert evidence.row is not None
+            line = data.decode("utf-8").splitlines()[evidence.row - 1]
+            assert any(evidence.quote in value for value in line.split("\t")), evidence
+        elif suffix == ".xml":
+            assert evidence.quote.encode() in data, evidence
         else:
             message = parse_mail(data, file_name=document.file_name)
             source = (
@@ -96,10 +114,12 @@ def test_alpha_swgr_a_gives_cited_records_and_lists_the_scan() -> None:
     assert [(n.revision, n.note_number) for n in records.review_notes] == [("A", "1"), ("A", "2")]
     assert [u.file_name for u in result.unknown] == ["262300-003_RevB_reviewed_scanned.pdf"]
     assert _assert_every_citation_holds(records, folder) > 50
-    # Only empty reader slots and the scan are reported: the extractors dropped nothing.
+    # Only empty reader slots, the scan and the second copy of the schedule are reported:
+    # the extractors dropped nothing.
     assert {(i.field, i.reason) for i in result.issues} == {
         ("doc_type", "unknown"),
         ("document", "no_reader"),
+        ("schedule.activity_code", "duplicate"),
     }
 
 
@@ -145,16 +165,33 @@ def test_beta_swgr_b1_memorandum_notes_and_the_unreadable_fax() -> None:
     _assert_every_citation_holds(records, folder)
 
 
-def test_early_release_email_runs_the_email_readers_and_reports_its_empty_slot() -> None:
-    result = ingest_folder(DATA / "ALPHA" / "SWGR-B", "ALPHA", "SWGR-B", AS_OF)
+def test_early_release_email_is_read_as_an_authorization_and_an_email() -> None:
+    folder = DATA / "ALPHA" / "SWGR-B"
+    result = ingest_folder(folder, "ALPHA", "SWGR-B", AS_OF)
     report = next(f for f in result.files if f.file_name == "swgr-b-early-release-2.eml")
     assert report.doc_type is DocType.EARLY_RELEASE
-    assert report.readers == ["note_closures"]
-    assert any(
-        i.doc_id == report.doc_id and i.reason == "no_reader" and "early_release" in str(i.detail)
-        for i in result.issues
-    )
+    assert report.readers == ["note_closures", "delegation", "early_release"]
+    assert report.records == {"release_authorizations": 1}
+    (release,) = result.records.release_authorizations
+    assert release.sections == [1, 2]
+    assert not any(i.doc_id == report.doc_id for i in result.issues)
     assert result.records.note_closures == []
+    _assert_every_citation_holds(result.records, folder)
+
+
+def test_project_files_give_the_matrix_the_schedule_and_the_quote() -> None:
+    folder = DATA / "ALPHA" / "XFMR-2"
+    records = ingest_folder(folder, "ALPHA", "XFMR-2", AS_OF).records
+    assert len(records.authority_entries) == 4
+    assert len(records.schedule_activities) == 44  # the XER; its XML copy is not read twice
+    assert len({a.activity_code for a in records.schedule_activities}) == 44
+    (quote,) = records.quotes
+    assert quote.clock_basis is None
+    assert quote.supplier_question
+    assert records.commercial is not None
+    assert records.commercial.price_confirmed is not None
+    assert records.commercial.price_confirmed.value is True
+    _assert_every_citation_holds(records, folder)
 
 
 def test_the_same_bytes_under_two_names_give_one_record() -> None:
@@ -250,7 +287,7 @@ def test_unknown_files_are_listed_not_read_and_need_a_person() -> None:
     assert envelope.handoff is not None
     assert envelope.handoff.role is Role.DOCUMENT_CONTROLLER
     assert envelope.confidence == 0.5
-    assert envelope.result["records"] == {"po_revisions": 1}
+    assert envelope.result["records"] == {"po_revisions": 1, "commercial": 1}
 
 
 def test_a_complete_run_is_ok() -> None:
