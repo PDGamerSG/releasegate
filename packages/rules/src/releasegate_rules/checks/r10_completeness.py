@@ -122,7 +122,8 @@ when the key is release-critical for the package type."""
 COPY = "copy"
 """Issue reason ingestion gives a scan whose revision is also filed with a text layer: the
 original is read instead, so the scan's own reading errors do not hold the package. Its
-stamp is still read, and still counts."""
+stamp still counts, unless ingestion set that aside too (field ``stamp``) because it
+reads the same disposition as the original's."""
 
 _ABSENT = frozenset({"missing", "empty"})
 """Reasons that mean the document does not print the field at all."""
@@ -561,6 +562,7 @@ class EvidenceComplete(Rule):
         package = _tag(records.package_id)
         found: dict[tuple[str, str], ExtractionIssue] = {}
         copies = {i.doc_id for i in records.issues if i.reason == COPY}
+        stamp_copies = {i.doc_id for i in records.issues if i.reason == COPY and i.field == "stamp"}
         for issue in records.issues:
             if issue.reason in _ABSENT or not _decisive(issue.field, critical):
                 continue
@@ -569,6 +571,8 @@ class EvidenceComplete(Rule):
                 continue
             if issue.doc_id in copies and not issue.field.startswith("stamp."):
                 continue  # a scan set aside for its text-layer original
+            if issue.doc_id in stamp_copies and issue.field.startswith("stamp."):
+                continue  # and its stamp, which reads as the original's
             if any(
                 a.doc_id == issue.doc_id
                 and a.affected_package_types

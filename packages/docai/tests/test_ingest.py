@@ -131,7 +131,7 @@ def test_alpha_swgr_a_gives_cited_records_and_lists_the_scan(no_ocr: None) -> No
 
 
 @needs_ocr
-def test_a_scan_of_a_native_revision_is_set_aside_but_its_stamp_counts() -> None:
+def test_a_scan_of_a_native_revision_is_set_aside_with_its_agreeing_stamp() -> None:
     folder = DATA / "ALPHA" / "SWGR-A"
     result = ingest_folder(folder, "ALPHA", "SWGR-A", AS_OF)
     records = result.records
@@ -143,13 +143,14 @@ def test_a_scan_of_a_native_revision_is_set_aside_but_its_stamp_counts() -> None
     )
     scan = next(f for f in result.files if f.file_name == "262300-003_RevB_reviewed_scanned.pdf")
     assert scan.doc_type is DocType.SUBMITTAL
-    (copy,) = [i for i in result.issues if i.reason == "copy"]
-    assert copy.doc_id == scan.doc_id
-    assert "revision B of 26 23 00-003" in (copy.detail or "")
-    ocr_stamps = [s for s in records.stamps if s.method is ExtractionMethod.OCR]
-    assert [s.doc_id for s in ocr_stamps] == [scan.doc_id]
-    assert ocr_stamps[0].disposition is not None
-    assert ocr_stamps[0].disposition.value is Disposition.APPROVED
+    assert scan.records.get("stamps") == 1  # read, and approved like the original
+    copies = {i.field: i for i in result.issues if i.reason == "copy"}
+    assert set(copies) == {"submittal_revision", "stamp"}
+    assert {i.doc_id for i in copies.values()} == {scan.doc_id}
+    assert "revision B of 26 23 00-003" in (copies["submittal_revision"].detail or "")
+    assert all(s.method is ExtractionMethod.NATIVE_TEXT for s in records.stamps)
+    approved = [s for s in records.stamps if s.disposition is not None]
+    assert Disposition.APPROVED in {s.disposition.value for s in approved if s.disposition}
     _assert_every_citation_holds(records, folder)
 
 
@@ -200,7 +201,7 @@ def test_early_release_email_is_read_as_an_authorization_and_an_email() -> None:
     result = ingest_folder(folder, "ALPHA", "SWGR-B", AS_OF)
     report = next(f for f in result.files if f.file_name == "swgr-b-early-release-2.eml")
     assert report.doc_type is DocType.EARLY_RELEASE
-    assert report.readers == ["note_closures", "delegation", "early_release"]
+    assert report.readers == ["note_closures", "delegation", "early_release", "deposit"]
     assert report.records == {"release_authorizations": 1}
     (release,) = result.records.release_authorizations
     assert release.sections == [1, 2]
@@ -302,6 +303,42 @@ def test_a_misfiled_purchase_order_is_left_out() -> None:
     result = ingest_package(files, project_id="ALPHA", package_id="SWGR-A", as_of=MOMENT)
     assert [r.po_number.value for r in result.records.po_revisions] == ["PO-ALPHA-1001"]
     assert any(i.reason == "other_package" for i in result.issues)
+
+
+def _beta(tag: str, *names: str) -> list[InputFile]:
+    return [InputFile(n, (DATA / "BETA" / tag / n).read_bytes()) for n in names]
+
+
+def test_a_deposit_counts_only_for_the_order_it_names() -> None:
+    own = _beta("SWBD-B1", "PO-BETA-2001_rev0.pdf", "swbd-b1-deposit-1.eml")
+    result = ingest_package(own, project_id="BETA", package_id="SWBD-B1", as_of=MOMENT)
+    commercial = result.records.commercial
+    assert commercial is not None
+    assert commercial.deposit_paid is not None
+    assert commercial.deposit_paid.value is True
+    assert "PO-BETA-2001" in commercial.deposit_paid.evidence.quote
+    assert commercial.price_confirmed is not None  # from the executed order
+    report = next(f for f in result.files if f.file_name == "swbd-b1-deposit-1.eml")
+    assert report.records == {"deposits": 1}
+
+    other = _beta("ATS-B1", "PO-BETA-2010_rev0.pdf") + _beta("SWBD-B1", "swbd-b1-deposit-1.eml")
+    result = ingest_package(other, project_id="BETA", package_id="ATS-B1", as_of=MOMENT)
+    commercial = result.records.commercial
+    assert commercial is None or commercial.deposit_paid is None
+    (set_aside,) = [i for i in result.issues if i.reason == "other_order"]
+    assert "PO-BETA-2001" in (set_aside.detail or "")
+
+
+@needs_ocr
+def test_a_faxed_copy_whose_stamp_reads_the_same_is_set_aside_whole() -> None:
+    folder = DATA / "BETA" / "SWGR-B1"
+    result = ingest_folder(folder, "BETA", "SWGR-B1", AS_OF)
+    fax = next(f for f in result.files if f.file_name == "262300-018_Rev0_reviewed_fax.pdf")
+    assert fax.doc_type is DocType.SUBMITTAL
+    assert {s.doc_id for s in result.records.stamps} != {fax.doc_id}
+    assert all(s.doc_id != fax.doc_id for s in result.records.stamps)
+    copies = {(i.field, i.reason) for i in result.issues if i.doc_id == fax.doc_id}
+    assert {("submittal_revision", "copy"), ("stamp", "copy")} <= copies
 
 
 def test_unknown_files_are_listed_not_read_and_need_a_person() -> None:

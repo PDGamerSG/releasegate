@@ -92,3 +92,12 @@ def test_a_scan_set_aside_for_its_original_holds_nothing_but_its_stamp() -> None
     stamp = ExtractionIssue(doc_id="scan-1", field="stamp.reviewer_name", reason="not_grounded")
     codes = r10(issues=[copy, stamp])
     assert codes[0][0] is RuleStatus.UNRESOLVED
+
+
+def test_a_copy_whose_stamp_was_set_aside_holds_nothing() -> None:
+    copies = [
+        ExtractionIssue(doc_id="scan-1", field="submittal_revision", reason="copy"),
+        ExtractionIssue(doc_id="scan-1", field="stamp", reason="copy"),
+    ]
+    stamp = ExtractionIssue(doc_id="scan-1", field="stamp.reviewer_name", reason="not_grounded")
+    assert r10(issues=[*copies, stamp]) == [(RuleStatus.PASS, "R10.complete")]

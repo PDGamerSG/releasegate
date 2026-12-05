@@ -61,6 +61,7 @@ from releasegate_core.records import (
     PoRevision,
     ScheduleActivity,
     SourceDocument,
+    Stamp,
     SubmittalRevision,
 )
 from releasegate_docai.classify import Classification, Classifier
@@ -443,6 +444,42 @@ def _commercial(
     )
 
 
+def _copy_stamps(
+    stamps: Sequence[Stamp], originals: dict[str, str], issues: list[ExtractionIssue]
+) -> list[Stamp]:
+    """``stamps`` without the stamp of a scan set aside for its original, when it reads
+    the same disposition as the original's stamp.
+
+    The scan's stamp then adds nothing but OCR's misreadings (a revision it could not
+    read, say). A scan whose stamp reads differently, or cannot be read, keeps it: the
+    scan may carry a later stamp, and the rules must see both.
+    """
+    kept: list[Stamp] = []
+    for stamp in stamps:
+        original = originals.get(stamp.doc_id)
+        theirs = [s for s in stamps if original is not None and s.doc_id == original]
+        same = (
+            stamp.disposition is not None
+            and bool(theirs)
+            and all(
+                s.disposition is not None and s.disposition.value is stamp.disposition.value
+                for s in theirs
+            )
+        )
+        if original is not None and same:
+            issues.append(
+                _issue(
+                    stamp.doc_id,
+                    "stamp",
+                    "copy",
+                    f"the stamp reads as on {original}; that stamp is used",
+                )
+            )
+            continue
+        kept.append(stamp)
+    return kept
+
+
 def _own_deposits(
     found: Sequence[DepositConfirmation],
     orders: Sequence[PoRevision],
@@ -627,7 +664,7 @@ def ingest_package(
         po_revisions=po_revisions,
         submittal_revisions=submittal_revisions,
         transmittals=found.transmittals,
-        stamps=found.stamps,
+        stamps=_copy_stamps(found.stamps, originals, issues),
         review_notes=found.review_notes,
         note_closures=found.note_closures,
         authority_entries=found.authority_entries,
