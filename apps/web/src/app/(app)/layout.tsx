@@ -8,6 +8,7 @@ const NAV: NavItem[] = [
   { href: "/board", label: "Board", icon: "board" },
   { href: "/review", label: "Review queue", icon: "review" },
   { href: "/priority", label: "Priority", icon: "priority" },
+  { href: "/analytics", label: "Analytics", icon: "analytics" },
   { href: "/documents", label: "Evidence", icon: "documents" },
   { href: "/policy", label: "Policy", icon: "policy" },
 ];
