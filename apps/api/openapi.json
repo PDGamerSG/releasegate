@@ -1,6 +1,197 @@
 {
   "components": {
     "schemas": {
+      "CalendarEvent": {
+        "additionalProperties": false,
+        "description": "One all-day date in the release calendar, with what it rests on.",
+        "properties": {
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "title": "Citations",
+            "type": "array"
+          },
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "description": {
+            "minLength": 1,
+            "title": "Description",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/CalendarEventKind"
+          },
+          "package_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Package Id"
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Id"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Role"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/CalendarSource"
+            },
+            "minItems": 1,
+            "title": "Sources",
+            "type": "array"
+          },
+          "synthetic_data": {
+            "title": "Synthetic Data",
+            "type": "boolean"
+          },
+          "title": {
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "uid": {
+            "title": "Uid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "uid",
+          "kind",
+          "date",
+          "title",
+          "description",
+          "sources",
+          "synthetic_data"
+        ],
+        "title": "CalendarEvent",
+        "type": "object"
+      },
+      "CalendarEventKind": {
+        "description": "What the date of a calendar event means.",
+        "enum": [
+          "handoff_due",
+          "latest_release",
+          "optimistic_release"
+        ],
+        "title": "CalendarEventKind",
+        "type": "string"
+      },
+      "CalendarRequest": {
+        "additionalProperties": false,
+        "description": "Input of the calendar: specialist outputs from any packages of a project.",
+        "properties": {
+          "envelopes": {
+            "items": {
+              "$ref": "#/components/schemas/Envelope"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Envelopes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "envelopes"
+        ],
+        "title": "CalendarRequest",
+        "type": "object"
+      },
+      "CalendarResult": {
+        "additionalProperties": false,
+        "description": "The release calendar: events in date order, and the dates that could not be set.",
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/CalendarEvent"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "name": {
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "skipped": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Skipped",
+            "type": "array"
+          },
+          "synthetic_data": {
+            "title": "Synthetic Data",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "as_of",
+          "synthetic_data"
+        ],
+        "title": "CalendarResult",
+        "type": "object"
+      },
+      "CalendarSource": {
+        "additionalProperties": false,
+        "description": "The specialist output a calendar event comes from.",
+        "properties": {
+          "rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "tool": {
+            "$ref": "#/components/schemas/ToolName"
+          }
+        },
+        "required": [
+          "run_id",
+          "tool"
+        ],
+        "title": "CalendarSource",
+        "type": "object"
+      },
       "CheckResult": {
         "additionalProperties": false,
         "properties": {
@@ -1566,6 +1757,114 @@
         "summary": "Readiness probe",
         "tags": [
           "health"
+        ]
+      }
+    },
+    "/v1/calendar": {
+      "post": {
+        "description": "Takes up to 200 `releasegate/1.0` envelopes from any packages of a project. Returns one all-day event per hand-off due date (identical hand-offs merged) and per release window's `latest_release` and `optimistic_release`, each citing the evidence its date rests on. Windows without a date are listed in `skipped`.",
+        "operationId": "calendar_v1_calendar_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "List the due dates and release dates in a set of results",
+        "tags": [
+          "calendar"
+        ]
+      }
+    },
+    "/v1/calendar/ics": {
+      "post": {
+        "description": "Same input as `POST /v1/calendar`. Returns `text/calendar`. Each event's UID hashes what the event is about but not its date, so importing a later run moves the existing entry instead of adding another.",
+        "operationId": "calendar_ics_v1_calendar_ics_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "text/calendar": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "The same calendar as an RFC 5545 .ics file",
+        "tags": [
+          "calendar"
         ]
       }
     },
