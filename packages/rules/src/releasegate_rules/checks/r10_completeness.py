@@ -16,6 +16,13 @@ signature of a purchase order that is not on file) is not reported again.
 - ``review_date`` (R5, R6, R7): every stamp on the reviewed revision has a date.
 - ``reviewer`` (R6): every stamp on the reviewed revision names its reviewer.
 - ``authority_matrix`` (R4, R6, R9): an approval authority matrix is on file.
+- ``documents_read`` (every rule): every document on file was classified and read. A
+  scan with no text layer, a photo or a file of unknown kind may be the very revision,
+  stamp or addendum that changes the decision (a PO revision only on paper would leave
+  R1 reading the one before it), so each one holds the package until a person supplies a
+  legible copy or says what it is. A document that looks like an addendum but gives no
+  addendum record counts too, since R7 cannot weigh a change it cannot read. Duplicates
+  are not counted twice.
 - ``lead_time_basis`` (release window): when a supplier quote for the package is on
   file, the latest one states its lead time, what starts the clock and whether the weeks
   are calendar or working weeks (SPEC §18, case 8). The hand-off goes to the supplier
@@ -46,7 +53,7 @@ import re
 from dataclasses import dataclass
 
 from releasegate_core.catalog import CatalogError, load_catalog
-from releasegate_core.enums import ClockBasis, Role, RuleId, WeekType
+from releasegate_core.enums import ClockBasis, DocType, Role, RuleId, WeekType
 from releasegate_core.evidence import Evidence
 from releasegate_core.records import (
     ExtractionIssue,
@@ -214,6 +221,7 @@ class EvidenceComplete(Rule):
         self._submittal(controlling, critical, present, gaps)
         self._authority(ctx, present, gaps)
         self._lead_time(ctx, present, gaps)
+        self._unread(ctx, gaps)
         covered = {pair for gap in gaps for pair in gap.fields}
         issues = [
             issue
@@ -463,6 +471,40 @@ class EvidenceComplete(Rule):
         for row in rows:
             first.setdefault(row.doc_id, row.person_name.evidence)
         present["authority_matrix"] = list(first.values())
+
+    def _unread(self, ctx: RuleContext, gaps: list[_Gap]) -> None:
+        records = ctx.records
+        reasons = {
+            i.doc_id: i.detail or "its kind could not be told"
+            for i in records.issues
+            if i.field == "doc_type" and i.reason == "unknown"
+        }
+        read_addenda = {a.doc_id for a in records.addenda}
+        for document in records.documents:
+            if document.duplicate_of is not None:
+                continue
+            if document.doc_type is DocType.ADDENDUM and document.doc_id not in read_addenda:
+                why = "it looks like an addendum, but its number and changes could not be read"
+            elif document.doc_type is DocType.UNKNOWN:
+                why = reasons.get(document.doc_id, "its kind could not be told")
+            else:
+                continue
+            name = document.file_name or document.doc_id
+            gaps.append(
+                _Gap(
+                    code="R10.document_unread",
+                    subject=f"document:{document.doc_id}",
+                    detail=f"{name} could not be read ({why}). What it says is not known, "
+                    "and it may change the decision.",
+                    handoff=HandoffHint(
+                        role=Role.DOCUMENT_CONTROLLER,
+                        reason=f"{name} could not be read.",
+                        evidence_needed=f"A native PDF or a legible rescan of {name}, or a "
+                        "note saying what the document is.",
+                    ),
+                    fields=frozenset({(document.doc_id, "doc_type")}),
+                )
+            )
 
     def _lead_time(
         self, ctx: RuleContext, present: dict[str, list[Evidence]], gaps: list[_Gap]
