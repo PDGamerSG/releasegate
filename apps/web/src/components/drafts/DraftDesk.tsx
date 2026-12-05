@@ -73,6 +73,14 @@ export function DraftDesk({ packages, initial }: { packages: DeskPackage[]; init
     });
   }
 
+  /** Select a draft. On narrow screens the editor sits below the list, so scroll to it. */
+  function pick(draftId: string) {
+    setSelectedId(draftId);
+    if (!window.matchMedia("(min-width: 1024px)").matches) {
+      requestAnimationFrame(() => document.getElementById("draft-editor")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
+  }
+
   async function redraftPackage(pkg: DeskPackage) {
     setBusy(pkg.tag);
     setNotice(null);
@@ -126,7 +134,7 @@ export function DraftDesk({ packages, initial }: { packages: DeskPackage[]; init
                       <li key={draft.draft_id}>
                         <button
                           type="button"
-                          onClick={() => setSelectedId(draft.draft_id)}
+                          onClick={() => pick(draft.draft_id)}
                           aria-current={active ? "true" : undefined}
                           className={cn(
                             "flex w-full items-start justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition-colors",
@@ -190,7 +198,7 @@ function DraftEditor({
   }
 
   return (
-    <article className="min-w-0 rounded-xl border border-line bg-surface" aria-labelledby="draft-title">
+    <article id="draft-editor" className="min-w-0 scroll-mt-20 rounded-xl border border-line bg-surface" aria-labelledby="draft-title">
       <div className="border-b border-line px-5 py-4 md:px-6">
         <p className="inline-flex items-center gap-2 rounded-md border border-line-strong px-2.5 py-1 text-[12px] font-semibold uppercase tracking-wide text-text-2">
           Draft · not sent
