@@ -18,6 +18,7 @@ from releasegate_core.calendar import CalendarEvent, CalendarRequest, CalendarRe
 from releasegate_core.drafts import Draft, DraftActionsResult, DraftRequest
 from releasegate_core.envelope import SCHEMA_VERSION, Envelope, ModelUsage
 from releasegate_core.evidence import Evidence, Finding, Handoff
+from releasegate_core.executive_brief import ExecutiveBrief, ExecutiveBriefRequest
 from releasegate_core.revision_comparison import RevisionComparison, RevisionComparisonRequest
 
 SCHEMA_DIR = Path(__file__).resolve().parents[2] / "schemas" / SCHEMA_VERSION.replace("/", "-")
@@ -32,6 +33,8 @@ PUBLIC_MODELS: dict[str, type[BaseModel]] = {
     "draft_request": DraftRequest,
     "envelope": Envelope,
     "evidence": Evidence,
+    "executive_brief": ExecutiveBrief,
+    "executive_brief_request": ExecutiveBriefRequest,
     "finding": Finding,
     "handoff": Handoff,
     "model_usage": ModelUsage,

@@ -22,6 +22,7 @@ The interactive documentation is served at `http://localhost:8000/docs`.
 | `GET /v1/graph/...` | The evidence graph in Neo4j (RG-118). 503 without Neo4j. |
 | `POST /v1/translate`, `GET /v1/translate/languages` | Hand-off wording in ten Indian languages through Sarvam, each text beside its English with any lost number, date or tag named (RG-201). 503 without `RG_SARVAM_API_KEY`. |
 | `POST /v1/revision-comparison` | Cited differences between two `resolve_controlling_records` envelopes for the same package (RG-204). Enable with `RG_REVISION_COMPARISON_ENABLED=true`. See [input and output examples](../../packages/actions/README.md#revision-comparison). |
+| `POST /v1/executive-brief`, `POST /v1/executive-brief/text` | Weekly summary of supplied readiness and release-window runs (RG-205), as JSON or email-ready plain text. Enable with `RG_EXECUTIVE_BRIEF_ENABLED=true`. See [example input](../../packages/actions/README.md#executive-brief). |
 
 More `/v1` routes join as their backlog items land (RG-062 documents, RG-064 decisions, RG-067 run metrics).
 

@@ -94,6 +94,24 @@ jq -s '{snapshots: .}' older.json newer.json | curl --fail-with-body \
 
 The response sorts runs by time and keeps their original findings and hand-offs. A changed revision or attribute includes both cited values. An observation missing from either run is `unknown`. The comparison reports what was read in the two runs. Use the readiness and release-window tools for fabrication eligibility and dates. The same `snapshots` input works with the MCP tool `compare_revisions` when the flag is set on the MCP server. [ADR 0010](../../docs/decisions/0010-revision-comparison.md)
 
+## Executive brief
+
+Save readiness verdicts and optional release-window envelopes as a JSON object with an `envelopes` array. Enable `RG_EXECUTIVE_BRIEF_ENABLED=true` on the API, then get the email-ready copy.
+
+```bash
+curl --fail-with-body -H 'Content-Type: application/json' \
+  --data-binary @envelopes.json http://localhost:8000/v1/executive-brief/text
+```
+
+Use `POST /v1/executive-brief` or the opt-in MCP tool `executive_brief` for JSON with the findings, dates and citations. The brief uses the newest supplied verdict and window per package, preserves the run IDs, and labels synthetic data. It reports the seven days from the newest run in UTC. Copy the rendered text into an email to share it. [ADR 0011](../../docs/decisions/0011-executive-brief.md)
+
+To try the preview with Alpha's existing synthetic runs, generate the request from the web demo fixture.
+
+```bash
+node apps/web/scripts/export-preview-envelopes.mjs \
+  | jq '{envelopes: [.packages[].envelopes[]]}' > envelopes.json
+```
+
 ## Tests
 
 ```bash

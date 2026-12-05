@@ -20,6 +20,7 @@ def make_settings(tmp_path: Path, **overrides: object) -> ApiSettings:
         "storage_dir": tmp_path / "objects",
         "cors_origins": ["http://localhost:3000"],
         "revision_comparison_enabled": False,
+        "executive_brief_enabled": False,
     }
     values.update(overrides)
     return ApiSettings.model_validate(values)

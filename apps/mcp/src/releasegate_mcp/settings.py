@@ -20,6 +20,7 @@ class McpSettings(GraphSettings):
     """Settings of the MCP server. Each field maps to an ``RG_`` variable."""
 
     revision_comparison_enabled: bool = False
+    executive_brief_enabled: bool = False
     mcp_host: str = Field(
         default="127.0.0.1",
         description="Interface the streamable HTTP transport binds. Containers set 0.0.0.0.",

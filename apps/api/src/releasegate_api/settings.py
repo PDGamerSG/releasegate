@@ -34,6 +34,7 @@ class ApiSettings(CoreSettings, GraphSettings):
         description="Browser origins allowed to call the API, comma-separated in the environment.",
     )
     log_level: LogLevel = "INFO"
+    executive_brief_enabled: bool = False
     revision_comparison_enabled: bool = False
     readiness_timeout_s: int = Field(
         default=3,

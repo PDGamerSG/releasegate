@@ -735,3 +735,8 @@ Add items here as they are taken from [`EXPANSION.md`](EXPANSION.md), using the 
   - Branch: `feat/revision-comparison` · Depends on RG-045 and RG-065 (partial)
   - Changes include the comparison model and schemas, deterministic view, opt-in REST and MCP entry points, and development case tests.
   - Done when: the two transports accept controlling-record envelopes from distinct times for the same package, show cited before-and-after values and retain unknowns and hand-offs. Identical document hashes do not look like new revisions. The preview defaults to off. See [ADR 0010](decisions/0010-revision-comparison.md).
+
+- [x] **RG-205 · Weekly executive release brief preview (E-10)**
+  - Branch: `feat/executive-brief` · Depends on RG-203 and RG-065 (partial)
+  - Changes include the briefing model, schemas, deterministic report and plain-text rendering, and opt-in REST and MCP entry points.
+  - Done when: the brief uses the latest supplied verdict per package, keeps its original source, findings and hand-offs, reports cited deadlines against the seven-day reporting period, and keeps missing dates unknown. Partial release scope remains visible in the email-ready copy. The preview defaults to off. See [ADR 0011](decisions/0011-executive-brief.md).
