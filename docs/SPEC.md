@@ -122,7 +122,7 @@ Every specialist meets these requirements:
 | 6 | `check_release_readiness` | Outputs of tools 2–5, plus addenda and commercial status | `ready` / `ready_partial` / `blocked` / `needs_human`, with a rule-by-rule proof trace, missing evidence and owner role | The core decision. Rules are listed in [§6](#6-release-decision-rules). |
 | 7 | `compute_release_window` | Package, ROS date, quote (lead-time range and basis), transit, buffers, calendars | Latest release date (conservative and optimistic), slack in days, and every assumption cited | Missing basis gives `needs_human`, with the exact question to ask the supplier. |
 | 8 | `rank_release_priority` | Readiness and window results for all packages, plus schedule float and delay cost | Ranked list with next action, owner and due date | Spans the whole portfolio, across projects. |
-| 9 | `draft_actions` (Round 2) | A blocked or ready verdict | Draft release letter to the factory, resubmittal request, approval request to the EOR, or an RFI | **Never sends anything.** Drafts need human approval. |
+| 9 | `draft_actions` | Envelopes from tools 2–8 for one package, a blocked or ready verdict among them | Draft release letter to the factory (only from a ready verdict with nothing open), resubmittal request, approval request to the EOR, or an RFI. Every point cites the findings it comes from. | **Never sends anything.** Drafts need human approval. Fixed templates, no model call ([ADR 0007](decisions/0007-draft-actions.md)). |
 | 10 | `watch_changes` (Round 2) | An event stream: new document, new revision, email | Invalidated verdicts, re-run results and alerts | Event-sourced. Each verdict is versioned and can be reopened. |
 
 **Chained flow:** 1 → 2 → (3, 4, 5 in parallel) → 6 → 7 → 8 → (9) → (10).
@@ -315,6 +315,7 @@ releasegate/
 │   ├── core/                 # domain models, releasegate/1.0 schemas, envelope
 │   ├── docai/                # ingestion, extraction, grounding guard
 │   ├── rules/                # policy engine and rules R1–R10
+│   ├── actions/              # draft_actions: cited drafts that are never sent
 │   ├── schedule/             # calendars, release window, priority, XER import
 │   ├── graph/                # evidence graph projection, Neo4j store, sync and export
 │   └── connectors/           # Procore, ACC, email, P6 adapters (mock and real)
@@ -336,6 +337,7 @@ releasegate/
 The server in `apps/mcp` ([ADR 0006](decisions/0006-mcp-server.md)) registers each specialist as it lands. Every tool is read-only.
 - **Document tools.** `classify_document` and `extract_purchase_order` read one file sent as base64.
 - **Specialists 2 to 5.** Until stored records exist (RG-064), they take a `PackageRecords` snapshot instead of `project_id`, `package_id` and `as_of`. Each loads the project's policy from `policies/` and returns the library's own envelope.
+- **Drafts.** `draft_actions` takes the envelopes of one package and returns cited drafts. Nothing is sent ([ADR 0007](decisions/0007-draft-actions.md)).
 - **Graph tools.** `graph_overview`, `graph_project`, `graph_neighborhood`, `graph_search`, `graph_vendors` and `graph_people` read Neo4j, or the project folders when no Neo4j is configured.
 - **Transports.** stdio, and streamable HTTP at `/mcp` with a bearer token (`RG_MCP_TOKEN`). The server refuses to bind any address other than localhost without a token.
 
@@ -345,6 +347,7 @@ The server in `apps/mcp` ([ADR 0006](decisions/0006-mcp-server.md)) registers ea
 - `POST /v1/packages/{id}/readiness`, `POST /v1/packages/{id}/window` and `GET /v1/projects/{id}/priority`
 - `GET /v1/verdicts/{id}` (full envelope) and `GET /v1/verdicts/{id}/replay`
 - `GET /v1/runs/{id}/usage` (model usage, cost and latency)
+- `POST /v1/drafts`: `draft_actions` on one package's envelopes. It returns drafts only and has no way to send them.
 - `POST /v1/translate` and `GET /v1/translate/languages`: machine translation of hand-off wording into ten Indian languages through Sarvam, each text beside its English with the numbers, dates and tags it lost. `503 translation-unavailable` without a key.
 - `GET /v1/graph/stats`, `/projects`, `/projects/{project}`, `/neighborhood`, `/search`, `/vendors` and `/people`: read-only evidence graph queries over Neo4j. `503 graph-unavailable` when no graph is configured or Neo4j does not answer.
 - `POST /v1/webhooks` (Round 2)
@@ -527,7 +530,7 @@ With 2 people: person A takes 1 and 2, and person B takes 3 and 4. With 3 people
 
 ## 25. Round 2 roadmap (top 10, 12–17 December)
 
-1. `draft_actions` and `watch_changes`, with event-driven re-evaluation and versioned verdicts that can be reopened.
+1. `watch_changes`, with event-driven re-evaluation and versioned verdicts that can be reopened, and the draft review UI (RG-102). `draft_actions` itself was built in Round 1 (RG-101).
 2. Real Procore and ACC connectors against developer sandboxes, an IMAP inbox, and Slack digests.
 3. Private / air-gapped mode with open-weight models, and a published accuracy comparison against the cloud models.
 4. Helm chart, verdicts and facts projected into the Neo4j evidence graph (the graph and its view exist from Round 1), and multi-project portfolio analytics.

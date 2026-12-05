@@ -87,6 +87,14 @@ Document AI lane, in order. Each item is one pull request.
   - Transports are stdio (`uv run releasegate-mcp`) and streamable HTTP at `/mcp`, behind `RG_MCP_TOKEN`.
   - `render.yaml` adds `releasegate-mcp` (1 CPU, 2 GB) with a generated token. To give it to a client, read `RG_MCP_TOKEN` in the Render dashboard.
   - Still open: tools 1 and 6 to 8, stored records after RG-064, and the Claude Desktop check. The feature research behind this choice is in `research/feature_research_2026-12-05.md`.
+- RG-101 adds `draft_actions` on `feat/actions-drafts` ([ADR 0007](decisions/0007-draft-actions.md)):
+  - `packages/actions` turns one package's envelopes into drafts by fixed templates, with no model call:
+    - a resubmittal request to the supplier for each failing configuration or disposition check;
+    - approval requests and RFIs for each hand-off;
+    - a release letter only from a ready verdict when nothing else is open.
+  - Every point cites its findings and documents. Drafts are always `draft`, and tests block sockets to prove that drafting opens no connection.
+  - It is served as the MCP tool `draft_actions` (13 tools now) and as `POST /v1/drafts`.
+  - Next for drafts: RG-102, the review UI where a person edits, approves and exports them. Release letters from real verdicts wait on RG-055.
 - RG-201 adds hand-off translation on `feat/handoff-translate`. `POST /v1/translate` sends the reason, the evidence needed and the draft question to Sarvam (`mayura:v1`) and checks that every number, date and tag survives. The package page and the review queue show the translation under the English. To turn it on in the cloud, set `RG_SARVAM_API_KEY` on `releasegate-api` in the Render dashboard; until then the control says translation is not available. No live Sarvam call has been made yet.
 
 ## Status by milestone

@@ -596,10 +596,11 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
 
 Start these only when M0–M9 are merged. Round 2 judging rewards improvement, so measure every item with the evaluation lab.
 
-- [ ] **RG-101 · `draft_actions` engine**
+- [x] **RG-101 · `draft_actions` engine**
   - Branch: `feat/actions-drafts` · Depends: RG-055
   - Commits (3): templates for the release letter, resubmittal request, EOR approval request and RFI · drafts filled from findings, every claim cited · MCP tool and REST route, with **no sending capability at all**
   - Done when: a test proves that no network call leaves the service when a draft is created.
+  - Status (5 Dec, built before RG-055, see [ADR 0007](decisions/0007-draft-actions.md)): it takes envelopes from tools 2 to 8, so a tool 6 verdict needs no change here. Until RG-055 serves real verdicts, the release letter is tested only on verdicts built in the tests.
 
 - [ ] **RG-102 · Draft review UI**
   - Branch: `feat/web-drafts` · Depends: RG-101

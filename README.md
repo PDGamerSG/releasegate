@@ -53,7 +53,7 @@ From them it returns one of four decisions: **ready**, **ready_partial**, **bloc
 | 6 | `check_release_readiness` | Gives the decision (ready / ready_partial / blocked / needs_human), with a rule-by-rule proof |
 | 7 | `compute_release_window` | Calculates the latest safe release date from the required-on-site date, lead time and its clock basis, transit and buffers |
 | 8 | `rank_release_priority` | Ranks every package by status, slack, float and cost of delay |
-| 9 | `draft_actions` (Round 2) | Drafts release letters, resubmittal requests and approval requests. It never sends them. |
+| 9 | `draft_actions` | Drafts release letters, resubmittal requests, approval requests and RFIs, each point cited. It never sends them. |
 | 10 | `watch_changes` (Round 2) | Re-runs affected decisions when a new document arrives |
 
 Around the specialists:
