@@ -44,7 +44,11 @@ RUN --mount=type=cache,target=/root/.cache/uv \
  && python -m compileall -q -j 0 packages apps
 
 FROM ${PYTHON_IMAGE} AS runtime
-RUN groupadd --system --gid 10001 releasegate \
+# Debian security fixes published since the base image was built.
+RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
+ && rm -rf /var/lib/apt/lists/* \
+ && groupadd --system --gid 10001 releasegate \
  && useradd --system --uid 10001 --gid releasegate --create-home \
         --home-dir /home/releasegate --shell /usr/sbin/nologin releasegate
 WORKDIR /app
