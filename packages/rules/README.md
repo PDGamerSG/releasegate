@@ -26,6 +26,25 @@ Rules never load a policy themselves; it is injected through the context, so one
 
 Register `ControllingPoExecuted`, `ControllingSubmittalIdentified` and `DispositionPermitsFabrication` from `releasegate_rules.checks` to include the checks in a `ProofTrace`. The checks use the controlling-record result supplied in `RuleContext`, or resolve the same package records directly when that result is absent.
 
+## Addenda, commercial, early release and completeness checks (R7 to R10)
+
+| Rule | Class | What it checks |
+|---|---|---|
+| R7 | `NoLaterAddenda` | No relevant addendum is dated after the approval (the earliest stamp date on the reviewed revision). |
+
+**R7 relevance** comes from what the addendum states. An addendum that names package types is relevant to those types, unless every change it makes is to an attribute that is not release-critical (catalog plus `configuration.critical_overrides`). An addendum that names no type is relevant when it changes a release-critical attribute of this package type. Anything else, such as an addendum with neither types nor structured changes, is unclear.
+
+| R7 code | Status | When |
+|---|---|---|
+| `R7.no_addenda` | pass | No addendum is known as of `as_of`. Cites the approval it would be checked against. |
+| `R7.no_later_addenda` | pass | Every addendum predates the approval or is not relevant. Cites each one. |
+| `R7.addendum_after_approval` | fail | A relevant addendum is dated after the approval. The engineer of record must review again. |
+| `R7.addendum_same_day` | unresolved | A relevant addendum is dated the same day as the approval. |
+| `R7.relevance_unclear` | unresolved | An addendum on or after the approval does not say what it affects. |
+| `R7.addendum_date_unknown` | unresolved | A relevant addendum's issue date is missing or below the OCR threshold. |
+| `R7.approval_date_unknown` | unresolved | A stamp date on the reviewed revision cannot be read, and it matters. |
+| `R7.not_reviewed` | unresolved | A relevant addendum exists and no revision has been reviewed yet. |
+
 ## Controlling records (tool 2, `resolve_controlling_records`)
 
 `resolve_controlling_records(records, policy)` says which purchase order and submittal revisions control a package as of `records.as_of`. `controlling_envelope(...)` wraps the answer in the `releasegate/1.0` envelope: `ok` when both chains resolve, otherwise `needs_human` with one hand-off per ambiguity or missing record.
