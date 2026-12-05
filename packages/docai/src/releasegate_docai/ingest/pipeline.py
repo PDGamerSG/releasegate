@@ -33,7 +33,7 @@ import hashlib
 import logging
 import re
 import time
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import PurePath
@@ -58,8 +58,10 @@ from releasegate_core.records import (
     ExtractionIssue,
     Grounded,
     PackageRecords,
+    PoRevision,
     ScheduleActivity,
     SourceDocument,
+    SubmittalRevision,
 )
 from releasegate_docai.classify import Classification, Classifier
 from releasegate_docai.ingest.readers import (
@@ -480,6 +482,45 @@ def _schedule(
     return list(kept.values())
 
 
+def _key(*values: str) -> tuple[str, ...]:
+    return tuple(" ".join(value.split()).casefold() for value in values)
+
+
+def _prefer_text_layer[R: SubmittalRevision | PoRevision](
+    found: Sequence[R],
+    identity: Callable[[R], tuple[str, ...]],
+    describe: Callable[[R], str],
+    field_name: str,
+    issues: list[ExtractionIssue],
+) -> list[R]:
+    """``found`` without OCR copies of a revision that a text-layer document also gives.
+
+    A scan of a document that is also filed as a native PDF reads as a second copy of the
+    same revision, with OCR's errors. The text-layer copy is used and the scan gets an
+    issue naming it. Two copies read the same way (both native or both OCR) are both kept,
+    so the rules see the repeat and ask a person.
+    """
+    native = {
+        identity(r): r for r in found if r.revision.evidence.method is not ExtractionMethod.OCR
+    }
+    kept: list[R] = []
+    for record in found:
+        original = native.get(identity(record))
+        if record.revision.evidence.method is ExtractionMethod.OCR and original is not None:
+            issues.append(
+                _issue(
+                    record.doc_id,
+                    field_name,
+                    "copy",
+                    f"{describe(record)} is also on file with a text layer in "
+                    f"{original.doc_id}; that copy is used",
+                )
+            )
+            continue
+        kept.append(record)
+    return kept
+
+
 def ingest_package(
     files: Iterable[InputFile],
     *,
@@ -532,8 +573,20 @@ def ingest_package(
         as_of=as_of,
         synthetic_data=synthetic_data,
         documents=run.documents,
-        po_revisions=found.po_revisions,
-        submittal_revisions=found.submittal_revisions,
+        po_revisions=_prefer_text_layer(
+            found.po_revisions,
+            lambda r: _key(r.po_number.value, r.revision.value),
+            lambda r: f"revision {r.revision.value} of {r.po_number.value}",
+            "po_revision",
+            issues,
+        ),
+        submittal_revisions=_prefer_text_layer(
+            found.submittal_revisions,
+            lambda r: _key(r.submittal_number.value, r.revision.value),
+            lambda r: f"revision {r.revision.value} of {r.submittal_number.value}",
+            "submittal_revision",
+            issues,
+        ),
         transmittals=found.transmittals,
         stamps=found.stamps,
         review_notes=found.review_notes,
