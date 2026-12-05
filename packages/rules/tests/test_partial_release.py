@@ -12,15 +12,24 @@ from releasegate_rules.result import RuleResult
 from .conftest import cite
 from .traces import partial_release, result, trace_of
 
+REVIEW = {"submittal_number": "26 23 00-001", "reviewed_revision": "A"}
+
 
 def _fail(rule: RuleId, code: str, quote: str = "evidence") -> RuleResult:
-    return result(rule, RuleStatus.FAIL, code=code, evidence=[cite(quote)])
+    return result(rule, RuleStatus.FAIL, code=code, evidence=[cite(quote)], inputs=REVIEW)
 
 
-def _review_failures(note: str = "Revise sections 3 to 5.") -> dict[RuleId, list[RuleResult]]:
+def _review_failures(
+    note: str = "Revise sections 3 to 5.", disposition: str = "revise_and_resubmit"
+) -> dict[RuleId, list[RuleResult]]:
+    r3 = (
+        _fail(RuleId.R3, disposition, "REVISE AND RESUBMIT")
+        if disposition != "permits"
+        else result(RuleId.R3, RuleStatus.PASS, code="permits", inputs=REVIEW)
+    )
     return {
         RuleId.R2: [_fail(RuleId.R2, "superseded_without_review", "Rev B")],
-        RuleId.R3: [_fail(RuleId.R3, "revise_and_resubmit", "REVISE AND RESUBMIT")],
+        RuleId.R3: [r3],
         RuleId.R4: [_fail(RuleId.R4, "note_open", note)],
         RuleId.R9: [partial_release("sections 1-2", "1,2")],
     }
@@ -43,24 +52,45 @@ def test_review_failures_outside_the_released_sections_pass_within_the_scope() -
     assert decision.released_scope.sections == "1,2"
 
 
-@pytest.mark.parametrize(
-    "note",
-    [
-        "Revise sections 2 to 4.",  # overlaps the released sections
-        "The tie breaker does not match the one-line diagram.",  # names no section
-    ],
-)
-def test_an_open_note_that_may_touch_the_released_scope_still_blocks(note: str) -> None:
-    trace = apply_partial_release(trace_of(extra=_review_failures(note)))
+def test_an_open_note_naming_released_sections_still_blocks() -> None:
+    trace = apply_partial_release(trace_of(extra=_review_failures("Revise sections 2 to 4.")))
     assert trace.entry(RuleId.R4).status is RuleStatus.FAIL
     assert decide(trace).status is DecisionStatus.BLOCKED
 
 
-def test_a_release_of_named_components_does_not_cover_an_open_note() -> None:
-    extra = _review_failures()
-    extra[RuleId.R9] = [partial_release("power modules and battery cabinets", "")]
-    trace = apply_partial_release(trace_of(extra=extra))
+def test_a_resubmission_note_naming_no_section_passes_within_the_scope() -> None:
+    note = "The tie breaker does not match the one-line diagram."
+    trace = apply_partial_release(trace_of(extra=_review_failures(note)))
+    (covered,) = trace.entry(RuleId.R4).results
+    assert covered.status is RuleStatus.PASS
+    assert "returned for resubmission" in covered.detail
+    assert decide(trace).status is DecisionStatus.READY_PARTIAL
+
+
+def test_a_note_on_an_approved_revision_naming_no_section_still_blocks() -> None:
+    note = "The tie breaker does not match the one-line diagram."
+    trace = apply_partial_release(trace_of(extra=_review_failures(note, disposition="permits")))
     assert trace.entry(RuleId.R4).status is RuleStatus.FAIL
+    assert decide(trace).status is DecisionStatus.BLOCKED
+
+
+@pytest.mark.parametrize(
+    ("scope", "note", "covered"),
+    [
+        ("core and coil assembly", "Controls interface does not match. Revise.", True),
+        ("power modules and battery cabinets", "The bypass cabinet arrangement differs.", False),
+        ("power modules", "The power module ratings are wrong.", False),
+        ("power modules and battery cabinets", "Revise sections 3 to 5.", False),
+    ],
+)
+def test_a_component_release_covers_a_resubmission_note_that_names_none_of_it(
+    scope: str, note: str, covered: bool
+) -> None:
+    extra = _review_failures(note)
+    extra[RuleId.R9] = [partial_release(scope, "")]
+    trace = apply_partial_release(trace_of(extra=extra))
+    expected = RuleStatus.PASS if covered else RuleStatus.FAIL
+    assert trace.entry(RuleId.R4).status is expected
     assert trace.entry(RuleId.R3).status is RuleStatus.PASS
 
 
