@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+
 from releasegate_graph.__main__ import main
 
 SYNTHETIC = Path(__file__).resolve().parents[3] / "data" / "synthetic"

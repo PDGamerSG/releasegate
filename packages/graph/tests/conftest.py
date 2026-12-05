@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 from pydantic import SecretStr
+
 from releasegate_graph.model import Graph
 from releasegate_graph.project import project_corpus, project_folder
 from releasegate_graph.settings import GraphSettings

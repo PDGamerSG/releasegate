@@ -90,6 +90,7 @@ known-first-party = [
     "releasegate_rules",
     "releasegate_schedule",
     "releasegate_connectors",
+    "releasegate_graph",
     "releasegate_api",
     "releasegate_mcp",
     "releasegate_worker",
