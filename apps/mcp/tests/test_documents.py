@@ -43,6 +43,7 @@ def test_every_tool_is_listed_read_only(server: MCPServer) -> None:
         "graph_neighborhood",
         "graph_search",
         "graph_vendors",
+        "graph_vendor_scorecard",
         "graph_people",
     }
     assert all(names.values())
