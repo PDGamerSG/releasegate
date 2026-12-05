@@ -40,8 +40,10 @@ _INLINE_SUBMITTAL = re.compile(
 )
 _INLINE_REVISION = re.compile(
     r"(?i)\b(?:revision|rev)(?=\s*[:#]?\s)\s*[:#]?\s*"
-    r"(?P<revision>[A-Z0-9]{1,3})\b"
+    r"(?P<revision>(?-i:[A-Z]{1,2}\d{0,2}|\d{1,3}))\b"
 )
+"""A revision is capital letters or digits (``A``, ``B1``, ``03``): a lowercase word after
+"Revision" is a heading ("Revision log") or OCR noise, not a revision."""
 _INLINE_EQUIPMENT = re.compile(r"(?i)\b(?:equipment|package)\s*:\s*(?P<value>.+)")
 _INLINE_PO = re.compile(
     r"(?i)\b(?:purchase\s+order|reference\s+po|po)\s*[:#]?\s*(?P<value>[A-Z0-9-]+)"

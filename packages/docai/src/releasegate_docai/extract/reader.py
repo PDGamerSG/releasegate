@@ -19,6 +19,7 @@ from releasegate_core.records import ExtractionIssue, Grounded
 from releasegate_docai.dates import find_dates
 from releasegate_docai.extract.labels import DocumentText, Located
 from releasegate_docai.grounding import GroundingReport, SourcePages, ground
+from releasegate_docai.grounding.match import find_spans
 from releasegate_docai.pages import Page
 from releasegate_docai.tables import Table, TableCell
 
@@ -30,6 +31,12 @@ class Signal[T]:
     value: T
     printed: str
     where: Located
+
+
+OCR_NOISE_FLOOR = 0.5
+"""An OCR reading below this confidence is noise when a clearer reading of the same field
+exists. Readings above it but below the policy's ``min_ocr_confidence`` are kept, and the
+rules refuse to decide on them."""
 
 
 class FieldReader:
@@ -72,12 +79,28 @@ class FieldReader:
             return None
         return result
 
+    def printed_confidence(self, where: Located, printed: str) -> float:
+        """The recognizer's confidence in ``printed`` where it is printed: 1.0 on a text
+        layer, the lowest word confidence of the best OCR reading otherwise."""
+        spans = find_spans(printed, self.source.pages, page=where.page, region=padded(where.bbox))
+        return max((span.confidence for span in spans), default=1.0)
+
+    def legible[T](self, signals: list[Signal[T]]) -> list[Signal[T]]:
+        """``signals`` without OCR noise: readings below :data:`OCR_NOISE_FLOOR`, such as a
+        table rule read as ``ae``, are set aside when a clearer reading remains. When every
+        reading is that unclear they all stay, so the field is still reported."""
+        clear = [
+            s for s in signals if self.printed_confidence(s.where, s.printed) >= OCR_NOISE_FLOOR
+        ]
+        return clear or signals
+
     def agreed[T](self, name: str, signals: list[Signal[T]]) -> Grounded[T] | None:
         """The value every signal prints, grounded at the first; ``None`` with an issue
         when the signals disagree or there are none."""
         if not signals:
             self.issue(name, "missing")
             return None
+        signals = self.legible(signals)
         values = {s.value for s in signals}
         if len(values) > 1:
             printed = ", ".join(sorted({s.printed for s in signals}))
