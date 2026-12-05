@@ -58,6 +58,30 @@ uv run python -m releasegate_actions envelopes.json --out drafts.json
 
 The file holds `{"packages": [{"project_id", "package_id", "envelopes": [...]}]}`, and the output has one `draft_actions` envelope per package. `just drafts-export` uses it to rebuild the web app's draft snapshot from the preview envelopes.
 
+## Release calendar
+
+`releasegate_actions.calendar` lists the dates in a set of envelopes from any packages of a project ([ADR 0009](../../docs/decisions/0009-release-calendar.md)):
+- **Hand-off due.** Every hand-off with a `due_date` is an all-day event for the role it names. Identical hand-offs from several envelopes merge into one event that lists every source.
+- **Release dates.** Each `compute_release_window` envelope with status `ok` gives its `latest_release` and `optimistic_release`, with the days left, or the days since the window closed, counted from the calendar's `as_of`. A window with no date goes in `skipped` and is never guessed.
+
+Every event cites the evidence its date rests on. `to_ics` writes the events as an RFC 5545 calendar. A UID hashes what an event is about but not its date, so a subscribed calendar moves the entry when a re-run moves the date.
+
+```python
+from releasegate_actions.calendar import calendar_events, to_ics
+from releasegate_core.calendar import CalendarRequest
+
+calendar = calendar_events(CalendarRequest(envelopes=envelopes))
+ics_text = to_ics(calendar)
+```
+
+The MCP server serves it as the `calendar_events` tool. The API serves it as `POST /v1/calendar` (JSON) and `POST /v1/calendar/ics` (`text/calendar`). From the command line, build one calendar from every package of an envelope file:
+
+```bash
+uv run python -m releasegate_actions.calendar_export envelopes.json --json calendar.json --ics calendar.ics
+```
+
+`just calendar-export` uses it to write the web app's agenda snapshot and the `/calendar/alpha.ics` feed from the preview envelopes.
+
 ## Tests
 
 ```bash
@@ -71,4 +95,6 @@ uv run pytest packages/actions
   - de-duplicating repeated hand-offs;
   - refused inputs;
   - checking that every cited value comes from the inputs.
+- `test_calendar.py` covers the release dates of a window, a closed window, a `needs_human` window, dates that are not ISO dates, merged hand-offs, citations, the UID when a date moves, and ICS folding and escaping. Every ICS output is parsed back with `icalendar`, and each event must have no errors. It runs with sockets blocked.
+- `test_calendar_export.py` covers the export command.
 - `test_no_network.py` blocks sockets and drafts every scenario. It also checks that no module imports a network library.

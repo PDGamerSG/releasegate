@@ -19,6 +19,7 @@ Every tool is read-only:
 | `check_authority` (tool 4) | `records` | A `releasegate/1.0` envelope |
 | `track_review_notes` (tool 5) | `records` | A `releasegate/1.0` envelope |
 | `draft_actions` (tool 9) | `envelopes`: 1 to 20 envelopes from the tools above, for one package | A `releasegate/1.0` envelope whose `result.drafts` are cited requests and RFIs, and a release letter only from a ready verdict. Nothing is sent. See [`packages/actions`](../../packages/actions/README.md). |
+| `calendar_events` | `envelopes`: 1 to 200 envelopes from any packages of a project | A `CalendarResult`: each hand-off due date and each window's latest and optimistic release date as a cited all-day event, earliest first, and the windows that gave no date. See [ADR 0009](../../docs/decisions/0009-release-calendar.md). |
 | `graph_overview` | none | The projects and node and link counts of the evidence graph, and which source answered |
 | `graph_project` | `project`, optional `package` | One project's documents, orders, packages, vendors and people, with their links |
 | `graph_neighborhood` | `node_id`, `depth` (1 or 2), `limit` | A node and what lies within one or two links of it |
