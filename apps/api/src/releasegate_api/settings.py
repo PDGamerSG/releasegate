@@ -35,6 +35,7 @@ class ApiSettings(CoreSettings, GraphSettings):
     )
     log_level: LogLevel = "INFO"
     executive_brief_enabled: bool = False
+    release_evidence_enabled: bool = False
     revision_comparison_enabled: bool = False
     readiness_timeout_s: int = Field(
         default=3,

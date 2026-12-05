@@ -1307,6 +1307,120 @@
         "title": "NodeLabel",
         "type": "string"
       },
+      "PacketControllingRecords": {
+        "additionalProperties": false,
+        "properties": {
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "handoffs": {
+            "items": {
+              "$ref": "#/components/schemas/Handoff"
+            },
+            "title": "Handoffs",
+            "type": "array"
+          },
+          "revisions": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Grounded_str_"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Revisions",
+            "type": "object"
+          },
+          "run": {
+            "$ref": "#/components/schemas/PacketRun"
+          }
+        },
+        "required": [
+          "run",
+          "revisions",
+          "findings",
+          "handoffs"
+        ],
+        "title": "PacketControllingRecords",
+        "type": "object"
+      },
+      "PacketDocument": {
+        "additionalProperties": false,
+        "properties": {
+          "doc_id": {
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/PacketReference"
+            },
+            "title": "References",
+            "type": "array"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "doc_id",
+          "sha256",
+          "references"
+        ],
+        "title": "PacketDocument",
+        "type": "object"
+      },
+      "PacketReference": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "field",
+          "evidence"
+        ],
+        "title": "PacketReference",
+        "type": "object"
+      },
+      "PacketRun": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "as_of"
+        ],
+        "title": "PacketRun",
+        "type": "object"
+      },
       "PersonActivity": {
         "additionalProperties": false,
         "description": "Someone who sent or received project email.",
@@ -1500,6 +1614,87 @@
           "checks"
         ],
         "title": "ReadinessReport",
+        "type": "object"
+      },
+      "ReleaseEvidencePacket": {
+        "additionalProperties": false,
+        "properties": {
+          "controlling_records": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PacketControllingRecords"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/PacketDocument"
+            },
+            "title": "Documents",
+            "type": "array"
+          },
+          "superseded_by": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PacketRun"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          "verdict_sha256": {
+            "title": "Verdict Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "verdict",
+          "verdict_sha256",
+          "controlling_records",
+          "superseded_by",
+          "documents"
+        ],
+        "title": "ReleaseEvidencePacket",
+        "type": "object"
+      },
+      "ReleaseEvidenceRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "controlling_records": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Envelope"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "newer_verdict": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Envelope"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/Envelope"
+          }
+        },
+        "required": [
+          "verdict"
+        ],
+        "title": "ReleaseEvidenceRequest",
         "type": "object"
       },
       "RevisionChange": {
@@ -2849,6 +3044,113 @@
         "summary": "Each vendor's delivery-risk signals, counted and cited",
         "tags": [
           "graph"
+        ]
+      }
+    },
+    "/v1/release-evidence": {
+      "post": {
+        "description": "Enable with `RG_RELEASE_EVIDENCE_ENABLED=true`.",
+        "operationId": "evidence_packet_v1_release_evidence_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseEvidenceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseEvidencePacket"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Index a verdict's evidence",
+        "tags": [
+          "release-evidence"
+        ]
+      }
+    },
+    "/v1/release-evidence/print": {
+      "post": {
+        "operationId": "evidence_packet_print_v1_release_evidence_print_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseEvidenceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/problem+json": {},
+              "text/html": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/problem+json": {},
+              "text/html": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Render the verdict and evidence for printing",
+        "tags": [
+          "release-evidence"
         ]
       }
     },
