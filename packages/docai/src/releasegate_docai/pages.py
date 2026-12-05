@@ -31,6 +31,8 @@ class Word(_Model):
     block: Annotated[int, Field(ge=0)]
     line: Annotated[int, Field(ge=0)]
     """Line number within the page, counted across blocks, in reading order."""
+    source_line: Annotated[int, Field(ge=0)] | None = None
+    """Line within the original PDF block, when available."""
     confidence: Annotated[float, Field(ge=0, le=1)] = 1.0
     """1.0 for a text layer; the recognizer's confidence for OCR."""
 
@@ -111,9 +113,15 @@ def read_pdf(data: bytes) -> list[Page]:
     pages: list[Page] = []
     for raw in pdf.text_pages(data):
         words = [
-            Word(text=text, bbox=(x0, y0, max(x0, x1), max(y0, y1)), block=block, line=number)
+            Word(
+                text=text,
+                bbox=(x0, y0, max(x0, x1), max(y0, y1)),
+                block=block,
+                line=number,
+                source_line=source_line,
+            )
             for number, line in enumerate(_lines(raw.words))
-            for x0, y0, x1, y1, text, block in line
+            for x0, y0, x1, y1, text, block, source_line in line
         ]
         pages.append(Page(number=raw.number, width=raw.width, height=raw.height, words=words))
     return pages

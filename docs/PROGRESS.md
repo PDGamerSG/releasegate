@@ -9,7 +9,7 @@ Work paused on 2026-12-04 in the evening (IST). Two sessions build in parallel, 
 | Lane | Items | State |
 |---|---|---|
 | Decision engine, schedule, platform | M3, M4, M5 | **RG-049 · Rules R1–R3** is in progress on `feat/rules-r1-r3`. That branch is pushed, but no pull request exists yet. |
-| Document AI | M2 (RG-035 to RG-043) | **RG-035 · Purchase order extractor** is open as PR #47 on `feat/docai-po`, and its CI passes. |
+| Document AI | M2 (RG-035 to RG-043) | **RG-036 · Submittal and transmittal extractor** is implemented on `feat/docai-submittal`. Native submittals, transmittals and all five review dispositions have regression coverage. The dev evaluation runner is pending RG-082. |
 
 **RG-049, where it stopped.** The branch has one draft commit (`f6c3afa`). It adds `packages/rules/src/releasegate_rules/checks/`:
 - `inputs.py` reads tool 2's output from the context, or resolves the controlling records when tool 2 has not run. It also gives the shared OCR-threshold check.
@@ -55,9 +55,9 @@ Decision-engine lane, in order. Each item is one pull request.
   - RG-037 · Review note extractor, together with the email closures from RG-033.
 
 Document AI lane, in order. Each item is one pull request.
-1. RG-036 · Submittal and transmittal extractor
-2. RG-040 · Quote extractor
-3. RG-041 · Authority and delegation extractor
+1. RG-037 · Review note extractor
+2. RG-038 · OCR path
+3. RG-039 · Stamp reader
 
 ## Blocked
 
