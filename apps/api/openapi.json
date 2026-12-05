@@ -869,6 +869,42 @@
         "title": "GraphStats",
         "type": "object"
       },
+      "Grounded_str_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "default": 1.0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "evidence"
+        ],
+        "title": "Grounded[str]",
+        "type": "object"
+      },
       "Handoff": {
         "additionalProperties": false,
         "description": "Who must act, why, and exactly what evidence would settle the question.",
@@ -1284,6 +1320,155 @@
           "checks"
         ],
         "title": "ReadinessReport",
+        "type": "object"
+      },
+      "RevisionChange": {
+        "additionalProperties": false,
+        "properties": {
+          "after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "before": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "field": {
+            "title": "Field",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "changed",
+              "unknown"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "status",
+          "before",
+          "after"
+        ],
+        "title": "RevisionChange",
+        "type": "object"
+      },
+      "RevisionComparison": {
+        "additionalProperties": false,
+        "properties": {
+          "after": {
+            "$ref": "#/components/schemas/RevisionRun"
+          },
+          "before": {
+            "$ref": "#/components/schemas/RevisionRun"
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/RevisionChange"
+            },
+            "title": "Changes",
+            "type": "array"
+          },
+          "package_id": {
+            "title": "Package Id",
+            "type": "string"
+          },
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "synthetic_data": {
+            "title": "Synthetic Data",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project_id",
+          "package_id",
+          "synthetic_data",
+          "before",
+          "after",
+          "changes"
+        ],
+        "title": "RevisionComparison",
+        "type": "object"
+      },
+      "RevisionComparisonRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "snapshots": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/components/schemas/Envelope"
+              },
+              {
+                "$ref": "#/components/schemas/Envelope"
+              }
+            ],
+            "title": "Snapshots",
+            "type": "array"
+          }
+        },
+        "required": [
+          "snapshots"
+        ],
+        "title": "RevisionComparisonRequest",
+        "type": "object"
+      },
+      "RevisionRun": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "handoffs": {
+            "items": {
+              "$ref": "#/components/schemas/Handoff"
+            },
+            "title": "Handoffs",
+            "type": "array"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/EnvelopeStatus"
+          }
+        },
+        "required": [
+          "run_id",
+          "as_of",
+          "status",
+          "findings",
+          "handoffs"
+        ],
+        "title": "RevisionRun",
         "type": "object"
       },
       "Role": {
@@ -2377,6 +2562,60 @@
         "summary": "Each vendor's delivery-risk signals, counted and cited",
         "tags": [
           "graph"
+        ]
+      }
+    },
+    "/v1/revision-comparison": {
+      "post": {
+        "description": "Show changed and unknown observations. Enable with `RG_REVISION_COMPARISON_ENABLED=true`.",
+        "operationId": "revision_comparison_v1_revision_comparison_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevisionComparisonRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevisionComparison"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Compare two cited revision snapshots for one package",
+        "tags": [
+          "revision-comparison"
         ]
       }
     },

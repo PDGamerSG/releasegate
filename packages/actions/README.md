@@ -82,6 +82,18 @@ uv run python -m releasegate_actions.calendar_export envelopes.json --json calen
 
 `just calendar-export` uses it to write the web app's agenda snapshot and the `/calendar/alpha.ics` feed from the preview envelopes.
 
+## Revision comparison
+
+Run `resolve_controlling_records` for the same package at two different `as_of` times. Save the envelopes as `older.json` and `newer.json`. With `RG_REVISION_COMPARISON_ENABLED=true` on the API, compare them in either order.
+
+```bash
+jq -s '{snapshots: .}' older.json newer.json | curl --fail-with-body \
+  -H 'Content-Type: application/json' --data-binary @- \
+  http://localhost:8000/v1/revision-comparison
+```
+
+The response sorts runs by time and keeps their original findings and hand-offs. A changed revision or attribute includes both cited values. An observation missing from either run is `unknown`. The comparison reports what was read in the two runs. Use the readiness and release-window tools for fabrication eligibility and dates. The same `snapshots` input works with the MCP tool `compare_revisions` when the flag is set on the MCP server. [ADR 0010](../../docs/decisions/0010-revision-comparison.md)
+
 ## Tests
 
 ```bash

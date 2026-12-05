@@ -27,6 +27,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from releasegate_actions.calendar import calendar_events
 from releasegate_actions.engine import DraftInputError, draft_actions
+from releasegate_actions.revision_comparison import RevisionComparisonError, compare_revisions
 from releasegate_core.calendar import MAX_CALENDAR_ENVELOPES, CalendarRequest, CalendarResult
 from releasegate_core.drafts import MAX_DRAFT_ENVELOPES, DraftRequest
 from releasegate_core.enums import DocType, PackageType
@@ -34,6 +35,7 @@ from releasegate_core.envelope import Envelope
 from releasegate_core.ids import IdPrefix, content_id, new_id
 from releasegate_core.policy import Policy, PolicyError, load_policy
 from releasegate_core.records import ExtractionIssue, PackageRecords, PoRevision
+from releasegate_core.revision_comparison import RevisionComparison, RevisionComparisonRequest
 from releasegate_docai.classify import ACCEPT, Classification, Classifier
 from releasegate_docai.extract.po import read_purchase_order
 from releasegate_graph.insights import (
@@ -406,6 +408,24 @@ def build_server(
         date are listed in skipped, never guessed. Use the REST route /v1/calendar/ics for
         the same events as an .ics file."""
         return calendar_events(CalendarRequest(envelopes=envelopes))
+
+    if tools.settings.revision_comparison_enabled:
+
+        @mcp.tool(
+            name="compare_revisions",
+            title="Compare two cited revision snapshots",
+            annotations=_READ_ONLY,
+        )
+        def compare_revisions_tool(snapshots: tuple[Envelope, Envelope]) -> RevisionComparison:
+            """Compare two resolve_controlling_records runs for the same package.
+
+            Returns cited revision and attribute changes in chronological order. Missing or
+            ambiguous records stay unknown and each run's original hand-offs are preserved.
+            """
+            try:
+                return compare_revisions(RevisionComparisonRequest(snapshots=snapshots))
+            except RevisionComparisonError as exc:
+                raise ToolError(str(exc)) from exc
 
     # Graph tools ----------------------------------------------------------------------
 

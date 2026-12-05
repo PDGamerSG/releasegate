@@ -730,3 +730,8 @@ Add items here as they are taken from [`EXPANSION.md`](EXPANSION.md), using the 
   - Branch: `feat/calendar-feed` · Depends: RG-101, RG-065, RG-123
   - Commits (13): icalendar as a test-only parser · calendar models and schemas · calendar engine and ICS writer · API routes and OpenAPI · MCP tool · hand-off citation fallback · export command · ICS kept byte for byte · snapshot, feed and contract test · web calendar types · `/calendar` page · ADR · docs
   - Done when: every hand-off due date and every window's latest and optimistic release date is an all-day event that cites its evidence; identical hand-offs merge into one event; a window with no date is listed and never guessed; the ICS parses with no errors in an independent parser, folds at 75 octets and escapes text; a UID stays the same when a date moves; the API, MCP and the web feed serve the same events. See [ADR 0009](decisions/0009-release-calendar.md).
+
+- [x] **RG-204 · Cited revision comparison preview (E-23)**
+  - Branch: `feat/revision-comparison` · Depends on RG-045 and RG-065 (partial)
+  - Changes include the comparison model and schemas, deterministic view, opt-in REST and MCP entry points, and development case tests.
+  - Done when: the two transports accept controlling-record envelopes from distinct times for the same package, show cited before-and-after values and retain unknowns and hand-offs. Identical document hashes do not look like new revisions. The preview defaults to off. See [ADR 0010](decisions/0010-revision-comparison.md).
