@@ -26,6 +26,44 @@ Rules never load a policy themselves; it is injected through the context, so one
 
 Register `ControllingPoExecuted`, `ControllingSubmittalIdentified` and `DispositionPermitsFabrication` from `releasegate_rules.checks` to include the checks in a `ProofTrace`. The checks use the controlling-record result supplied in `RuleContext`, or resolve the same package records directly when that result is absent.
 
+## Notes, configuration and authority checks (R4 to R6)
+
+Each rule reads one specialist's output from `RuleContext` when the orchestrator supplies it, and otherwise computes the same output from the records and the policy (`checks/inputs.py`). An output for another project, package or `as_of` raises `StaleOutputError`, and one of the wrong type raises `TypeError`. The registry records either as `Rn.rule_error`, `unresolved`.
+
+| Rule | Class | Reads | Results |
+|---|---|---|---|
+| R4 | `ReviewNotesClosed` | tool 5, `track_review_notes` | One per note on the reviewed revision. |
+| R5 | `ConfigurationMatches` | tool 3, `match_configuration` | One per release-critical attribute stated on either side, and one per PO change after approval. |
+| R6 | `ApproverAuthorized` | tool 4, `check_authority` | One per approval of the reviewed revision, and one per role the policy requires. |
+
+A value read below `confidence.min_ocr_confidence` never decides a pass or a fail: the result is unresolved with a `low_confidence` code, and asks the document controller for a clear copy.
+
+**R4 codes.**
+
+| Status | Codes |
+|---|---|
+| `fail` | `R4.note_open`: a release-blocking note has no valid closure, or the latest reply keeps it open. |
+| `unresolved` | `R4.no_review`, `R4.notes_missing` (Approved as Noted, but no notes on file), `R4.note_unplaced`, `R4.closure_ambiguous`, `R4.closer_authority_unknown`, `R4.note_low_confidence`, `R4.closure_low_confidence` |
+| `pass` | `R4.note_closed`, `R4.note_not_blocking` (cites the policy line), `R4.no_notes` (cites the stamp) |
+
+**R5 codes.**
+
+| Status | Codes |
+|---|---|
+| `fail` | `R5.attribute_mismatch`; `R5.changed_after_approval`, a release-critical PO change after the approval date that the approved submittal does not show. The change is cited on both PO revisions, the submittal and the stamp date, and replaces the plain mismatch for that attribute. |
+| `unresolved` | `R5.no_executed_po`, `R5.no_approved_submittal`, `R5.attribute_missing`, `R5.attribute_unreadable`, `R5.attribute_review`, `R5.low_confidence`, `R5.not_compared` |
+| `pass` | `R5.attribute_match` (both sides cited), `R5.change_covered`, `R5.change_not_critical` |
+
+**R6 codes.**
+
+| Status | Codes |
+|---|---|
+| `fail` | `R6.signer_not_authorized` (for example, a delegation that ended the day before); `R6.role_missing` (cites the policy line) |
+| `unresolved` | `R6.no_approval`, `R6.no_matrix`, `R6.identity_unclear`, `R6.signer_unreadable`, `R6.date_unknown`, `R6.value_unknown`, `R6.actions_unstated`, `R6.window_unstated`, `R6.delegator_unclear`, `R6.low_confidence`, `R6.role_unconfirmed` |
+| `pass` | `R6.signer_authorized` (cites the stamp and the matrix row or delegation), `R6.role_approved` |
+
+Every `fail` and `unresolved` code listed above carries a hand-off hint. A closer or signer whose authority tool 4 could not confirm goes to the role that can supply the missing fact: the project manager for a missing matrix, the document controller for an unclear name or date, and the buyer for the order value.
+
 ## Controlling records (tool 2, `resolve_controlling_records`)
 
 `resolve_controlling_records(records, policy)` says which purchase order and submittal revisions control a package as of `records.as_of`. `controlling_envelope(...)` wraps the answer in the `releasegate/1.0` envelope: `ok` when both chains resolve, otherwise `needs_human` with one hand-off per ambiguity or missing record.
