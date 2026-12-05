@@ -108,6 +108,14 @@ Extractors find fields by the labels forms print, never by position on one known
 
 Rows of earlier revisions in the history never count as signals for this one. On the 53 native POs of the dev and calibration projects, all 255 header fields and 884 attributes match their printed facts with no issue, and revision series with unsigned, held, released and cancelled revisions read correctly in both layouts. Scanned POs need the OCR path (RG-038).
 
+### Submittals and transmittals
+
+- `extract.submittal.read_submittal` reads the submittal and PO references, revision, sheet index, and catalog attributes. It returns a `SubmittalExtraction` with the typed record and any missing or ambiguous fields.
+- `extract.transmittal.read_transmittal` reads the transmittal number, sent date, parties, referenced submittal revision, and any stated disposition. Conflicting actions leave the disposition unresolved.
+- `extract.stamp.read_stamp` reads the reviewer's name, role, date, and the revision printed on the stamp. A checkbox stamp requires exactly one selected disposition. A single-disposition stamp must state one recognized disposition. Native PDF lines keep rotated stamp text together so each citation points to the words that support the field.
+
+The regression suite covers both native PDF layouts, 46 submittals, 101 transmittals, and all five disposition values across the document fixtures and targeted tests. Scan routing and visual stamp recognition are tracked in RG-038 and RG-039.
+
 ## Grounding guard (`releasegate_docai.grounding`)
 
 Every value an extractor proposes, from a parser or a model, passes through the guard before it is kept (AGENTS.md principle 4).
