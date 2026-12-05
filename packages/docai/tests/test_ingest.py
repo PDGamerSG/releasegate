@@ -201,7 +201,13 @@ def test_early_release_email_is_read_as_an_authorization_and_an_email() -> None:
     result = ingest_folder(folder, "ALPHA", "SWGR-B", AS_OF)
     report = next(f for f in result.files if f.file_name == "swgr-b-early-release-2.eml")
     assert report.doc_type is DocType.EARLY_RELEASE
-    assert report.readers == ["note_closures", "delegation", "early_release", "deposit"]
+    assert report.readers == [
+        "note_closures",
+        "delegation",
+        "early_release",
+        "deposit",
+        "written_approval",
+    ]
     assert report.records == {"release_authorizations": 1}
     (release,) = result.records.release_authorizations
     assert release.sections == [1, 2]

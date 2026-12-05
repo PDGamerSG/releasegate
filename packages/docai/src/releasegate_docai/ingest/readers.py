@@ -56,6 +56,7 @@ from releasegate_docai.extract.schedule import read_schedule
 from releasegate_docai.extract.stamp import extract_stamp, has_stamp
 from releasegate_docai.extract.submittal import read_submittal
 from releasegate_docai.extract.transmittal import read_transmittal
+from releasegate_docai.extract.written_approval import read_written_approval
 from releasegate_docai.pages import read_pdf
 
 
@@ -244,6 +245,16 @@ def _deposit(data: bytes, context: ReadContext) -> Extracted:
     return Extracted(deposits=result.confirmations, issues=result.issues)
 
 
+def _written_approval(data: bytes, context: ReadContext) -> Extracted:
+    result = read_written_approval(
+        data, doc_id=context.doc_id, sha256=context.sha256, file_name=context.file_name
+    )
+    if not result.approvals:
+        # An ordinary email: that it approves nothing is not an issue.
+        return Extracted()
+    return Extracted(stamps=result.approvals, issues=result.issues)
+
+
 def _schedule(data: bytes, context: ReadContext) -> Extracted:
     result = read_schedule(
         data, doc_id=context.doc_id, sha256=context.sha256, file_name=context.file_name
@@ -269,6 +280,9 @@ EARLY_RELEASE = Reader("early_release", _early_release)
 nothing gives nothing, not an issue."""
 SCHEDULE = Reader("schedule", _schedule)
 DEPOSIT = Reader("deposit", _deposit)
+WRITTEN_APPROVAL = Reader("written_approval", _written_approval)
+"""Registered for every email; an approval it states becomes a stamp record with
+``method = email``. An email that approves nothing gives nothing."""
 """Registered for every email; an email that confirms no deposit gives nothing."""
 ADDENDUM = Reader("addendum", _addendum)
 """Adds an addendum record only when the document prints an addendum number."""
@@ -279,7 +293,7 @@ DEFAULT_READERS: dict[DocType, tuple[Reader, ...]] = {
     DocType.SUBMITTAL: (SUBMITTAL, STAMP),
     DocType.TRANSMITTAL: (TRANSMITTAL, STAMP),
     DocType.REVIEW_COMMENTS: (REVIEW_COMMENTS,),
-    DocType.EMAIL: (NOTE_CLOSURES, DELEGATION, EARLY_RELEASE, DEPOSIT),
+    DocType.EMAIL: (NOTE_CLOSURES, DELEGATION, EARLY_RELEASE, DEPOSIT, WRITTEN_APPROVAL),
     DocType.RFI: (NOTE_CLOSURES,),
     DocType.QUOTE: (QUOTE,),
     DocType.AUTHORITY_MATRIX: (AUTHORITY_MATRIX,),
@@ -318,6 +332,7 @@ __all__ = [
     "STAMP",
     "SUBMITTAL",
     "TRANSMITTAL",
+    "WRITTEN_APPROVAL",
     "Extracted",
     "ReadContext",
     "Reader",

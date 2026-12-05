@@ -138,7 +138,7 @@ def _window(prose: Prose) -> tuple[Grounded[date] | None, Grounded[date] | None]
     return _date(prose, hits[0], "start", "valid_from"), _date(prose, hits[0], "end", "valid_until")
 
 
-def _signed(prose: Prose) -> tuple[Grounded[str] | None, Grounded[Role] | None]:
+def signed_by(prose: Prose) -> tuple[Grounded[str] | None, Grounded[Role] | None]:
     """The signer, cited, and the role printed under the signer's name."""
     sign_off: tuple[re.Match[str], Passage] | None = None
     for passage in prose.body:
@@ -181,7 +181,7 @@ def extract_early_release(prose: Prose) -> EarlyReleaseExtraction:
     if scope is None:
         return done([])
     tag = prose.keep_hit(hit.group("tag"), hit, "package_tag", "tag")
-    signer, role = _signed(prose)
+    signer, role = signed_by(prose)
     valid_from, valid_until = _window(prose)
     sent = prose.sent("signed_at") if prose.message is not None else None
     signed_date = (
@@ -237,4 +237,5 @@ __all__ = [
     "extract_early_release",
     "read_early_release",
     "sections_in",
+    "signed_by",
 ]
