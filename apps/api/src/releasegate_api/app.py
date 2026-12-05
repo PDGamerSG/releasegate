@@ -20,6 +20,7 @@ from releasegate_api.settings import ApiSettings, get_api_settings
 from releasegate_api.v1 import build_v1_router
 from releasegate_api.version import service_version
 from releasegate_core.db.session import make_engine
+from releasegate_graph.store import GraphStore
 
 TITLE = "ReleaseGate API"
 DESCRIPTION = (
@@ -39,6 +40,7 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
             echo=settings.database_echo,
             connect_timeout_s=settings.readiness_timeout_s,
         ),
+        graph=GraphStore.from_settings(settings),
     )
 
     @asynccontextmanager
@@ -47,6 +49,8 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
             yield
         finally:
             resources.engine.dispose()
+            if resources.graph is not None:
+                resources.graph.close()
 
     app = FastAPI(
         title=TITLE,

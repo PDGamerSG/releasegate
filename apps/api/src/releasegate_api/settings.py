@@ -13,12 +13,14 @@ from pydantic import Field, field_validator
 from pydantic_settings import NoDecode
 
 from releasegate_core.settings import CoreSettings
+from releasegate_graph.settings import GraphSettings
 
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR"]
 
 
-class ApiSettings(CoreSettings):
-    """Settings of the REST service. Each field maps to an ``RG_`` variable."""
+class ApiSettings(CoreSettings, GraphSettings):
+    """Settings of the REST service. Each field maps to an ``RG_`` variable. The Neo4j
+    fields come from :class:`GraphSettings`; without them the graph routes answer 503."""
 
     api_host: str = Field(
         default="127.0.0.1",

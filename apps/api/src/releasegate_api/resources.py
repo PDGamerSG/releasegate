@@ -13,6 +13,7 @@ from fastapi import Request
 from sqlalchemy import Engine
 
 from releasegate_api.settings import ApiSettings
+from releasegate_graph.store import GraphStore
 
 
 @dataclass(frozen=True, slots=True)
@@ -20,6 +21,9 @@ class Resources:
     settings: ApiSettings
     engine: Engine
     """Connection pool to ``RG_DATABASE_URL``. It connects lazily, on first use."""
+    graph: GraphStore | None = None
+    """The evidence graph in Neo4j, when ``RG_NEO4J_URI`` or ``RG_NEO4J_HOST`` is set. The
+    driver connects lazily, on first use."""
 
 
 def get_resources(request: Request) -> Resources:
