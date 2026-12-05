@@ -42,7 +42,7 @@ Decision-engine lane, in order. Each item is one pull request.
 4. **RG-052 · Decision aggregator.** Add a hypothesis invariant over at least 10,000 examples: no `fail` and no `unresolved`, or the verdict is never `ready`.
 5. **RG-053 to RG-055.** These are the confidence model, the hand-off builder and the `check_release_readiness` service.
 6. **RG-057 to RG-059.** These are the release window, critical path and float, and priority.
-7. **RG-061 to RG-069.** These are the platform items. Also add the MCP server and the worker to `render.yaml`, on paid plans only (see RG-091).
+7. **RG-061 to RG-069.** These are the platform items. The MCP server is already in `render.yaml` (RG-065, partial). Add the worker on a paid plan only (see RG-091).
 
 **Review queue preview.** The `feat/web-review-brief` branch adds owner and deadline filters and a CSV export with source links. RG-075 remains open for live resolution and reruns.
 
@@ -82,6 +82,11 @@ Document AI lane, in order. Each item is one pull request.
   - `render.yaml` adds `releasegate-graph`, a private Neo4j service with a 10 GB disk and a generated password. The API's pre-deploy step syncs `data/synthetic` into it.
   - `/graph` in the web app draws the graph with filters, search, a node inspector with two-link reach, Alpha preview decisions matched by sha256, and panels for vendor exposure, people, PO revision chains and duplicate files. It reads the API when it answers and the committed snapshot (`just graph-export`) otherwise.
   - Still open for RG-118: facts and verdicts in the graph, after RG-064. Regenerate the snapshot whenever `data/synthetic` changes.
+- RG-065 (partial) adds the MCP server on `feat/mcp-server`:
+  - 12 read-only tools: `classify_document`, `extract_purchase_order`, tools 2 to 5 over a `PackageRecords` snapshot, and six evidence-graph tools.
+  - Transports are stdio (`uv run releasegate-mcp`) and streamable HTTP at `/mcp`, behind `RG_MCP_TOKEN`.
+  - `render.yaml` adds `releasegate-mcp` (1 CPU, 2 GB) with a generated token. To give it to a client, read `RG_MCP_TOKEN` in the Render dashboard.
+  - Still open: tools 1 and 6 to 8, stored records after RG-064, and the Claude Desktop check. The feature research behind this choice is in `research/feature_research_2026-12-05.md`.
 - RG-201 adds hand-off translation on `feat/handoff-translate`. `POST /v1/translate` sends the reason, the evidence needed and the draft question to Sarvam (`mayura:v1`) and checks that every number, date and tag survives. The package page and the review queue show the translation under the English. To turn it on in the cloud, set `RG_SARVAM_API_KEY` on `releasegate-api` in the Render dashboard; until then the control says translation is not available. No live Sarvam call has been made yet.
 
 ## Status by milestone

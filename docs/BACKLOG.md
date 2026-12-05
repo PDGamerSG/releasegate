@@ -387,6 +387,15 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Branch: `feat/mcp-server` · Depends: RG-064
   - Commits (3): FastMCP server exposing tools 1–8 · stdio and streamable HTTP transports · bearer-token authentication for HTTP
   - Done when: Claude Desktop, configured with the example config, can call every tool against the seeded data.
+  - Status (5 Dec, partial, started before RG-064 because the brief requires an MCP server):
+    - Done on `feat/mcp-server`:
+      - stdio and streamable HTTP transports, and bearer-token authentication for HTTP;
+      - read-only tools for document classification, PO extraction, tools 2 to 5 over a `PackageRecords` snapshot, and the evidence graph;
+      - `releasegate-mcp` added to `render.yaml` ([ADR 0006](decisions/0006-mcp-server.md)).
+    - Still open:
+      - tools 1 and 6 to 8, as they land;
+      - reading stored records by `project_id`, `package_id` and `as_of` once RG-064 exists;
+      - the Claude Desktop check against seeded data.
 
 - [ ] **RG-066 · MCP tool polish**
   - Branch: `feat/mcp-polish` · Depends: RG-065

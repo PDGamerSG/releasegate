@@ -96,7 +96,7 @@ pnpm --dir apps/web dev          # http://localhost:3000
 - Every hand-off, on the package page and in the review queue, can be read in ten Indian languages through Sarvam when the API has a Sarvam key. The English stays on screen, and the page names any number, date or tag the translation lost.
 - `/graph` is the evidence graph: all six synthetic projects as documents, packages, purchase order revisions, vendors and email, read from Neo4j through the API, or from a committed snapshot when the API does not answer.
 
-The same preview is deployed at **<https://releasegate.pallabdas.me>** (Render's own address, <https://releasegate-web.onrender.com>, serves the same service). [`render.yaml`](render.yaml) is the Blueprint. Every service runs on a paid plan, so nothing sleeps between visits: the web app on 1 CPU and 2 GB, the API (<https://releasegate-api.onrender.com>, probes at `/healthz` and `/readyz`, documentation at `/docs`) on 2 CPU and 4 GB with a 10 GB disk for uploads, Postgres 16 on 0.5 CPU and 1 GB, and Neo4j (the evidence graph) on 1 CPU and 2 GB with a 10 GB disk, both reachable only from Render's private network. Migrations and the evidence graph sync run before each API deploy. Render redeploys a service for each commit on `main` once its CI checks pass, and only when that service's files or the Blueprint changed. The MCP server and the worker join the Blueprint under RG-065 and RG-063.
+The same preview is deployed at **<https://releasegate.pallabdas.me>** (Render's own address, <https://releasegate-web.onrender.com>, serves the same service). [`render.yaml`](render.yaml) is the Blueprint. Every service runs on a paid plan, so nothing sleeps between visits: the web app on 1 CPU and 2 GB, the API (<https://releasegate-api.onrender.com>, probes at `/healthz` and `/readyz`, documentation at `/docs`) on 2 CPU and 4 GB with a 10 GB disk for uploads, Postgres 16 on 0.5 CPU and 1 GB, and Neo4j (the evidence graph) on 1 CPU and 2 GB with a 10 GB disk, both reachable only from Render's private network. Migrations and the evidence graph sync run before each API deploy. Render redeploys a service for each commit on `main` once its CI checks pass, and only when that service's files or the Blueprint changed. The MCP server (<https://releasegate-mcp.onrender.com/mcp>, streamable HTTP with a bearer token that the owner hands out) runs on 1 CPU and 2 GB and reads the same Neo4j. The worker joins the Blueprint under RG-063.
 
 ## Running it (planned)
 
@@ -110,7 +110,7 @@ docker compose -f deploy/docker-compose.yml up
 - Web app: <http://localhost:3000>
 - REST API and docs: <http://localhost:8000/docs>
 - MCP over streamable HTTP: `http://localhost:8001/mcp`
-- MCP over stdio, for Claude Desktop or Amber: `uv run releasegate-mcp`
+- MCP over stdio, for Claude Desktop or Amber: `uv run releasegate-mcp` (the tools and a Claude Desktop config are in [`apps/mcp`](apps/mcp/README.md))
 
 ```bash
 uv sync
@@ -188,6 +188,7 @@ ReleaseGate is built on these open-source projects:
 | [three.js](https://threejs.org), [React Three Fiber](https://r3f.docs.pmnd.rs) and [drei](https://github.com/pmndrs/drei) | the 3D switchgear lineup | MIT |
 | [Neo4j](https://neo4j.com) Community Edition and the [Neo4j Python driver](https://github.com/neo4j/neo4j-python-driver) | evidence graph store | GPL-3.0 (server), Apache-2.0 (driver) |
 | [d3-force](https://d3js.org/d3-force) | evidence graph layout | ISC |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk), [Starlette](https://www.starlette.io) and [Uvicorn](https://www.uvicorn.org) | the MCP server and its HTTP transport | MIT, BSD-3-Clause, BSD-3-Clause |
 | [yaml](https://eemeli.org/yaml/) | reading policies in the web app | ISC |
 | [json-schema-to-typescript](https://github.com/bcherny/json-schema-to-typescript) | envelope types for the web app | MIT |
 | [Geist and Geist Mono](https://github.com/vercel/geist-font) | typefaces | SIL Open Font License 1.1 |
