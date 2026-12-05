@@ -115,6 +115,8 @@ def test_r4_and_r6_agree_with_their_specialists(project: str, tag: str) -> None:
     authority = check_authority(ctx.records, controlling, ctx.policy)
     r6 = run_rule(ApproverAuthorized(), ctx)
     assert overall(r6) is authority.approval_status, [r.detail for r in r6]
+    for result in (*r4, *r6):
+        assert result.status is RuleStatus.PASS or result.handoff is not None, result.code
 
 
 @pytest.mark.parametrize(("project", "tag"), scenarios())
@@ -125,6 +127,8 @@ def test_r5_agrees_with_match_configuration(project: str, tag: str) -> None:
     match = match_configuration(records, resolve_controlling_records(records, policy), policy)
     results = run_rule(ConfigurationMatches(), RuleContext(records=records, policy=policy))
     assert overall(results) is _OUTCOME[match.outcome]
+    for result in results:
+        assert result.status is RuleStatus.PASS or result.handoff is not None, result.code
     changed = {r.code for r in results} & {"R5.changed_after_approval"}
     if 1 in found["cases"]:
         # Adversarial case 1: a release-critical PO change after approval.
