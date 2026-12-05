@@ -16,6 +16,11 @@ signature of a purchase order that is not on file) is not reported again.
 - ``review_date`` (R5, R6, R7): every stamp on the reviewed revision has a date.
 - ``reviewer`` (R6): every stamp on the reviewed revision names its reviewer.
 - ``authority_matrix`` (R4, R6, R9): an approval authority matrix is on file.
+- ``lead_time_basis`` (release window): when a supplier quote for the package is on
+  file, the latest one states its lead time, what starts the clock and whether the weeks
+  are calendar or working weeks (SPEC §18, case 8). The hand-off goes to the supplier
+  with the quote's own question. A package with no quote on file is not held here; the
+  release window reports that.
 
 **Extraction issues.** A value the document prints but the extractor could not keep
 (not grounded, conflicting, ambiguous or unreadable) is a prerequisite without a source
@@ -41,9 +46,15 @@ import re
 from dataclasses import dataclass
 
 from releasegate_core.catalog import CatalogError, load_catalog
-from releasegate_core.enums import Role, RuleId
+from releasegate_core.enums import ClockBasis, Role, RuleId, WeekType
 from releasegate_core.evidence import Evidence
-from releasegate_core.records import ExtractionIssue, Grounded, PoRevision, SubmittalRevision
+from releasegate_core.records import (
+    ExtractionIssue,
+    Grounded,
+    PoRevision,
+    Quote,
+    SubmittalRevision,
+)
 from releasegate_rules.checks.inputs import controlling_records
 from releasegate_rules.context import RuleContext
 from releasegate_rules.controlling import ControllingRecords, ResolutionStatus
@@ -152,6 +163,37 @@ def _tag(text: str) -> str:
     return re.sub(r"[^A-Z0-9]", "", text.upper())
 
 
+def _latest_quotes(ctx: RuleContext) -> list[Quote]:
+    """The package's latest quotes known as of ``as_of``: undated ones always count."""
+    package = _tag(ctx.records.package_id)
+    today = ctx.as_of_date
+    mine = [
+        q
+        for q in ctx.records.quotes
+        if (q.package_tag is None or _tag(q.package_tag.value) == package)
+        and (q.quote_date is None or q.quote_date.value <= today)
+    ]
+    dated = [q.quote_date.value for q in mine if q.quote_date is not None]
+    newest = max(dated, default=None)
+    return [q for q in mine if q.quote_date is None or q.quote_date.value == newest]
+
+
+def _unstated_basis(quote: Quote) -> list[str]:
+    missing: list[str] = []
+    if quote.lead_time_min_weeks is None or quote.lead_time_max_weeks is None:
+        missing.append("the lead time in weeks")
+    basis = quote.clock_basis
+    if basis is None or basis.value is ClockBasis.UNSTATED or quote.ambiguities:
+        missing.append("what event starts the lead-time clock")
+    if quote.week_type is None or quote.week_type.value is WeekType.UNSTATED:
+        missing.append("whether the weeks are calendar or working weeks")
+    return missing
+
+
+def _join(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " or " + items[-1]
+
+
 def _words(key: str) -> str:
     return key.replace("_", " ")
 
@@ -171,6 +213,7 @@ class EvidenceComplete(Rule):
         self._purchase_order(controlling, critical, present, gaps)
         self._submittal(controlling, critical, present, gaps)
         self._authority(ctx, present, gaps)
+        self._lead_time(ctx, present, gaps)
         covered = {pair for gap in gaps for pair in gap.fields}
         issues = [
             issue
@@ -420,6 +463,45 @@ class EvidenceComplete(Rule):
         for row in rows:
             first.setdefault(row.doc_id, row.person_name.evidence)
         present["authority_matrix"] = list(first.values())
+
+    def _lead_time(
+        self, ctx: RuleContext, present: dict[str, list[Evidence]], gaps: list[_Gap]
+    ) -> None:
+        latest = _latest_quotes(ctx)
+        if not latest:
+            return
+        stated: list[Evidence] = []
+        for quote in latest:
+            missing = _unstated_basis(quote)
+            if not missing and quote.clock_basis is not None:
+                stated.append(quote.clock_basis.evidence)
+                continue
+            name = quote.quote_number.value if quote.quote_number else quote.doc_id
+            supplier = quote.supplier_name.value if quote.supplier_name else "the supplier"
+            cited = tuple(
+                e
+                for e in (_ev(quote.lead_time_min_weeks), _ev(quote.quote_number))
+                if e is not None
+            )
+            gaps.append(
+                _Gap(
+                    code="R10.lead_time_basis_unstated",
+                    subject=f"quote:{quote.doc_id}",
+                    detail=f"Quote {name} does not state {_join(missing)}, so the latest "
+                    "release date cannot be computed."
+                    + (f" {' '.join(quote.ambiguities)}" if quote.ambiguities else ""),
+                    evidence=cited,
+                    handoff=HandoffHint(
+                        role=Role.SUPPLIER,
+                        reason=f"Quote {name} does not state {_join(missing)}.",
+                        evidence_needed=f"A written quote revision from {supplier} that "
+                        f"states {_join(missing)}.",
+                        question=quote.supplier_question,
+                    ),
+                )
+            )
+        if stated and len(stated) == len(latest):
+            present["lead_time_basis"] = stated
 
     def _issues(
         self,
