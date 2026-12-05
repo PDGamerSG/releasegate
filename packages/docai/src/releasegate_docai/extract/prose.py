@@ -280,17 +280,21 @@ _ABBREVIATIONS = frozenset(
     | {"mrs", "dr", "st", "fig", "art", "sec", "para", "jan", "feb", "mar", "apr", "jun", "jul"}
     | {"aug", "sep", "sept", "oct", "nov", "dec"}
 )
-_STOP = re.compile(r"(?P<word>[\w.]*)\.(?=\s|$)")
+_STOP = re.compile(r"(?P<word>[\w.]*)(?P<close>[)\]\"'\u2019\u201d]*)\.(?=\s|$)")
 
 
 def sentence_spans(text: str) -> list[tuple[int, int]]:
     """Character ranges of the sentences of ``text``: each ends at a full stop followed by
-    a space, except after an abbreviation (``No.``, ``approx.``) or an initial."""
+    a space, except after an abbreviation (``No.``, ``approx.``) or an initial. A stop
+    after a closing bracket or quote (``(UPS-G1).``) always ends a sentence."""
     spans: list[tuple[int, int]] = []
     start = 0
     for match in _STOP.finditer(text):
         word = match.group("word")
-        if not word or len(word) == 1 or "." in word or word.lower() in _ABBREVIATIONS:
+        closed = bool(match.group("close"))
+        if not closed and (
+            not word or len(word) == 1 or "." in word or word.lower() in _ABBREVIATIONS
+        ):
             continue
         spans.append((start, match.end()))
         start = match.end()
