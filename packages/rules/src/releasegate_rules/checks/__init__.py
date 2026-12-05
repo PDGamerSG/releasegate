@@ -6,12 +6,19 @@ from releasegate_rules.checks.r3_disposition import DispositionPermitsFabricatio
 from releasegate_rules.checks.r4_notes import ReviewNotesClosed
 from releasegate_rules.checks.r5_configuration import ConfigurationMatches
 from releasegate_rules.checks.r6_authority import ApproverAuthorized
+from releasegate_rules.checks.r7_addenda import NoLaterAddenda
+from releasegate_rules.checks.r8_commercial import CommercialPrerequisitesMet
+from releasegate_rules.checks.r9_early_release import EarlyReleaseException, released_scope
 
 __all__ = [
     "ApproverAuthorized",
+    "CommercialPrerequisitesMet",
     "ConfigurationMatches",
     "ControllingPoExecuted",
     "ControllingSubmittalIdentified",
     "DispositionPermitsFabrication",
+    "EarlyReleaseException",
+    "NoLaterAddenda",
     "ReviewNotesClosed",
+    "released_scope",
 ]
