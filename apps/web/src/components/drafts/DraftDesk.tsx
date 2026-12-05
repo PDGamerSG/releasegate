@@ -5,14 +5,17 @@ import { useEffect, useMemo, useState } from "react";
 import type { Decision, Envelope, Evidence } from "@/lib/releasegate/view";
 import { DecisionBadge, Nameplate, RulePill } from "@/components/app/Status";
 import { evidenceHref } from "@/lib/evidence";
-import { cn, shortHash } from "@/lib/format";
+import { cn, shortDate, shortHash } from "@/lib/format";
 import { ROLE_LABEL } from "@/lib/status";
 import {
   KIND_LABEL,
   KIND_SHORT,
   LIVE_DRAFTING,
   STATE_LABEL,
+  download,
   draftsOf,
+  emlFor,
+  fileStem,
   loadWork,
   redraft,
   saveWork,
@@ -236,6 +239,16 @@ function DraftEditor({
         )}
       </div>
 
+      <Approval
+        draft={draft}
+        subject={subject}
+        body={body}
+        work={work}
+        state={state}
+        onApprove={(by) => onChange({ subject, body, approved: { by, at: new Date().toISOString(), subject, body } })}
+        onWithdraw={() => onChange({ subject, body })}
+      />
+
       <section aria-labelledby="draft-points" className="border-t border-line px-5 py-5 md:px-6">
         <h3 id="draft-points" className="text-[15px] font-semibold">What each point rests on</h3>
         <p className="mt-1 text-[13px] text-text-3">Every point comes from a finding or a hand-off. Open a citation to see the quote on its page.</p>
@@ -275,6 +288,118 @@ function DraftEditor({
         )}
       </section>
     </article>
+  );
+}
+
+/**
+  A person approves the exact text before it can leave the page. Copy and download stay
+  off until then, and any edit after approval voids it. Nothing here sends anything:
+  the .eml file opens in the person's own mail client as an unsent draft.
+*/
+function Approval({
+  draft,
+  subject,
+  body,
+  work,
+  state,
+  onApprove,
+  onWithdraw,
+}: {
+  draft: Draft;
+  subject: string;
+  body: string;
+  work: DraftWork | undefined;
+  state: DraftState;
+  onApprove: (by: string) => void;
+  onWithdraw: () => void;
+}) {
+  const [name, setName] = useState(work?.approved?.by ?? "");
+  const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
+  const approved = state === "approved" && work?.approved ? work.approved : null;
+  const stem = fileStem(draft);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(`Subject: ${subject}\n\n${body}`);
+      setCopied("done");
+    } catch {
+      setCopied("failed");
+    }
+    window.setTimeout(() => setCopied("idle"), 2500);
+  }
+
+  const action =
+    "inline-flex h-10 items-center gap-2 rounded-lg border border-line px-3.5 text-[13.5px] font-medium text-text-2 transition-colors hover:border-line-strong hover:text-text disabled:cursor-not-allowed disabled:opacity-40";
+
+  return (
+    <section aria-labelledby="draft-approval" className="border-t border-line px-5 py-5 md:px-6">
+      <h3 id="draft-approval" className="text-[15px] font-semibold">Approve, then send it yourself</h3>
+      {approved ? (
+        <p role="status" className="mt-2 text-[13.5px] leading-relaxed text-st-ready">
+          Approved by {approved.by} on {shortDate(approved.at)} at {approved.at.slice(11, 16)} UTC. Any edit voids the approval.
+        </p>
+      ) : (
+        <>
+          {state === "changed_after_approval" && work?.approved && (
+            <p role="status" className="mt-2 text-[13.5px] leading-relaxed text-st-human">
+              The text changed after {work.approved.by} approved it. Approve it again before copying or downloading it.
+            </p>
+          )}
+          <form
+            className="mt-3 flex flex-wrap items-end gap-3"
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (name.trim()) onApprove(name.trim());
+            }}
+          >
+            <label className="min-w-0 flex-1 text-[13px] font-medium text-text-2 sm:max-w-xs">
+              Your name
+              <input
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                autoComplete="name"
+                placeholder="The person approving this text"
+                className="mt-1.5 block h-10 w-full rounded-lg border border-line bg-bg px-3 text-[14px] text-text"
+              />
+            </label>
+            <button
+              type="submit"
+              disabled={!name.trim()}
+              className="inline-flex h-10 items-center rounded-lg bg-text px-4 text-[13.5px] font-semibold text-bg hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Approve this text
+            </button>
+          </form>
+          <p className="mt-2 text-[12.5px] text-text-3">Approval is recorded in this browser only. Copy and download open once the text is approved.</p>
+        </>
+      )}
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <button type="button" onClick={copy} disabled={!approved} className={action}>
+          {copied === "done" ? "Copied" : copied === "failed" ? "Copy failed" : "Copy text"}
+        </button>
+        <button
+          type="button"
+          disabled={!approved}
+          onClick={() => approved && download(`${stem}.eml`, emlFor(draft, subject, body, approved.by), "message/rfc822")}
+          className={action}
+        >
+          Download email draft (.eml)
+        </button>
+        <button
+          type="button"
+          disabled={!approved}
+          onClick={() => download(`${stem}.txt`, `Subject: ${subject}\n\n${body}`, "text/plain;charset=utf-8")}
+          className={action}
+        >
+          Download text (.txt)
+        </button>
+        {approved && (
+          <button type="button" onClick={onWithdraw} className="ml-auto text-[13px] font-medium text-text-2 underline underline-offset-4 hover:text-text">
+            Withdraw approval
+          </button>
+        )}
+      </div>
+    </section>
   );
 }
 
