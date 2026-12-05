@@ -68,6 +68,41 @@ export interface GraphStats {
   edges: Record<string, number>;
 }
 
+/** What the vendor scorecard counts (`releasegate_graph.insights.SignalKey`). */
+export type SignalKey = "po_reissue" | "po_hold" | "po_cancelled" | "po_unsigned" | "review_comments" | "submittal";
+
+export interface CitedDocument {
+  doc_id: string;
+  file: string;
+  sha256: string | null;
+  project: string | null;
+  package: string | null;
+  doc_type: string | null;
+  po_number: string | null;
+  revision: string | null;
+  revision_date: string | null;
+  /** The verbatim text the signal was read from, when the reader kept it. */
+  quote: string | null;
+}
+
+export interface VendorSignal {
+  key: SignalKey;
+  count: number;
+  documents: CitedDocument[];
+}
+
+/** A vendor's delivery-risk signals: counts of cited documents, with no score. */
+export interface VendorScorecard {
+  vendor_id: string;
+  name: string;
+  projects: string[];
+  packages: string[];
+  /** Packages that also have another supplier; their documents count for no vendor. */
+  shared_packages: string[];
+  orders: number;
+  signals: VendorSignal[];
+}
+
 export type GraphSource = "neo4j" | "snapshot";
 
 export interface GraphIndex {
@@ -83,6 +118,7 @@ interface SnapshotIndex {
   stats: GraphStats;
   projects: { project: string }[];
   vendors: VendorExposure[];
+  scorecard: VendorScorecard[];
   people: PersonActivity[];
 }
 
@@ -127,6 +163,25 @@ export async function loadIndex(): Promise<GraphIndex> {
     }
   }
   return snapshotIndex();
+}
+
+/** The vendor scorecard: live from Neo4j through the API when it answers, else the snapshot. */
+export async function loadScorecard(): Promise<{ source: GraphSource; cards: VendorScorecard[] }> {
+  if (API) {
+    try {
+      const cards = await getJson<VendorScorecard[]>(`${API}/v1/graph/vendors/scorecard`);
+      if (cards.length > 0) return { source: "neo4j", cards };
+    } catch {
+      // Fall through to the snapshot; the page says which source it shows.
+    }
+  }
+  const index = await getJson<SnapshotIndex>("/graph/index.json");
+  return { source: "snapshot", cards: index.scorecard };
+}
+
+/** The evidence graph page with one node of one project selected. */
+export function graphHref(project: string, nodeId: string): string {
+  return `/graph?${new URLSearchParams({ project, node: nodeId }).toString()}`;
 }
 
 export async function loadProject(project: string, source: GraphSource): Promise<Graph> {

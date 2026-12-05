@@ -11,6 +11,7 @@ const NAV: NavItem[] = [
   { href: "/priority", label: "Priority", icon: "priority" },
   { href: "/analytics", label: "Analytics", icon: "analytics" },
   { href: "/graph", label: "Evidence graph", icon: "graph" },
+  { href: "/vendors", label: "Vendors", icon: "vendors" },
   { href: "/documents", label: "Evidence", icon: "documents" },
   { href: "/policy", label: "Policy", icon: "policy" },
 ];
