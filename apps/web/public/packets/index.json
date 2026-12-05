@@ -1,56 +1,56 @@
 [
   {
     "project_id": "ALPHA",
-    "package_id": "SWGR-A",
-    "status": "blocked",
-    "run_id": "run_01KC00SYNTHPREV000000000R0",
-    "verdict_sha256": "eebf3456763a1f737031428d3f373cd258697c09e1936933021c27c70c7d86e3",
-    "documents": 3,
-    "file": "ALPHA-SWGR-A.html"
+    "package_id": "GEN-1",
+    "status": "ready",
+    "run_id": "run_01M949MWM6B1QYG2W4QDG9PK66",
+    "verdict_sha256": "337acc7ddc849944270dc98bab6d948efe7d72f15602900a9bcf911fb4b43b86",
+    "documents": 6,
+    "file": "ALPHA-GEN-1.html"
   },
   {
     "project_id": "ALPHA",
     "package_id": "SWBD-1",
     "status": "blocked",
-    "run_id": "run_01KC00SYNTHPREV000000000R1",
-    "verdict_sha256": "fa74ce810ef76e8bb456e45d4c4f6ad17fda3fb395be4595970830f6784bf66e",
+    "run_id": "run_01M949MX0DWP118MDASXD0FFAR",
+    "verdict_sha256": "3f2e3de70a6e64ad8f7097189c14b7f48444d82facd9f84ebcd8172d6dd04d35",
     "documents": 5,
     "file": "ALPHA-SWBD-1.html"
   },
   {
     "project_id": "ALPHA",
-    "package_id": "XFMR-2",
-    "status": "needs_human",
-    "run_id": "run_01KC00SYNTHPREV000000000R2",
-    "verdict_sha256": "3c67bc006e419a70358a0470afe62ee67b6067a479ddd64826edb06bba0079e4",
-    "documents": 4,
-    "file": "ALPHA-XFMR-2.html"
+    "package_id": "SWGR-A",
+    "status": "blocked",
+    "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+    "verdict_sha256": "92839c260068909775d5d1ea2068074b0efa4b3734ac036d45823640303e9f1b",
+    "documents": 6,
+    "file": "ALPHA-SWGR-A.html"
   },
   {
     "project_id": "ALPHA",
     "package_id": "SWGR-B",
     "status": "ready_partial",
-    "run_id": "run_01KC00SYNTHPREV000000000R3",
-    "verdict_sha256": "75ae5df060ebd3e63f1a1f86da10369cb5206ca96b6ec3a3e34861e3a714167d",
-    "documents": 6,
+    "run_id": "run_01M949NCXCJA9BNDEMKQ2JNWF6",
+    "verdict_sha256": "1639b85e04a8cc5f24b69e992409701ff321f1066d8176fa79fa25c8e25a0bae",
+    "documents": 7,
     "file": "ALPHA-SWGR-B.html"
-  },
-  {
-    "project_id": "ALPHA",
-    "package_id": "GEN-1",
-    "status": "ready",
-    "run_id": "run_01KC00SYNTHPREV000000000R4",
-    "verdict_sha256": "57734571001ae2a703ef5b31e731b01ec2810c3de0efbf75174e9a66e84db3bc",
-    "documents": 4,
-    "file": "ALPHA-GEN-1.html"
   },
   {
     "project_id": "ALPHA",
     "package_id": "UPS-1",
     "status": "ready",
-    "run_id": "run_01KC00SYNTHPREV000000000R5",
-    "verdict_sha256": "af9f1ddc2903bf35a0c6df0864888fc43cd84df3180ce3af03c54baef9460aeb",
-    "documents": 4,
+    "run_id": "run_01M949NDAM8B643V25MSZ72DB6",
+    "verdict_sha256": "38a7fe1a93880de9c36a6d3ceb86b9de4bb1ec5ef32f73fe40e1f9321914a25e",
+    "documents": 6,
     "file": "ALPHA-UPS-1.html"
+  },
+  {
+    "project_id": "ALPHA",
+    "package_id": "XFMR-2",
+    "status": "needs_human",
+    "run_id": "run_01M949NDNF3A7ZSB1QBS0DSATW",
+    "verdict_sha256": "5f72ad4fc8eacd78f7562c2eb9d25b37e72d5e0df0613e014d9f820d0c44bf2e",
+    "documents": 4,
+    "file": "ALPHA-XFMR-2.html"
   }
 ]
