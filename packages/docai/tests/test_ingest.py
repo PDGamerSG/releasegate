@@ -12,7 +12,14 @@ from typing import Any
 import pytest
 from pydantic import BaseModel
 
-from releasegate_core.enums import DocType, EnvelopeStatus, PackageType, Role
+from releasegate_core.enums import (
+    Disposition,
+    DocType,
+    EnvelopeStatus,
+    ExtractionMethod,
+    PackageType,
+    Role,
+)
 from releasegate_core.evidence import Evidence
 from releasegate_core.ids import IdPrefix, new_id
 from releasegate_core.records import PackageRecords
@@ -36,7 +43,7 @@ from releasegate_docai.mail import parse_mail
 from releasegate_docai.pages import read_pdf
 from releasegate_docai.sheets.read import read_spreadsheet
 
-from .conftest import DATA
+from .conftest import DATA, needs_ocr
 
 AS_OF = date(2026, 12, 7)
 MOMENT = datetime(2026, 12, 7, 12, tzinfo=UTC)
@@ -96,7 +103,7 @@ def _assert_every_citation_holds(records: PackageRecords, folder: Path) -> int:
     return checked
 
 
-def test_alpha_swgr_a_gives_cited_records_and_lists_the_scan() -> None:
+def test_alpha_swgr_a_gives_cited_records_and_lists_the_scan(no_ocr: None) -> None:
     folder = DATA / "ALPHA" / "SWGR-A"
     result = ingest_folder(folder, "ALPHA", "SWGR-A", AS_OF)
     records = result.records
@@ -121,6 +128,29 @@ def test_alpha_swgr_a_gives_cited_records_and_lists_the_scan() -> None:
         ("document", "no_reader"),
         ("schedule.activity_code", "duplicate"),
     }
+
+
+@needs_ocr
+def test_a_scan_of_a_native_revision_is_set_aside_but_its_stamp_counts() -> None:
+    folder = DATA / "ALPHA" / "SWGR-A"
+    result = ingest_folder(folder, "ALPHA", "SWGR-A", AS_OF)
+    records = result.records
+    assert result.unknown == []
+    assert sorted(r.revision.value for r in records.submittal_revisions) == ["A", "B"]
+    assert all(
+        r.revision.evidence.method is ExtractionMethod.NATIVE_TEXT
+        for r in records.submittal_revisions
+    )
+    scan = next(f for f in result.files if f.file_name == "262300-003_RevB_reviewed_scanned.pdf")
+    assert scan.doc_type is DocType.SUBMITTAL
+    (copy,) = [i for i in result.issues if i.reason == "copy"]
+    assert copy.doc_id == scan.doc_id
+    assert "revision B of 26 23 00-003" in (copy.detail or "")
+    ocr_stamps = [s for s in records.stamps if s.method is ExtractionMethod.OCR]
+    assert [s.doc_id for s in ocr_stamps] == [scan.doc_id]
+    assert ocr_stamps[0].disposition is not None
+    assert ocr_stamps[0].disposition.value is Disposition.APPROVED
+    _assert_every_citation_holds(records, folder)
 
 
 def test_alpha_gen_1_reads_the_closure_and_ignores_the_request() -> None:
@@ -154,7 +184,7 @@ def test_alpha_swbd_1_keep_open_reply_and_photo() -> None:
     _assert_every_citation_holds(result.records, folder)
 
 
-def test_beta_swgr_b1_memorandum_notes_and_the_unreadable_fax() -> None:
+def test_beta_swgr_b1_memorandum_notes_and_the_unreadable_fax(no_ocr: None) -> None:
     folder = DATA / "BETA" / "SWGR-B1"
     result = ingest_folder(folder, "BETA", "SWGR-B1", AS_OF)
     records = result.records

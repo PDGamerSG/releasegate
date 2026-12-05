@@ -34,7 +34,7 @@ from releasegate_core.envelope import ModelUsage
 from releasegate_docai.llm.client import ModelClient, text_block
 from releasegate_docai.llm.errors import ModelError
 from releasegate_docai.llm.prompts import Prompt
-from releasegate_docai.pages import read_pdf
+from releasegate_docai.pages import Page, read_pdf
 
 ACCEPT = 0.6
 """Lowest confidence returned as a type; anything below is ``unknown``."""
@@ -210,12 +210,23 @@ def _spreadsheet_text(data: bytes) -> DocumentText:
     return DocumentText("spreadsheet", "\n".join(titles), "\n".join(lines))
 
 
+_OCR_EDGE = re.compile(r"^[^\w\[(]+|[^\w).%\]]+$")
+"""Specks a scanner leaves at the edge of a line (``. ADDENDUM NO. 3``, ``| Submittal``)."""
+
+
+def _page_text(page: Page) -> str:
+    text = page.text()
+    if page.source != "ocr":
+        return text
+    return "\n".join(_OCR_EDGE.sub("", line) for line in text.splitlines())
+
+
 def _pdf_text(data: bytes) -> DocumentText:
     pages = read_pdf(data)
     if not any(page.words for page in pages):
         return DocumentText("pdf", "", "")
-    first = pages[0].text().splitlines()[:TITLE_LINES]
-    return DocumentText("pdf", "\n".join(first), "\n".join(p.text() for p in pages))
+    first = _page_text(pages[0]).splitlines()[:TITLE_LINES]
+    return DocumentText("pdf", "\n".join(first), "\n".join(_page_text(p) for p in pages))
 
 
 def document_text(name: str, data: bytes) -> DocumentText:

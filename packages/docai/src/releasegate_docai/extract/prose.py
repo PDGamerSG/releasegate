@@ -265,12 +265,12 @@ def pdf_pages(data: bytes, *, doc_id: str, file_name: str | None) -> list[Page] 
         return ExtractionIssue(
             doc_id=doc_id, field="document", reason="unreadable", detail=f"{name}: {error}"
         )
-    if not any(page.has_text_layer for page in pages):
+    if not any(page.words for page in pages):
         return ExtractionIssue(
             doc_id=doc_id,
             field="document",
             reason="no_text_layer",
-            detail=f"{name} has no text layer; it is read after OCR",
+            detail=f"{name} has no text layer and OCR read nothing",
         )
     return pages
 

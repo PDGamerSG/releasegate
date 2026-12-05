@@ -7,10 +7,10 @@ from datetime import date
 
 import pytest
 
-from releasegate_core.enums import PackageType
+from releasegate_core.enums import ExtractionMethod, PackageType
 from releasegate_docai.extract.addendum import AddendumExtraction, read_addendum
 
-from .conftest import document, text_pdf
+from .conftest import document, needs_ocr, text_pdf
 
 
 def _read(data: bytes) -> AddendumExtraction:
@@ -59,10 +59,23 @@ def test_a_native_addendum_reads_every_field_with_citations(
     assert addendum.summary is not None
 
 
-def test_a_fax_with_no_text_layer_gives_no_addendum() -> None:
+def test_a_fax_with_no_text_layer_gives_no_addendum_without_ocr(no_ocr: None) -> None:
     result = _read(document("EPSILON/SWGR-E110/Addendum_03_SWGR-E110_fax.pdf"))
     assert result.addendum is None
     assert [(i.field, i.reason) for i in result.issues] == [("document", "not_an_addendum")]
+
+
+@needs_ocr
+def test_a_fax_is_read_by_ocr_and_cited_as_ocr() -> None:
+    result = _read(document("EPSILON/SWGR-E110/Addendum_03_SWGR-E110_fax.pdf"))
+    addendum = result.addendum
+    assert addendum is not None
+    assert addendum.number.value == "3"
+    assert addendum.number.evidence.method is ExtractionMethod.OCR
+    assert addendum.affected_package_types == [PackageType.SWITCHGEAR]
+    assert "interrupting_rating" in addendum.changes or ("changes", "missing") in {
+        (i.field, i.reason) for i in result.issues
+    }
 
 
 def test_a_type_word_that_names_no_type_leaves_the_types_unstated() -> None:
