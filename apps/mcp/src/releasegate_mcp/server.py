@@ -3,7 +3,8 @@
 Document tools read one file sent as base64. Package tools take a ``PackageRecords``
 snapshot, load the project's release policy, resolve the controlling records and run
 one specialist; each returns the ``releasegate/1.0`` envelope its own tests check.
-``draft_actions`` turns those envelopes into drafts for a person to review and send.
+``draft_actions`` turns those envelopes into drafts for a person to review and send, and
+``calendar_events`` lists their due dates and release dates.
 Graph tools read the evidence graph from Neo4j when it is configured, otherwise from
 the project folders. No tool writes, sends or contacts anyone.
 """
@@ -24,7 +25,9 @@ from mcp.types import ToolAnnotations
 from neo4j.exceptions import DriverError, Neo4jError
 from pydantic import BaseModel, ConfigDict, Field
 
+from releasegate_actions.calendar import calendar_events
 from releasegate_actions.engine import DraftInputError, draft_actions
+from releasegate_core.calendar import MAX_CALENDAR_ENVELOPES, CalendarRequest, CalendarResult
 from releasegate_core.drafts import MAX_DRAFT_ENVELOPES, DraftRequest
 from releasegate_core.enums import DocType, PackageType
 from releasegate_core.envelope import Envelope
@@ -73,6 +76,10 @@ draft_actions takes the envelopes of one package and drafts what they call for: 
 resubmittal request to the supplier, approval requests, RFIs, and a release letter only
 from a ready verdict with nothing open. Every point cites its source. Drafts are never
 sent: a person reviews, approves and sends them.
+
+calendar_events takes envelopes from any packages of a project and lists their dates:
+each hand-off's due date for the role that must act, and each release window's latest
+and optimistic release dates with the days left. Every date cites its evidence.
 
 Graph tools read the evidence graph that links documents, purchase order revisions,
 vendors and people across projects.
@@ -379,6 +386,26 @@ def build_server(
             return draft_actions(DraftRequest(envelopes=envelopes))
         except DraftInputError as exc:
             raise ToolError(str(exc)) from exc
+
+    @mcp.tool(name="calendar_events", title="Release calendar of due dates", annotations=_READ_ONLY)
+    def calendar_events_tool(
+        envelopes: Annotated[
+            list[Envelope],
+            Field(
+                min_length=1,
+                max_length=MAX_CALENDAR_ENVELOPES,
+                description="releasegate/1.0 envelopes from any packages of a project, "
+                "exactly as they were returned.",
+            ),
+        ],
+    ) -> CalendarResult:
+        """List the dates in a set of results, earliest first: each hand-off's due date
+        for the role that must act (identical hand-offs merged), and each release window's
+        latest safe and optimistic release dates with the days left or the days since it
+        closed. Every event cites the evidence its date rests on, and windows that give no
+        date are listed in skipped, never guessed. Use the REST route /v1/calendar/ics for
+        the same events as an .ics file."""
+        return calendar_events(CalendarRequest(envelopes=envelopes))
 
     # Graph tools ----------------------------------------------------------------------
 

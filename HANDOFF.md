@@ -1,7 +1,7 @@
 # Handoff: build ReleaseGate
 
 **For:** the Claude Code session (or person) taking over this project.
-**Handed over:** 3 December 2026. The state below was last updated on 4 December 2026.
+**Handed over:** 3 December 2026. The state below was last updated on 5 December 2026, in the evening (IST).
 **Repository:** <https://github.com/PDGamerSG/releasegate>.
 
 You have no access to the conversation that produced this repository. Everything you need is in the repository itself. This file tells you where to start.
@@ -34,12 +34,12 @@ Build it **completely and properly**:
 |---|---|
 | Product specification | Complete: [`docs/SPEC.md`](docs/SPEC.md) |
 | Build process, backlog, expansion, progress log | Complete: [`docs/`](docs/) |
-| Merged backlog items | M0 and M1 are complete. In M2, RG-027 to RG-034 and RG-124 are merged. In M3, RG-044 to RG-048 are merged: the rule framework and tools 2 to 5. RG-056 (calendar engine), RG-060 (API skeleton) and RG-123 (interface preview) are merged too. |
-| Work in progress | RG-049 is a draft on `feat/rules-r1-r3`. RG-035 is open as PR #47. |
+| Merged backlog items | M0 and M1 are complete. In M2, RG-027 to RG-035 and RG-124 are merged. In M3, RG-044 to RG-048 are merged: the rule framework and tools 2 to 5. RG-056 (calendar engine), RG-060 (API skeleton), RG-123 (interface preview), RG-075, RG-125 and RG-126 are merged too. Taken early from later milestones: RG-118 (evidence graph, partial, #61), RG-065 (MCP server, partial, #63), RG-101 (`draft_actions`, #64), RG-102 (draft review page, #65) and RG-201 (hand-off translation, #62). |
+| Work in progress | Decision-engine and document lane: RG-049 (rules R1 to R3) is open as PR #57, and RG-036 (submittal extraction) is open as PR #56. Feature lane: RG-202 (vendor scorecard) is merged (#66), and RG-203 (release calendar feed) is open as PR #67. See §2.1. |
 | What to do next | See **Now** and **Next** in [`docs/PROGRESS.md`](docs/PROGRESS.md). Start there. |
 | CI | Lint, type check, tests, hygiene, web and the attribution check run on every pull request. |
-| Hosting | Render, on paid plans only: the web app, the API and Postgres 16 ([`render.yaml`](render.yaml)). Each merge to `main` deploys after CI passes. |
-| Secrets | `ANTHROPIC_API_KEY` is still awaited from the owner. Nothing secret is committed. |
+| Hosting | Render, on paid plans only, never free plans: the web app, the API, Postgres 16, Neo4j (private, for the evidence graph) and the MCP server ([`render.yaml`](render.yaml)). Each merge to `main` deploys after CI passes. |
+| Secrets | `ANTHROPIC_API_KEY` and `RG_SARVAM_API_KEY` are still awaited from the owner. Nothing secret is committed. |
 
 **Why this idea was chosen.** Independent reviews scored about 16 candidate ideas against the official judging weights:
 - Accuracy 40%
@@ -48,6 +48,44 @@ Build it **completely and properly**:
 - Build quality 10%
 
 This design was projected at 9.17/10, the only one above 9. Its strength is that decisions come from explicit records and deterministic rules, with honest hand-offs when evidence is missing. Keep that strength. The reasoning is in [`IDEATION.md`](IDEATION.md) and [`research/blind_rescore.md`](research/blind_rescore.md).
+
+## 2.1 Where the last session stopped (5 December, evening IST)
+
+The last session worked the **feature lane**: features ranked in [`research/feature_research_2026-12-05.md`](research/feature_research_2026-12-05.md) §4 that do not touch `packages/rules`, `packages/docai` or `packages/schedule`. Another session works the decision-engine and document lane (PRs #56 and #57). Do not edit its branches.
+
+**Instructions the owner gave in that session, which still apply:**
+- Merge your own pull requests without waiting for a review. When branch protection blocks the merge, turn on auto-merge with `gh pr merge <n> --merge --auto`. Never use `--admin`, and never squash.
+- Keep building the next ranked feature without stopping between pull requests.
+- Use paid Render plans only.
+
+### Open pull request: #67, RG-203 release calendar feed
+
+- Branch `feat/calendar-feed`. Auto-merge (merge commit) is on.
+- Locally, 2286 tests passed (Neo4j included), and ruff, pyright, pre-commit and the web build were clean.
+- If a check fails, fix it on that branch. Do not open a new pull request.
+- What it adds is described in [ADR 0009](docs/decisions/0009-release-calendar.md) and in the RG-203 entry of the backlog. RG-202 (#66) is merged.
+
+### After RG-203
+
+- Research ranks 2, 3, 5 and 6 depend on the decision-engine lane: RG-043, RG-055, RG-064 and RG-040.
+- Ideas the feature lane can take without that lane:
+  - E-10, an executive briefing built only from envelopes;
+  - E-18, the mobile review queue;
+  - `.docx` export of drafts, which RG-102 left out.
+- Rank each idea against the research note, add it to EXPANSION and BACKLOG, and write an ADR first.
+
+### Local tools in this checkout
+
+- **Web dev server.** `.claude/launch.json` names it `web-main`: `apps/web` on port 3300.
+- **Neo4j tests.** A test database runs in the Docker container `rg-neo4j-test`. Run the tests against it with:
+  ```bash
+  RG_TEST_NEO4J_URI=bolt://localhost:57687 uv run pytest
+  ```
+  The tests' default password, `releasegate-dev-only`, works. Tests that need Neo4j are skipped without the variable.
+- **Test summary.** To print pytest's summary line, add `-o addopts="--import-mode=importlib"`.
+- **Snapshots.** Regenerate the web snapshots whenever their inputs change:
+  - `just graph-export` after a change to the graph projection or to `data/synthetic`;
+  - `just drafts-export` after a change to `apps/web/src/preview/alpha.ts`.
 
 ## 3. Read these before writing code
 
