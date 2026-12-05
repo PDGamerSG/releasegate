@@ -1,0 +1,61 @@
+"""The citation check opens the cited file by hash and finds the quote where it is cited."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from eval.citations import citation_found, manifest_index
+from releasegate_core.enums import EvidenceKind
+from releasegate_core.evidence import Evidence
+
+ROOT = Path(__file__).resolve().parents[2]
+DOCUMENTS = ROOT / "data" / "synthetic"
+
+
+@pytest.fixture(scope="module")
+def index() -> dict[str, Path]:
+    return manifest_index(DOCUMENTS)
+
+
+def _sha(index: dict[str, Path], name: str) -> str:
+    return next(sha for sha, path in index.items() if path.name == name)
+
+
+def _cite(index: dict[str, Path], name: str, quote: str, **where: object) -> Evidence:
+    return Evidence.model_validate(
+        {"doc_id": name, "sha256": _sha(index, name), "quote": quote} | where
+    )
+
+
+def test_a_pdf_quote_is_found_on_its_page(index: dict[str, Path]) -> None:
+    assert citation_found(_cite(index, "PO-ALPHA-1001_rev3.pdf", "PO-ALPHA-1001", page=1), index)
+    wrong = _cite(index, "PO-ALPHA-1001_rev3.pdf", "PO-ALPHA-9999", page=1)
+    assert citation_found(wrong, index) is False
+
+
+def test_a_pdf_quote_outside_its_box_is_not_found(index: dict[str, Path]) -> None:
+    far = _cite(
+        index, "PO-ALPHA-1001_rev3.pdf", "PO-ALPHA-1001", page=1, bbox=(0.0, 700.0, 20.0, 710.0)
+    )
+    assert citation_found(far, index) is False
+
+
+def test_a_spreadsheet_quote_is_found_in_its_row(index: dict[str, Path]) -> None:
+    name = "ALPHA_authority_matrix_rev0.xlsx"
+    assert citation_found(_cite(index, name, "Issued 2026-03-16", row=3), index)
+    assert citation_found(_cite(index, name, "Issued 2026-03-16", row=40), index) is False
+
+
+def test_an_email_quote_is_found_in_its_body(index: dict[str, Path]) -> None:
+    name = "gen-1-comment-1-1.eml"
+    found = _cite(index, name, "moves the vent 3 m from the generator air intake", locator="body")
+    assert citation_found(found, index)
+
+
+def test_policy_citations_and_unknown_files_are_not_checked(index: dict[str, Path]) -> None:
+    policy = Evidence(kind=EvidenceKind.POLICY, source="policies/alpha.yaml", quote="x")
+    assert citation_found(policy, index) is None
+    unknown = Evidence(doc_id="x", sha256="f" * 64, page=1, quote="x")
+    assert citation_found(unknown, index) is None
