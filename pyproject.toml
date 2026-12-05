@@ -10,6 +10,7 @@ dependencies = [
     "releasegate-rules",
     "releasegate-schedule",
     "releasegate-connectors",
+    "releasegate-graph",
     "releasegate-api",
     "releasegate-mcp",
     "releasegate-worker",
@@ -40,6 +41,7 @@ releasegate-docai = { workspace = true }
 releasegate-rules = { workspace = true }
 releasegate-schedule = { workspace = true }
 releasegate-connectors = { workspace = true }
+releasegate-graph = { workspace = true }
 releasegate-api = { workspace = true }
 releasegate-mcp = { workspace = true }
 releasegate-worker = { workspace = true }
