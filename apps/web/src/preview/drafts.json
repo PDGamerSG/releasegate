@@ -1,0 +1,3344 @@
+{
+  "note": "Drafts written by draft_actions (packages/actions). Never sent.",
+  "synthetic_data": true,
+  "packages": [
+    {
+      "project_id": "ALPHA",
+      "package_id": "SWGR-A",
+      "drafts": {
+        "schema": "releasegate/1.0",
+        "tool": "draft_actions",
+        "run_id": "run_01M93FRHD8AACQYKYFFMA68PS2",
+        "as_of": "2026-12-07T09:00:00+05:30",
+        "project_id": "ALPHA",
+        "package_id": "SWGR-A",
+        "synthetic_data": true,
+        "status": "ok",
+        "confidence": 0.93,
+        "confidence_basis": [
+          "deterministic_templates",
+          "source_confidence_floor"
+        ],
+        "summary": "2 drafts, none sent: request for resubmittal to the supplier (3 points); request for information to the engineer of record (1 point).",
+        "findings": [
+          {
+            "rule": "R5",
+            "status": "fail",
+            "detail": "Main bus ampacity: PO Rev 3 = 4000 A; approved submittal Rev B = 3200 A. The PO changed on 2026-10-19, after approval on 2026-08-14.",
+            "code": "main_bus_ampacity",
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "po-alpha-1001-r3",
+                "sha256": "a15bd2d8c1befb3afc548c5daf5a7b38868437537eac1577ba8cac83a02b07d3",
+                "page": 1,
+                "bbox": [
+                  54.0,
+                  558.0,
+                  247.0,
+                  569.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Main bus ampacity 4000 A",
+                "source": null,
+                "method": "native_text"
+              },
+              {
+                "kind": "document",
+                "doc_id": "sub-262300-003-rb",
+                "sha256": "57e1507e61fc984da4ba14725c005982f0615fe4eb6a40b54d435b2e8c0e7fda",
+                "page": 2,
+                "bbox": [
+                  43.0,
+                  131.0,
+                  207.0,
+                  142.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Main bus ampacity 3200 A",
+                "source": null,
+                "method": "native_text"
+              },
+              {
+                "kind": "document",
+                "doc_id": "po-alpha-1001-r3",
+                "sha256": "a15bd2d8c1befb3afc548c5daf5a7b38868437537eac1577ba8cac83a02b07d3",
+                "page": 2,
+                "bbox": [
+                  51.0,
+                  242.0,
+                  252.0,
+                  254.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "- Main bus ampacity changed from 3200 A to 4000 A.",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R5",
+            "status": "fail",
+            "detail": "Main breaker frame: PO Rev 3 = 4000AF; approved submittal Rev B = 3200AF.",
+            "code": "main_breaker_frame",
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "po-alpha-1001-r3",
+                "sha256": "a15bd2d8c1befb3afc548c5daf5a7b38868437537eac1577ba8cac83a02b07d3",
+                "page": 1,
+                "bbox": [
+                  54.0,
+                  591.0,
+                  250.0,
+                  603.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Main breaker frame 4000AF",
+                "source": null,
+                "method": "native_text"
+              },
+              {
+                "kind": "document",
+                "doc_id": "sub-262300-003-rb",
+                "sha256": "57e1507e61fc984da4ba14725c005982f0615fe4eb6a40b54d435b2e8c0e7fda",
+                "page": 2,
+                "bbox": [
+                  43.0,
+                  164.0,
+                  210.0,
+                  176.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Main breaker frame 3200AF",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R5",
+            "status": "fail",
+            "detail": "Main breaker trip: PO Rev 3 = 4000AT; approved submittal Rev B = 3200AT.",
+            "code": "main_breaker_trip",
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "po-alpha-1001-r3",
+                "sha256": "a15bd2d8c1befb3afc548c5daf5a7b38868437537eac1577ba8cac83a02b07d3",
+                "page": 1,
+                "bbox": [
+                  54.0,
+                  608.0,
+                  250.0,
+                  619.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Main breaker trip 4000AT",
+                "source": null,
+                "method": "native_text"
+              },
+              {
+                "kind": "document",
+                "doc_id": "sub-262300-003-rb",
+                "sha256": "57e1507e61fc984da4ba14725c005982f0615fe4eb6a40b54d435b2e8c0e7fda",
+                "page": 2,
+                "bbox": [
+                  43.0,
+                  181.0,
+                  210.0,
+                  192.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Main breaker trip 3200AT",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          }
+        ],
+        "handoff": {
+          "role": "buyer",
+          "reason": "Request for resubmittal to the supplier is drafted and not sent",
+          "evidence_needed": "a person's review and approval of the draft; that person sends it",
+          "question": null,
+          "rule": null,
+          "due_date": null
+        },
+        "handoffs": [
+          {
+            "role": "buyer",
+            "reason": "Request for resubmittal to the supplier is drafted and not sent",
+            "evidence_needed": "a person's review and approval of the draft; that person sends it",
+            "question": null,
+            "rule": null,
+            "due_date": null
+          },
+          {
+            "role": "buyer",
+            "reason": "Request for information to the engineer of record is drafted and not sent",
+            "evidence_needed": "a person's review and approval of the draft; that person sends it",
+            "question": null,
+            "rule": null,
+            "due_date": null
+          }
+        ],
+        "result": {
+          "drafts": [
+            {
+              "draft_id": "drf_01M93FRHD8AACQYKYFFMA68PS0",
+              "kind": "resubmittal_request",
+              "status": "draft",
+              "project_id": "ALPHA",
+              "package_id": "SWGR-A",
+              "to_role": "supplier",
+              "from_role": "buyer",
+              "subject": "Request for resubmittal: ALPHA SWGR-A",
+              "points": [
+                {
+                  "text": "Main bus ampacity: PO Rev 3 = 4000 A; approved submittal Rev B = 3200 A. The PO changed on 2026-10-19, after approval on 2026-08-14.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R0",
+                      "tool": "check_release_readiness",
+                      "rule": "R5",
+                      "status": "fail"
+                    }
+                  ],
+                  "cites": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "text": "Main breaker frame: PO Rev 3 = 4000AF; approved submittal Rev B = 3200AF.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R0",
+                      "tool": "check_release_readiness",
+                      "rule": "R5",
+                      "status": "fail"
+                    }
+                  ],
+                  "cites": [
+                    4,
+                    5
+                  ]
+                },
+                {
+                  "text": "Main breaker trip: PO Rev 3 = 4000AT; approved submittal Rev B = 3200AT.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R0",
+                      "tool": "check_release_readiness",
+                      "rule": "R5",
+                      "status": "fail"
+                    }
+                  ],
+                  "cites": [
+                    6,
+                    7
+                  ]
+                }
+              ],
+              "citations": [
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1001-r3",
+                  "sha256": "a15bd2d8c1befb3afc548c5daf5a7b38868437537eac1577ba8cac83a02b07d3",
+                  "page": 1,
+                  "bbox": [
+                    54.0,
+                    558.0,
+                    247.0,
+                    569.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Main bus ampacity 4000 A",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "sub-262300-003-rb",
+                  "sha256": "57e1507e61fc984da4ba14725c005982f0615fe4eb6a40b54d435b2e8c0e7fda",
+                  "page": 2,
+                  "bbox": [
+                    43.0,
+                    131.0,
+                    207.0,
+                    142.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Main bus ampacity 3200 A",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1001-r3",
+                  "sha256": "a15bd2d8c1befb3afc548c5daf5a7b38868437537eac1577ba8cac83a02b07d3",
+                  "page": 2,
+                  "bbox": [
+                    51.0,
+                    242.0,
+                    252.0,
+                    254.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "- Main bus ampacity changed from 3200 A to 4000 A.",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1001-r3",
+                  "sha256": "a15bd2d8c1befb3afc548c5daf5a7b38868437537eac1577ba8cac83a02b07d3",
+                  "page": 1,
+                  "bbox": [
+                    54.0,
+                    591.0,
+                    250.0,
+                    603.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Main breaker frame 4000AF",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "sub-262300-003-rb",
+                  "sha256": "57e1507e61fc984da4ba14725c005982f0615fe4eb6a40b54d435b2e8c0e7fda",
+                  "page": 2,
+                  "bbox": [
+                    43.0,
+                    164.0,
+                    210.0,
+                    176.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Main breaker frame 3200AF",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1001-r3",
+                  "sha256": "a15bd2d8c1befb3afc548c5daf5a7b38868437537eac1577ba8cac83a02b07d3",
+                  "page": 1,
+                  "bbox": [
+                    54.0,
+                    608.0,
+                    250.0,
+                    619.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Main breaker trip 4000AT",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "sub-262300-003-rb",
+                  "sha256": "57e1507e61fc984da4ba14725c005982f0615fe4eb6a40b54d435b2e8c0e7fda",
+                  "page": 2,
+                  "bbox": [
+                    43.0,
+                    181.0,
+                    210.0,
+                    192.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Main breaker trip 3200AT",
+                  "source": null,
+                  "method": "native_text"
+                }
+              ],
+              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: supplier\nFrom: buyer, who reviews, approves and sends this draft\nSubject: Request for resubmittal: ALPHA SWGR-A\n\nThe submittal for package SWGR-A on project ALPHA does not meet the checks below. Please resubmit with each point corrected, or explain in writing why the submittal is correct as it stands.\n\n1. Main bus ampacity: PO Rev 3 = 4000 A; approved submittal Rev B = 3200 A. The PO changed on 2026-10-19, after approval on 2026-08-14. [1][2][3]\n2. Main breaker frame: PO Rev 3 = 4000AF; approved submittal Rev B = 3200AF. [4][5]\n3. Main breaker trip: PO Rev 3 = 4000AT; approved submittal Rev B = 3200AT. [6][7]\n\nIf the purchase order is what should change instead, revise the purchase order and do not send this request.\n\nSources\n[1] po-alpha-1001-r3, page 1: \"Main bus ampacity 4000 A\" (sha256 a15bd2d8c1be)\n[2] sub-262300-003-rb, page 2: \"Main bus ampacity 3200 A\" (sha256 57e1507e61fc)\n[3] po-alpha-1001-r3, page 2: \"- Main bus ampacity changed from 3200 A to 4000 A.\" (sha256 a15bd2d8c1be)\n[4] po-alpha-1001-r3, page 1: \"Main breaker frame 4000AF\" (sha256 a15bd2d8c1be)\n[5] sub-262300-003-rb, page 2: \"Main breaker frame 3200AF\" (sha256 57e1507e61fc)\n[6] po-alpha-1001-r3, page 1: \"Main breaker trip 4000AT\" (sha256 a15bd2d8c1be)\n[7] sub-262300-003-rb, page 2: \"Main breaker trip 3200AT\" (sha256 57e1507e61fc)\n",
+              "synthetic_data": true
+            },
+            {
+              "draft_id": "drf_01M93FRHD8AACQYKYFFMA68PS1",
+              "kind": "rfi",
+              "status": "draft",
+              "project_id": "ALPHA",
+              "package_id": "SWGR-A",
+              "to_role": "engineer_of_record",
+              "from_role": "buyer",
+              "subject": "Request for information: ALPHA SWGR-A",
+              "points": [
+                {
+                  "text": "PO Rev 3 raised the main bus and main breaker to 4000 A after Rev B was approved at 3200 A. Please provide An approved resubmittal of 26 23 00-003 that shows the PO Rev 3 configuration: 4000 A main bus, 4000AF frame and 4000AT trip. Question: Can you review a Rev C resubmittal showing the 4000 A main bus and main breaker before 14 December?",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R0",
+                      "tool": "check_release_readiness",
+                      "rule": "R5",
+                      "status": null
+                    },
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R0",
+                      "tool": "check_release_readiness",
+                      "rule": "R5",
+                      "status": "fail"
+                    },
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R0",
+                      "tool": "check_release_readiness",
+                      "rule": "R5",
+                      "status": "fail"
+                    },
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R0",
+                      "tool": "check_release_readiness",
+                      "rule": "R5",
+                      "status": "fail"
+                    }
+                  ],
+                  "cites": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ]
+                }
+              ],
+              "citations": [
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1001-r3",
+                  "sha256": "a15bd2d8c1befb3afc548c5daf5a7b38868437537eac1577ba8cac83a02b07d3",
+                  "page": 1,
+                  "bbox": [
+                    54.0,
+                    558.0,
+                    247.0,
+                    569.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Main bus ampacity 4000 A",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "sub-262300-003-rb",
+                  "sha256": "57e1507e61fc984da4ba14725c005982f0615fe4eb6a40b54d435b2e8c0e7fda",
+                  "page": 2,
+                  "bbox": [
+                    43.0,
+                    131.0,
+                    207.0,
+                    142.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Main bus ampacity 3200 A",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1001-r3",
+                  "sha256": "a15bd2d8c1befb3afc548c5daf5a7b38868437537eac1577ba8cac83a02b07d3",
+                  "page": 2,
+                  "bbox": [
+                    51.0,
+                    242.0,
+                    252.0,
+                    254.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "- Main bus ampacity changed from 3200 A to 4000 A.",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1001-r3",
+                  "sha256": "a15bd2d8c1befb3afc548c5daf5a7b38868437537eac1577ba8cac83a02b07d3",
+                  "page": 1,
+                  "bbox": [
+                    54.0,
+                    591.0,
+                    250.0,
+                    603.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Main breaker frame 4000AF",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "sub-262300-003-rb",
+                  "sha256": "57e1507e61fc984da4ba14725c005982f0615fe4eb6a40b54d435b2e8c0e7fda",
+                  "page": 2,
+                  "bbox": [
+                    43.0,
+                    164.0,
+                    210.0,
+                    176.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Main breaker frame 3200AF",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1001-r3",
+                  "sha256": "a15bd2d8c1befb3afc548c5daf5a7b38868437537eac1577ba8cac83a02b07d3",
+                  "page": 1,
+                  "bbox": [
+                    54.0,
+                    608.0,
+                    250.0,
+                    619.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Main breaker trip 4000AT",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "sub-262300-003-rb",
+                  "sha256": "57e1507e61fc984da4ba14725c005982f0615fe4eb6a40b54d435b2e8c0e7fda",
+                  "page": 2,
+                  "bbox": [
+                    43.0,
+                    181.0,
+                    210.0,
+                    192.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Main breaker trip 3200AT",
+                  "source": null,
+                  "method": "native_text"
+                }
+              ],
+              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: engineer of record\nFrom: buyer, who reviews, approves and sends this draft\nSubject: Request for information: ALPHA SWGR-A\n\nTo decide whether package SWGR-A on project ALPHA can be released, we need the information below.\n\n1. PO Rev 3 raised the main bus and main breaker to 4000 A after Rev B was approved at 3200 A. Please provide An approved resubmittal of 26 23 00-003 that shows the PO Rev 3 configuration: 4000 A main bus, 4000AF frame and 4000AT trip. Question: Can you review a Rev C resubmittal showing the 4000 A main bus and main breaker before 14 December? [1][2][3][4][5][6][7]\n\nPlease answer each point with the document that shows it. Until then the package stays on hold.\n\nSources\n[1] po-alpha-1001-r3, page 1: \"Main bus ampacity 4000 A\" (sha256 a15bd2d8c1be)\n[2] sub-262300-003-rb, page 2: \"Main bus ampacity 3200 A\" (sha256 57e1507e61fc)\n[3] po-alpha-1001-r3, page 2: \"- Main bus ampacity changed from 3200 A to 4000 A.\" (sha256 a15bd2d8c1be)\n[4] po-alpha-1001-r3, page 1: \"Main breaker frame 4000AF\" (sha256 a15bd2d8c1be)\n[5] sub-262300-003-rb, page 2: \"Main breaker frame 3200AF\" (sha256 57e1507e61fc)\n[6] po-alpha-1001-r3, page 1: \"Main breaker trip 4000AT\" (sha256 a15bd2d8c1be)\n[7] sub-262300-003-rb, page 2: \"Main breaker trip 3200AT\" (sha256 57e1507e61fc)\n",
+              "synthetic_data": true
+            }
+          ],
+          "withheld": []
+        },
+        "model_usage": [],
+        "timing_ms": 0,
+        "warnings": []
+      }
+    },
+    {
+      "project_id": "ALPHA",
+      "package_id": "SWBD-1",
+      "drafts": {
+        "schema": "releasegate/1.0",
+        "tool": "draft_actions",
+        "run_id": "run_01M93FRHD8AACQYKYFFMA68PS4",
+        "as_of": "2026-12-07T09:00:00+05:30",
+        "project_id": "ALPHA",
+        "package_id": "SWBD-1",
+        "synthetic_data": true,
+        "status": "ok",
+        "confidence": 0.9,
+        "confidence_basis": [
+          "deterministic_templates",
+          "source_confidence_floor"
+        ],
+        "summary": "1 draft, none sent: request for information to the engineer of record (1 point).",
+        "findings": [
+          {
+            "rule": "R4",
+            "status": "fail",
+            "detail": "Comment 1 is a rating comment, which the Alpha policy treats as release-blocking. The Engineer of Record wrote on 2026-08-24 that it remains open.",
+            "code": "note_1",
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "comments-262413-001-ra",
+                "sha256": "49647678020edd7acaeba9b91b4f2e8bced8fec9c94221c4f072708bbe891423",
+                "page": 1,
+                "bbox": [
+                  62.0,
+                  172.0,
+                  489.0,
+                  186.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "1. Sheet E-101: Main breaker trip is shown as 2500AT. The panel schedule requires 3000AT. Revise.",
+                "source": null,
+                "method": "native_text"
+              },
+              {
+                "kind": "document",
+                "doc_id": "swbd-1-comment-1-2",
+                "sha256": "4c36621eeb8981982b843be653a8513c8a2102c0a19f6c326d62b3c4c8a01c12",
+                "page": null,
+                "bbox": null,
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": "body",
+                "quote": "Sheet E-101 does not yet address comment 1 on 26 24 13-001 Rev A. The comment remains open.",
+                "source": null,
+                "method": "email"
+              },
+              {
+                "kind": "policy",
+                "doc_id": null,
+                "sha256": null,
+                "page": null,
+                "bbox": null,
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "blocking_keywords: [kaic, sccr, interrupting, ampacity, frame, trip, voltage, bus, section]",
+                "source": "policies/alpha.yaml, notes.blocking_keywords",
+                "method": null
+              }
+            ]
+          }
+        ],
+        "handoff": {
+          "role": "buyer",
+          "reason": "Request for information to the engineer of record is drafted and not sent",
+          "evidence_needed": "a person's review and approval of the draft; that person sends it",
+          "question": null,
+          "rule": null,
+          "due_date": null
+        },
+        "handoffs": [
+          {
+            "role": "buyer",
+            "reason": "Request for information to the engineer of record is drafted and not sent",
+            "evidence_needed": "a person's review and approval of the draft; that person sends it",
+            "question": null,
+            "rule": null,
+            "due_date": null
+          }
+        ],
+        "result": {
+          "drafts": [
+            {
+              "draft_id": "drf_01M93FRHD8AACQYKYFFMA68PS3",
+              "kind": "rfi",
+              "status": "draft",
+              "project_id": "ALPHA",
+              "package_id": "SWBD-1",
+              "to_role": "engineer_of_record",
+              "from_role": "buyer",
+              "subject": "Request for information: ALPHA SWBD-1",
+              "points": [
+                {
+                  "text": "Review comment 1, on the main breaker trip rating, is release-blocking and still open. Please provide Written closure of comment 1 from the Engineer of Record, or a revised sheet E-101 that the Engineer of Record accepts. Question: What must sheet E-101 show for you to close comment 1 on 26 24 13-001 Rev A?",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R1",
+                      "tool": "check_release_readiness",
+                      "rule": "R4",
+                      "status": null
+                    },
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R1",
+                      "tool": "check_release_readiness",
+                      "rule": "R4",
+                      "status": "fail"
+                    }
+                  ],
+                  "cites": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "citations": [
+                {
+                  "kind": "document",
+                  "doc_id": "comments-262413-001-ra",
+                  "sha256": "49647678020edd7acaeba9b91b4f2e8bced8fec9c94221c4f072708bbe891423",
+                  "page": 1,
+                  "bbox": [
+                    62.0,
+                    172.0,
+                    489.0,
+                    186.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "1. Sheet E-101: Main breaker trip is shown as 2500AT. The panel schedule requires 3000AT. Revise.",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "swbd-1-comment-1-2",
+                  "sha256": "4c36621eeb8981982b843be653a8513c8a2102c0a19f6c326d62b3c4c8a01c12",
+                  "page": null,
+                  "bbox": null,
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": "body",
+                  "quote": "Sheet E-101 does not yet address comment 1 on 26 24 13-001 Rev A. The comment remains open.",
+                  "source": null,
+                  "method": "email"
+                },
+                {
+                  "kind": "policy",
+                  "doc_id": null,
+                  "sha256": null,
+                  "page": null,
+                  "bbox": null,
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "blocking_keywords: [kaic, sccr, interrupting, ampacity, frame, trip, voltage, bus, section]",
+                  "source": "policies/alpha.yaml, notes.blocking_keywords",
+                  "method": null
+                }
+              ],
+              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: engineer of record\nFrom: buyer, who reviews, approves and sends this draft\nSubject: Request for information: ALPHA SWBD-1\n\nTo decide whether package SWBD-1 on project ALPHA can be released, we need the information below.\n\n1. Review comment 1, on the main breaker trip rating, is release-blocking and still open. Please provide Written closure of comment 1 from the Engineer of Record, or a revised sheet E-101 that the Engineer of Record accepts. Question: What must sheet E-101 show for you to close comment 1 on 26 24 13-001 Rev A? [1][2][3]\n\nPlease answer each point with the document that shows it. Until then the package stays on hold.\n\nSources\n[1] comments-262413-001-ra, page 1: \"1. Sheet E-101: Main breaker trip is shown as 2500AT. The panel schedule requires 3000AT. Revise.\" (sha256 49647678020e)\n[2] swbd-1-comment-1-2, body: \"Sheet E-101 does not yet address comment 1 on 26 24 13-001 Rev A. The comment remains open.\" (sha256 4c36621eeb89)\n[3] policy policies/alpha.yaml, notes.blocking_keywords: \"blocking_keywords: [kaic, sccr, interrupting, ampacity, frame, trip, voltage, bus, section]\"\n",
+              "synthetic_data": true
+            }
+          ],
+          "withheld": []
+        },
+        "model_usage": [],
+        "timing_ms": 0,
+        "warnings": []
+      }
+    },
+    {
+      "project_id": "ALPHA",
+      "package_id": "XFMR-2",
+      "drafts": {
+        "schema": "releasegate/1.0",
+        "tool": "draft_actions",
+        "run_id": "run_01M93FRHD8AACQYKYFFMA68PS6",
+        "as_of": "2026-12-07T09:00:00+05:30",
+        "project_id": "ALPHA",
+        "package_id": "XFMR-2",
+        "synthetic_data": true,
+        "status": "ok",
+        "confidence": 0.4,
+        "confidence_basis": [
+          "deterministic_templates",
+          "source_confidence_floor"
+        ],
+        "summary": "1 draft, none sent: request for information to the supplier (1 point).",
+        "findings": [
+          {
+            "rule": "R10",
+            "status": "unresolved",
+            "detail": "The quote gives 30 to 36 weeks but does not say whether the clock starts at order, at drawing approval or at release, or whether the weeks are calendar or working weeks. Transit time is not stated.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "quote-q-7731",
+                "sha256": "04e18cca46713a4ec1242f0f33bf1324ba5be7b4743f340bd4a8c2ef220f4d1b",
+                "page": 1,
+                "bbox": [
+                  62.0,
+                  246.0,
+                  523.0,
+                  273.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Delivery: Approximately 30–36 weeks, subject to factory loading. Freight is excluded and transit time will be confirmed at order.",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          }
+        ],
+        "handoff": {
+          "role": "buyer",
+          "reason": "Request for information to the supplier is drafted and not sent",
+          "evidence_needed": "a person's review and approval of the draft; that person sends it",
+          "question": null,
+          "rule": null,
+          "due_date": null
+        },
+        "handoffs": [
+          {
+            "role": "buyer",
+            "reason": "Request for information to the supplier is drafted and not sent",
+            "evidence_needed": "a person's review and approval of the draft; that person sends it",
+            "question": null,
+            "rule": null,
+            "due_date": null
+          }
+        ],
+        "result": {
+          "drafts": [
+            {
+              "draft_id": "drf_01M93FRHD8AACQYKYFFMA68PS5",
+              "kind": "rfi",
+              "status": "draft",
+              "project_id": "ALPHA",
+              "package_id": "XFMR-2",
+              "to_role": "supplier",
+              "from_role": "buyer",
+              "subject": "Request for information: ALPHA XFMR-2",
+              "points": [
+                {
+                  "text": "Quote Q-7731 does not state the lead-time clock basis, the week type or the transit time. Please provide A written quote revision from Rowanbrae Energy Apparatus that states what starts the 30 to 36 week clock, whether the weeks are calendar or working weeks, and the transit time to site. Question: For quote Q-7731, does the 30–36 week lead time start at purchase order, at drawing approval, or at release to manufacture? Are these calendar or working weeks, and what transit time should we plan from your factory to Fernhallow Data Park?",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R2",
+                      "tool": "check_release_readiness",
+                      "rule": "R10",
+                      "status": null
+                    },
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R2",
+                      "tool": "check_release_readiness",
+                      "rule": "R10",
+                      "status": "unresolved"
+                    },
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000W2",
+                      "tool": "compute_release_window",
+                      "rule": "R10",
+                      "status": null
+                    }
+                  ],
+                  "cites": [
+                    1
+                  ]
+                }
+              ],
+              "citations": [
+                {
+                  "kind": "document",
+                  "doc_id": "quote-q-7731",
+                  "sha256": "04e18cca46713a4ec1242f0f33bf1324ba5be7b4743f340bd4a8c2ef220f4d1b",
+                  "page": 1,
+                  "bbox": [
+                    62.0,
+                    246.0,
+                    523.0,
+                    273.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Delivery: Approximately 30–36 weeks, subject to factory loading. Freight is excluded and transit time will be confirmed at order.",
+                  "source": null,
+                  "method": "native_text"
+                }
+              ],
+              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: supplier\nFrom: buyer, who reviews, approves and sends this draft\nSubject: Request for information: ALPHA XFMR-2\n\nTo decide whether package XFMR-2 on project ALPHA can be released, we need the information below.\n\n1. Quote Q-7731 does not state the lead-time clock basis, the week type or the transit time. Please provide A written quote revision from Rowanbrae Energy Apparatus that states what starts the 30 to 36 week clock, whether the weeks are calendar or working weeks, and the transit time to site. Question: For quote Q-7731, does the 30–36 week lead time start at purchase order, at drawing approval, or at release to manufacture? Are these calendar or working weeks, and what transit time should we plan from your factory to Fernhallow Data Park? [1]\n\nPlease answer each point with the document that shows it. Until then the package stays on hold.\n\nSources\n[1] quote-q-7731, page 1: \"Delivery: Approximately 30–36 weeks, subject to factory loading. Freight is excluded and transit time will be confirmed at order.\" (sha256 04e18cca4671)\n",
+              "synthetic_data": true
+            }
+          ],
+          "withheld": []
+        },
+        "model_usage": [],
+        "timing_ms": 0,
+        "warnings": []
+      }
+    },
+    {
+      "project_id": "ALPHA",
+      "package_id": "SWGR-B",
+      "drafts": {
+        "schema": "releasegate/1.0",
+        "tool": "draft_actions",
+        "run_id": "run_01M93FRHD96YX8Y1A0P1X9E3PA",
+        "as_of": "2026-12-07T09:00:00+05:30",
+        "project_id": "ALPHA",
+        "package_id": "SWGR-B",
+        "synthetic_data": true,
+        "status": "ok",
+        "confidence": 0.88,
+        "confidence_basis": [
+          "deterministic_templates",
+          "source_confidence_floor"
+        ],
+        "summary": "2 drafts, none sent: release to manufacture to the supplier (10 points); request for information to the engineer of record (1 point).",
+        "findings": [
+          {
+            "rule": "R1",
+            "status": "pass",
+            "detail": "PO-ALPHA-1004 Rev 0 is executed.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "po-alpha-1004-r0",
+                "sha256": "aa98bbd083e534cabaebc7e94e4d3bc87a8038edcdba39f78faa89e5d151e25c",
+                "page": 1,
+                "bbox": [
+                  500.0,
+                  79.0,
+                  555.0,
+                  94.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Revision 0",
+                "source": null,
+                "method": "native_text"
+              },
+              {
+                "kind": "document",
+                "doc_id": "po-alpha-1004-r0",
+                "sha256": "aa98bbd083e534cabaebc7e94e4d3bc87a8038edcdba39f78faa89e5d151e25c",
+                "page": 1,
+                "bbox": [
+                  424.0,
+                  127.0,
+                  459.0,
+                  139.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Executed",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R2",
+            "status": "pass",
+            "detail": "Rev B, issued 2026-11-09, is the controlling revision. It has no review yet.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "sub-262300-004-ra",
+                "sha256": "bc6679924f8d886d14ca48a8b1577761c20365f818caeaec99c8ecae29e98d00",
+                "page": 1,
+                "bbox": [
+                  506.0,
+                  152.0,
+                  614.0,
+                  161.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Submittal No. 26 23 00-004  Rev A",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R3",
+            "status": "pass",
+            "detail": "Passes for sections 1 and 2 only, through the R9 early release. Rev A was returned Revise and Resubmit.",
+            "code": "via_r9",
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "sub-262300-004-ra",
+                "sha256": "bc6679924f8d886d14ca48a8b1577761c20365f818caeaec99c8ecae29e98d00",
+                "page": 1,
+                "bbox": [
+                  506.0,
+                  92.0,
+                  605.0,
+                  102.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "[X] REVISE AND RESUBMIT",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R4",
+            "status": "pass",
+            "detail": "The open note on Rev A concerns sections 3 to 5, which are outside the released scope.",
+            "code": "via_r9",
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "comments-262300-004-ra",
+                "sha256": "7299f235e38c4996c720df679f3ba4cd3bcbb2cada92e4531cf2a75cd5818dd3",
+                "page": 1,
+                "bbox": [
+                  222.0,
+                  228.0,
+                  415.0,
+                  252.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "The tie breaker arrangement does not match the one-line diagram. Revise sections 3 to 5.",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R5",
+            "status": "pass",
+            "detail": "Sections 1 and 2 match the PO. The section layout is compared again when Rev B is reviewed.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "po-alpha-1004-r0",
+                "sha256": "aa98bbd083e534cabaebc7e94e4d3bc87a8038edcdba39f78faa89e5d151e25c",
+                "page": 1,
+                "bbox": [
+                  54.0,
+                  657.0,
+                  458.0,
+                  669.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Section layout Two incoming mains with tie breaker, three distribution sections",
+                "source": null,
+                "method": "native_text"
+              },
+              {
+                "kind": "document",
+                "doc_id": "sub-262300-004-ra",
+                "sha256": "bc6679924f8d886d14ca48a8b1577761c20365f818caeaec99c8ecae29e98d00",
+                "page": 2,
+                "bbox": [
+                  43.0,
+                  131.0,
+                  207.0,
+                  142.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Main bus ampacity 4000 A",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R6",
+            "status": "pass",
+            "detail": "Rev A was reviewed by the Engineer of Record. The early release was signed by the Owner's Representative, who holds early-release authority.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "authority-matrix",
+                "sha256": "dffb79daae3a2944f02309f43d823c0b443f4e0f75e6a599e637af37b286ad71",
+                "page": null,
+                "bbox": null,
+                "sheet": "Authority matrix",
+                "row": 7,
+                "column": "Approve submittals",
+                "locator": null,
+                "quote": "Bram Zielinski",
+                "source": null,
+                "method": "spreadsheet"
+              },
+              {
+                "kind": "document",
+                "doc_id": "authority-matrix",
+                "sha256": "dffb79daae3a2944f02309f43d823c0b443f4e0f75e6a599e637af37b286ad71",
+                "page": null,
+                "bbox": null,
+                "sheet": "Authority matrix",
+                "row": 9,
+                "column": "Early release",
+                "locator": null,
+                "quote": "Wren Yardley",
+                "source": null,
+                "method": "spreadsheet"
+              }
+            ]
+          },
+          {
+            "rule": "R7",
+            "status": "pass",
+            "detail": "No addendum in the document set is dated after the release.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "input",
+                "doc_id": null,
+                "sha256": null,
+                "page": null,
+                "bbox": null,
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "No addendum documents in the set",
+                "source": "Alpha document set index",
+                "method": null
+              }
+            ]
+          },
+          {
+            "rule": "R8",
+            "status": "pass",
+            "detail": "The executed PO confirms the price.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "po-alpha-1004-r0",
+                "sha256": "aa98bbd083e534cabaebc7e94e4d3bc87a8038edcdba39f78faa89e5d151e25c",
+                "page": 1,
+                "bbox": [
+                  92.0,
+                  399.0,
+                  545.0,
+                  411.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Order total USD 1,598,500.00",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R9",
+            "status": "pass",
+            "detail": "The Owner's Representative released sections 1 and 2 in writing, from 1 December 2026 to 15 January 2027. On 7 December the release is in force, in scope and properly signed.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "swgr-b-early-release-2",
+                "sha256": "8897bfc3d98a10326c5913770abc37f1e6d1902577e1b6099860afc3651ddbc1",
+                "page": null,
+                "bbox": null,
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": "body",
+                "quote": "you are authorized to release sections 1-2 of SWGR-B to manufacture, effective December 1, 2026 through January 15, 2027",
+                "source": null,
+                "method": "email"
+              },
+              {
+                "kind": "document",
+                "doc_id": "contract-alpha-gc-001",
+                "sha256": "6dc4d573f44891960d3af6541f5ea479a387d485e13c421db95737287103afc7",
+                "page": 1,
+                "bbox": [
+                  68.0,
+                  397.0,
+                  541.0,
+                  437.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "The Owner's Representative may, in writing, authorize release to manufacture of a stated portion of the equipment before final approval of the shop drawings.",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R10",
+            "status": "pass",
+            "detail": "Every applied rule cites a source document.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "input",
+                "doc_id": null,
+                "sha256": null,
+                "page": null,
+                "bbox": null,
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Every applied rule cites a source",
+                "source": "Proof trace",
+                "method": null
+              }
+            ]
+          }
+        ],
+        "handoff": {
+          "role": "buyer",
+          "reason": "Release to manufacture to the supplier is drafted and not sent",
+          "evidence_needed": "a person's review and approval of the draft; that person sends it",
+          "question": null,
+          "rule": null,
+          "due_date": null
+        },
+        "handoffs": [
+          {
+            "role": "buyer",
+            "reason": "Release to manufacture to the supplier is drafted and not sent",
+            "evidence_needed": "a person's review and approval of the draft; that person sends it",
+            "question": null,
+            "rule": null,
+            "due_date": null
+          },
+          {
+            "role": "buyer",
+            "reason": "Request for information to the engineer of record is drafted and not sent",
+            "evidence_needed": "a person's review and approval of the draft; that person sends it",
+            "question": null,
+            "rule": null,
+            "due_date": null
+          }
+        ],
+        "result": {
+          "drafts": [
+            {
+              "draft_id": "drf_01M93FRHD96YX8Y1A0P1X9E3P8",
+              "kind": "release_letter",
+              "status": "draft",
+              "project_id": "ALPHA",
+              "package_id": "SWGR-B",
+              "to_role": "supplier",
+              "from_role": "buyer",
+              "subject": "Release to manufacture: ALPHA SWGR-B",
+              "points": [
+                {
+                  "text": "R1: PO-ALPHA-1004 Rev 0 is executed.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R3",
+                      "tool": "check_release_readiness",
+                      "rule": "R1",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "text": "R2: Rev B, issued 2026-11-09, is the controlling revision. It has no review yet.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R3",
+                      "tool": "check_release_readiness",
+                      "rule": "R2",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    3
+                  ]
+                },
+                {
+                  "text": "R3: Passes for sections 1 and 2 only, through the R9 early release. Rev A was returned Revise and Resubmit.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R3",
+                      "tool": "check_release_readiness",
+                      "rule": "R3",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    4
+                  ]
+                },
+                {
+                  "text": "R4: The open note on Rev A concerns sections 3 to 5, which are outside the released scope.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R3",
+                      "tool": "check_release_readiness",
+                      "rule": "R4",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    5
+                  ]
+                },
+                {
+                  "text": "R5: Sections 1 and 2 match the PO. The section layout is compared again when Rev B is reviewed.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R3",
+                      "tool": "check_release_readiness",
+                      "rule": "R5",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    6,
+                    7
+                  ]
+                },
+                {
+                  "text": "R6: Rev A was reviewed by the Engineer of Record. The early release was signed by the Owner's Representative, who holds early-release authority.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R3",
+                      "tool": "check_release_readiness",
+                      "rule": "R6",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    8,
+                    9
+                  ]
+                },
+                {
+                  "text": "R7: No addendum in the document set is dated after the release.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R3",
+                      "tool": "check_release_readiness",
+                      "rule": "R7",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    10
+                  ]
+                },
+                {
+                  "text": "R8: The executed PO confirms the price.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R3",
+                      "tool": "check_release_readiness",
+                      "rule": "R8",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    11
+                  ]
+                },
+                {
+                  "text": "R9: The Owner's Representative released sections 1 and 2 in writing, from 1 December 2026 to 15 January 2027. On 7 December the release is in force, in scope and properly signed.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R3",
+                      "tool": "check_release_readiness",
+                      "rule": "R9",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    12,
+                    13
+                  ]
+                },
+                {
+                  "text": "R10: Every applied rule cites a source document.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R3",
+                      "tool": "check_release_readiness",
+                      "rule": "R10",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    14
+                  ]
+                }
+              ],
+              "citations": [
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1004-r0",
+                  "sha256": "aa98bbd083e534cabaebc7e94e4d3bc87a8038edcdba39f78faa89e5d151e25c",
+                  "page": 1,
+                  "bbox": [
+                    500.0,
+                    79.0,
+                    555.0,
+                    94.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Revision 0",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1004-r0",
+                  "sha256": "aa98bbd083e534cabaebc7e94e4d3bc87a8038edcdba39f78faa89e5d151e25c",
+                  "page": 1,
+                  "bbox": [
+                    424.0,
+                    127.0,
+                    459.0,
+                    139.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Executed",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "sub-262300-004-ra",
+                  "sha256": "bc6679924f8d886d14ca48a8b1577761c20365f818caeaec99c8ecae29e98d00",
+                  "page": 1,
+                  "bbox": [
+                    506.0,
+                    152.0,
+                    614.0,
+                    161.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Submittal No. 26 23 00-004  Rev A",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "sub-262300-004-ra",
+                  "sha256": "bc6679924f8d886d14ca48a8b1577761c20365f818caeaec99c8ecae29e98d00",
+                  "page": 1,
+                  "bbox": [
+                    506.0,
+                    92.0,
+                    605.0,
+                    102.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "[X] REVISE AND RESUBMIT",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "comments-262300-004-ra",
+                  "sha256": "7299f235e38c4996c720df679f3ba4cd3bcbb2cada92e4531cf2a75cd5818dd3",
+                  "page": 1,
+                  "bbox": [
+                    222.0,
+                    228.0,
+                    415.0,
+                    252.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "The tie breaker arrangement does not match the one-line diagram. Revise sections 3 to 5.",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1004-r0",
+                  "sha256": "aa98bbd083e534cabaebc7e94e4d3bc87a8038edcdba39f78faa89e5d151e25c",
+                  "page": 1,
+                  "bbox": [
+                    54.0,
+                    657.0,
+                    458.0,
+                    669.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Section layout Two incoming mains with tie breaker, three distribution sections",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "sub-262300-004-ra",
+                  "sha256": "bc6679924f8d886d14ca48a8b1577761c20365f818caeaec99c8ecae29e98d00",
+                  "page": 2,
+                  "bbox": [
+                    43.0,
+                    131.0,
+                    207.0,
+                    142.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Main bus ampacity 4000 A",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "authority-matrix",
+                  "sha256": "dffb79daae3a2944f02309f43d823c0b443f4e0f75e6a599e637af37b286ad71",
+                  "page": null,
+                  "bbox": null,
+                  "sheet": "Authority matrix",
+                  "row": 7,
+                  "column": "Approve submittals",
+                  "locator": null,
+                  "quote": "Bram Zielinski",
+                  "source": null,
+                  "method": "spreadsheet"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "authority-matrix",
+                  "sha256": "dffb79daae3a2944f02309f43d823c0b443f4e0f75e6a599e637af37b286ad71",
+                  "page": null,
+                  "bbox": null,
+                  "sheet": "Authority matrix",
+                  "row": 9,
+                  "column": "Early release",
+                  "locator": null,
+                  "quote": "Wren Yardley",
+                  "source": null,
+                  "method": "spreadsheet"
+                },
+                {
+                  "kind": "input",
+                  "doc_id": null,
+                  "sha256": null,
+                  "page": null,
+                  "bbox": null,
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "No addendum documents in the set",
+                  "source": "Alpha document set index",
+                  "method": null
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1004-r0",
+                  "sha256": "aa98bbd083e534cabaebc7e94e4d3bc87a8038edcdba39f78faa89e5d151e25c",
+                  "page": 1,
+                  "bbox": [
+                    92.0,
+                    399.0,
+                    545.0,
+                    411.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Order total USD 1,598,500.00",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "swgr-b-early-release-2",
+                  "sha256": "8897bfc3d98a10326c5913770abc37f1e6d1902577e1b6099860afc3651ddbc1",
+                  "page": null,
+                  "bbox": null,
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": "body",
+                  "quote": "you are authorized to release sections 1-2 of SWGR-B to manufacture, effective December 1, 2026 through January 15, 2027",
+                  "source": null,
+                  "method": "email"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "contract-alpha-gc-001",
+                  "sha256": "6dc4d573f44891960d3af6541f5ea479a387d485e13c421db95737287103afc7",
+                  "page": 1,
+                  "bbox": [
+                    68.0,
+                    397.0,
+                    541.0,
+                    437.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "The Owner's Representative may, in writing, authorize release to manufacture of a stated portion of the equipment before final approval of the shop drawings.",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "input",
+                  "doc_id": null,
+                  "sha256": null,
+                  "page": null,
+                  "bbox": null,
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Every applied rule cites a source",
+                  "source": "Proof trace",
+                  "method": null
+                }
+              ],
+              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: supplier\nFrom: buyer, who reviews, approves and sends this draft\nSubject: Release to manufacture: ALPHA SWGR-B\n\nPackage SWGR-B on project ALPHA has passed every release rule on the evidence cited below. Once this letter is approved and signed, the package is released for manufacture under the purchase order and the approved submittal cited here. This is a partial release. Manufacture only the scope stated in the early release authorization cited under R9. Everything outside that scope stays on hold.\n\n1. R1: PO-ALPHA-1004 Rev 0 is executed. [1][2]\n2. R2: Rev B, issued 2026-11-09, is the controlling revision. It has no review yet. [3]\n3. R3: Passes for sections 1 and 2 only, through the R9 early release. Rev A was returned Revise and Resubmit. [4]\n4. R4: The open note on Rev A concerns sections 3 to 5, which are outside the released scope. [5]\n5. R5: Sections 1 and 2 match the PO. The section layout is compared again when Rev B is reviewed. [6][7]\n6. R6: Rev A was reviewed by the Engineer of Record. The early release was signed by the Owner's Representative, who holds early-release authority. [8][9]\n7. R7: No addendum in the document set is dated after the release. [10]\n8. R8: The executed PO confirms the price. [11]\n9. R9: The Owner's Representative released sections 1 and 2 in writing, from 1 December 2026 to 15 January 2027. On 7 December the release is in force, in scope and properly signed. [12][13]\n10. R10: Every applied rule cites a source document. [14]\n\nBefore anyone sends this letter, a person with release-to-manufacture authority under the project's authority matrix must review and sign it.\n\nSources\n[1] po-alpha-1004-r0, page 1: \"Revision 0\" (sha256 aa98bbd083e5)\n[2] po-alpha-1004-r0, page 1: \"Executed\" (sha256 aa98bbd083e5)\n[3] sub-262300-004-ra, page 1: \"Submittal No. 26 23 00-004  Rev A\" (sha256 bc6679924f8d)\n[4] sub-262300-004-ra, page 1: \"[X] REVISE AND RESUBMIT\" (sha256 bc6679924f8d)\n[5] comments-262300-004-ra, page 1: \"The tie breaker arrangement does not match the one-line diagram. Revise sections 3 to 5.\" (sha256 7299f235e38c)\n[6] po-alpha-1004-r0, page 1: \"Section layout Two incoming mains with tie breaker, three distribution sections\" (sha256 aa98bbd083e5)\n[7] sub-262300-004-ra, page 2: \"Main bus ampacity 4000 A\" (sha256 bc6679924f8d)\n[8] authority-matrix, Authority matrix row 7: \"Bram Zielinski\" (sha256 dffb79daae3a)\n[9] authority-matrix, Authority matrix row 9: \"Wren Yardley\" (sha256 dffb79daae3a)\n[10] input Alpha document set index: \"No addendum documents in the set\"\n[11] po-alpha-1004-r0, page 1: \"Order total USD 1,598,500.00\" (sha256 aa98bbd083e5)\n[12] swgr-b-early-release-2, body: \"you are authorized to release sections 1-2 of SWGR-B to manufacture, effective December 1, 2026 through January 15, 2027\" (sha256 8897bfc3d98a)\n[13] contract-alpha-gc-001, page 1: \"The Owner's Representative may, in writing, authorize release to manufacture of a stated portion of the equipment before final approval of the shop drawings.\" (sha256 6dc4d573f448)\n[14] input Proof trace: \"Every applied rule cites a source\"\n",
+              "synthetic_data": true
+            },
+            {
+              "draft_id": "drf_01M93FRHD96YX8Y1A0P1X9E3P9",
+              "kind": "rfi",
+              "status": "draft",
+              "project_id": "ALPHA",
+              "package_id": "SWGR-B",
+              "to_role": "engineer_of_record",
+              "from_role": "buyer",
+              "subject": "Request for information: ALPHA SWGR-B",
+              "points": [
+                {
+                  "text": "Rev B is still under review, so sections 3 to 5 stay on hold. Please provide A disposition on submittal 26 23 00-004 Rev B that covers sections 3 to 5. Question: When will Rev B of 26 23 00-004 be reviewed? Sections 3 to 5 cannot be released until then.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R3",
+                      "tool": "check_release_readiness",
+                      "rule": "R3",
+                      "status": null
+                    }
+                  ],
+                  "cites": []
+                }
+              ],
+              "citations": [],
+              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: engineer of record\nFrom: buyer, who reviews, approves and sends this draft\nSubject: Request for information: ALPHA SWGR-B\n\nTo decide whether package SWGR-B on project ALPHA can be released, we need the information below.\n\n1. Rev B is still under review, so sections 3 to 5 stay on hold. Please provide A disposition on submittal 26 23 00-004 Rev B that covers sections 3 to 5. Question: When will Rev B of 26 23 00-004 be reviewed? Sections 3 to 5 cannot be released until then. (no document on file yet: this point asks for it)\n\nPlease answer each point with the document that shows it. Until then the package stays on hold.\n",
+              "synthetic_data": true
+            }
+          ],
+          "withheld": []
+        },
+        "model_usage": [],
+        "timing_ms": 0,
+        "warnings": []
+      }
+    },
+    {
+      "project_id": "ALPHA",
+      "package_id": "GEN-1",
+      "drafts": {
+        "schema": "releasegate/1.0",
+        "tool": "draft_actions",
+        "run_id": "run_01M93FRHD96YX8Y1A0P1X9E3PD",
+        "as_of": "2026-12-07T09:00:00+05:30",
+        "project_id": "ALPHA",
+        "package_id": "GEN-1",
+        "synthetic_data": true,
+        "status": "ok",
+        "confidence": 0.94,
+        "confidence_basis": [
+          "deterministic_templates",
+          "source_confidence_floor"
+        ],
+        "summary": "2 drafts, none sent: release to manufacture to the supplier (10 points); request for information to the buyer (1 point).",
+        "findings": [
+          {
+            "rule": "R1",
+            "status": "pass",
+            "detail": "PO-ALPHA-1015 Rev 0 is executed.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "po-alpha-1015-r0",
+                "sha256": "fedee818a1a4a1011c9b22732ef680dc694984fd6ddad4e529bbd628e12eadcb",
+                "page": 1,
+                "bbox": [
+                  500.0,
+                  79.0,
+                  555.0,
+                  94.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Revision 0",
+                "source": null,
+                "method": "native_text"
+              },
+              {
+                "kind": "document",
+                "doc_id": "po-alpha-1015-r0",
+                "sha256": "fedee818a1a4a1011c9b22732ef680dc694984fd6ddad4e529bbd628e12eadcb",
+                "page": 1,
+                "bbox": [
+                  424.0,
+                  127.0,
+                  459.0,
+                  139.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Executed",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R2",
+            "status": "pass",
+            "detail": "Rev A is the only revision of 26 32 13-001.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "sub-263213-001-ra",
+                "sha256": "8ddcd6fd9a7e3b770af40e08e905ca46488983baefea518fcc334a0538c97aea",
+                "page": 1,
+                "bbox": [
+                  506.0,
+                  152.0,
+                  614.0,
+                  161.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Submittal No. 26 32 13-001  Rev A",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R3",
+            "status": "pass",
+            "detail": "Stamped Make Corrections Noted on 2026-06-19.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "sub-263213-001-ra",
+                "sha256": "8ddcd6fd9a7e3b770af40e08e905ca46488983baefea518fcc334a0538c97aea",
+                "page": 1,
+                "bbox": [
+                  506.0,
+                  82.0,
+                  626.0,
+                  92.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "[X] MAKE CORRECTIONS NOTED",
+                "source": null,
+                "method": "native_text"
+              },
+              {
+                "kind": "document",
+                "doc_id": "sub-263213-001-ra",
+                "sha256": "8ddcd6fd9a7e3b770af40e08e905ca46488983baefea518fcc334a0538c97aea",
+                "page": 1,
+                "bbox": [
+                  506.0,
+                  142.0,
+                  560.0,
+                  152.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Date: 2026-06-19",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R4",
+            "status": "pass",
+            "detail": "Comment 1, a blocking coordination comment, was closed in writing by the Engineer of Record on 2026-07-08.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "gen-1-comment-1-2",
+                "sha256": "ffc5543afa1a500c8d126f6fdf977acf20e76ccf5e829f9bcc90ba2dd02c1530",
+                "page": null,
+                "bbox": null,
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": "body",
+                "quote": "Confirming that review comment 1 on submittal 26 32 13-001 Rev A is closed. The revised sheet E-102 resolves it.",
+                "source": null,
+                "method": "email"
+              }
+            ]
+          },
+          {
+            "rule": "R5",
+            "status": "pass",
+            "detail": "Release-critical attributes match, including the 2500 kW rating.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "po-alpha-1015-r0",
+                "sha256": "fedee818a1a4a1011c9b22732ef680dc694984fd6ddad4e529bbd628e12eadcb",
+                "page": 1,
+                "bbox": [
+                  54.0,
+                  458.0,
+                  253.0,
+                  470.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "kW rating 2500 kW",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R6",
+            "status": "pass",
+            "detail": "Reviewed and closed by Bram Zielinski, Engineer of Record, as the authority matrix allows.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "sub-263213-001-ra",
+                "sha256": "8ddcd6fd9a7e3b770af40e08e905ca46488983baefea518fcc334a0538c97aea",
+                "page": 1,
+                "bbox": [
+                  506.0,
+                  123.0,
+                  594.0,
+                  132.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Reviewed by: Bram Zielinski",
+                "source": null,
+                "method": "native_text"
+              },
+              {
+                "kind": "document",
+                "doc_id": "authority-matrix",
+                "sha256": "dffb79daae3a2944f02309f43d823c0b443f4e0f75e6a599e637af37b286ad71",
+                "page": null,
+                "bbox": null,
+                "sheet": "Authority matrix",
+                "row": 7,
+                "column": "Approve submittals",
+                "locator": null,
+                "quote": "Bram Zielinski",
+                "source": null,
+                "method": "spreadsheet"
+              }
+            ]
+          },
+          {
+            "rule": "R7",
+            "status": "pass",
+            "detail": "No addendum in the document set is dated after the approval.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "input",
+                "doc_id": null,
+                "sha256": null,
+                "page": null,
+                "bbox": null,
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "No addendum documents in the set",
+                "source": "Alpha document set index",
+                "method": null
+              }
+            ]
+          },
+          {
+            "rule": "R8",
+            "status": "pass",
+            "detail": "The executed PO confirms the price.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "po-alpha-1015-r0",
+                "sha256": "fedee818a1a4a1011c9b22732ef680dc694984fd6ddad4e529bbd628e12eadcb",
+                "page": 1,
+                "bbox": [
+                  92.0,
+                  399.0,
+                  545.0,
+                  411.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Order total USD 1,138,500.00",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R9",
+            "status": "pass",
+            "detail": "No early or partial release is claimed: the package is released in full.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "input",
+                "doc_id": null,
+                "sha256": null,
+                "page": null,
+                "bbox": null,
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "No early release authorization in the set for this package",
+                "source": "Alpha document set index",
+                "method": null
+              }
+            ]
+          },
+          {
+            "rule": "R10",
+            "status": "pass",
+            "detail": "Every applied rule cites a source document.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "input",
+                "doc_id": null,
+                "sha256": null,
+                "page": null,
+                "bbox": null,
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Every applied rule cites a source",
+                "source": "Proof trace",
+                "method": null
+              }
+            ]
+          }
+        ],
+        "handoff": {
+          "role": "buyer",
+          "reason": "Release to manufacture to the supplier is drafted and not sent",
+          "evidence_needed": "a person's review and approval of the draft; that person sends it",
+          "question": null,
+          "rule": null,
+          "due_date": null
+        },
+        "handoffs": [
+          {
+            "role": "buyer",
+            "reason": "Release to manufacture to the supplier is drafted and not sent",
+            "evidence_needed": "a person's review and approval of the draft; that person sends it",
+            "question": null,
+            "rule": null,
+            "due_date": null
+          },
+          {
+            "role": "project_manager",
+            "reason": "Request for information to the buyer is drafted and not sent",
+            "evidence_needed": "a person's review and approval of the draft; that person sends it",
+            "question": null,
+            "rule": null,
+            "due_date": null
+          }
+        ],
+        "result": {
+          "drafts": [
+            {
+              "draft_id": "drf_01M93FRHD96YX8Y1A0P1X9E3PB",
+              "kind": "release_letter",
+              "status": "draft",
+              "project_id": "ALPHA",
+              "package_id": "GEN-1",
+              "to_role": "supplier",
+              "from_role": "buyer",
+              "subject": "Release to manufacture: ALPHA GEN-1",
+              "points": [
+                {
+                  "text": "R1: PO-ALPHA-1015 Rev 0 is executed.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R4",
+                      "tool": "check_release_readiness",
+                      "rule": "R1",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "text": "R2: Rev A is the only revision of 26 32 13-001.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R4",
+                      "tool": "check_release_readiness",
+                      "rule": "R2",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    3
+                  ]
+                },
+                {
+                  "text": "R3: Stamped Make Corrections Noted on 2026-06-19.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R4",
+                      "tool": "check_release_readiness",
+                      "rule": "R3",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    4,
+                    5
+                  ]
+                },
+                {
+                  "text": "R4: Comment 1, a blocking coordination comment, was closed in writing by the Engineer of Record on 2026-07-08.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R4",
+                      "tool": "check_release_readiness",
+                      "rule": "R4",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    6
+                  ]
+                },
+                {
+                  "text": "R5: Release-critical attributes match, including the 2500 kW rating.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R4",
+                      "tool": "check_release_readiness",
+                      "rule": "R5",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    7
+                  ]
+                },
+                {
+                  "text": "R6: Reviewed and closed by Bram Zielinski, Engineer of Record, as the authority matrix allows.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R4",
+                      "tool": "check_release_readiness",
+                      "rule": "R6",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    8,
+                    9
+                  ]
+                },
+                {
+                  "text": "R7: No addendum in the document set is dated after the approval.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R4",
+                      "tool": "check_release_readiness",
+                      "rule": "R7",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    10
+                  ]
+                },
+                {
+                  "text": "R8: The executed PO confirms the price.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R4",
+                      "tool": "check_release_readiness",
+                      "rule": "R8",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    11
+                  ]
+                },
+                {
+                  "text": "R9: No early or partial release is claimed: the package is released in full.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R4",
+                      "tool": "check_release_readiness",
+                      "rule": "R9",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    12
+                  ]
+                },
+                {
+                  "text": "R10: Every applied rule cites a source document.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R4",
+                      "tool": "check_release_readiness",
+                      "rule": "R10",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    13
+                  ]
+                }
+              ],
+              "citations": [
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1015-r0",
+                  "sha256": "fedee818a1a4a1011c9b22732ef680dc694984fd6ddad4e529bbd628e12eadcb",
+                  "page": 1,
+                  "bbox": [
+                    500.0,
+                    79.0,
+                    555.0,
+                    94.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Revision 0",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1015-r0",
+                  "sha256": "fedee818a1a4a1011c9b22732ef680dc694984fd6ddad4e529bbd628e12eadcb",
+                  "page": 1,
+                  "bbox": [
+                    424.0,
+                    127.0,
+                    459.0,
+                    139.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Executed",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "sub-263213-001-ra",
+                  "sha256": "8ddcd6fd9a7e3b770af40e08e905ca46488983baefea518fcc334a0538c97aea",
+                  "page": 1,
+                  "bbox": [
+                    506.0,
+                    152.0,
+                    614.0,
+                    161.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Submittal No. 26 32 13-001  Rev A",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "sub-263213-001-ra",
+                  "sha256": "8ddcd6fd9a7e3b770af40e08e905ca46488983baefea518fcc334a0538c97aea",
+                  "page": 1,
+                  "bbox": [
+                    506.0,
+                    82.0,
+                    626.0,
+                    92.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "[X] MAKE CORRECTIONS NOTED",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "sub-263213-001-ra",
+                  "sha256": "8ddcd6fd9a7e3b770af40e08e905ca46488983baefea518fcc334a0538c97aea",
+                  "page": 1,
+                  "bbox": [
+                    506.0,
+                    142.0,
+                    560.0,
+                    152.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Date: 2026-06-19",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "gen-1-comment-1-2",
+                  "sha256": "ffc5543afa1a500c8d126f6fdf977acf20e76ccf5e829f9bcc90ba2dd02c1530",
+                  "page": null,
+                  "bbox": null,
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": "body",
+                  "quote": "Confirming that review comment 1 on submittal 26 32 13-001 Rev A is closed. The revised sheet E-102 resolves it.",
+                  "source": null,
+                  "method": "email"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1015-r0",
+                  "sha256": "fedee818a1a4a1011c9b22732ef680dc694984fd6ddad4e529bbd628e12eadcb",
+                  "page": 1,
+                  "bbox": [
+                    54.0,
+                    458.0,
+                    253.0,
+                    470.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "kW rating 2500 kW",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "sub-263213-001-ra",
+                  "sha256": "8ddcd6fd9a7e3b770af40e08e905ca46488983baefea518fcc334a0538c97aea",
+                  "page": 1,
+                  "bbox": [
+                    506.0,
+                    123.0,
+                    594.0,
+                    132.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Reviewed by: Bram Zielinski",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "authority-matrix",
+                  "sha256": "dffb79daae3a2944f02309f43d823c0b443f4e0f75e6a599e637af37b286ad71",
+                  "page": null,
+                  "bbox": null,
+                  "sheet": "Authority matrix",
+                  "row": 7,
+                  "column": "Approve submittals",
+                  "locator": null,
+                  "quote": "Bram Zielinski",
+                  "source": null,
+                  "method": "spreadsheet"
+                },
+                {
+                  "kind": "input",
+                  "doc_id": null,
+                  "sha256": null,
+                  "page": null,
+                  "bbox": null,
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "No addendum documents in the set",
+                  "source": "Alpha document set index",
+                  "method": null
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1015-r0",
+                  "sha256": "fedee818a1a4a1011c9b22732ef680dc694984fd6ddad4e529bbd628e12eadcb",
+                  "page": 1,
+                  "bbox": [
+                    92.0,
+                    399.0,
+                    545.0,
+                    411.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Order total USD 1,138,500.00",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "input",
+                  "doc_id": null,
+                  "sha256": null,
+                  "page": null,
+                  "bbox": null,
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "No early release authorization in the set for this package",
+                  "source": "Alpha document set index",
+                  "method": null
+                },
+                {
+                  "kind": "input",
+                  "doc_id": null,
+                  "sha256": null,
+                  "page": null,
+                  "bbox": null,
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Every applied rule cites a source",
+                  "source": "Proof trace",
+                  "method": null
+                }
+              ],
+              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: supplier\nFrom: buyer, who reviews, approves and sends this draft\nSubject: Release to manufacture: ALPHA GEN-1\n\nPackage GEN-1 on project ALPHA has passed every release rule on the evidence cited below. Once this letter is approved and signed, the package is released for manufacture under the purchase order and the approved submittal cited here.\n\n1. R1: PO-ALPHA-1015 Rev 0 is executed. [1][2]\n2. R2: Rev A is the only revision of 26 32 13-001. [3]\n3. R3: Stamped Make Corrections Noted on 2026-06-19. [4][5]\n4. R4: Comment 1, a blocking coordination comment, was closed in writing by the Engineer of Record on 2026-07-08. [6]\n5. R5: Release-critical attributes match, including the 2500 kW rating. [7]\n6. R6: Reviewed and closed by Bram Zielinski, Engineer of Record, as the authority matrix allows. [8][9]\n7. R7: No addendum in the document set is dated after the approval. [10]\n8. R8: The executed PO confirms the price. [11]\n9. R9: No early or partial release is claimed: the package is released in full. [12]\n10. R10: Every applied rule cites a source document. [13]\n\nBefore anyone sends this letter, a person with release-to-manufacture authority under the project's authority matrix must review and sign it.\n\nSources\n[1] po-alpha-1015-r0, page 1: \"Revision 0\" (sha256 fedee818a1a4)\n[2] po-alpha-1015-r0, page 1: \"Executed\" (sha256 fedee818a1a4)\n[3] sub-263213-001-ra, page 1: \"Submittal No. 26 32 13-001  Rev A\" (sha256 8ddcd6fd9a7e)\n[4] sub-263213-001-ra, page 1: \"[X] MAKE CORRECTIONS NOTED\" (sha256 8ddcd6fd9a7e)\n[5] sub-263213-001-ra, page 1: \"Date: 2026-06-19\" (sha256 8ddcd6fd9a7e)\n[6] gen-1-comment-1-2, body: \"Confirming that review comment 1 on submittal 26 32 13-001 Rev A is closed. The revised sheet E-102 resolves it.\" (sha256 ffc5543afa1a)\n[7] po-alpha-1015-r0, page 1: \"kW rating 2500 kW\" (sha256 fedee818a1a4)\n[8] sub-263213-001-ra, page 1: \"Reviewed by: Bram Zielinski\" (sha256 8ddcd6fd9a7e)\n[9] authority-matrix, Authority matrix row 7: \"Bram Zielinski\" (sha256 dffb79daae3a)\n[10] input Alpha document set index: \"No addendum documents in the set\"\n[11] po-alpha-1015-r0, page 1: \"Order total USD 1,138,500.00\" (sha256 fedee818a1a4)\n[12] input Alpha document set index: \"No early release authorization in the set for this package\"\n[13] input Proof trace: \"Every applied rule cites a source\"\n",
+              "synthetic_data": true
+            },
+            {
+              "draft_id": "drf_01M93FRHD96YX8Y1A0P1X9E3PC",
+              "kind": "rfi",
+              "status": "draft",
+              "project_id": "ALPHA",
+              "package_id": "GEN-1",
+              "to_role": "buyer",
+              "from_role": "project_manager",
+              "subject": "Request for information: ALPHA GEN-1",
+              "points": [
+                {
+                  "text": "The conservative release window closed on 1 December 2026. Only the 50-week end of the quoted range still meets the ROS date. Please provide Written confirmation from Wrenfield Critical Power that a 50-week production slot is available. Question: If we release GEN-1 today, can you confirm a 50-week production slot so that it reaches site by 25 January 2028?",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R4",
+                      "tool": "check_release_readiness",
+                      "rule": "handoff",
+                      "status": null
+                    }
+                  ],
+                  "cites": []
+                }
+              ],
+              "citations": [],
+              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: buyer\nFrom: project manager, who reviews, approves and sends this draft\nSubject: Request for information: ALPHA GEN-1\n\nTo decide whether package GEN-1 on project ALPHA can be released, we need the information below.\n\n1. The conservative release window closed on 1 December 2026. Only the 50-week end of the quoted range still meets the ROS date. Please provide Written confirmation from Wrenfield Critical Power that a 50-week production slot is available. Question: If we release GEN-1 today, can you confirm a 50-week production slot so that it reaches site by 25 January 2028? (no document on file yet: this point asks for it)\n\nPlease answer each point with the document that shows it. Until then the package stays on hold.\n",
+              "synthetic_data": true
+            }
+          ],
+          "withheld": []
+        },
+        "model_usage": [],
+        "timing_ms": 0,
+        "warnings": []
+      }
+    },
+    {
+      "project_id": "ALPHA",
+      "package_id": "UPS-1",
+      "drafts": {
+        "schema": "releasegate/1.0",
+        "tool": "draft_actions",
+        "run_id": "run_01M93FRHDAGP152RQTZHEF4HKZ",
+        "as_of": "2026-12-07T09:00:00+05:30",
+        "project_id": "ALPHA",
+        "package_id": "UPS-1",
+        "synthetic_data": true,
+        "status": "ok",
+        "confidence": 0.95,
+        "confidence_basis": [
+          "deterministic_templates",
+          "source_confidence_floor"
+        ],
+        "summary": "1 draft, none sent: release to manufacture to the supplier (10 points).",
+        "findings": [
+          {
+            "rule": "R1",
+            "status": "pass",
+            "detail": "PO-ALPHA-1012 Rev 1 is executed. A second upload of the same file was recognized by its hash and ignored.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "po-alpha-1012-r1",
+                "sha256": "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f",
+                "page": 1,
+                "bbox": [
+                  500.0,
+                  79.0,
+                  555.0,
+                  94.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Revision 1",
+                "source": null,
+                "method": "native_text"
+              },
+              {
+                "kind": "document",
+                "doc_id": "po-alpha-1012-r1",
+                "sha256": "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f",
+                "page": 1,
+                "bbox": [
+                  424.0,
+                  127.0,
+                  459.0,
+                  139.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Executed",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R2",
+            "status": "pass",
+            "detail": "Rev A is the only revision of 26 33 53-001.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "sub-263353-001-ra",
+                "sha256": "66e8d1568de138d5db6743a678e98dbca5c54be786d52a0046a3d2376df97591",
+                "page": 1,
+                "bbox": [
+                  421.0,
+                  544.0,
+                  603.0,
+                  554.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Submittal: 26 33 53-001    Rev: A    Date: 2026-07-06",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R3",
+            "status": "pass",
+            "detail": "Stamped “Furnish as corrected”, read as Approved as Noted, on 2026-07-24.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "sub-263353-001-ra",
+                "sha256": "66e8d1568de138d5db6743a678e98dbca5c54be786d52a0046a3d2376df97591",
+                "page": 1,
+                "bbox": [
+                  506.0,
+                  82.0,
+                  613.0,
+                  92.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "[X] FURNISH AS CORRECTED",
+                "source": null,
+                "method": "native_text"
+              },
+              {
+                "kind": "document",
+                "doc_id": "sub-263353-001-ra",
+                "sha256": "66e8d1568de138d5db6743a678e98dbca5c54be786d52a0046a3d2376df97591",
+                "page": 1,
+                "bbox": [
+                  506.0,
+                  142.0,
+                  560.0,
+                  152.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Date: 2026-07-24",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R4",
+            "status": "pass",
+            "detail": "Two notes, both non-blocking under the Alpha policy: an editorial correction and a nameplate legend.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "comments-263353-001-ra",
+                "sha256": "57d2f304306b39fbb4ba2224a7c8a11bd083447dbc472f2eed7686f9f80d3b1c",
+                "page": 1,
+                "bbox": [
+                  222.0,
+                  228.0,
+                  445.0,
+                  252.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "The project name is misspelled in the title block of every sheet.",
+                "source": null,
+                "method": "native_text"
+              },
+              {
+                "kind": "document",
+                "doc_id": "comments-263353-001-ra",
+                "sha256": "57d2f304306b39fbb4ba2224a7c8a11bd083447dbc472f2eed7686f9f80d3b1c",
+                "page": 1,
+                "bbox": [
+                  222.0,
+                  257.0,
+                  424.0,
+                  269.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Nameplate legend should read UPS-1, not UPS-A.",
+                "source": null,
+                "method": "native_text"
+              },
+              {
+                "kind": "policy",
+                "doc_id": null,
+                "sha256": null,
+                "page": null,
+                "bbox": null,
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "non_blocking: [documentation, editorial, nameplate]",
+                "source": "policies/alpha.yaml, notes.categories.non_blocking",
+                "method": null
+              }
+            ]
+          },
+          {
+            "rule": "R5",
+            "status": "pass",
+            "detail": "PO Rev 1 changed only the ship-to point. Every release-critical attribute still matches the approved submittal.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "po-alpha-1012-r1",
+                "sha256": "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f",
+                "page": 2,
+                "bbox": [
+                  51.0,
+                  65.0,
+                  328.0,
+                  77.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "- Ship to changed from UPS room 1.06, level 1 to UPS room 2.06, level 2.",
+                "source": null,
+                "method": "native_text"
+              },
+              {
+                "kind": "document",
+                "doc_id": "po-alpha-1012-r1",
+                "sha256": "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f",
+                "page": 1,
+                "bbox": [
+                  54.0,
+                  475.0,
+                  257.0,
+                  486.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "kVA rating 1250 kVA",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R6",
+            "status": "pass",
+            "detail": "Reviewed by Bram Zielinski, Engineer of Record, as the authority matrix allows.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "sub-263353-001-ra",
+                "sha256": "66e8d1568de138d5db6743a678e98dbca5c54be786d52a0046a3d2376df97591",
+                "page": 1,
+                "bbox": [
+                  506.0,
+                  123.0,
+                  594.0,
+                  132.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Reviewed by: Bram Zielinski",
+                "source": null,
+                "method": "native_text"
+              },
+              {
+                "kind": "document",
+                "doc_id": "authority-matrix",
+                "sha256": "dffb79daae3a2944f02309f43d823c0b443f4e0f75e6a599e637af37b286ad71",
+                "page": null,
+                "bbox": null,
+                "sheet": "Authority matrix",
+                "row": 7,
+                "column": "Approve submittals",
+                "locator": null,
+                "quote": "Bram Zielinski",
+                "source": null,
+                "method": "spreadsheet"
+              }
+            ]
+          },
+          {
+            "rule": "R7",
+            "status": "pass",
+            "detail": "No addendum in the document set is dated after the approval.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "input",
+                "doc_id": null,
+                "sha256": null,
+                "page": null,
+                "bbox": null,
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "No addendum documents in the set",
+                "source": "Alpha document set index",
+                "method": null
+              }
+            ]
+          },
+          {
+            "rule": "R8",
+            "status": "pass",
+            "detail": "The executed PO confirms the price.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "document",
+                "doc_id": "po-alpha-1012-r1",
+                "sha256": "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f",
+                "page": 1,
+                "bbox": [
+                  92.0,
+                  415.0,
+                  538.0,
+                  427.0
+                ],
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Order total USD 998,500.00",
+                "source": null,
+                "method": "native_text"
+              }
+            ]
+          },
+          {
+            "rule": "R9",
+            "status": "pass",
+            "detail": "No early or partial release is claimed: the package is released in full.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "input",
+                "doc_id": null,
+                "sha256": null,
+                "page": null,
+                "bbox": null,
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "No early release authorization in the set for this package",
+                "source": "Alpha document set index",
+                "method": null
+              }
+            ]
+          },
+          {
+            "rule": "R10",
+            "status": "pass",
+            "detail": "Every applied rule cites a source document.",
+            "code": null,
+            "evidence": [
+              {
+                "kind": "input",
+                "doc_id": null,
+                "sha256": null,
+                "page": null,
+                "bbox": null,
+                "sheet": null,
+                "row": null,
+                "column": null,
+                "locator": null,
+                "quote": "Every applied rule cites a source",
+                "source": "Proof trace",
+                "method": null
+              }
+            ]
+          }
+        ],
+        "handoff": {
+          "role": "buyer",
+          "reason": "Release to manufacture to the supplier is drafted and not sent",
+          "evidence_needed": "a person's review and approval of the draft; that person sends it",
+          "question": null,
+          "rule": null,
+          "due_date": null
+        },
+        "handoffs": [
+          {
+            "role": "buyer",
+            "reason": "Release to manufacture to the supplier is drafted and not sent",
+            "evidence_needed": "a person's review and approval of the draft; that person sends it",
+            "question": null,
+            "rule": null,
+            "due_date": null
+          }
+        ],
+        "result": {
+          "drafts": [
+            {
+              "draft_id": "drf_01M93FRHDAGP152RQTZHEF4HKY",
+              "kind": "release_letter",
+              "status": "draft",
+              "project_id": "ALPHA",
+              "package_id": "UPS-1",
+              "to_role": "supplier",
+              "from_role": "buyer",
+              "subject": "Release to manufacture: ALPHA UPS-1",
+              "points": [
+                {
+                  "text": "R1: PO-ALPHA-1012 Rev 1 is executed. A second upload of the same file was recognized by its hash and ignored.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R5",
+                      "tool": "check_release_readiness",
+                      "rule": "R1",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "text": "R2: Rev A is the only revision of 26 33 53-001.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R5",
+                      "tool": "check_release_readiness",
+                      "rule": "R2",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    3
+                  ]
+                },
+                {
+                  "text": "R3: Stamped “Furnish as corrected”, read as Approved as Noted, on 2026-07-24.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R5",
+                      "tool": "check_release_readiness",
+                      "rule": "R3",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    4,
+                    5
+                  ]
+                },
+                {
+                  "text": "R4: Two notes, both non-blocking under the Alpha policy: an editorial correction and a nameplate legend.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R5",
+                      "tool": "check_release_readiness",
+                      "rule": "R4",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    6,
+                    7,
+                    8
+                  ]
+                },
+                {
+                  "text": "R5: PO Rev 1 changed only the ship-to point. Every release-critical attribute still matches the approved submittal.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R5",
+                      "tool": "check_release_readiness",
+                      "rule": "R5",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    9,
+                    10
+                  ]
+                },
+                {
+                  "text": "R6: Reviewed by Bram Zielinski, Engineer of Record, as the authority matrix allows.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R5",
+                      "tool": "check_release_readiness",
+                      "rule": "R6",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    11,
+                    12
+                  ]
+                },
+                {
+                  "text": "R7: No addendum in the document set is dated after the approval.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R5",
+                      "tool": "check_release_readiness",
+                      "rule": "R7",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    13
+                  ]
+                },
+                {
+                  "text": "R8: The executed PO confirms the price.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R5",
+                      "tool": "check_release_readiness",
+                      "rule": "R8",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    14
+                  ]
+                },
+                {
+                  "text": "R9: No early or partial release is claimed: the package is released in full.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R5",
+                      "tool": "check_release_readiness",
+                      "rule": "R9",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    15
+                  ]
+                },
+                {
+                  "text": "R10: Every applied rule cites a source document.",
+                  "sources": [
+                    {
+                      "run_id": "run_01KC00SYNTHPREV000000000R5",
+                      "tool": "check_release_readiness",
+                      "rule": "R10",
+                      "status": "pass"
+                    }
+                  ],
+                  "cites": [
+                    16
+                  ]
+                }
+              ],
+              "citations": [
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1012-r1",
+                  "sha256": "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f",
+                  "page": 1,
+                  "bbox": [
+                    500.0,
+                    79.0,
+                    555.0,
+                    94.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Revision 1",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1012-r1",
+                  "sha256": "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f",
+                  "page": 1,
+                  "bbox": [
+                    424.0,
+                    127.0,
+                    459.0,
+                    139.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Executed",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "sub-263353-001-ra",
+                  "sha256": "66e8d1568de138d5db6743a678e98dbca5c54be786d52a0046a3d2376df97591",
+                  "page": 1,
+                  "bbox": [
+                    421.0,
+                    544.0,
+                    603.0,
+                    554.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Submittal: 26 33 53-001    Rev: A    Date: 2026-07-06",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "sub-263353-001-ra",
+                  "sha256": "66e8d1568de138d5db6743a678e98dbca5c54be786d52a0046a3d2376df97591",
+                  "page": 1,
+                  "bbox": [
+                    506.0,
+                    82.0,
+                    613.0,
+                    92.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "[X] FURNISH AS CORRECTED",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "sub-263353-001-ra",
+                  "sha256": "66e8d1568de138d5db6743a678e98dbca5c54be786d52a0046a3d2376df97591",
+                  "page": 1,
+                  "bbox": [
+                    506.0,
+                    142.0,
+                    560.0,
+                    152.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Date: 2026-07-24",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "comments-263353-001-ra",
+                  "sha256": "57d2f304306b39fbb4ba2224a7c8a11bd083447dbc472f2eed7686f9f80d3b1c",
+                  "page": 1,
+                  "bbox": [
+                    222.0,
+                    228.0,
+                    445.0,
+                    252.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "The project name is misspelled in the title block of every sheet.",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "comments-263353-001-ra",
+                  "sha256": "57d2f304306b39fbb4ba2224a7c8a11bd083447dbc472f2eed7686f9f80d3b1c",
+                  "page": 1,
+                  "bbox": [
+                    222.0,
+                    257.0,
+                    424.0,
+                    269.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Nameplate legend should read UPS-1, not UPS-A.",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "policy",
+                  "doc_id": null,
+                  "sha256": null,
+                  "page": null,
+                  "bbox": null,
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "non_blocking: [documentation, editorial, nameplate]",
+                  "source": "policies/alpha.yaml, notes.categories.non_blocking",
+                  "method": null
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1012-r1",
+                  "sha256": "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f",
+                  "page": 2,
+                  "bbox": [
+                    51.0,
+                    65.0,
+                    328.0,
+                    77.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "- Ship to changed from UPS room 1.06, level 1 to UPS room 2.06, level 2.",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1012-r1",
+                  "sha256": "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f",
+                  "page": 1,
+                  "bbox": [
+                    54.0,
+                    475.0,
+                    257.0,
+                    486.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "kVA rating 1250 kVA",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "sub-263353-001-ra",
+                  "sha256": "66e8d1568de138d5db6743a678e98dbca5c54be786d52a0046a3d2376df97591",
+                  "page": 1,
+                  "bbox": [
+                    506.0,
+                    123.0,
+                    594.0,
+                    132.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Reviewed by: Bram Zielinski",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "authority-matrix",
+                  "sha256": "dffb79daae3a2944f02309f43d823c0b443f4e0f75e6a599e637af37b286ad71",
+                  "page": null,
+                  "bbox": null,
+                  "sheet": "Authority matrix",
+                  "row": 7,
+                  "column": "Approve submittals",
+                  "locator": null,
+                  "quote": "Bram Zielinski",
+                  "source": null,
+                  "method": "spreadsheet"
+                },
+                {
+                  "kind": "input",
+                  "doc_id": null,
+                  "sha256": null,
+                  "page": null,
+                  "bbox": null,
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "No addendum documents in the set",
+                  "source": "Alpha document set index",
+                  "method": null
+                },
+                {
+                  "kind": "document",
+                  "doc_id": "po-alpha-1012-r1",
+                  "sha256": "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f",
+                  "page": 1,
+                  "bbox": [
+                    92.0,
+                    415.0,
+                    538.0,
+                    427.0
+                  ],
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Order total USD 998,500.00",
+                  "source": null,
+                  "method": "native_text"
+                },
+                {
+                  "kind": "input",
+                  "doc_id": null,
+                  "sha256": null,
+                  "page": null,
+                  "bbox": null,
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "No early release authorization in the set for this package",
+                  "source": "Alpha document set index",
+                  "method": null
+                },
+                {
+                  "kind": "input",
+                  "doc_id": null,
+                  "sha256": null,
+                  "page": null,
+                  "bbox": null,
+                  "sheet": null,
+                  "row": null,
+                  "column": null,
+                  "locator": null,
+                  "quote": "Every applied rule cites a source",
+                  "source": "Proof trace",
+                  "method": null
+                }
+              ],
+              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: supplier\nFrom: buyer, who reviews, approves and sends this draft\nSubject: Release to manufacture: ALPHA UPS-1\n\nPackage UPS-1 on project ALPHA has passed every release rule on the evidence cited below. Once this letter is approved and signed, the package is released for manufacture under the purchase order and the approved submittal cited here.\n\n1. R1: PO-ALPHA-1012 Rev 1 is executed. A second upload of the same file was recognized by its hash and ignored. [1][2]\n2. R2: Rev A is the only revision of 26 33 53-001. [3]\n3. R3: Stamped “Furnish as corrected”, read as Approved as Noted, on 2026-07-24. [4][5]\n4. R4: Two notes, both non-blocking under the Alpha policy: an editorial correction and a nameplate legend. [6][7][8]\n5. R5: PO Rev 1 changed only the ship-to point. Every release-critical attribute still matches the approved submittal. [9][10]\n6. R6: Reviewed by Bram Zielinski, Engineer of Record, as the authority matrix allows. [11][12]\n7. R7: No addendum in the document set is dated after the approval. [13]\n8. R8: The executed PO confirms the price. [14]\n9. R9: No early or partial release is claimed: the package is released in full. [15]\n10. R10: Every applied rule cites a source document. [16]\n\nBefore anyone sends this letter, a person with release-to-manufacture authority under the project's authority matrix must review and sign it.\n\nSources\n[1] po-alpha-1012-r1, page 1: \"Revision 1\" (sha256 43c4f3040832)\n[2] po-alpha-1012-r1, page 1: \"Executed\" (sha256 43c4f3040832)\n[3] sub-263353-001-ra, page 1: \"Submittal: 26 33 53-001    Rev: A    Date: 2026-07-06\" (sha256 66e8d1568de1)\n[4] sub-263353-001-ra, page 1: \"[X] FURNISH AS CORRECTED\" (sha256 66e8d1568de1)\n[5] sub-263353-001-ra, page 1: \"Date: 2026-07-24\" (sha256 66e8d1568de1)\n[6] comments-263353-001-ra, page 1: \"The project name is misspelled in the title block of every sheet.\" (sha256 57d2f304306b)\n[7] comments-263353-001-ra, page 1: \"Nameplate legend should read UPS-1, not UPS-A.\" (sha256 57d2f304306b)\n[8] policy policies/alpha.yaml, notes.categories.non_blocking: \"non_blocking: [documentation, editorial, nameplate]\"\n[9] po-alpha-1012-r1, page 2: \"- Ship to changed from UPS room 1.06, level 1 to UPS room 2.06, level 2.\" (sha256 43c4f3040832)\n[10] po-alpha-1012-r1, page 1: \"kVA rating 1250 kVA\" (sha256 43c4f3040832)\n[11] sub-263353-001-ra, page 1: \"Reviewed by: Bram Zielinski\" (sha256 66e8d1568de1)\n[12] authority-matrix, Authority matrix row 7: \"Bram Zielinski\" (sha256 dffb79daae3a)\n[13] input Alpha document set index: \"No addendum documents in the set\"\n[14] po-alpha-1012-r1, page 1: \"Order total USD 998,500.00\" (sha256 43c4f3040832)\n[15] input Alpha document set index: \"No early release authorization in the set for this package\"\n[16] input Proof trace: \"Every applied rule cites a source\"\n",
+              "synthetic_data": true
+            }
+          ],
+          "withheld": []
+        },
+        "model_usage": [],
+        "timing_ms": 0,
+        "warnings": []
+      }
+    }
+  ]
+}

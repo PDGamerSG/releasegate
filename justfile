@@ -55,6 +55,15 @@ graph-sync *args:
 graph-export:
     uv run python -m releasegate_graph export data/synthetic --out-dir apps/web/public/graph
 
+# Rebuild the web app's draft snapshot: preview envelopes through draft_actions
+drafts-export:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    envelopes="$(mktemp)"
+    trap 'rm -f "$envelopes"' EXIT
+    node apps/web/scripts/export-preview-envelopes.mjs > "$envelopes"
+    uv run python -m releasegate_actions "$envelopes" --out apps/web/src/preview/drafts.json
+
 # Start the whole stack locally
 up:
     docker compose -f deploy/docker-compose.yml up --build
