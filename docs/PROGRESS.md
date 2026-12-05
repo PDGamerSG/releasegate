@@ -75,6 +75,7 @@ Document AI lane, in order. Each item is one pull request.
 ## Web preview
 
 - RG-125 adds the Evidence register on `feat/web-evidence-register`. It indexes cited Project Alpha documents and links their quotes to the existing package viewer.
+- RG-126 adds the Analytics view on `feat/web-analytics`: decision mix, release runway, rule outcomes, cost of delay by role, confidence, citation sources and the six-project corpus, each with a table view.
 
 ## Status by milestone
 
@@ -153,3 +154,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-04 | (web) Sidebar, compact navbar and panel elements | #53 | 7 | App navigation moves into a left sidebar with drawn icons; the landing navbar is a compact centered pill; decision counts and board filters are lit annunciator windows; paper buttons carry a pilot lamp; the specialists are drawn as a one-line diagram; the closing call to action lifts a barrier gate on hover or focus. No backlog item; web preview only. |
 | 2026-12-04 | (web) Command menu and count-back meter | #54 | 4 | Cmd+K or Ctrl+K opens a command menu that jumps to any package, opens a cited document at its first citation, or moves between pages; the release-window section counts back from 343 days to 9 on a seven-segment panel meter. Both are adapted from 21st.dev community components and credited in the README. No backlog item; web preview only. |
 | 2026-12-04 | (web) Hero and section placement | #55 | 4 | The overview hero copy is centered beside the switchgear lineup instead of pinned to the bottom of the screen; the release-window section sets the count-back meter beside the slack chart; the envelope card stays in view beside Amber's tool chain. No backlog item; web preview only. |
+| 2026-12-05 | RG-126 Analytics view | #60 | 8 | `/analytics` charts counted by code from the preview envelopes, `policies/alpha.yaml` and the corpus manifests: decision mix, release runway against the fast end of each quote, a rule-by-package outcome grid, cost of delay by hand-off role, confidence against the policy floor, citation sources and files per project. Hover tooltips, keyboard focus and a table under every chart. |

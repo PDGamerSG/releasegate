@@ -24,6 +24,7 @@ const PAGES: MenuEntry[] = [
   { id: "page-board", group: "Pages", label: "Release board", href: "/board", keywords: ["packages", "ranked", "board"] },
   { id: "page-review", group: "Pages", label: "Review queue", href: "/review", keywords: ["hand-offs", "handoffs", "questions", "inbox"] },
   { id: "page-priority", group: "Pages", label: "Priority", href: "/priority", keywords: ["rank", "order", "chase", "cost of delay"] },
+  { id: "page-analytics", group: "Pages", label: "Analytics", href: "/analytics", keywords: ["charts", "graphs", "dashboard", "metrics", "runway", "exposure"] },
   { id: "page-evidence", group: "Pages", label: "Evidence register", href: "/documents", keywords: ["document index", "source", "citation", "register"] },
   { id: "page-policy", group: "Pages", label: "Policy and authority", href: "/policy", keywords: ["authority matrix", "rules", "settings", "yaml"] },
   { id: "page-overview", group: "Pages", label: "Overview", href: "/", keywords: ["home", "landing"] },
