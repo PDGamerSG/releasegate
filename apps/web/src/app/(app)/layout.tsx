@@ -7,6 +7,7 @@ import { menuEntries } from "@/lib/commands";
 const NAV: NavItem[] = [
   { href: "/board", label: "Board", icon: "board" },
   { href: "/review", label: "Review queue", icon: "review" },
+  { href: "/drafts", label: "Drafts", icon: "drafts" },
   { href: "/priority", label: "Priority", icon: "priority" },
   { href: "/analytics", label: "Analytics", icon: "analytics" },
   { href: "/graph", label: "Evidence graph", icon: "graph" },
