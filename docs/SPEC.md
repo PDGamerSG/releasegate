@@ -263,7 +263,7 @@ All facts are append-only. Verdicts store the hash of the input snapshot, so any
   Worker queue (Redis)          Postgres: records, events,     LLMs: Claude Haiku / Sonnet / Opus
   parsing, OCR, VLM jobs        versioned verdicts             or local open-weight (private mode)
          ▼                              ▼
-  Object store (MinIO / S3)     Evidence graph view (Postgres; Neo4j optional in Round 2)
+  Object store (MinIO / S3)     Evidence graph: Neo4j, projected from the documents
          └──── OpenTelemetry + Langfuse: traces, cost and latency per run ────┘
 ```
 
@@ -281,7 +281,7 @@ All facts are append-only. Verdicts store the hash of the input snapshot, so any
 | API | FastAPI, Pydantic v2, SQLAlchemy 2 with Alembic |
 | MCP | FastMCP (MCP spec 2025-11-25), over both stdio and streamable HTTP |
 | Workers | Redis with Dramatiq (or arq) |
-| Storage | Postgres 16, MinIO locally, S3 or R2 in the cloud |
+| Storage | Postgres 16, MinIO locally, S3 or R2 in the cloud. Neo4j 2025 Community for the evidence graph ([ADR 0004](decisions/0004-evidence-graph-neo4j.md)). |
 | Document AI | PyMuPDF, Docling (layout and tables), PaddleOCR PP-OCRv5 (scans), a vision LLM for stamps |
 | Schedules | `xerparser` (P6 XER), MS Project XML parser, `numpy.busday` / `workalendar` for calendars |
 | Rules | Python rule engine with YAML policies, one per project |
@@ -316,6 +316,7 @@ releasegate/
 │   ├── docai/                # ingestion, extraction, grounding guard
 │   ├── rules/                # policy engine and rules R1–R10
 │   ├── schedule/             # calendars, release window, priority, XER import
+│   ├── graph/                # evidence graph projection, Neo4j store, sync and export
 │   └── connectors/           # Procore, ACC, email, P6 adapters (mock and real)
 ├── policies/                 # per-project YAML policies
 ├── data/
@@ -338,6 +339,7 @@ releasegate/
 - `POST /v1/packages/{id}/readiness`, `POST /v1/packages/{id}/window` and `GET /v1/projects/{id}/priority`
 - `GET /v1/verdicts/{id}` (full envelope) and `GET /v1/verdicts/{id}/replay`
 - `GET /v1/runs/{id}/usage` (model usage, cost and latency)
+- `GET /v1/graph/stats`, `/projects`, `/projects/{project}`, `/neighborhood`, `/search`, `/vendors` and `/people`: read-only evidence graph queries over Neo4j. `503 graph-unavailable` when no graph is configured or Neo4j does not answer.
 - `POST /v1/webhooks` (Round 2)
 
 ## 14. Web application
@@ -355,6 +357,7 @@ releasegate/
 
 11. **Evidence register.** Search the project’s cited documents and quoted text, filter by equipment package and file format, and open the exact cited page, row, or email in the originating package.
 12. **Analytics.** Portfolio charts counted by code from the envelopes, the policy and the document manifests: the decision mix, days of release runway against the fast end of each quote, rule outcomes per package, cost of delay by the role that must act, decision confidence against the policy floor, how each citation was read, and the synthetic corpus by project and split. Every chart names its source and shows its numbers as a table.
+13. **Evidence graph.** Every document of the six synthetic projects as a graph read from Neo4j: packages, documents, purchase order revisions and what supersedes what, the vendor on each order, and who emailed whom. Filter by project, package and layer, search by name, and select a node to see its properties, the findings that cite it, and what lies within two links of it. Panels show vendor exposure across projects, the busiest people on project email, PO revision chains and identical copies. When the API or Neo4j does not answer, the page reads a snapshot written by the same projection code and says so. Alpha packages carry their preview decisions until verdicts are projected into the graph (RG-064).
 
 ## 15. Integrations
 
@@ -371,8 +374,8 @@ releasegate/
 
 ## 16. Deployment
 
-1. **Local, one command:** `docker compose up` starts api, mcp, worker, web, postgres, redis and minio, with seed data loaded.
-2. **Cloud demo URL:** web on Render (or Vercel), API, MCP and workers on Fly.io, Render or Cloud Run, Neon Postgres, and R2 or S3. The MCP endpoint is public, using streamable HTTP with a token.
+1. **Local, one command:** `docker compose up` starts api, mcp, worker, web, postgres, redis, minio and neo4j, with seed data loaded.
+2. **Cloud demo URL:** web on Render (or Vercel), API, MCP and workers on Fly.io, Render or Cloud Run, Neon Postgres, and R2 or S3. Neo4j runs as a Render private service with a disk; each API deploy syncs the synthetic projects into it before going live. The MCP endpoint is public, using streamable HTTP with a token.
 3. **Private / air-gapped:** local open-weight models through Ollama or vLLM, with no outbound network enforced in compose. This mode includes an accuracy comparison against cloud models, which covers the brief's "Private deployment" specialist.
 4. **Kubernetes (Round 2):** a Helm chart.
 5. **CI/CD:** GitHub Actions runs lint, types, unit and property tests, end-to-end smoke tests, and the **evaluation gate**. A merge fails if the false-ready count rises or decision accuracy drops.
@@ -518,7 +521,7 @@ With 2 people: person A takes 1 and 2, and person B takes 3 and 4. With 3 people
 1. `draft_actions` and `watch_changes`, with event-driven re-evaluation and versioned verdicts that can be reopened.
 2. Real Procore and ACC connectors against developer sandboxes, an IMAP inbox, and Slack digests.
 3. Private / air-gapped mode with open-weight models, and a published accuracy comparison against the cloud models.
-4. Helm chart, the Neo4j evidence graph view, and multi-project portfolio analytics.
+4. Helm chart, verdicts and facts projected into the Neo4j evidence graph (the graph and its view exist from Round 1), and multi-project portfolio analytics.
 5. A fresh sealed evaluation set from a new author, reporting the improvement from Round 1 to Round 2. **Round 2 judging weights improvement.**
 
 ## 26. Glossary
