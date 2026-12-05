@@ -339,6 +339,7 @@ releasegate/
 - `POST /v1/packages/{id}/readiness`, `POST /v1/packages/{id}/window` and `GET /v1/projects/{id}/priority`
 - `GET /v1/verdicts/{id}` (full envelope) and `GET /v1/verdicts/{id}/replay`
 - `GET /v1/runs/{id}/usage` (model usage, cost and latency)
+- `POST /v1/translate` and `GET /v1/translate/languages`: machine translation of hand-off wording into ten Indian languages through Sarvam, each text beside its English with the numbers, dates and tags it lost. `503 translation-unavailable` without a key.
 - `GET /v1/graph/stats`, `/projects`, `/projects/{project}`, `/neighborhood`, `/search`, `/vendors` and `/people`: read-only evidence graph queries over Neo4j. `503 graph-unavailable` when no graph is configured or Neo4j does not answer.
 - `POST /v1/webhooks` (Round 2)
 
@@ -358,6 +359,7 @@ releasegate/
 11. **Evidence register.** Search the project’s cited documents and quoted text, filter by equipment package and file format, and open the exact cited page, row, or email in the originating package.
 12. **Analytics.** Portfolio charts counted by code from the envelopes, the policy and the document manifests: the decision mix, days of release runway against the fast end of each quote, rule outcomes per package, cost of delay by the role that must act, decision confidence against the policy floor, how each citation was read, and the synthetic corpus by project and split. Every chart names its source and shows its numbers as a table.
 13. **Evidence graph.** Every document of the six synthetic projects as a graph read from Neo4j: packages, documents, purchase order revisions and what supersedes what, the vendor on each order, and who emailed whom. Filter by project, package and layer, search by name, and select a node to see its properties, the findings that cite it, and what lies within two links of it. Panels show vendor exposure across projects, the busiest people on project email, PO revision chains and identical copies. When the API or Neo4j does not answer, the page reads a snapshot written by the same projection code and says so. Alpha packages carry their preview decisions until verdicts are projected into the graph (RG-064).
+14. **Hand-offs in Indian languages.** Every hand-off on the package page and in the review queue can be read in Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil or Telugu. The English stays on screen and stays the record. The translation is labelled machine translation, quotes are never translated, and code names any number, date or tag the translation did not keep ([ADR 0005](decisions/0005-handoff-translation.md)).
 
 ## 15. Integrations
 
@@ -369,6 +371,7 @@ releasegate/
 | Procore (submittals, POs) | Mock adapter with sample payloads | Real API against a developer sandbox |
 | Autodesk ACC | Mock adapter | Real API |
 | Email inbox (IMAP / .eml folder) | .eml folder | IMAP |
+| Sarvam translation (hand-off wording) | Yes, when a key is set | Yes |
 | Slack / email digest | — | Yes |
 | Webhooks for Amber | — | Yes |
 

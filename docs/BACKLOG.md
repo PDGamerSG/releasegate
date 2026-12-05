@@ -703,3 +703,9 @@ Start these only when M0–M9 are merged. Round 2 judging rewards improvement, s
 ## Expansion (`RG-201` onward)
 
 Add items here as they are taken from [`EXPANSION.md`](EXPANSION.md), using the same format.
+
+- [x] **RG-201 · Hand-off translation (E-21)**
+  - Branch: `feat/handoff-translate` · Depends: RG-060, RG-123
+  - Commits (8): Sarvam client · translate routes with the value guard and OpenAPI · tests · one API base URL in the web app · web translate control on hand-offs · Render and env settings · ADR · docs
+  - Done when: a hand-off's reason, evidence needed and draft question can be read in ten Indian languages beside the English; the answer is labelled machine translation; any number, date or tag the translation lost is named; quotes are never sent; and without `RG_SARVAM_API_KEY` the routes answer 503 and the web app says so.
+  - Note: tested against a stand-in for Sarvam; no live Sarvam call was made, because no key was available. See [ADR 0005](decisions/0005-handoff-translation.md).

@@ -93,6 +93,7 @@ pnpm --dir apps/web dev          # http://localhost:3000
 
 - `/` is the overview: the SWGR-A hold, its proof trace on the cited pages, the release window, the hand-offs and the envelope Amber reads.
 - `/board`, `/packages/swgr-a`, `/review`, `/priority`, `/analytics`, `/documents` and `/policy` are the app views. Any citation opens its page in the evidence viewer.
+- Every hand-off, on the package page and in the review queue, can be read in ten Indian languages through Sarvam when the API has a Sarvam key. The English stays on screen, and the page names any number, date or tag the translation lost.
 - `/graph` is the evidence graph: all six synthetic projects as documents, packages, purchase order revisions, vendors and email, read from Neo4j through the API, or from a committed snapshot when the API does not answer.
 
 The same preview is deployed at **<https://releasegate.pallabdas.me>** (Render's own address, <https://releasegate-web.onrender.com>, serves the same service). [`render.yaml`](render.yaml) is the Blueprint. Every service runs on a paid plan, so nothing sleeps between visits: the web app on 1 CPU and 2 GB, the API (<https://releasegate-api.onrender.com>, probes at `/healthz` and `/readyz`, documentation at `/docs`) on 2 CPU and 4 GB with a 10 GB disk for uploads, Postgres 16 on 0.5 CPU and 1 GB, and Neo4j (the evidence graph) on 1 CPU and 2 GB with a 10 GB disk, both reachable only from Render's private network. Migrations and the evidence graph sync run before each API deploy. Render redeploys a service for each commit on `main` once its CI checks pass, and only when that service's files or the Blueprint changed. The MCP server and the worker join the Blueprint under RG-065 and RG-063.
@@ -190,6 +191,8 @@ ReleaseGate is built on these open-source projects:
 | [yaml](https://eemeli.org/yaml/) | reading policies in the web app | ISC |
 | [json-schema-to-typescript](https://github.com/bcherny/json-schema-to-typescript) | envelope types for the web app | MIT |
 | [Geist and Geist Mono](https://github.com/vercel/geist-font) | typefaces | SIL Open Font License 1.1 |
+
+Hand-off translation calls [Sarvam](https://www.sarvam.ai)'s hosted translation API (`mayura:v1`) when `RG_SARVAM_API_KEY` is set.
 
 Two web components are adapted from community components on [21st.dev](https://21st.dev) and restyled with the project's own tokens: the command menu from "Command Palette" by ebnsina, and the panel meter digits from "Segmented LCD Number Ticker" by shadcnspace.
 
