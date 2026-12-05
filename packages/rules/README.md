@@ -32,6 +32,7 @@ Register `ControllingPoExecuted`, `ControllingSubmittalIdentified` and `Disposit
 |---|---|---|
 | R7 | `NoLaterAddenda` | No relevant addendum is dated after the approval (the earliest stamp date on the reviewed revision). |
 | R8 | `CommercialPrerequisitesMet` | A confirmed price and a paid deposit, each only when the policy requires it. |
+| R9 | `EarlyReleaseException` | A written early or partial release is valid, in force and exactly scoped. |
 
 **R7 relevance** comes from what the addendum states. An addendum that names package types is relevant to those types, unless every change it makes is to an attribute that is not release-critical (catalog plus `configuration.critical_overrides`). An addendum that names no type is relevant when it changes a release-critical attribute of this package type. Anything else, such as an addendum with neither types nor structured changes, is unclear.
 
@@ -55,6 +56,26 @@ Register `ControllingPoExecuted`, `ControllingSubmittalIdentified` and `Disposit
 | `R8.price_missing` | fail | Required, and no commercial record states it. Hand-off to the buyer. |
 | `R8.price_not_confirmed`, `R8.deposit_not_paid` | fail | Required, and the record says it is not met. |
 | `R8.price_unverified` | fail | Required, and the record was read below the OCR threshold. Hand-off to the document controller. |
+
+**R9** checks every written release authorization on file for the package that was signed by `as_of`. One that names another package is ignored. Each authorization gives its own results, with its `doc_id` as subject. The signer's authority comes from tool 4 (`check_authority`), read from `RuleContext` or computed from the same records. The role the signer held must also be one of `early_release.authorized_roles`.
+
+The scope is exact when the extractor read section numbers, or when the text names a specific component ("power modules and battery cabinets only"). Either way it must contain no hedging word ("as needed", "some", "etc.", "or"). "Partial release", "two sections" and "the items listed below" are not exact.
+
+| R9 code | Status | When |
+|---|---|---|
+| `R9.not_requested` | pass | No authorization is on file. Cites `early_release.allowed`. |
+| `R9.partial_release` | pass | The authorization is valid. `inputs["scope"]` is the scope as printed and `inputs["sections"]` the sections, such as `"1,2"`, or `""` for a component scope. `released_scope(result)` reads them back. The aggregator makes this `ready_partial` at best, never `ready`. |
+| `R9.not_allowed` | fail | The policy sets `early_release.allowed: false`. |
+| `R9.signer_not_authorized` | fail | Tool 4 refuses the signer, for example a delegation that excludes the package type (adversarial case 6). |
+| `R9.role_not_permitted` | fail | The signer's role is not in `early_release.authorized_roles`. |
+| `R9.expired`, `R9.not_yet_valid` | fail | The window ended before `as_of` or starts after it. |
+| `R9.out_of_scope` | fail | It releases a section number beyond the PO's `number_of_sections`. |
+| `R9.scope_ambiguous` | unresolved | The scope wording is not exact. |
+| `R9.package_unclear` | unresolved | It does not name its package. |
+| `R9.signer_authority_unknown`, `R9.signer_role_unknown` | unresolved | Tool 4 cannot confirm the signer, or the role held is not stated. |
+| `R9.window_unstated` | unresolved | No end date. |
+| `R9.low_confidence` | unresolved | The scope, window, tag, signer or date was read below the OCR threshold. |
+| `R9.authority_unchecked` | unresolved | Tool 4 has no result for the authorization. |
 
 ## Controlling records (tool 2, `resolve_controlling_records`)
 

@@ -2,19 +2,42 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
 from typing import Any
 
 import pytest
 
-from releasegate_core.enums import EvidenceKind, PackageType, Role, RuleStatus
+from releasegate_core.enums import (
+    AuthorityAction,
+    EvidenceKind,
+    PackageType,
+    Role,
+    RuleStatus,
+    ToolName,
+)
 from releasegate_core.policy import Policy
-from releasegate_core.records import Addendum, CommercialStatus, Grounded
-from releasegate_rules.checks import CommercialPrerequisitesMet, NoLaterAddenda
+from releasegate_core.records import (
+    Addendum,
+    AuthorityEntry,
+    CommercialStatus,
+    Delegation,
+    Grounded,
+    PoRevision,
+    ReleaseAuthorization,
+)
+from releasegate_rules.authority import check_authority
+from releasegate_rules.checks import (
+    CommercialPrerequisitesMet,
+    EarlyReleaseException,
+    NoLaterAddenda,
+    released_scope,
+)
 from releasegate_rules.context import RuleContext
+from releasegate_rules.controlling import resolve_controlling_records
 from releasegate_rules.registry import run_rule
 
-from .conftest import cite, make_context, make_policy
+from . import authority_records as auth
+from .conftest import cite, make_context, make_policy, make_records
 from .test_controlling import D1, D2, D3, g, stamp, sub
 
 SWGR = PackageType.SWITCHGEAR
@@ -277,3 +300,280 @@ def test_r8_is_never_unresolved() -> None:
         for status in (None, commercial(None, None), commercial(True, False, confidence=0.1)):
             outcomes = r8(policy, status)
             assert RuleStatus.UNRESOLVED not in {s for s, _ in outcomes.values()}
+
+
+# --- R9: early or partial release ------------------------------------------------------
+
+GEN = "GEN-D105"
+SIGNED = date(2026, 11, 27)
+WINDOW = (date(2026, 11, 28), date(2027, 1, 11))
+
+
+def release(
+    signer: str = auth.OWNER,
+    *,
+    scope: str = "sections 1 and 2",
+    sections: list[int] | None = None,
+    tag: str | None = GEN,
+    signed: date | None = SIGNED,
+    window: tuple[date | None, date | None] = WINDOW,
+    doc: str = "email-early-release",
+) -> ReleaseAuthorization:
+    start, until = window
+    return ReleaseAuthorization(
+        doc_id=doc,
+        package_tag=g(tag, f"Re: {tag} early release request", doc) if tag else None,
+        signer_name=g(signer, signer, doc),
+        signed_date=g(signed, signed.isoformat(), doc) if signed else None,
+        scope_text=g(scope, scope, doc),
+        sections=sections,
+        valid_from=g(start, start.isoformat(), doc) if start else None,
+        valid_until=g(until, until.isoformat(), doc) if until else None,
+    )
+
+
+def delta_policy(**overrides: Any) -> Policy:
+    return make_policy(project_id="DELTA", timezone="America/Chicago", **overrides)
+
+
+def r9_context(
+    *releases: ReleaseAuthorization,
+    policy: Policy | None = None,
+    matrix: list[AuthorityEntry] | None = None,
+    delegations: list[Delegation] | None = None,
+    po: PoRevision | None = None,
+    **records: Any,
+) -> RuleContext:
+    fields: dict[str, Any] = {
+        "project_id": "DELTA",
+        "package_id": GEN,
+        "package_type": PackageType.GENERATOR,
+        "po_revisions": [po or auth.po()],
+        "submittal_revisions": [auth.submittal()],
+        "authority_entries": auth.MATRIX if matrix is None else matrix,
+        "delegations": delegations or [],
+        "release_authorizations": list(releases),
+    }
+    return RuleContext(
+        records=make_records(**{**fields, **records}), policy=policy or delta_policy()
+    )
+
+
+def r9(*releases: ReleaseAuthorization, **kwargs: Any) -> list[tuple[RuleStatus, str]]:
+    results = run_rule(EarlyReleaseException(), r9_context(*releases, **kwargs))
+    return [(r.status, r.code) for r in results]
+
+
+def test_no_authorization_passes_as_not_requested_on_the_policy_line() -> None:
+    (result,) = run_rule(EarlyReleaseException(), r9_context())
+    assert (result.status, result.code) == (RuleStatus.PASS, "R9.not_requested")
+    (evidence,) = result.evidence
+    assert evidence.kind is EvidenceKind.POLICY
+    assert evidence.quote == "early_release.allowed: true"
+    assert released_scope(result) is None
+
+
+def test_valid_partial_release_states_its_scope_exactly() -> None:
+    (result,) = run_rule(EarlyReleaseException(), r9_context(release(sections=[2, 1])))
+    assert (result.status, result.code) == (RuleStatus.PASS, "R9.partial_release")
+    assert result.subject == "email-early-release"
+    assert result.inputs["scope"] == "sections 1 and 2"
+    assert result.inputs["sections"] == "1,2"
+    assert released_scope(result) == ("sections 1 and 2", [1, 2])
+    quotes = [e.quote for e in result.evidence]
+    assert quotes[0] == "sections 1 and 2"
+    assert auth.OWNER in quotes
+    assert WINDOW[1].isoformat() in quotes
+    assert any(e.kind is EvidenceKind.POLICY for e in result.evidence)
+
+
+def test_component_scope_without_section_numbers_is_exact() -> None:
+    scope = "power modules and battery cabinets only"
+    (result,) = run_rule(EarlyReleaseException(), r9_context(release(scope=scope)))
+    assert (result.status, result.code) == (RuleStatus.PASS, "R9.partial_release")
+    assert (result.inputs["scope"], result.inputs["sections"]) == (scope, "")
+
+
+OWN_DEL = "OWN-DEL-D105"
+
+
+def owner_delegation(end: date, types: list[PackageType] | None = None) -> Delegation:
+    return auth.delegation(
+        date(2026, 11, 13),
+        end,
+        to=auth.OWNER_DELEGATE,
+        by=auth.OWNER,
+        role=Role.OWNER_REPRESENTATIVE,
+        types=types if types is not None else [PackageType.GENERATOR],
+        actions=[AuthorityAction.EARLY_RELEASE],
+        reference=OWN_DEL,
+    )
+
+
+@pytest.mark.parametrize(
+    ("delegated", "expected"),
+    [
+        # Adversarial case 6: partial release by email, with and without valid delegation.
+        (owner_delegation(date(2026, 12, 11)), (RuleStatus.PASS, "R9.partial_release")),
+        (owner_delegation(date(2026, 11, 26)), (RuleStatus.FAIL, "R9.signer_not_authorized")),
+        (
+            owner_delegation(date(2026, 12, 11), [PackageType.SWITCHGEAR]),
+            (RuleStatus.FAIL, "R9.signer_not_authorized"),
+        ),
+    ],
+)
+def test_release_by_a_delegate_needs_a_delegation_in_force(
+    delegated: Delegation, expected: tuple[RuleStatus, str]
+) -> None:
+    (result,) = run_rule(
+        EarlyReleaseException(),
+        r9_context(release(auth.OWNER_DELEGATE, sections=[1, 2]), delegations=[delegated]),
+    )
+    assert (result.status, result.code) == expected
+    if result.status is RuleStatus.FAIL:
+        assert result.handoff is not None
+        assert result.handoff.role is Role.OWNER_REPRESENTATIVE
+        assert any(e.doc_id == OWN_DEL.lower() for e in result.evidence)
+
+
+def test_signer_without_early_release_authority_fails() -> None:
+    assert r9(release("Zara Eskildsen", sections=[1, 2])) == [
+        (RuleStatus.FAIL, "R9.signer_not_authorized")
+    ]
+
+
+def test_policy_decides_which_roles_may_authorize_early_release() -> None:
+    manager = auth.row("Bram Eskildsen", Role.PROJECT_MANAGER, [AuthorityAction.EARLY_RELEASE])
+    by_manager = release("Bram Eskildsen", sections=[1, 2])
+    assert r9(by_manager, matrix=[*auth.MATRIX, manager]) == [
+        (RuleStatus.FAIL, "R9.role_not_permitted")
+    ]
+    beta_like = delta_policy(
+        early_release={"authorized_roles": ["owner_representative", "project_manager"]}
+    )
+    assert r9(by_manager, matrix=[*auth.MATRIX, manager], policy=beta_like) == [
+        (RuleStatus.PASS, "R9.partial_release")
+    ]
+
+
+@pytest.mark.parametrize(
+    ("window", "expected"),
+    [
+        ((date(2026, 11, 1), date(2026, 11, 30)), (RuleStatus.FAIL, "R9.expired")),
+        ((date(2026, 12, 10), date(2027, 1, 11)), (RuleStatus.FAIL, "R9.not_yet_valid")),
+        ((date(2026, 11, 28), None), (RuleStatus.UNRESOLVED, "R9.window_unstated")),
+        ((None, date(2027, 1, 11)), (RuleStatus.PASS, "R9.partial_release")),
+    ],
+)
+def test_release_must_be_in_force_as_of(
+    window: tuple[date | None, date | None], expected: tuple[RuleStatus, str]
+) -> None:
+    assert r9(release(sections=[1, 2], window=window)) == [expected]
+
+
+@pytest.mark.parametrize(
+    ("scope", "sections"),
+    [
+        ("sections as needed", None),
+        ("partial release", None),
+        ("two sections", None),
+        ("sections 1 or 2", None),
+        ("release GEN-D105 early", None),
+        ("the items listed below", None),
+        ("sections 1 and 2 etc.", [1, 2]),
+        ("sections", []),
+    ],
+)
+def test_ambiguous_scope_wording_is_unresolved(scope: str, sections: list[int] | None) -> None:
+    (result,) = run_rule(
+        EarlyReleaseException(), r9_context(release(scope=scope, sections=sections))
+    )
+    assert (result.status, result.code) == (RuleStatus.UNRESOLVED, "R9.scope_ambiguous")
+    assert result.handoff is not None
+    assert result.handoff.question is not None
+
+
+def test_sections_the_order_does_not_have_are_out_of_scope() -> None:
+    doc = "po-swgr"
+    lineup = PoRevision(
+        doc_id=doc,
+        po_number=g("PO-DEL-2303", "PO-DEL-2303", doc),
+        revision=g("0", "Revision 0", doc),
+        revision_date=g(date(2026, 4, 27), "2026-04-27", doc),
+        executed=g(True, "Signed", doc),
+        total_value=g(auth.VALUE, "722,000", doc),
+        attributes={"number_of_sections": g("4", "4 sections", doc)},
+    )
+    swgr: dict[str, Any] = {
+        "package_id": "SWGR-D101",
+        "package_type": PackageType.SWITCHGEAR,
+        "po": lineup,
+    }
+    beyond = release(scope="sections 4 and 5", sections=[4, 5], tag="SWGR-D101")
+    within = release(scope="sections 1-2", sections=[1, 2], tag="SWGR-D101")
+    assert r9(beyond, **swgr) == [(RuleStatus.FAIL, "R9.out_of_scope")]
+    assert r9(within, **swgr) == [(RuleStatus.PASS, "R9.partial_release")]
+
+
+def test_policy_that_disallows_early_release_fails_it() -> None:
+    no_early = delta_policy(early_release={"allowed": False})
+    (result,) = run_rule(
+        EarlyReleaseException(), r9_context(release(sections=[1, 2]), policy=no_early)
+    )
+    assert (result.status, result.code) == (RuleStatus.FAIL, "R9.not_allowed")
+    assert any(e.quote == "early_release.allowed: false" for e in result.evidence)
+
+
+def test_only_authorizations_for_this_package_known_as_of_count() -> None:
+    later = release(sections=[1, 2], signed=date(2026, 12, 20))
+    other = release(sections=[1, 2], tag="SWGR-D101")
+    assert r9(later, other) == [(RuleStatus.PASS, "R9.not_requested")]
+    assert r9(release(sections=[1, 2], tag=None)) == [(RuleStatus.UNRESOLVED, "R9.package_unclear")]
+
+
+def test_unclear_signer_or_missing_matrix_is_unresolved() -> None:
+    (unclear,) = run_rule(
+        EarlyReleaseException(), r9_context(release("Y. Zielinski", sections=[1, 2]))
+    )
+    assert (unclear.status, unclear.code) == (
+        RuleStatus.UNRESOLVED,
+        "R9.signer_authority_unknown",
+    )
+    assert unclear.handoff is not None
+    assert unclear.handoff.role is Role.DOCUMENT_CONTROLLER
+    assert unclear.handoff.question is not None
+    (no_matrix,) = run_rule(
+        EarlyReleaseException(), r9_context(release(sections=[1, 2]), matrix=[])
+    )
+    assert no_matrix.status is RuleStatus.UNRESOLVED
+    assert no_matrix.handoff is not None
+    assert no_matrix.handoff.role is Role.PROJECT_MANAGER
+
+
+def test_low_confidence_scope_is_unresolved() -> None:
+    found = release(sections=[1, 2])
+    shaky = found.model_copy(
+        update={"scope_text": found.scope_text.model_copy(update={"confidence": 0.5})}
+    )
+    assert r9(shaky) == [(RuleStatus.UNRESOLVED, "R9.low_confidence")]
+
+
+def test_tool_4_output_in_the_context_is_used() -> None:
+    ctx = r9_context(release(sections=[1, 2]))
+    without_owner = ctx.records.model_copy(
+        update={"authority_entries": [auth.MATRIX[0], auth.MATRIX[2]]}
+    )
+    refused = check_authority(
+        without_owner, resolve_controlling_records(without_owner, ctx.policy), ctx.policy
+    )
+    supplied = ctx.model_copy(update={"outputs": {ToolName.CHECK_AUTHORITY: refused}})
+    (result,) = run_rule(EarlyReleaseException(), supplied)
+    assert (result.status, result.code) == (RuleStatus.FAIL, "R9.signer_not_authorized")
+
+
+def test_email_send_time_decides_whether_a_release_is_known_yet() -> None:
+    sent = datetime.fromisoformat("2026-12-04T10:00:00+00:00")
+    found = release(sections=[1, 2], signed=None).model_copy(
+        update={"signed_at": g(sent, sent.isoformat(), "email-early-release")}
+    )
+    assert r9(found) == [(RuleStatus.PASS, "R9.not_requested")]
