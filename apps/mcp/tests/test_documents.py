@@ -38,6 +38,7 @@ def test_every_tool_is_listed_read_only(server: MCPServer) -> None:
         "check_authority",
         "track_review_notes",
         "draft_actions",
+        "calendar_events",
         "graph_overview",
         "graph_project",
         "graph_neighborhood",

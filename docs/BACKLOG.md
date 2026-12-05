@@ -725,3 +725,8 @@ Add items here as they are taken from [`EXPANSION.md`](EXPANSION.md), using the 
   - Branch: `feat/vendor-scorecard` · Depends: RG-118 (graph, partial), RG-065
   - Commits (13): PO status and signature text on the graph · scorecard counting with tests · Neo4j answer · snapshot index and regenerated snapshot · revision taken from the REVISION_OF link · API route and OpenAPI · MCP tool · graph deep links · `/vendors` page · snapshot contract test · ADR · docs
   - Done when: each vendor shows how many PO revisions were reissued, held, cancelled or left unsigned, and how many review comments and submittals sit on packages only it supplies; every count lists its documents with sha256 and printed text; there is no score; Neo4j, the API, MCP and the snapshot give the same answer. See [ADR 0008](decisions/0008-vendor-scorecard.md).
+
+- [x] **RG-203 · Release calendar feed (E-12)**
+  - Branch: `feat/calendar-feed` · Depends: RG-101, RG-065, RG-123
+  - Commits (13): icalendar as a test-only parser · calendar models and schemas · calendar engine and ICS writer · API routes and OpenAPI · MCP tool · hand-off citation fallback · export command · ICS kept byte for byte · snapshot, feed and contract test · web calendar types · `/calendar` page · ADR · docs
+  - Done when: every hand-off due date and every window's latest and optimistic release date is an all-day event that cites its evidence; identical hand-offs merge into one event; a window with no date is listed and never guessed; the ICS parses with no errors in an independent parser, folds at 75 octets and escapes text; a UID stays the same when a date moves; the API, MCP and the web feed serve the same events. See [ADR 0009](decisions/0009-release-calendar.md).

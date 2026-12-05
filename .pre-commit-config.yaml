@@ -9,12 +9,13 @@ repos:
     rev: v6.0.0
     hooks:
       # Generated documents and labels must stay byte-identical to the generator's
-      # output, so the text fixers skip them.
+      # output, so the text fixers skip them. So do .ics feeds: RFC 5545 needs CRLF
+      # line ends, and a folded line may end in a space that belongs to the value.
       - id: end-of-file-fixer
-        exclude: ^data/(synthetic|labels)/
+        exclude: ^data/(synthetic|labels)/|\.ics$
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
-        exclude: ^data/(synthetic|labels)/
+        exclude: ^data/(synthetic|labels)/|\.ics$
       - id: check-added-large-files
         args: [--maxkb=10240]
       - id: check-merge-conflict

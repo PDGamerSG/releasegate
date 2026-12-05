@@ -79,6 +79,6 @@ def _imported_roots(path: Path) -> set[str]:
 def test_no_module_imports_a_network_or_process_library() -> None:
     package = Path(releasegate_actions.__file__).parent
     modules = sorted(package.glob("*.py"))
-    assert {p.name for p in modules} >= {"engine.py", "templates.py"}
+    assert {p.name for p in modules} >= {"calendar.py", "engine.py", "templates.py"}
     for path in modules:
         assert _imported_roots(path).isdisjoint(NETWORK_MODULES), path.name

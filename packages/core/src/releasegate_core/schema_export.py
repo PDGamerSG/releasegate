@@ -14,6 +14,7 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
+from releasegate_core.calendar import CalendarEvent, CalendarRequest, CalendarResult
 from releasegate_core.drafts import Draft, DraftActionsResult, DraftRequest
 from releasegate_core.envelope import SCHEMA_VERSION, Envelope, ModelUsage
 from releasegate_core.evidence import Evidence, Finding, Handoff
@@ -22,6 +23,9 @@ SCHEMA_DIR = Path(__file__).resolve().parents[2] / "schemas" / SCHEMA_VERSION.re
 SCHEMA_BASE_URI = "https://github.com/PDGamerSG/releasegate/schemas/" + SCHEMA_VERSION
 
 PUBLIC_MODELS: dict[str, type[BaseModel]] = {
+    "calendar_event": CalendarEvent,
+    "calendar_request": CalendarRequest,
+    "calendar_result": CalendarResult,
     "draft": Draft,
     "draft_actions_result": DraftActionsResult,
     "draft_request": DraftRequest,

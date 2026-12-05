@@ -51,3 +51,4 @@ The cases or measurements that will show the decision was right, or wrong.
 | [0006](0006-mcp-server.md) | An MCP server on the official SDK, read-only, serving what exists today | Accepted |
 | [0007](0007-draft-actions.md) | Drafts from envelopes, by fixed templates, with no way to send | Accepted |
 | [0008](0008-vendor-scorecard.md) | A vendor scorecard of cited counts, with no score | Accepted |
+| [0009](0009-release-calendar.md) | A release calendar of cited dates, as JSON and as an ICS feed | Accepted |

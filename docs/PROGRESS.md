@@ -4,14 +4,15 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Now
 
-Work paused on 2026-12-04 in the evening (IST). Two sessions build in parallel, each in its own lane:
+Work paused on 2026-12-05 in the evening (IST). Sessions build in parallel, each in its own lane:
 
 | Lane | Items | State |
 |---|---|---|
-| Decision engine, schedule, platform | M3, M4, M5 | **RG-049 · Rules R1–R3** is in progress on `feat/rules-r1-r3`. That branch is pushed, but no pull request exists yet. |
-| Document AI | M2 (RG-035 to RG-043) | **RG-035 · Purchase order extractor** is open as PR #47 on `feat/docai-po`, and its CI passes. |
+| Decision engine, schedule, platform | M3, M4, M5 | **RG-049 · Rules R1–R3** is open as PR #57 on `feat/rules-r1-r3`. |
+| Document AI | M2 (RG-035 to RG-043) | RG-035 is merged (#47). **RG-036 · Submittal extraction** is open as PR #56 on `feat/docai-submittal`. |
+| Features | Ranked in `research/feature_research_2026-12-05.md` | RG-202 · Vendor scorecard is merged (#66). **RG-203 · Release calendar feed** is open as PR #67 on `feat/calendar-feed`. Next candidates are in [HANDOFF §2.1](../HANDOFF.md#21-where-the-last-session-stopped-5-december-evening-ist). |
 
-**RG-049, where it stopped.** The branch has one draft commit (`f6c3afa`). It adds `packages/rules/src/releasegate_rules/checks/`:
+**RG-049, where it stopped on 4 December.** It is now open as PR #57, so read that pull request before following the steps below. At the time, the branch had one draft commit (`f6c3afa`). It adds `packages/rules/src/releasegate_rules/checks/`:
 - `inputs.py` reads tool 2's output from the context, or resolves the controlling records when tool 2 has not run. It also gives the shared OCR-threshold check.
 - `r1_po.py` · `ControllingPoExecuted`:
   - fails on an unsigned latest revision, or on a hold or cancellation;
@@ -106,6 +107,11 @@ Document AI lane, in order. Each item is one pull request.
   - The projection now keeps each PO revision's status and signature text (`status_quote`, `executed_quote`), so a hold can be cited from the graph.
   - It is served as `GET /v1/graph/vendors/scorecard`, the MCP tool `graph_vendor_scorecard` (14 tools now), the `scorecard` list of the graph snapshot, and the `/vendors` page. `/graph?project=…&node=…` opens a cited document in the graph.
   - On the synthetic projects: 7 PO reissues across 4 vendors, 21 review comment and 60 submittal documents, and no hold, cancellation or unsigned revision. Rerun `just graph-export` whenever the projection or `data/synthetic` changes.
+- RG-203 adds the release calendar on `feat/calendar-feed` ([ADR 0009](decisions/0009-release-calendar.md)):
+  - `releasegate_actions.calendar` turns envelopes from any packages of a project into all-day events: each hand-off due date for its role (identical hand-offs merged), and each release window's latest and optimistic release dates with the days left or the days since it closed. Every event cites its evidence. A window with no date is listed in `skipped` and never guessed.
+  - `to_ics` writes RFC 5545. The UID leaves out the date, so a subscribed calendar moves the entry when a re-run moves the date. Every output is parsed back with `icalendar` in the tests.
+  - It is served as `POST /v1/calendar` (JSON), `POST /v1/calendar/ics` (`text/calendar`), the MCP tool `calendar_events` (15 tools now), and the `/calendar` page with download and `webcal://` subscribe controls. The deployed site serves the preview feed at `/calendar/alpha.ics`.
+  - On the Alpha preview: 15 events (5 hand-offs, 5 latest and 5 optimistic release dates). GEN-1's latest release date has passed, and XFMR-2's window gives no date. Rerun `just calendar-export` whenever `src/preview/alpha.ts` changes.
 - RG-201 adds hand-off translation on `feat/handoff-translate`. `POST /v1/translate` sends the reason, the evidence needed and the draft question to Sarvam (`mayura:v1`) and checks that every number, date and tag survives. The package page and the review queue show the translation under the English. To turn it on in the cloud, set `RG_SARVAM_API_KEY` on `releasegate-api` in the Render dashboard; until then the control says translation is not available. No live Sarvam call has been made yet.
 
 ## Status by milestone
@@ -123,7 +129,7 @@ Document AI lane, in order. Each item is one pull request.
 | M8 Deployment and security | 5 | 0 | The web app, the API and Postgres already run on paid Render plans (PRs #32 and #45). This is groundwork for RG-091, which stays open. |
 | M9 Submission | 5 | 0 | |
 | R2 Round 2 | 22 | 2 | RG-101 and RG-102 merged early (#64, #65). |
-| Expansion | 2 | 1 | RG-201 merged (#62). RG-202 is open on `feat/vendor-scorecard`. |
+| Expansion | 3 | 2 | RG-201 (#62) and RG-202 (#66) merged. RG-203 is open as PR #67. |
 
 ## Merged pull requests
 
@@ -192,3 +198,5 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-05 | RG-065 MCP server (partial) | #63 | 8 | Read-only MCP server on the official SDK over stdio and streamable HTTP with a bearer token: document tools, specialists 2 to 5 over a `PackageRecords` snapshot, and six graph tools reading Neo4j or the project folders. Tools 1 and 6 to 8 register as they land. |
 | 2026-12-05 | RG-101 `draft_actions` engine | #64 | 8 | `packages/actions` drafts release letters, resubmittal requests, approval requests and RFIs from envelopes by fixed templates, every point cited; drafts can only be `draft`, and socket-blocking tests prove nothing is sent. Served over MCP and `POST /v1/drafts`. |
 | 2026-12-05 | RG-102 Draft review UI | #65 | 11 | `/drafts` lists each preview package's drafts to edit, check against their citations and approve under a name; copy, `.eml` and `.txt` unlock only after approval and any edit voids it; nothing is sent. The snapshot is the engine's own output (`just drafts-export`), and the preview envelopes now meet the contract. |
+| 2026-12-05 | RG-202 Vendor delivery-risk scorecard | #66 | 13 | `vendor_scorecard` counts each vendor's PO reissues, holds, cancellations and unsigned revisions, and the review comments and submittals on packages only it supplies, each count listing its documents with sha256 and printed text; no score. Served over Neo4j, the API, MCP, the graph snapshot and `/vendors`. |
+| 2026-12-05 | RG-203 Release calendar feed | #67 | 15 | Hand-off due dates and release window dates as cited all-day events, merged across envelopes; RFC 5545 output with date-free UIDs, parsed back by `icalendar` in tests. Served over `POST /v1/calendar` and `/ics`, the MCP tool `calendar_events`, the `/calendar` page and the `/calendar/alpha.ics` feed. |

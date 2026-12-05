@@ -4,7 +4,8 @@
 
   The preview files import only types from the app, so the TypeScript compiler can
   transpile them on their own into a temporary folder, where Node runs them. The Python
-  side drafts from this output: see `just drafts-export`.
+  side drafts from this output (`just drafts-export`) and builds the release calendar from
+  it (`just calendar-export`).
 
   Usage: node scripts/export-preview-envelopes.mjs > envelopes.json
 */
