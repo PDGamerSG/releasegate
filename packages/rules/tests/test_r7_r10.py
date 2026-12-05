@@ -9,6 +9,7 @@ import pytest
 
 from releasegate_core.enums import (
     AuthorityAction,
+    DocType,
     EvidenceKind,
     PackageType,
     Role,
@@ -21,24 +22,31 @@ from releasegate_core.records import (
     AuthorityEntry,
     CommercialStatus,
     Delegation,
+    ExtractionIssue,
     Grounded,
     PoRevision,
     ReleaseAuthorization,
+    SourceDocument,
+    Stamp,
+    SubmittalRevision,
 )
 from releasegate_rules.authority import check_authority
 from releasegate_rules.checks import (
     CommercialPrerequisitesMet,
     EarlyReleaseException,
+    EvidenceComplete,
     NoLaterAddenda,
     released_scope,
 )
 from releasegate_rules.context import RuleContext
 from releasegate_rules.controlling import resolve_controlling_records
 from releasegate_rules.registry import run_rule
+from releasegate_rules.result import RuleResult
 
 from . import authority_records as auth
 from .conftest import cite, make_context, make_policy, make_records
 from .test_controlling import D1, D2, D3, g, stamp, sub
+from .test_controlling import po as po_revision
 
 SWGR = PackageType.SWITCHGEAR
 
@@ -577,3 +585,208 @@ def test_email_send_time_decides_whether_a_release_is_known_yet() -> None:
         update={"signed_at": g(sent, sent.isoformat(), "email-early-release")}
     )
     assert r9(found) == [(RuleStatus.PASS, "R9.not_requested")]
+
+
+# --- R10: evidence completeness -------------------------------------------------------
+
+RATING = "interrupting_rating"
+EVERYTHING = (
+    "purchase_order,po_signature,po_configuration,submittal,submittal_configuration,"
+    "review,disposition,review_date,reviewer,authority_matrix"
+)
+
+
+def rated[T: PoRevision | SubmittalRevision](record: T, **attributes: str) -> T:
+    stated = {key: g(text, text, record.doc_id) for key, text in attributes.items()}
+    return record.model_copy(update={"attributes": stated})
+
+
+def signed_by(review: Stamp, name: str | None = auth.EOR) -> Stamp:
+    reviewer = g(name, name, review.doc_id) if name else None
+    return review.model_copy(update={"reviewer_name": reviewer})
+
+
+ORDER = rated(po_revision("3", D1), **{RATING: "65 kAIC"})
+SUBMITTAL = rated(sub("B", D1), **{RATING: "65 kAIC"})
+REVIEW = signed_by(stamp("B", D2))
+
+
+def complete(**overrides: Any) -> dict[str, Any]:
+    records: dict[str, Any] = {
+        "po_revisions": [ORDER],
+        "submittal_revisions": [SUBMITTAL],
+        "stamps": [REVIEW],
+        "authority_entries": auth.MATRIX,
+    }
+    return {**records, **overrides}
+
+
+def r10_results(**overrides: Any) -> tuple[RuleResult, ...]:
+    return run_rule(EvidenceComplete(), make_context(**complete(**overrides)))
+
+
+def r10(**overrides: Any) -> list[tuple[RuleStatus, str]]:
+    return [(result.status, result.code) for result in r10_results(**overrides)]
+
+
+def issue(doc_id: str, field: str, reason: str = "not_grounded") -> ExtractionIssue:
+    return ExtractionIssue(doc_id=doc_id, field=field, reason=reason, detail="no span", page=2)
+
+
+def test_complete_package_passes_citing_every_prerequisite() -> None:
+    (result,) = r10_results()
+    assert (result.status, result.code) == (RuleStatus.PASS, "R10.complete")
+    assert result.inputs["present"] == EVERYTHING
+    cited = {e.doc_id for e in result.evidence}
+    assert cited == {ORDER.doc_id, SUBMITTAL.doc_id, REVIEW.doc_id, "delta-authority-matrix"}
+    assert result.handoff is None
+
+
+def test_empty_package_is_unresolved_with_a_hand_off_for_each_missing_source() -> None:
+    results = run_rule(EvidenceComplete(), make_context())
+    found = {r.code: r for r in results}
+    assert set(found) == {
+        "R10.po_missing",
+        "R10.submittal_missing",
+        "R10.authority_matrix_missing",
+    }
+    assert {r.status for r in results} == {RuleStatus.UNRESOLVED}
+    roles = {code: r.handoff.role for code, r in found.items() if r.handoff}
+    assert roles == {
+        "R10.po_missing": Role.BUYER,
+        "R10.submittal_missing": Role.DOCUMENT_CONTROLLER,
+        "R10.authority_matrix_missing": Role.PROJECT_MANAGER,
+    }
+
+
+@pytest.mark.parametrize(
+    ("overrides", "code"),
+    [
+        ({"po_revisions": []}, "R10.po_missing"),
+        ({"submittal_revisions": [], "stamps": []}, "R10.submittal_missing"),
+        ({"stamps": []}, "R10.review_missing"),
+        ({"authority_entries": []}, "R10.authority_matrix_missing"),
+        (
+            {"po_revisions": [rated(po_revision("3", D1), nameplate="NP-1")]},
+            "R10.po_configuration_missing",
+        ),
+        ({"submittal_revisions": [sub("B", D1)]}, "R10.submittal_configuration_missing"),
+        ({"stamps": [stamp("B", D2)]}, "R10.reviewer_unread"),
+        (
+            {"stamps": [signed_by(REVIEW).model_copy(update={"disposition": None})]},
+            "R10.disposition_unread",
+        ),
+    ],
+)
+def test_each_missing_prerequisite_is_unresolved_never_failed(
+    overrides: dict[str, Any], code: str
+) -> None:
+    results = r10_results(**overrides)
+    assert [(r.status, r.code) for r in results] == [(RuleStatus.UNRESOLVED, code)]
+    (result,) = results
+    assert result.handoff is not None
+    assert result.handoff.evidence_needed
+
+
+def test_an_unread_signature_is_not_a_source_for_execution() -> None:
+    unread = rated(po_revision("3", D1, executed=None), **{RATING: "65 kAIC"})
+    codes = r10(po_revisions=[unread])
+    assert (RuleStatus.UNRESOLVED, "R10.po_signature_unread") in codes
+    assert RuleStatus.PASS not in {status for status, _ in codes}
+
+
+def test_dropped_critical_value_is_unresolved_even_when_the_rest_is_present() -> None:
+    dropped = issue(ORDER.doc_id, f"attributes.{RATING}")
+    (result,) = r10_results(issues=[dropped])
+    assert (result.status, result.code) == (RuleStatus.UNRESOLVED, "R10.extraction_issue")
+    assert result.subject == f"{ORDER.doc_id}:attributes.{RATING}"
+    assert result.inputs["present"] == EVERYTHING
+    assert result.handoff is not None
+    assert result.handoff.role is Role.DOCUMENT_CONTROLLER
+    assert "page 2" in result.handoff.evidence_needed
+
+
+@pytest.mark.parametrize(
+    "noise",
+    [
+        issue(ORDER.doc_id, "attributes.nameplate"),
+        issue(ORDER.doc_id, "total_value", reason="missing"),
+        issue("email-1", "body", reason="empty"),
+        issue("email-1", "thread_order", reason="ambiguous"),
+    ],
+)
+def test_issues_no_rule_decides_on_do_not_block(noise: ExtractionIssue) -> None:
+    assert r10(issues=[noise]) == [(RuleStatus.PASS, "R10.complete")]
+
+
+def test_dropped_value_limit_in_the_matrix_is_unresolved() -> None:
+    # A value limit the extractor could not keep would read as "no limit" in R6.
+    lost = issue("delta-authority-matrix", "value_limit", reason="unreadable")
+    assert r10(issues=[lost]) == [(RuleStatus.UNRESOLVED, "R10.extraction_issue")]
+
+
+def test_unreadable_scanned_stamp_asks_for_a_rescan_once() -> None:
+    # SPEC §18 case 10: the stamp is a scan whose disposition could not be read.
+    scanned = REVIEW.model_copy(update={"disposition": None})
+    results = r10_results(
+        stamps=[scanned], issues=[issue(REVIEW.doc_id, "stamp.disposition", "unreadable")]
+    )
+    assert [(r.status, r.code) for r in results] == [
+        (RuleStatus.UNRESOLVED, "R10.disposition_unread")
+    ]
+    (result,) = results
+    assert result.handoff is not None
+    assert "rescan" in result.handoff.evidence_needed
+
+
+def test_issue_on_a_duplicate_upload_does_not_count() -> None:
+    # SPEC §18 case 12: the same PO uploaded twice; only the original is read.
+    copy = SourceDocument(
+        doc_id="po-copy",
+        sha256="0" * 64,
+        doc_type=DocType.PURCHASE_ORDER,
+        file_name="PO 1001 rev 3 (1).pdf",
+        duplicate_of=ORDER.doc_id,
+    )
+    noisy = issue("po-copy", f"attributes.{RATING}")
+    assert r10(documents=[copy], issues=[noisy]) == [(RuleStatus.PASS, "R10.complete")]
+
+
+def test_issues_on_other_packages_documents_are_skipped() -> None:
+    other_type = addendum("4", D3, types=[PackageType.TRANSFORMER], changes={"kva": "2500"})
+    other_release = ReleaseAuthorization(
+        doc_id="email-release-xfmr",
+        package_tag=g("XFMR-1", "XFMR-1", "email-release-xfmr"),
+        scope_text=g("Core and coil", "Core and coil", "email-release-xfmr"),
+    )
+    old = stamp("A", D1)
+    skipped = [
+        issue(other_type.doc_id, "changes"),
+        issue(other_release.doc_id, "valid_until"),
+        issue(old.doc_id, "stamp.reviewer_name"),
+    ]
+    codes = r10(
+        addenda=[other_type],
+        release_authorizations=[other_release],
+        submittal_revisions=[sub("A", date(2026, 5, 1)), SUBMITTAL],
+        stamps=[old, REVIEW],
+        issues=skipped,
+    )
+    assert codes == [(RuleStatus.PASS, "R10.complete")]
+
+
+def test_issue_on_this_packages_addendum_or_release_is_unresolved() -> None:
+    ours = addendum("5", D3, types=[SWGR], changes=KAIC)
+    codes = r10(addenda=[ours], issues=[issue(ours.doc_id, "issue_date", "conflicting")])
+    assert codes == [(RuleStatus.UNRESOLVED, "R10.extraction_issue")]
+
+
+def test_r10_never_fails() -> None:
+    cases: list[dict[str, Any]] = [
+        {},
+        {"po_revisions": [], "submittal_revisions": [], "stamps": [], "authority_entries": []},
+        {"issues": [issue(ORDER.doc_id, "executed", "conflicting")]},
+        {"stamps": [stamp("B", D2), stamp("Z", D2)]},
+    ]
+    for case in cases:
+        assert all(r.status is not RuleStatus.FAIL for r in r10_results(**case))

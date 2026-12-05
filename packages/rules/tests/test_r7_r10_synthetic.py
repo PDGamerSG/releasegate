@@ -17,7 +17,7 @@ from typing import Any
 
 import pytest
 
-from releasegate_core.enums import PackageType, Role, RuleId, RuleStatus
+from releasegate_core.enums import Disposition, PackageType, Role, RuleId, RuleStatus
 from releasegate_core.records import (
     Addendum,
     Delegation,
@@ -27,7 +27,7 @@ from releasegate_core.records import (
     Stamp,
     SubmittalRevision,
 )
-from releasegate_rules.checks import EarlyReleaseException, NoLaterAddenda
+from releasegate_rules.checks import EarlyReleaseException, EvidenceComplete, NoLaterAddenda
 from releasegate_rules.context import RuleContext
 from releasegate_rules.registry import RuleRegistry
 from releasegate_rules.result import RuleResult
@@ -118,6 +118,13 @@ def records_for(project: str, tag: str, *extra: Addendum) -> PackageRecords:
                         doc_id=f"{doc}-stamp",
                         submittal_number=g(number, number, doc),
                         applies_to_revision=g(facts["stamp_revision"], "stamp", doc),
+                        disposition=g(
+                            Disposition(facts["disposition"]),
+                            facts.get("stamp_wording", facts["disposition"]),
+                            doc,
+                        )
+                        if facts.get("disposition")
+                        else None,
                         reviewer_name=g(facts["reviewer"], facts["reviewer"], doc),
                         stamp_date=g(
                             date.fromisoformat(facts["reviewed_on"]), facts["reviewed_on"], doc
@@ -211,7 +218,9 @@ def project_addenda(project: str, tag: str) -> list[Addendum]:
 
 def trace(project: str, tag: str, *extra: Addendum) -> ProofTrace:
     context = RuleContext(records=records_for(project, tag, *extra), policy=policy_for(project))
-    return RuleRegistry([NoLaterAddenda(), EarlyReleaseException()]).evaluate(context)
+    return RuleRegistry([NoLaterAddenda(), EarlyReleaseException(), EvidenceComplete()]).evaluate(
+        context
+    )
 
 
 def only(found: ProofTrace, rule: RuleId) -> RuleResult:
@@ -278,3 +287,27 @@ def scenario_release(project: str, tag: str) -> dict[str, str]:
     return next(
         d["facts"] for d in scenario(project, tag)["documents"] if d["doc_type"] == "early_release"
     )
+
+
+DEV = [
+    (project, scene["package_tag"])
+    for project in ("ALPHA", "BETA", "DELTA")
+    for scene in json.loads((LABELS / f"{project}.json").read_text())["scenarios"]
+]
+UNREADABLE_ONLY_COPY = ("DELTA", "GEN-D109")
+
+
+@pytest.mark.parametrize(("project", "tag"), [d for d in DEV if d != UNREADABLE_ONLY_COPY])
+def test_every_prerequisite_has_a_source_on_readable_dev_packages(project: str, tag: str) -> None:
+    result = only(trace(project, tag), RuleId.R10)
+    assert (result.status, result.code) == (RuleStatus.PASS, "R10.complete")
+    assert len(result.evidence) >= 10
+
+
+def test_package_whose_only_submittal_copy_is_unreadable_goes_to_a_person() -> None:
+    # Adversarial case 10: the stamped Rev A return of GEN-D109 exists only as a badly
+    # degraded scan. These records hold native copies only, so no submittal is on file.
+    result = only(trace(*UNREADABLE_ONLY_COPY), RuleId.R10)
+    assert (result.status, result.code) == (RuleStatus.UNRESOLVED, "R10.submittal_missing")
+    assert result.handoff is not None
+    assert result.handoff.role is Role.DOCUMENT_CONTROLLER

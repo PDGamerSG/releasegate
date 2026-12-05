@@ -71,6 +71,7 @@ Every `fail` and `unresolved` code listed above carries a hand-off hint. A close
 | R7 | `NoLaterAddenda` | No relevant addendum is dated after the approval (the earliest stamp date on the reviewed revision). |
 | R8 | `CommercialPrerequisitesMet` | A confirmed price and a paid deposit, each only when the policy requires it. |
 | R9 | `EarlyReleaseException` | A written early or partial release is valid, in force and exactly scoped. |
+| R10 | `EvidenceComplete` | Every prerequisite the other rules depend on has a source document. |
 
 **R7 relevance** comes from what the addendum states. An addendum that names package types is relevant to those types, unless every change it makes is to an attribute that is not release-critical (catalog plus `configuration.critical_overrides`). An addendum that names no type is relevant when it changes a release-critical attribute of this package type. Anything else, such as an addendum with neither types nor structured changes, is unclear.
 
@@ -114,6 +115,19 @@ The scope is exact when the extractor read section numbers, or when the text nam
 | `R9.window_unstated` | unresolved | No end date. |
 | `R9.low_confidence` | unresolved | The scope, window, tag, signer or date was read below the OCR threshold. |
 | `R9.authority_unchecked` | unresolved | Tool 4 has no result for the authorization. |
+
+**R10** never fails. Each missing source gives its own `unresolved` result, with the prerequisite as subject and a hand-off to whoever holds the document. A prerequisite that depends on a missing one is not reported again. It also reports extraction issues on a field a rule decides on: a value the document prints but the extractor could not keep. Several rules read an absent value permissively (an unread value limit looks like "no limit"), so R10 is what stops a dropped value from passing silently. Issues with reason `missing` or `empty`, and issues on duplicates, superseded stamps, other package types' addenda and other packages' releases, are skipped. Commercial prerequisites are left to R8.
+
+| R10 code | Status | When |
+|---|---|---|
+| `R10.complete` | pass | Every prerequisite has a source. `inputs["present"]` lists them; the evidence cites one source each. |
+| `R10.po_missing`, `R10.submittal_missing` | unresolved | No PO revision or no submittal revision is on file. |
+| `R10.review_missing` | unresolved | No review stamp names a submittal revision on file. |
+| `R10.authority_matrix_missing` | unresolved | No authority matrix is on file. Hand-off to the project manager. |
+| `R10.po_signature_unread` | unresolved | The latest PO revision's signature block was not read. |
+| `R10.po_configuration_missing`, `R10.submittal_configuration_missing` | unresolved | The controlling PO, or the reviewed submittal revision, states no release-critical attribute. |
+| `R10.disposition_unread`, `R10.review_date_unread`, `R10.reviewer_unread` | unresolved | A stamp on the reviewed revision has no readable disposition, date or reviewer. Asks for a rescan (adversarial case 10). |
+| `R10.extraction_issue` | unresolved | A decisive field was printed but not kept. Subject is `doc_id:field`. |
 
 ## Controlling records (tool 2, `resolve_controlling_records`)
 

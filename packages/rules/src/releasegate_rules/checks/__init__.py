@@ -9,6 +9,7 @@ from releasegate_rules.checks.r6_authority import ApproverAuthorized
 from releasegate_rules.checks.r7_addenda import NoLaterAddenda
 from releasegate_rules.checks.r8_commercial import CommercialPrerequisitesMet
 from releasegate_rules.checks.r9_early_release import EarlyReleaseException, released_scope
+from releasegate_rules.checks.r10_completeness import EvidenceComplete
 
 __all__ = [
     "ApproverAuthorized",
@@ -18,6 +19,7 @@ __all__ = [
     "ControllingSubmittalIdentified",
     "DispositionPermitsFabrication",
     "EarlyReleaseException",
+    "EvidenceComplete",
     "NoLaterAddenda",
     "ReviewNotesClosed",
     "released_scope",
