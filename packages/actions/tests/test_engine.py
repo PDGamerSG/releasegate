@@ -62,9 +62,7 @@ def test_a_configuration_mismatch_drafts_a_resubmittal_and_an_approval_request()
 
     approval = drafts[DraftKind.APPROVAL_REQUEST]
     assert approval.to_role is Role.ENGINEER_OF_RECORD
-    assert "Please provide an approved resubmittal covering the PO Rev 3" in (
-        approval.points[0].text
-    )
+    assert "Needed: An approved resubmittal covering the PO Rev 3" in (approval.points[0].text)
     assert approval.points[0].cites == [1, 2]
 
 
@@ -276,3 +274,20 @@ def test_hand_off_only_envelopes_cite_nothing_they_do_not_have() -> None:
     (rfi,) = drafts_of(draft_actions(request(env)))
     assert rfi.citations == []
     assert rfi.points[0].sources[0].status is None
+
+
+def test_hand_off_wording_keeps_a_leading_name_or_tag() -> None:
+    handoff = Handoff(
+        role=Role.SUPPLIER,
+        reason="quote Q-7731 does not state the clock basis",
+        evidence_needed="Q-7731 Rev 1 stating what starts the clock",
+        question="What starts the 30-36 week clock?",
+        rule="R10",
+    )
+    env = envelope(ToolName.COMPUTE_RELEASE_WINDOW, EnvelopeStatus.NEEDS_HUMAN, [], [handoff])
+    (rfi,) = drafts_of(draft_actions(request(env)))
+    assert rfi.points[0].text == (
+        "Quote Q-7731 does not state the clock basis. "
+        "Needed: Q-7731 Rev 1 stating what starts the clock. "
+        "Question: What starts the 30-36 week clock?"
+    )
