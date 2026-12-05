@@ -676,6 +676,7 @@ Start these only when M0–M9 are merged. Round 2 judging rewards improvement, s
   - Branch: `feat/graph-neo4j` · Depends: RG-103
   - Commits (3): Neo4j projection of packages, documents, facts and verdicts · sync job · graph view in the web app
   - Done when: a verdict's full evidence graph can be explored visually.
+  - Progress (2026-12-05, `feat/graph-neo4j`): `packages/graph` projects documents, packages, PO revisions and supersession, vendors and email threads into Neo4j with a safe re-runnable sync; the API serves `/v1/graph`; Render runs Neo4j as a private service synced on each API deploy; `/graph` in the web app explores it, with a snapshot fallback. See [ADR 0004](decisions/0004-evidence-graph-neo4j.md). Still open: facts and verdicts in the graph, which wait for RG-064, so the item stays unticked.
 
 - [ ] **RG-119 · Portfolio analytics**
   - Branch: `feat/web-portfolio` · Depends: RG-059
