@@ -484,6 +484,12 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (2): search and filter cited documents with links to the source · document the evidence index
   - Done when: a buyer can find a citation by filename, quoted text, rule, or package and open its cited page, row, or email.
 
+- [x] **RG-126 · Analytics view**
+  - Branch: `feat/web-analytics` · Depends: RG-123
+  - Commits (7): portfolio figures from envelopes · corpus manifests · chart panels, tooltips and tables · runway, rule, exposure and corpus charts · page and navigation · Render build filter · docs
+  - Done when: every figure on `/analytics` is computed by code from the envelopes, the policy or the manifests, each chart names its source and has a table view, and the page works in both themes from 375 px wide.
+  - Note: reads the preview envelopes until RG-064, like the other views. RG-119 (portfolio analytics from the event log) stays open.
+
 ## M7 · Evaluation lab (Fri 4 – Sun 6 Dec)
 
 - [ ] **RG-082 · Evaluation runner**

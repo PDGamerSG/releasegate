@@ -354,6 +354,7 @@ releasegate/
 10. **Overview page.** A public page that walks one real decision end to end: the SWGR-A hold, its proof trace on the cited pages, the release window, the hand-offs, and the envelope Amber reads. Until the decision endpoints exist, it and the app views read preview envelopes that are labeled as such.
 
 11. **Evidence register.** Search the project’s cited documents and quoted text, filter by equipment package and file format, and open the exact cited page, row, or email in the originating package.
+12. **Analytics.** Portfolio charts counted by code from the envelopes, the policy and the document manifests: the decision mix, days of release runway against the fast end of each quote, rule outcomes per package, cost of delay by the role that must act, decision confidence against the policy floor, how each citation was read, and the synthetic corpus by project and split. Every chart names its source and shows its numbers as a table.
 
 ## 15. Integrations
 

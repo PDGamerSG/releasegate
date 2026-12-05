@@ -1,6 +1,6 @@
 # ReleaseGate web
 
-The ReleaseGate web app: a landing page, the release board, package proof traces with cited evidence, the review queue, the priority list and the policy viewer. It is a Next.js app with strict TypeScript and Tailwind CSS.
+The ReleaseGate web app: a landing page, the release board, package proof traces with cited evidence, the review queue, the priority list, analytics, the evidence register and the policy viewer. It is a Next.js app with strict TypeScript and Tailwind CSS.
 
 ## Run it
 
@@ -29,3 +29,7 @@ npx @gltf-transform/cli@4 meshopt /tmp/swgr-a.glb apps/web/public/models/swgr-a.
 ```
 
 The script needs Blender 4.2 or later. Add `--preview /tmp/swgr-a.png` to the first command to render a quick still. Keep the node names the page animates: `AuxDoor`, `MainBus_*`, `Lamp_*`, `MainTripDisplay`, `MeterScreen` and `Anchor_*`.
+
+## Analytics
+
+`/analytics` draws its charts in plain HTML and SVG, with no chart library. The figures come from [`src/lib/analytics.ts`](src/lib/analytics.ts), which counts them from the envelopes and the policy, and [`src/lib/corpus.ts`](src/lib/corpus.ts), which reads `data/synthetic/*/manifest.json` at build time. Each chart sits in a `Panel` that names its source and offers the numbers as a table; marks are focusable and show a tooltip on hover or focus. The series colours (`--series-1` to `--series-5` in `globals.css`) keep a fixed order and pass a colour-vision separation check against both theme surfaces.
