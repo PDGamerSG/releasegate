@@ -15,7 +15,12 @@ from neo4j.exceptions import Neo4jError, ServiceUnavailable, SessionExpired
 
 from releasegate_api.problems import ProblemError
 from releasegate_api.resources import Resources, get_resources
-from releasegate_graph.insights import GraphStats, PersonActivity, VendorExposure
+from releasegate_graph.insights import (
+    GraphStats,
+    PersonActivity,
+    VendorExposure,
+    VendorScorecard,
+)
 from releasegate_graph.model import Graph, GraphNode
 from releasegate_graph.store import GraphStore
 
@@ -95,6 +100,18 @@ def search(
 @router.get("/vendors", summary="Vendors with their orders across projects")
 def vendors(store: Store) -> list[VendorExposure]:
     return _ask(store.vendors)
+
+
+@router.get(
+    "/vendors/scorecard",
+    summary="Each vendor's delivery-risk signals, counted and cited",
+    description="For each vendor: PO revisions reissued, holds, cancellations and unsigned "
+    "revisions printed on its orders, and the review comment and submittal documents filed "
+    "under packages that only it supplies. Every count lists the documents it rests on. "
+    "There is no score or prediction, and a zero means no such document is on file.",
+)
+def vendor_scorecard(store: Store) -> list[VendorScorecard]:
+    return _ask(store.vendor_scorecard)
 
 
 @router.get("/people", summary="People on project email, busiest first")

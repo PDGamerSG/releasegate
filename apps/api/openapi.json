@@ -36,6 +36,114 @@
         "title": "CheckResult",
         "type": "object"
       },
+      "CitedDocument": {
+        "additionalProperties": false,
+        "description": "A document a signal rests on, with what is needed to open and check it.",
+        "properties": {
+          "doc_id": {
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "doc_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doc Type"
+          },
+          "file": {
+            "title": "File",
+            "type": "string"
+          },
+          "package": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Package"
+          },
+          "po_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Po Number"
+          },
+          "project": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
+          },
+          "revision_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision Date"
+          },
+          "sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sha256"
+          }
+        },
+        "required": [
+          "doc_id",
+          "file"
+        ],
+        "title": "CitedDocument",
+        "type": "object"
+      },
       "DraftRequest": {
         "additionalProperties": false,
         "description": "Input of ``draft_actions``: specialist outputs for one package.",
@@ -1030,6 +1138,19 @@
           }
         ]
       },
+      "SignalKey": {
+        "description": "What the vendor scorecard counts. Each is a fact printed on a document.",
+        "enum": [
+          "po_reissue",
+          "po_hold",
+          "po_cancelled",
+          "po_unsigned",
+          "review_comments",
+          "submittal"
+        ],
+        "title": "SignalKey",
+        "type": "string"
+      },
       "SourceText": {
         "additionalProperties": false,
         "properties": {
@@ -1255,6 +1376,89 @@
           "revisions"
         ],
         "title": "VendorExposure",
+        "type": "object"
+      },
+      "VendorScorecard": {
+        "additionalProperties": false,
+        "description": "A supplier's delivery-risk signals: counts of documents, each one cited.\n\nThere is no score, weight or prediction. A count of zero means that no such document\nis on file, not that the vendor carries no risk.",
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "packages": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Packages",
+            "type": "array"
+          },
+          "projects": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Projects",
+            "type": "array"
+          },
+          "shared_packages": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Shared Packages",
+            "type": "array"
+          },
+          "signals": {
+            "items": {
+              "$ref": "#/components/schemas/VendorSignal"
+            },
+            "title": "Signals",
+            "type": "array"
+          },
+          "vendor_id": {
+            "title": "Vendor Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "vendor_id",
+          "name",
+          "projects",
+          "packages",
+          "shared_packages",
+          "orders",
+          "signals"
+        ],
+        "title": "VendorScorecard",
+        "type": "object"
+      },
+      "VendorSignal": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/CitedDocument"
+            },
+            "title": "Documents",
+            "type": "array"
+          },
+          "key": {
+            "$ref": "#/components/schemas/SignalKey"
+          }
+        },
+        "required": [
+          "key",
+          "count",
+          "documents"
+        ],
+        "title": "VendorSignal",
         "type": "object"
       }
     }
@@ -1824,6 +2028,54 @@
           }
         },
         "summary": "Vendors with their orders across projects",
+        "tags": [
+          "graph"
+        ]
+      }
+    },
+    "/v1/graph/vendors/scorecard": {
+      "get": {
+        "description": "For each vendor: PO revisions reissued, holds, cancellations and unsigned revisions printed on its orders, and the review comment and submittal documents filed under packages that only it supplies. Every count lists the documents it rests on. There is no score or prediction, and a zero means no such document is on file.",
+        "operationId": "vendor_scorecard_v1_graph_vendors_scorecard_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/VendorScorecard"
+                  },
+                  "title": "Response Vendor Scorecard V1 Graph Vendors Scorecard Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Each vendor's delivery-risk signals, counted and cited",
         "tags": [
           "graph"
         ]

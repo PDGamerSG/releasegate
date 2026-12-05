@@ -27,6 +27,12 @@ def test_graph_routes_answer_503_without_a_database(client: TestClient) -> None:
     assert response.json()["type"].endswith("/graph-unavailable")
 
 
+def test_vendor_scorecard_answers_503_without_a_database(client: TestClient) -> None:
+    response = client.get("/v1/graph/vendors/scorecard")
+    assert response.status_code == 503
+    assert response.json()["type"].endswith("/graph-unavailable")
+
+
 def test_graph_routes_answer_503_when_the_database_is_down(tmp_path: Path) -> None:
     settings = make_settings(tmp_path, neo4j_uri="bolt://127.0.0.1:9", neo4j_password="x")
     with TestClient(create_app(settings)) as client:
@@ -71,3 +77,19 @@ def test_neighborhood_search_vendors_people(live: TestClient) -> None:
     assert any(v["name"] == "Thornbury Cross Energy Apparatus" for v in vendors)
     assert live.get("/v1/graph/people").json()
     assert live.get("/v1/graph/stats").json()["nodes"]["Project"] == 1
+
+
+def test_vendor_scorecard_cites_each_counted_document(live: TestClient) -> None:
+    response = live.get("/v1/graph/vendors/scorecard")
+    assert response.status_code == 200
+    cards = {c["name"]: c for c in response.json()}
+    signals = {s["key"]: s for s in cards["Thornbury Cross Energy Apparatus"]["signals"]}
+    reissues = signals["po_reissue"]
+    assert reissues["count"] == 3
+    assert [d["file"] for d in reissues["documents"]] == [
+        "PO-ALPHA-1001_rev1.pdf",
+        "PO-ALPHA-1001_rev2.pdf",
+        "PO-ALPHA-1001_rev3.pdf",
+    ]
+    assert all(d["sha256"] and d["quote"] for d in reissues["documents"])
+    assert signals["po_hold"] == {"key": "po_hold", "count": 0, "documents": []}
