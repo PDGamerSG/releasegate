@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from releasegate_core.enums import Role, ToolName
 from releasegate_rules.authority import AuthorityCheck, Unknown
+from releasegate_rules.configuration import ConfigurationMatch, match_configuration
 from releasegate_rules.context import RuleContext
 from releasegate_rules.controlling import ControllingRecords, resolve_controlling_records
 from releasegate_rules.notes import NotesResult, track_review_notes
@@ -25,7 +26,9 @@ class StaleOutputError(ValueError):
     """A specialist output describes another package, project or moment."""
 
 
-def _current[T: ControllingRecords | NotesResult](tool: ToolName, found: T, ctx: RuleContext) -> T:
+def _current[T: ControllingRecords | ConfigurationMatch | NotesResult](
+    tool: ToolName, found: T, ctx: RuleContext
+) -> T:
     records = ctx.records
     if (
         found.project_id != records.project_id
@@ -46,6 +49,15 @@ def controlling_records(ctx: RuleContext) -> ControllingRecords:
     found = ctx.output(tool, ControllingRecords)
     if found is None:
         return resolve_controlling_records(ctx.records, ctx.policy)
+    return _current(tool, found, ctx)
+
+
+def configuration_match(ctx: RuleContext) -> ConfigurationMatch:
+    """Tool 3's output for the package in ``ctx``."""
+    tool = ToolName.MATCH_CONFIGURATION
+    found = ctx.output(tool, ConfigurationMatch)
+    if found is None:
+        return match_configuration(ctx.records, controlling_records(ctx), ctx.policy)
     return _current(tool, found, ctx)
 
 

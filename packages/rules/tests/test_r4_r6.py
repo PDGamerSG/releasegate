@@ -18,14 +18,23 @@ from releasegate_core.enums import (
     ToolName,
 )
 from releasegate_core.policy import Policy
-from releasegate_core.records import AuthorityEntry, NoteClosure, ReviewNote, Stamp
-from releasegate_rules.checks import ReviewNotesClosed
+from releasegate_core.records import (
+    AuthorityEntry,
+    NoteClosure,
+    PoRevision,
+    ReviewNote,
+    Stamp,
+    SubmittalRevision,
+)
+from releasegate_rules.checks import ConfigurationMatches, ReviewNotesClosed
+from releasegate_rules.configuration import match_configuration
 from releasegate_rules.context import RuleContext
 from releasegate_rules.controlling import resolve_controlling_records
 from releasegate_rules.notes import track_review_notes
 from releasegate_rules.registry import run_rule
 from releasegate_rules.result import RuleResult
 
+from . import configuration_records as cr
 from . import notes_records as nr
 from .conftest import make_policy, make_records
 
@@ -268,3 +277,199 @@ def test_wrong_or_stale_tool_output_is_unresolved(stale: bool) -> None:
     ctx = ctx.model_copy(update={"outputs": {ToolName.TRACK_REVIEW_NOTES: found}})
     (result,) = run_rule(ReviewNotesClosed(), ctx)
     assert (result.status, result.code) == (RuleStatus.UNRESOLVED, "R4.rule_error")
+
+
+# --- R5: configuration match ---------------------------------------------------------
+
+
+def config_context(
+    pos: list[PoRevision],
+    subs: list[SubmittalRevision] | None = None,
+    stamps: list[Stamp] | None = None,
+    *,
+    policy: Policy | None = None,
+    tool_output: bool = False,
+) -> RuleContext:
+    package = make_records(
+        po_revisions=pos,
+        submittal_revisions=subs if subs is not None else [cr.sub("B", date(2026, 7, 27), cr.BASE)],
+        stamps=stamps if stamps is not None else [cr.stamp("B", cr.APPROVED)],
+    )
+    policy = policy or make_policy()
+    outputs: dict[ToolName, BaseModel] = {}
+    if tool_output:
+        controlling = resolve_controlling_records(package, policy)
+        outputs[ToolName.MATCH_CONFIGURATION] = match_configuration(package, controlling, policy)
+    return RuleContext(records=package, policy=policy, outputs=outputs)
+
+
+def r5(*args: Any, **kwargs: Any) -> tuple[RuleResult, ...]:
+    return run_rule(ConfigurationMatches(), config_context(*args, **kwargs))
+
+
+def by_subject(results: Sequence[RuleResult]) -> dict[str | None, RuleResult]:
+    return {r.subject: r for r in results}
+
+
+PO_BASE = cr.po("0", date(2026, 5, 4), cr.BASE)
+
+
+@both_paths
+def test_matching_configuration_passes_with_both_sides_cited(tool_output: bool) -> None:
+    results = r5([PO_BASE], tool_output=tool_output)
+    assert {r.code for r in results} == {"R5.attribute_match"}
+    bus = by_subject(results)["main_bus_ampacity"]
+    assert {e.doc_id for e in bus.evidence} == {"po-alpha-1001-r0", "sub-swgr-a-b"}
+    assert bus.inputs["po_value"] == bus.inputs["submittal_value"] == "3200 A"
+    assert "finish" not in by_subject(results)  # stated on neither side: no requirement
+
+
+@both_paths
+def test_differing_critical_attribute_fails(tool_output: bool) -> None:
+    po = cr.po("0", date(2026, 5, 4), cr.with_(cr.BASE, interrupting_rating="100 kAIC"))
+    results = r5([po], tool_output=tool_output)
+    result = by_subject(results)["interrupting_rating"]
+    assert (result.status, result.code) == (RuleStatus.FAIL, "R5.attribute_mismatch")
+    assert {e.doc_id for e in result.evidence} == {"po-alpha-1001-r0", "sub-swgr-a-b"}
+    assert result.handoff is not None
+    assert result.handoff.role is Role.ENGINEER_OF_RECORD
+    assert overall(results) is RuleStatus.FAIL
+
+
+@both_paths
+def test_critical_po_change_after_approval_fails(tool_output: bool) -> None:
+    """Adversarial case 1: PO Rev 3 raises the main bus after Rev B was approved."""
+    results = r5(cr.swgr_a_chain(), tool_output=tool_output)
+    failing = {r.subject: r for r in results if r.status is RuleStatus.FAIL}
+    assert set(failing) == {
+        "change.main_bus_ampacity",
+        "change.main_breaker_frame",
+        "change.main_breaker_trip",
+    }
+    bus = failing["change.main_bus_ampacity"]
+    assert bus.code == "R5.changed_after_approval"
+    assert "changed from 3200 A to 4000 A by PO Rev 3 after the 2026-08-14 approval" in bus.detail
+    assert {e.doc_id for e in bus.evidence} == {
+        "po-alpha-1001-r2",
+        "po-alpha-1001-r3",
+        "sub-swgr-a-b",
+        "stamp-b",
+    }
+    assert bus.handoff is not None
+    assert "4000 A" in bus.handoff.evidence_needed
+    assert "main_bus_ampacity" not in by_subject(results)  # reported once, as the change
+
+
+@both_paths
+def test_non_critical_po_change_after_approval_passes(tool_output: bool) -> None:
+    """Adversarial case 2: only the delivery point changes after approval."""
+    later = cr.po("1", date(2026, 9, 1), cr.with_(cr.BASE, ship_to="UPS room 2.06, level 2"))
+    results = r5([PO_BASE, later], tool_output=tool_output)
+    assert overall(results) is RuleStatus.PASS
+    change = by_subject(results)["change.ship_to"]
+    assert change.code == "R5.change_not_critical"
+    assert {e.doc_id for e in change.evidence} == {"po-alpha-1001-r0", "po-alpha-1001-r1"}
+
+
+def test_change_the_approved_submittal_already_shows_passes() -> None:
+    bigger = cr.with_(cr.BASE, main_bus_ampacity="4000 A")
+    results = r5(
+        [PO_BASE, cr.po("1", date(2026, 9, 1), bigger)],
+        [cr.sub("B", date(2026, 7, 27), bigger)],
+    )
+    assert by_subject(results)["change.main_bus_ampacity"].code == "R5.change_covered"
+    assert overall(results) is RuleStatus.PASS
+
+
+def test_critical_attribute_added_after_approval_that_the_submittal_omits_fails() -> None:
+    without = cr.with_(cr.BASE, interrupting_rating=None)
+    results = r5(
+        [cr.po("0", date(2026, 5, 4), without), cr.po("1", date(2026, 9, 1), cr.BASE)],
+        [cr.sub("B", date(2026, 7, 27), without)],
+    )
+    result = by_subject(results)["change.interrupting_rating"]
+    assert (result.status, result.code) == (RuleStatus.FAIL, "R5.changed_after_approval")
+    assert "added as 65 kA by PO Rev 1" in result.detail
+    assert "does not state it" in result.detail
+
+
+@pytest.mark.parametrize(
+    ("po_values", "sub_values", "code", "role"),
+    [
+        (
+            cr.BASE,
+            cr.with_(cr.BASE, main_bus_ampacity=None),
+            "R5.attribute_missing",
+            Role.DOCUMENT_CONTROLLER,
+        ),
+        (cr.with_(cr.BASE, main_bus_ampacity=None), cr.BASE, "R5.attribute_missing", Role.BUYER),
+        (
+            cr.BASE,
+            cr.with_(cr.BASE, interrupting_rating="65 kA SCCR"),
+            "R5.attribute_unreadable",
+            Role.DOCUMENT_CONTROLLER,
+        ),
+        (
+            cr.BASE,
+            cr.with_(cr.BASE, section_layout="Incoming main, three distribution sections, one tie"),
+            "R5.attribute_review",
+            Role.ENGINEER_OF_RECORD,
+        ),
+    ],
+    ids=["missing-on-submittal", "missing-on-po", "wrong-kind", "wording"],
+)
+def test_attribute_that_cannot_be_compared_is_unresolved(
+    po_values: dict[str, str], sub_values: dict[str, str], code: str, role: Role
+) -> None:
+    results = r5(
+        [cr.po("0", date(2026, 5, 4), po_values)], [cr.sub("B", date(2026, 7, 27), sub_values)]
+    )
+    (result,) = [r for r in results if r.status is not RuleStatus.PASS]
+    assert (result.status, result.code) == (RuleStatus.UNRESOLVED, code)
+    assert result.evidence
+    assert result.handoff is not None
+    assert result.handoff.role is role
+    assert overall(results) is RuleStatus.UNRESOLVED
+
+
+def test_low_confidence_value_is_unresolved_even_when_it_matches() -> None:
+    po = PO_BASE.model_copy(
+        update={
+            "attributes": {
+                **PO_BASE.attributes,
+                "main_bus_ampacity": PO_BASE.attributes["main_bus_ampacity"].model_copy(
+                    update={"confidence": 0.5}
+                ),
+            }
+        }
+    )
+    result = by_subject(r5([po]))["main_bus_ampacity"]
+    assert (result.status, result.code) == (RuleStatus.UNRESOLVED, "R5.low_confidence")
+    assert result.handoff is not None
+    assert "po-alpha-1001-r0" in result.handoff.evidence_needed
+
+
+def test_without_an_executed_po_or_a_reviewed_submittal_nothing_is_compared() -> None:
+    unsigned = cr.po("0", date(2026, 5, 4), cr.BASE, executed=False)
+    assert codes(r5([unsigned], stamps=[])) == ["R5.no_executed_po", "R5.no_approved_submittal"]
+
+
+def test_nothing_stated_on_both_sides_is_unresolved() -> None:
+    results = r5([cr.po("0", date(2026, 5, 4), {})], [cr.sub("B", date(2026, 7, 27), {})])
+    assert codes(results) == ["R5.not_compared"]
+    assert results[0].handoff is not None
+
+
+def test_r5_reads_the_tool_output_and_rejects_a_wrong_type() -> None:
+    policy = make_policy()
+    differing = cr.po("0", date(2026, 5, 4), cr.with_(cr.BASE, main_bus_ampacity="4000 A"))
+    other = config_context([differing], policy=policy, tool_output=True)
+    ctx = config_context([PO_BASE], policy=policy)
+    used = run_rule(ConfigurationMatches(), ctx.model_copy(update={"outputs": other.outputs}))
+    assert overall(used) is RuleStatus.FAIL
+    notes = track_review_notes(
+        ctx.records, resolve_controlling_records(ctx.records, policy), policy
+    )
+    wrong = ctx.model_copy(update={"outputs": {ToolName.MATCH_CONFIGURATION: notes}})
+    (result,) = run_rule(ConfigurationMatches(), wrong)
+    assert (result.status, result.code) == (RuleStatus.UNRESOLVED, "R5.rule_error")
