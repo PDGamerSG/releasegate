@@ -81,3 +81,14 @@ def test_an_addendum_that_gave_no_record_is_held() -> None:
 def test_a_name_is_used_when_the_file_has_none() -> None:
     (result,) = r10_results(documents=[document(name=None)])
     assert result.detail.startswith("scan-1 could not be read (its kind could not be told)")
+
+
+def test_a_scan_set_aside_for_its_original_holds_nothing_but_its_stamp() -> None:
+    copy = ExtractionIssue(
+        doc_id="scan-1", field="submittal_revision", reason="copy", detail="the original is used"
+    )
+    unreadable = ExtractionIssue(doc_id="scan-1", field="po_number", reason="not_grounded")
+    assert r10(issues=[copy, unreadable]) == [(RuleStatus.PASS, "R10.complete")]
+    stamp = ExtractionIssue(doc_id="scan-1", field="stamp.reviewer_name", reason="not_grounded")
+    codes = r10(issues=[copy, stamp])
+    assert codes[0][0] is RuleStatus.UNRESOLVED
