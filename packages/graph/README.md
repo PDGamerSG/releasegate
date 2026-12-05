@@ -35,14 +35,16 @@ No language model is called. Document types come from the docai classifier's fil
 
 ## In-memory answers (`releasegate_graph.insights`)
 
-`stats`, `vendor_exposure`, `people_activity` and `subgraph` answer the same questions as the store, over a `Graph` in memory. The store tests check that Neo4j gives the same answers.
+`stats`, `vendor_exposure`, `vendor_scorecard`, `people_activity` and `subgraph` answer the same questions as the store, over a `Graph` in memory. The store tests check that Neo4j gives the same answers.
+
+`vendor_scorecard` counts each vendor's delivery-risk signals: PO revisions reissued, on hold, cancelled or not executed, and the review comments and submittals filed under packages that only it supplies. Each count is the list of documents it rests on, with sha256 and printed text. There is no score; see [ADR 0008](../../docs/decisions/0008-vendor-scorecard.md).
 
 ## Store (`releasegate_graph.store`)
 
 `GraphStore.from_settings(settings)` opens the Neo4j driver from `RG_NEO4J_*` and returns `None` when no graph is configured.
 
 - `write(graph)` upserts nodes and links with `UNWIND … MERGE` under a unique `Entity.id` constraint, tags them with a sync id, then removes what the previous sync left behind. Re-running a sync is safe.
-- `stats`, `projects`, `subgraph`, `neighborhood`, `search`, `vendors`, `people` are read queries routed to readers.
+- `stats`, `projects`, `subgraph`, `neighborhood`, `search`, `vendors`, `vendor_scorecard`, `people` are read queries routed to readers. `vendor_scorecard` reads the part of the graph it needs and counts it with the in-memory function, so both sources count the same way.
 
 | Variable | Default | Meaning |
 |---|---|---|

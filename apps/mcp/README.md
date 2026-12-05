@@ -24,6 +24,7 @@ Every tool is read-only:
 | `graph_neighborhood` | `node_id`, `depth` (1 or 2), `limit` | A node and what lies within one or two links of it |
 | `graph_search` | `text`, `limit` | Nodes whose name contains the text |
 | `graph_vendors` | none | Each vendor's projects, packages, orders and revisions |
+| `graph_vendor_scorecard` | none | Each vendor's delivery-risk signals, counted and cited, with no score |
 | `graph_people` | none | People on project email, busiest first |
 
 How the package tools work:

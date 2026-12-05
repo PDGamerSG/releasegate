@@ -101,6 +101,11 @@ Document AI lane, in order. Each item is one pull request.
   - The page reads `apps/web/src/preview/drafts.json`, written by `just drafts-export`: the preview envelopes go through `draft_actions`. When `NEXT_PUBLIC_RG_API_URL` is set, "Redraft live" calls `POST /v1/drafts`.
   - The preview envelopes now meet the contract: valid run ids, an R9 finding on the full releases of UPS-1 and GEN-1, and the supplier hand-off on the XFMR-2 window.
   - Approvals are kept in the browser only, until accounts exist (RG-062). Rerun `just drafts-export` whenever `src/preview/alpha.ts` changes.
+- RG-202 adds the vendor scorecard on `feat/vendor-scorecard` ([ADR 0008](decisions/0008-vendor-scorecard.md)):
+  - `releasegate_graph.insights.vendor_scorecard` counts, for each vendor, the PO revisions reissued, on hold, cancelled or not executed, and the review comments and submittals filed under packages that only it supplies. Each count lists its documents with sha256 and printed text. There is no score.
+  - The projection now keeps each PO revision's status and signature text (`status_quote`, `executed_quote`), so a hold can be cited from the graph.
+  - It is served as `GET /v1/graph/vendors/scorecard`, the MCP tool `graph_vendor_scorecard` (14 tools now), the `scorecard` list of the graph snapshot, and the `/vendors` page. `/graph?project=…&node=…` opens a cited document in the graph.
+  - On the synthetic projects: 7 PO reissues across 4 vendors, 21 review comment and 60 submittal documents, and no hold, cancellation or unsigned revision. Rerun `just graph-export` whenever the projection or `data/synthetic` changes.
 - RG-201 adds hand-off translation on `feat/handoff-translate`. `POST /v1/translate` sends the reason, the evidence needed and the draft question to Sarvam (`mayura:v1`) and checks that every number, date and tag survives. The package page and the review queue show the translation under the English. To turn it on in the cloud, set `RG_SARVAM_API_KEY` on `releasegate-api` in the Render dashboard; until then the control says translation is not available. No live Sarvam call has been made yet.
 
 ## Status by milestone
@@ -117,7 +122,8 @@ Document AI lane, in order. Each item is one pull request.
 | M7 Evaluation lab | 7 | 0 | |
 | M8 Deployment and security | 5 | 0 | The web app, the API and Postgres already run on paid Render plans (PRs #32 and #45). This is groundwork for RG-091, which stays open. |
 | M9 Submission | 5 | 0 | |
-| R2 Round 2 | 22 | 0 | |
+| R2 Round 2 | 22 | 2 | RG-101 and RG-102 merged early (#64, #65). |
+| Expansion | 2 | 1 | RG-201 merged (#62). RG-202 is open on `feat/vendor-scorecard`. |
 
 ## Merged pull requests
 
@@ -182,3 +188,7 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-04 | (web) Hero and section placement | #55 | 4 | The overview hero copy is centered beside the switchgear lineup instead of pinned to the bottom of the screen; the release-window section sets the count-back meter beside the slack chart; the envelope card stays in view beside Amber's tool chain. No backlog item; web preview only. |
 | 2026-12-05 | RG-126 Analytics view | #60 | 8 | `/analytics` charts counted by code from the preview envelopes, `policies/alpha.yaml` and the corpus manifests: decision mix, release runway against the fast end of each quote, a rule-by-package outcome grid, cost of delay by hand-off role, confidence against the policy floor, citation sources and files per project. Hover tooltips, keyboard focus and a table under every chart. |
 | 2026-12-05 | RG-118 Evidence graph (partial) | #61 | 26 | `packages/graph` projects all six synthetic projects into Neo4j (608 nodes, 818 edges) with a re-runnable sync; read-only `/v1/graph` routes with 503 without Neo4j; Neo4j in compose, CI and as a Render private service synced on each API deploy; `/graph` explorer with filters, search, two-link reach, Alpha preview overlay and graph panels, falling back to a committed snapshot. Verdicts join the graph after RG-064, so RG-118 stays open. |
+| 2026-12-05 | RG-201 Hand-off translation | #62 | 8 | Sarvam `mayura:v1` translation of hand-off wording into ten Indian languages through `POST /v1/translate`, with a value guard that names any number, date or tag the translation lost; quotes are never sent; 503 without `RG_SARVAM_API_KEY`. Tested against a stand-in; no live Sarvam call yet. |
+| 2026-12-05 | RG-065 MCP server (partial) | #63 | 8 | Read-only MCP server on the official SDK over stdio and streamable HTTP with a bearer token: document tools, specialists 2 to 5 over a `PackageRecords` snapshot, and six graph tools reading Neo4j or the project folders. Tools 1 and 6 to 8 register as they land. |
+| 2026-12-05 | RG-101 `draft_actions` engine | #64 | 8 | `packages/actions` drafts release letters, resubmittal requests, approval requests and RFIs from envelopes by fixed templates, every point cited; drafts can only be `draft`, and socket-blocking tests prove nothing is sent. Served over MCP and `POST /v1/drafts`. |
+| 2026-12-05 | RG-102 Draft review UI | #65 | 11 | `/drafts` lists each preview package's drafts to edit, check against their citations and approve under a name; copy, `.eml` and `.txt` unlock only after approval and any edit voids it; nothing is sent. The snapshot is the engine's own output (`just drafts-export`), and the preview envelopes now meet the contract. |
