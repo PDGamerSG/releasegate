@@ -8,7 +8,7 @@
       "drafts": {
         "schema": "releasegate/1.0",
         "tool": "draft_actions",
-        "run_id": "run_01M93FRHD8AACQYKYFFMA68PS2",
+        "run_id": "run_01M93G15F64V7NFPQTZCE95V46",
         "as_of": "2026-12-07T09:00:00+05:30",
         "project_id": "ALPHA",
         "package_id": "SWGR-A",
@@ -208,7 +208,7 @@
         "result": {
           "drafts": [
             {
-              "draft_id": "drf_01M93FRHD8AACQYKYFFMA68PS0",
+              "draft_id": "drf_01M93G15F64V7NFPQTZCE95V44",
               "kind": "resubmittal_request",
               "status": "draft",
               "project_id": "ALPHA",
@@ -403,7 +403,7 @@
               "synthetic_data": true
             },
             {
-              "draft_id": "drf_01M93FRHD8AACQYKYFFMA68PS1",
+              "draft_id": "drf_01M93G15F64V7NFPQTZCE95V45",
               "kind": "rfi",
               "status": "draft",
               "project_id": "ALPHA",
@@ -413,7 +413,7 @@
               "subject": "Request for information: ALPHA SWGR-A",
               "points": [
                 {
-                  "text": "PO Rev 3 raised the main bus and main breaker to 4000 A after Rev B was approved at 3200 A. Please provide An approved resubmittal of 26 23 00-003 that shows the PO Rev 3 configuration: 4000 A main bus, 4000AF frame and 4000AT trip. Question: Can you review a Rev C resubmittal showing the 4000 A main bus and main breaker before 14 December?",
+                  "text": "PO Rev 3 raised the main bus and main breaker to 4000 A after Rev B was approved at 3200 A. Needed: An approved resubmittal of 26 23 00-003 that shows the PO Rev 3 configuration: 4000 A main bus, 4000AF frame and 4000AT trip. Question: Can you review a Rev C resubmittal showing the 4000 A main bus and main breaker before 14 December?",
                   "sources": [
                     {
                       "run_id": "run_01KC00SYNTHPREV000000000R0",
@@ -586,7 +586,7 @@
                   "method": "native_text"
                 }
               ],
-              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: engineer of record\nFrom: buyer, who reviews, approves and sends this draft\nSubject: Request for information: ALPHA SWGR-A\n\nTo decide whether package SWGR-A on project ALPHA can be released, we need the information below.\n\n1. PO Rev 3 raised the main bus and main breaker to 4000 A after Rev B was approved at 3200 A. Please provide An approved resubmittal of 26 23 00-003 that shows the PO Rev 3 configuration: 4000 A main bus, 4000AF frame and 4000AT trip. Question: Can you review a Rev C resubmittal showing the 4000 A main bus and main breaker before 14 December? [1][2][3][4][5][6][7]\n\nPlease answer each point with the document that shows it. Until then the package stays on hold.\n\nSources\n[1] po-alpha-1001-r3, page 1: \"Main bus ampacity 4000 A\" (sha256 a15bd2d8c1be)\n[2] sub-262300-003-rb, page 2: \"Main bus ampacity 3200 A\" (sha256 57e1507e61fc)\n[3] po-alpha-1001-r3, page 2: \"- Main bus ampacity changed from 3200 A to 4000 A.\" (sha256 a15bd2d8c1be)\n[4] po-alpha-1001-r3, page 1: \"Main breaker frame 4000AF\" (sha256 a15bd2d8c1be)\n[5] sub-262300-003-rb, page 2: \"Main breaker frame 3200AF\" (sha256 57e1507e61fc)\n[6] po-alpha-1001-r3, page 1: \"Main breaker trip 4000AT\" (sha256 a15bd2d8c1be)\n[7] sub-262300-003-rb, page 2: \"Main breaker trip 3200AT\" (sha256 57e1507e61fc)\n",
+              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: engineer of record\nFrom: buyer, who reviews, approves and sends this draft\nSubject: Request for information: ALPHA SWGR-A\n\nTo decide whether package SWGR-A on project ALPHA can be released, we need the information below.\n\n1. PO Rev 3 raised the main bus and main breaker to 4000 A after Rev B was approved at 3200 A. Needed: An approved resubmittal of 26 23 00-003 that shows the PO Rev 3 configuration: 4000 A main bus, 4000AF frame and 4000AT trip. Question: Can you review a Rev C resubmittal showing the 4000 A main bus and main breaker before 14 December? [1][2][3][4][5][6][7]\n\nPlease answer each point with the document that shows it. Until then the package stays on hold.\n\nSources\n[1] po-alpha-1001-r3, page 1: \"Main bus ampacity 4000 A\" (sha256 a15bd2d8c1be)\n[2] sub-262300-003-rb, page 2: \"Main bus ampacity 3200 A\" (sha256 57e1507e61fc)\n[3] po-alpha-1001-r3, page 2: \"- Main bus ampacity changed from 3200 A to 4000 A.\" (sha256 a15bd2d8c1be)\n[4] po-alpha-1001-r3, page 1: \"Main breaker frame 4000AF\" (sha256 a15bd2d8c1be)\n[5] sub-262300-003-rb, page 2: \"Main breaker frame 3200AF\" (sha256 57e1507e61fc)\n[6] po-alpha-1001-r3, page 1: \"Main breaker trip 4000AT\" (sha256 a15bd2d8c1be)\n[7] sub-262300-003-rb, page 2: \"Main breaker trip 3200AT\" (sha256 57e1507e61fc)\n",
               "synthetic_data": true
             }
           ],
@@ -603,7 +603,7 @@
       "drafts": {
         "schema": "releasegate/1.0",
         "tool": "draft_actions",
-        "run_id": "run_01M93FRHD8AACQYKYFFMA68PS4",
+        "run_id": "run_01M93G15F794TS3JEXXWNJ7ZVX",
         "as_of": "2026-12-07T09:00:00+05:30",
         "project_id": "ALPHA",
         "package_id": "SWBD-1",
@@ -693,7 +693,7 @@
         "result": {
           "drafts": [
             {
-              "draft_id": "drf_01M93FRHD8AACQYKYFFMA68PS3",
+              "draft_id": "drf_01M93G15F794TS3JEXXWNJ7ZVW",
               "kind": "rfi",
               "status": "draft",
               "project_id": "ALPHA",
@@ -703,7 +703,7 @@
               "subject": "Request for information: ALPHA SWBD-1",
               "points": [
                 {
-                  "text": "Review comment 1, on the main breaker trip rating, is release-blocking and still open. Please provide Written closure of comment 1 from the Engineer of Record, or a revised sheet E-101 that the Engineer of Record accepts. Question: What must sheet E-101 show for you to close comment 1 on 26 24 13-001 Rev A?",
+                  "text": "Review comment 1, on the main breaker trip rating, is release-blocking and still open. Needed: Written closure of comment 1 from the Engineer of Record, or a revised sheet E-101 that the Engineer of Record accepts. Question: What must sheet E-101 show for you to close comment 1 on 26 24 13-001 Rev A?",
                   "sources": [
                     {
                       "run_id": "run_01KC00SYNTHPREV000000000R1",
@@ -774,7 +774,7 @@
                   "method": null
                 }
               ],
-              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: engineer of record\nFrom: buyer, who reviews, approves and sends this draft\nSubject: Request for information: ALPHA SWBD-1\n\nTo decide whether package SWBD-1 on project ALPHA can be released, we need the information below.\n\n1. Review comment 1, on the main breaker trip rating, is release-blocking and still open. Please provide Written closure of comment 1 from the Engineer of Record, or a revised sheet E-101 that the Engineer of Record accepts. Question: What must sheet E-101 show for you to close comment 1 on 26 24 13-001 Rev A? [1][2][3]\n\nPlease answer each point with the document that shows it. Until then the package stays on hold.\n\nSources\n[1] comments-262413-001-ra, page 1: \"1. Sheet E-101: Main breaker trip is shown as 2500AT. The panel schedule requires 3000AT. Revise.\" (sha256 49647678020e)\n[2] swbd-1-comment-1-2, body: \"Sheet E-101 does not yet address comment 1 on 26 24 13-001 Rev A. The comment remains open.\" (sha256 4c36621eeb89)\n[3] policy policies/alpha.yaml, notes.blocking_keywords: \"blocking_keywords: [kaic, sccr, interrupting, ampacity, frame, trip, voltage, bus, section]\"\n",
+              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: engineer of record\nFrom: buyer, who reviews, approves and sends this draft\nSubject: Request for information: ALPHA SWBD-1\n\nTo decide whether package SWBD-1 on project ALPHA can be released, we need the information below.\n\n1. Review comment 1, on the main breaker trip rating, is release-blocking and still open. Needed: Written closure of comment 1 from the Engineer of Record, or a revised sheet E-101 that the Engineer of Record accepts. Question: What must sheet E-101 show for you to close comment 1 on 26 24 13-001 Rev A? [1][2][3]\n\nPlease answer each point with the document that shows it. Until then the package stays on hold.\n\nSources\n[1] comments-262413-001-ra, page 1: \"1. Sheet E-101: Main breaker trip is shown as 2500AT. The panel schedule requires 3000AT. Revise.\" (sha256 49647678020e)\n[2] swbd-1-comment-1-2, body: \"Sheet E-101 does not yet address comment 1 on 26 24 13-001 Rev A. The comment remains open.\" (sha256 4c36621eeb89)\n[3] policy policies/alpha.yaml, notes.blocking_keywords: \"blocking_keywords: [kaic, sccr, interrupting, ampacity, frame, trip, voltage, bus, section]\"\n",
               "synthetic_data": true
             }
           ],
@@ -791,7 +791,7 @@
       "drafts": {
         "schema": "releasegate/1.0",
         "tool": "draft_actions",
-        "run_id": "run_01M93FRHD8AACQYKYFFMA68PS6",
+        "run_id": "run_01M93G15F794TS3JEXXWNJ7ZVZ",
         "as_of": "2026-12-07T09:00:00+05:30",
         "project_id": "ALPHA",
         "package_id": "XFMR-2",
@@ -853,7 +853,7 @@
         "result": {
           "drafts": [
             {
-              "draft_id": "drf_01M93FRHD8AACQYKYFFMA68PS5",
+              "draft_id": "drf_01M93G15F794TS3JEXXWNJ7ZVY",
               "kind": "rfi",
               "status": "draft",
               "project_id": "ALPHA",
@@ -863,7 +863,7 @@
               "subject": "Request for information: ALPHA XFMR-2",
               "points": [
                 {
-                  "text": "Quote Q-7731 does not state the lead-time clock basis, the week type or the transit time. Please provide A written quote revision from Rowanbrae Energy Apparatus that states what starts the 30 to 36 week clock, whether the weeks are calendar or working weeks, and the transit time to site. Question: For quote Q-7731, does the 30–36 week lead time start at purchase order, at drawing approval, or at release to manufacture? Are these calendar or working weeks, and what transit time should we plan from your factory to Fernhallow Data Park?",
+                  "text": "Quote Q-7731 does not state the lead-time clock basis, the week type or the transit time. Needed: A written quote revision from Rowanbrae Energy Apparatus that states what starts the 30 to 36 week clock, whether the weeks are calendar or working weeks, and the transit time to site. Question: For quote Q-7731, does the 30–36 week lead time start at purchase order, at drawing approval, or at release to manufacture? Are these calendar or working weeks, and what transit time should we plan from your factory to Fernhallow Data Park?",
                   "sources": [
                     {
                       "run_id": "run_01KC00SYNTHPREV000000000R2",
@@ -910,7 +910,7 @@
                   "method": "native_text"
                 }
               ],
-              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: supplier\nFrom: buyer, who reviews, approves and sends this draft\nSubject: Request for information: ALPHA XFMR-2\n\nTo decide whether package XFMR-2 on project ALPHA can be released, we need the information below.\n\n1. Quote Q-7731 does not state the lead-time clock basis, the week type or the transit time. Please provide A written quote revision from Rowanbrae Energy Apparatus that states what starts the 30 to 36 week clock, whether the weeks are calendar or working weeks, and the transit time to site. Question: For quote Q-7731, does the 30–36 week lead time start at purchase order, at drawing approval, or at release to manufacture? Are these calendar or working weeks, and what transit time should we plan from your factory to Fernhallow Data Park? [1]\n\nPlease answer each point with the document that shows it. Until then the package stays on hold.\n\nSources\n[1] quote-q-7731, page 1: \"Delivery: Approximately 30–36 weeks, subject to factory loading. Freight is excluded and transit time will be confirmed at order.\" (sha256 04e18cca4671)\n",
+              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: supplier\nFrom: buyer, who reviews, approves and sends this draft\nSubject: Request for information: ALPHA XFMR-2\n\nTo decide whether package XFMR-2 on project ALPHA can be released, we need the information below.\n\n1. Quote Q-7731 does not state the lead-time clock basis, the week type or the transit time. Needed: A written quote revision from Rowanbrae Energy Apparatus that states what starts the 30 to 36 week clock, whether the weeks are calendar or working weeks, and the transit time to site. Question: For quote Q-7731, does the 30–36 week lead time start at purchase order, at drawing approval, or at release to manufacture? Are these calendar or working weeks, and what transit time should we plan from your factory to Fernhallow Data Park? [1]\n\nPlease answer each point with the document that shows it. Until then the package stays on hold.\n\nSources\n[1] quote-q-7731, page 1: \"Delivery: Approximately 30–36 weeks, subject to factory loading. Freight is excluded and transit time will be confirmed at order.\" (sha256 04e18cca4671)\n",
               "synthetic_data": true
             }
           ],
@@ -927,7 +927,7 @@
       "drafts": {
         "schema": "releasegate/1.0",
         "tool": "draft_actions",
-        "run_id": "run_01M93FRHD96YX8Y1A0P1X9E3PA",
+        "run_id": "run_01M93G15F794TS3JEXXWNJ7ZW2",
         "as_of": "2026-12-07T09:00:00+05:30",
         "project_id": "ALPHA",
         "package_id": "SWGR-B",
@@ -1291,7 +1291,7 @@
         "result": {
           "drafts": [
             {
-              "draft_id": "drf_01M93FRHD96YX8Y1A0P1X9E3P8",
+              "draft_id": "drf_01M93G15F794TS3JEXXWNJ7ZW0",
               "kind": "release_letter",
               "status": "draft",
               "project_id": "ALPHA",
@@ -1692,7 +1692,7 @@
               "synthetic_data": true
             },
             {
-              "draft_id": "drf_01M93FRHD96YX8Y1A0P1X9E3P9",
+              "draft_id": "drf_01M93G15F794TS3JEXXWNJ7ZW1",
               "kind": "rfi",
               "status": "draft",
               "project_id": "ALPHA",
@@ -1702,7 +1702,7 @@
               "subject": "Request for information: ALPHA SWGR-B",
               "points": [
                 {
-                  "text": "Rev B is still under review, so sections 3 to 5 stay on hold. Please provide A disposition on submittal 26 23 00-004 Rev B that covers sections 3 to 5. Question: When will Rev B of 26 23 00-004 be reviewed? Sections 3 to 5 cannot be released until then.",
+                  "text": "Rev B is still under review, so sections 3 to 5 stay on hold. Needed: A disposition on submittal 26 23 00-004 Rev B that covers sections 3 to 5. Question: When will Rev B of 26 23 00-004 be reviewed? Sections 3 to 5 cannot be released until then.",
                   "sources": [
                     {
                       "run_id": "run_01KC00SYNTHPREV000000000R3",
@@ -1715,14 +1715,14 @@
                 }
               ],
               "citations": [],
-              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: engineer of record\nFrom: buyer, who reviews, approves and sends this draft\nSubject: Request for information: ALPHA SWGR-B\n\nTo decide whether package SWGR-B on project ALPHA can be released, we need the information below.\n\n1. Rev B is still under review, so sections 3 to 5 stay on hold. Please provide A disposition on submittal 26 23 00-004 Rev B that covers sections 3 to 5. Question: When will Rev B of 26 23 00-004 be reviewed? Sections 3 to 5 cannot be released until then. (no document on file yet: this point asks for it)\n\nPlease answer each point with the document that shows it. Until then the package stays on hold.\n",
+              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: engineer of record\nFrom: buyer, who reviews, approves and sends this draft\nSubject: Request for information: ALPHA SWGR-B\n\nTo decide whether package SWGR-B on project ALPHA can be released, we need the information below.\n\n1. Rev B is still under review, so sections 3 to 5 stay on hold. Needed: A disposition on submittal 26 23 00-004 Rev B that covers sections 3 to 5. Question: When will Rev B of 26 23 00-004 be reviewed? Sections 3 to 5 cannot be released until then. (no document on file yet: this point asks for it)\n\nPlease answer each point with the document that shows it. Until then the package stays on hold.\n",
               "synthetic_data": true
             }
           ],
           "withheld": []
         },
         "model_usage": [],
-        "timing_ms": 0,
+        "timing_ms": 1,
         "warnings": []
       }
     },
@@ -1732,7 +1732,7 @@
       "drafts": {
         "schema": "releasegate/1.0",
         "tool": "draft_actions",
-        "run_id": "run_01M93FRHD96YX8Y1A0P1X9E3PD",
+        "run_id": "run_01M93G15F8BBSBQYREDGXAHW6V",
         "as_of": "2026-12-07T09:00:00+05:30",
         "project_id": "ALPHA",
         "package_id": "GEN-1",
@@ -2077,7 +2077,7 @@
         "result": {
           "drafts": [
             {
-              "draft_id": "drf_01M93FRHD96YX8Y1A0P1X9E3PB",
+              "draft_id": "drf_01M93G15F8BBSBQYREDGXAHW6S",
               "kind": "release_letter",
               "status": "draft",
               "project_id": "ALPHA",
@@ -2458,7 +2458,7 @@
               "synthetic_data": true
             },
             {
-              "draft_id": "drf_01M93FRHD96YX8Y1A0P1X9E3PC",
+              "draft_id": "drf_01M93G15F8BBSBQYREDGXAHW6T",
               "kind": "rfi",
               "status": "draft",
               "project_id": "ALPHA",
@@ -2468,7 +2468,7 @@
               "subject": "Request for information: ALPHA GEN-1",
               "points": [
                 {
-                  "text": "The conservative release window closed on 1 December 2026. Only the 50-week end of the quoted range still meets the ROS date. Please provide Written confirmation from Wrenfield Critical Power that a 50-week production slot is available. Question: If we release GEN-1 today, can you confirm a 50-week production slot so that it reaches site by 25 January 2028?",
+                  "text": "The conservative release window closed on 1 December 2026. Only the 50-week end of the quoted range still meets the ROS date. Needed: Written confirmation from Wrenfield Critical Power that a 50-week production slot is available. Question: If we release GEN-1 today, can you confirm a 50-week production slot so that it reaches site by 25 January 2028?",
                   "sources": [
                     {
                       "run_id": "run_01KC00SYNTHPREV000000000R4",
@@ -2481,7 +2481,7 @@
                 }
               ],
               "citations": [],
-              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: buyer\nFrom: project manager, who reviews, approves and sends this draft\nSubject: Request for information: ALPHA GEN-1\n\nTo decide whether package GEN-1 on project ALPHA can be released, we need the information below.\n\n1. The conservative release window closed on 1 December 2026. Only the 50-week end of the quoted range still meets the ROS date. Please provide Written confirmation from Wrenfield Critical Power that a 50-week production slot is available. Question: If we release GEN-1 today, can you confirm a 50-week production slot so that it reaches site by 25 January 2028? (no document on file yet: this point asks for it)\n\nPlease answer each point with the document that shows it. Until then the package stays on hold.\n",
+              "body": "DRAFT. Not sent. ReleaseGate writes drafts only and has no way to send them.\nSYNTHETIC DATA. Every value below comes from synthetic project records.\nTo: buyer\nFrom: project manager, who reviews, approves and sends this draft\nSubject: Request for information: ALPHA GEN-1\n\nTo decide whether package GEN-1 on project ALPHA can be released, we need the information below.\n\n1. The conservative release window closed on 1 December 2026. Only the 50-week end of the quoted range still meets the ROS date. Needed: Written confirmation from Wrenfield Critical Power that a 50-week production slot is available. Question: If we release GEN-1 today, can you confirm a 50-week production slot so that it reaches site by 25 January 2028? (no document on file yet: this point asks for it)\n\nPlease answer each point with the document that shows it. Until then the package stays on hold.\n",
               "synthetic_data": true
             }
           ],
@@ -2498,7 +2498,7 @@
       "drafts": {
         "schema": "releasegate/1.0",
         "tool": "draft_actions",
-        "run_id": "run_01M93FRHDAGP152RQTZHEF4HKZ",
+        "run_id": "run_01M93G15F8BBSBQYREDGXAHW6X",
         "as_of": "2026-12-07T09:00:00+05:30",
         "project_id": "ALPHA",
         "package_id": "UPS-1",
@@ -2892,7 +2892,7 @@
         "result": {
           "drafts": [
             {
-              "draft_id": "drf_01M93FRHDAGP152RQTZHEF4HKY",
+              "draft_id": "drf_01M93G15F8BBSBQYREDGXAHW6W",
               "kind": "release_letter",
               "status": "draft",
               "project_id": "ALPHA",
