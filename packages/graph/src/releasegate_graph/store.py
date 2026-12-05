@@ -19,9 +19,12 @@ from pydantic import BaseModel, ConfigDict
 
 from releasegate_graph.insights import (
     INTERNAL_PROPS,
+    SCORECARD_DOC_TYPES,
     GraphStats,
     PersonActivity,
     VendorExposure,
+    VendorScorecard,
+    vendor_scorecard,
 )
 from releasegate_graph.model import EdgeType, Graph, GraphBuilder, GraphNode, NodeLabel, PropValue
 from releasegate_graph.settings import GraphSettings
@@ -292,6 +295,23 @@ class GraphStore:
             for row in rows
         ]
         return sorted(out, key=lambda r: (-r.orders, r.name))
+
+    def vendor_scorecard(self) -> list[VendorScorecard]:
+        """Same answer as :func:`releasegate_graph.insights.vendor_scorecard`.
+
+        Reads the part of the graph the scorecard rests on (vendors, orders, packages,
+        PO revision documents and the counted package documents) and counts it with the
+        same function, so both sources apply one set of rules.
+        """
+        rows = self._read(
+            "MATCH (n:Entity) "
+            "WHERE n:Vendor OR n:PurchaseOrder OR n:Package "
+            "OR (n:Document AND (EXISTS { (n)-[:REVISION_OF]->(:PurchaseOrder) } "
+            "OR (n.doc_type IN $doc_types AND EXISTS { (n)-[:FILED_UNDER]->(:Package) }))) "
+            "RETURN n.id AS id, n.label AS label, n.name AS name, properties(n) AS props",
+            doc_types=list(SCORECARD_DOC_TYPES),
+        )
+        return vendor_scorecard(self._graph(self._nodes(rows)))
 
     def people(self) -> list[PersonActivity]:
         """Same answer as :func:`releasegate_graph.insights.people_activity`."""

@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 
-from releasegate_graph.insights import people_activity, stats, subgraph, vendor_exposure
+from releasegate_graph.insights import (
+    people_activity,
+    stats,
+    subgraph,
+    vendor_exposure,
+    vendor_scorecard,
+)
 from releasegate_graph.model import Graph, NodeLabel
 from releasegate_graph.project import package_id, po_id
 from releasegate_graph.store import GraphStore
@@ -22,6 +28,7 @@ def test_write_and_read_back_match_memory(store: GraphStore, alpha_beta: Graph) 
     same(store.subgraph("ALPHA"), subgraph(alpha_beta, "ALPHA"))
     same(store.subgraph("ALPHA", "SWGR-A"), subgraph(alpha_beta, "ALPHA", "SWGR-A"))
     assert store.vendors() == vendor_exposure(alpha_beta)
+    assert store.vendor_scorecard() == vendor_scorecard(alpha_beta)
     assert store.people() == people_activity(alpha_beta)
 
 

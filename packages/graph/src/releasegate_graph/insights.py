@@ -168,6 +168,8 @@ _PACKAGE_SIGNALS = {
     "review_comments": SignalKey.REVIEW_COMMENTS,
     "submittal": SignalKey.SUBMITTAL,
 }
+SCORECARD_DOC_TYPES = tuple(sorted(_PACKAGE_SIGNALS))
+"""Types of package document the scorecard counts."""
 
 
 def _cited(doc: GraphNode, quote: str | None) -> CitedDocument:
@@ -338,6 +340,7 @@ def subgraph(graph: Graph, project: str, package: str | None = None) -> Graph:
 
 __all__ = [
     "INTERNAL_PROPS",
+    "SCORECARD_DOC_TYPES",
     "SHARED_LABELS",
     "CitedDocument",
     "GraphStats",
