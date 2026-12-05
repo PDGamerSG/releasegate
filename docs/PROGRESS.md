@@ -62,11 +62,10 @@ Document AI lane, in order. Each item is one pull request.
 
 ## Blocked
 
-- Live model extraction and live evaluation runs need an `ANTHROPIC_API_KEY` in a local `.env`. It was requested on 2026-12-03 and not yet provided. Everything else runs offline from recorded responses, so building continues.
+- Nothing is blocked on keys any more: the owner provided `ANTHROPIC_API_KEY` and `RG_SARVAM_API_KEY` on 2026-12-05. They are in the local `.env` only, and the Sarvam key is also set on `releasegate-api` in Render. The first live Sarvam call translated a hand-off into Hindi, and every number and date was kept.
 
 ## Open questions for the owner
 
-- Please provide an `ANTHROPIC_API_KEY` for the local `.env` (never committed).
 - Division: Students or Professionals?
 - Names and affiliations of all team members, for the Devpost submission.
 - License for the code. Note: `xerparser`, which SPEC §12 and RG-042 plan to use for P6 import, is GPL-3.0 (today it is only a test dependency), and PyMuPDF is AGPL-3.0. If the chosen license is not GPL-compatible, RG-042 will need its own XER reader.
@@ -80,7 +79,7 @@ Document AI lane, in order. Each item is one pull request.
 - RG-118 (partial) adds the evidence graph, merged in #61:
   - `packages/graph` projects all six synthetic projects (608 nodes, 818 edges) into Neo4j: documents by sha256, packages, PO revisions and what supersedes what, vendors, and email senders, recipients, replies and attachments. No model call.
   - The API serves read-only `/v1/graph` routes and answers `503 graph-unavailable` without Neo4j.
-  - `render.yaml` adds `releasegate-graph`, a private Neo4j service with a 10 GB disk and a generated password. The API's pre-deploy step syncs `data/synthetic` into it.
+  - `render.yaml` adds `releasegate-graph`, a private Neo4j service with a 10 GB disk and a generated password. The API's pre-deploy step syncs `data/synthetic` into it. (Replaced on 5 December: that service never started, and the cloud graph now lives in Neo4j AuraDB. See the deploy line below and the amendment to ADR 0004.)
   - `/graph` in the web app draws the graph with filters, search, a node inspector with two-link reach, Alpha preview decisions matched by sha256, and panels for vendor exposure, people, PO revision chains and duplicate files. It reads the API when it answers and the committed snapshot (`just graph-export`) otherwise.
   - Still open for RG-118: facts and verdicts in the graph, after RG-064. Regenerate the snapshot whenever `data/synthetic` changes.
 - RG-065 (partial) adds the MCP server on `feat/mcp-server`:
@@ -200,3 +199,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-05 | RG-102 Draft review UI | #65 | 11 | `/drafts` lists each preview package's drafts to edit, check against their citations and approve under a name; copy, `.eml` and `.txt` unlock only after approval and any edit voids it; nothing is sent. The snapshot is the engine's own output (`just drafts-export`), and the preview envelopes now meet the contract. |
 | 2026-12-05 | RG-202 Vendor delivery-risk scorecard | #66 | 13 | `vendor_scorecard` counts each vendor's PO reissues, holds, cancellations and unsigned revisions, and the review comments and submittals on packages only it supplies, each count listing its documents with sha256 and printed text; no score. Served over Neo4j, the API, MCP, the graph snapshot and `/vendors`. |
 | 2026-12-05 | RG-203 Release calendar feed | #67 | 15 | Hand-off due dates and release window dates as cited all-day events, merged across envelopes; RFC 5545 output with date-free UIDs, parsed back by `icalendar` in tests. Served over `POST /v1/calendar` and `/ics`, the MCP tool `calendar_events`, the `/calendar` page and the `/calendar/alpha.ics` feed. |
+| 2026-12-05 | (deploy) Evidence graph on Neo4j AuraDB | #68 | 3 | The Render Neo4j service never started: its generated password contained `/`, which `NEO4J_AUTH` rejects. Every API deploy since #61 then failed in its pre-deploy sync, so production stayed on #47. The API and MCP now read Neo4j AuraDB Free (`c83b5229`) over TLS, with the password set in the Render dashboard. The Render service is removed from the Blueprint, and a failed graph sync no longer blocks a deploy. Synced from a developer machine: 608 nodes, 818 edges. |
