@@ -35,7 +35,7 @@ Build it **completely and properly**:
 | Product specification | Complete: [`docs/SPEC.md`](docs/SPEC.md) |
 | Build process, backlog, expansion, progress log | Complete: [`docs/`](docs/) |
 | Merged backlog items | M0 and M1 are complete. In M2, RG-027 to RG-035 and RG-124 are merged. In M3, RG-044 to RG-048 are merged: the rule framework and tools 2 to 5. RG-056 (calendar engine), RG-060 (API skeleton), RG-123 (interface preview), RG-075, RG-125 and RG-126 are merged too. Taken early from later milestones: RG-118 (evidence graph, partial, #61), RG-065 (MCP server, partial, #63), RG-101 (`draft_actions`, #64), RG-102 (draft review page, #65) and RG-201 (hand-off translation, #62). |
-| Work in progress | Decision-engine and document lane: RG-049 (rules R1 to R3) is open as PR #57, and RG-036 (submittal extraction) is open as PR #56. Feature lane: RG-202 (vendor scorecard) is open as PR #66, and RG-203 (calendar feed) has just started. See §2.1. |
+| Work in progress | Decision-engine and document lane: RG-049 (rules R1 to R3) is open as PR #57, and RG-036 (submittal extraction) is open as PR #56. Feature lane: RG-202 (vendor scorecard) is merged (#66), and RG-203 (release calendar feed) is open as PR #67. See §2.1. |
 | What to do next | See **Now** and **Next** in [`docs/PROGRESS.md`](docs/PROGRESS.md). Start there. |
 | CI | Lint, type check, tests, hygiene, web and the attribution check run on every pull request. |
 | Hosting | Render, on paid plans only, never free plans: the web app, the API, Postgres 16, Neo4j (private, for the evidence graph) and the MCP server ([`render.yaml`](render.yaml)). Each merge to `main` deploys after CI passes. |
@@ -58,67 +58,12 @@ The last session worked the **feature lane**: features ranked in [`research/feat
 - Keep building the next ranked feature without stopping between pull requests.
 - Use paid Render plans only.
 
-### Open pull request: #66, RG-202 vendor scorecard
+### Open pull request: #67, RG-203 release calendar feed
 
-- Branch `feat/vendor-scorecard`. Auto-merge (merge commit) is on.
-- At handoff, every CI check had passed except `Test`, which was still running. Locally, 2223 tests passed (Neo4j included), and ruff, pyright, pre-commit and the web build were clean.
-- If `Test` fails, fix it on that branch. Do not open a new pull request.
-- What it adds is described in [ADR 0008](docs/decisions/0008-vendor-scorecard.md) and in the RG-202 entry of the backlog.
-
-### In progress: RG-203, calendar feed (E-12, research rank 8)
-
-- **Branch.** `feat/calendar-feed`, cut from `feat/vendor-scorecard`, because both change the MCP server and the same docs. Once #66 has merged, run `git merge origin/main` on it, then open its pull request against `main`.
-- **What is done.** Only `icalendar>=6.1` (7.3.2) has been added to the root `dev` dependency group, in a `build:` commit. It is a test-only parser that validates the ICS this feature writes. No feature code exists yet.
-- **RG-203 is not yet in the backlog or in EXPANSION.** Add it under "Expansion", and mark E-12 as "Taken as RG-203", in the docs commit.
-
-**Design agreed in that session:**
-
-1. **Models: `packages/core/src/releasegate_core/calendar.py`.**
-   - `CalendarEventKind`: `handoff_due`, `latest_release` and `optimistic_release`.
-   - `CalendarSource`: `run_id`, validated with `parse_id(..., IdPrefix.RUN)` like `DraftSource`, plus `tool` and an optional `rule`.
-   - `CalendarEvent`:
-     - identity and timing: `uid`, `kind`, `date`;
-     - where: `project_id`, `package_id`;
-     - text: `title`, `description`;
-     - who and why: `role | None`, `sources` (at least one), `citations: list[Evidence]`;
-     - `synthetic_data`.
-   - `CalendarRequest`: 1 to `MAX_CALENDAR_ENVELOPES = 200` envelopes, from any packages of a project.
-   - `CalendarResult`: `name`, `as_of` and `events`.
-   - This is **not** a `releasegate/1.0` envelope. `ToolName` is closed, and adding a tool to it changes the envelope contract.
-   - Add the three models to `schema_export.py`, and commit the generated schemas.
-2. **Engine: `packages/actions/src/releasegate_actions/calendar.py`.** It provides `calendar_events(request) -> CalendarResult` and `to_ics(result) -> str`. It is deterministic, calls no model and uses no network. The existing AST import ban in `packages/actions/tests/test_no_network.py` must cover the new module.
-   - **Hand-off due dates.** Every `handoff.due_date` in any envelope becomes an all-day event for `handoff.role`.
-     - Merge identical hand-offs into one event that lists every source. The key is project, package, role, rule, reason and due date. For example, the XFMR-2 readiness and window envelopes share one hand-off.
-   - **Release dates.** A `compute_release_window` envelope with status `ok` gives events for `result["latest_release"]` and `result["optimistic_release"]`.
-     - The result is a plain dict until RG-057 types it. Parse ISO dates, and skip any other value.
-     - Cite the window findings' evidence: the lead-time, transit and ROS quotes.
-     - Compute the slack against `as_of` in code. A closed window stays in the calendar, and its description says how many days before `as_of` it closed.
-   - **ICS output, RFC 5545.**
-     - Use CRLF line endings, and fold lines at 75 octets without splitting a UTF-8 character.
-     - Escape `\`, `;`, `,` and line breaks.
-     - Calendar properties: `VERSION:2.0`, `PRODID:-//ReleaseGate//Release calendar//EN`, `CALSCALE:GREGORIAN`, `METHOD:PUBLISH`, and `X-WR-CALNAME` naming the project, marked synthetic.
-     - Each event is all-day: `DTSTART;VALUE=DATE` and `DTEND` on the next day.
-     - `DTSTAMP` is the latest `as_of`, in UTC, so the output is deterministic.
-     - The `UID` is a hash of project, package, kind, role, rule and reason, **without the date**. A re-run that moves a date then updates the same event instead of adding another.
-     - The description starts with `SYNTHETIC DATA.` when the input is synthetic. It then gives the source run, tool and rule, and each citation's document, page, quote and the first 12 characters of its sha256.
-   - **Tests.**
-     - Parse the output with `icalendar.Calendar.from_ical`, and assert that every event's `errors` list is empty.
-     - Check folding and escaping.
-     - Check that the UID stays the same when a date moves.
-     - Check the merging of identical hand-offs, a window that has already closed, and a `needs_human` window with no date.
-     - Run all of the above under the socket-blocking fixture.
-3. **Where it is served.**
-   - The API serves `POST /v1/calendar`, which returns JSON, and `POST /v1/calendar/ics`, which returns `text/calendar`. Model the router on `apps/api/src/releasegate_api/drafts.py`, then regenerate `apps/api/openapi.json`.
-   - The MCP server gets a read-only tool, `calendar_events(envelopes)`. Add it to the tool list in `apps/mcp/tests/test_documents.py`.
-   - A new `just calendar-export` recipe writes `apps/web/public/calendar/alpha.ics` from the preview envelopes. Reuse `apps/web/scripts/export-preview-envelopes.mjs`, as `drafts-export` does. The deployed site then serves a feed that a calendar can subscribe to, at `/calendar/alpha.ics`.
-   - In the web app, add an agenda of the dates, with "Download .ics" and "Subscribe" (`webcal://`) controls, on `/priority` or a new page.
-   - Add a contract test for the snapshot, like `tests/test_web_drafts_snapshot.py`.
-4. **Docs, in the same pull request.**
-   - ADR 0009, and its row in `docs/decisions/README.md`.
-   - EXPANSION (E-12) and BACKLOG (RG-203).
-   - SPEC: the MCP tool list, the §13 REST list and the §14 web views.
-   - PROGRESS and README.
-   - The READMEs of `apps/mcp` and `packages/actions`.
+- Branch `feat/calendar-feed`. Auto-merge (merge commit) is on.
+- Locally, 2286 tests passed (Neo4j included), and ruff, pyright, pre-commit and the web build were clean.
+- If a check fails, fix it on that branch. Do not open a new pull request.
+- What it adds is described in [ADR 0009](docs/decisions/0009-release-calendar.md) and in the RG-203 entry of the backlog. RG-202 (#66) is merged.
 
 ### After RG-203
 
