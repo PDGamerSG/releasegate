@@ -39,6 +39,10 @@ services:
         value: "22"
       - key: NEXT_TELEMETRY_DISABLED
         value: "1"
+      # Inlined at build time. The evidence graph view reads /v1/graph from here and
+      # falls back to the snapshot in public/graph when the API does not answer.
+      - key: NEXT_PUBLIC_RG_API_URL
+        value: https://releasegate-api.onrender.com
 
   - type: web
     name: releasegate-api
