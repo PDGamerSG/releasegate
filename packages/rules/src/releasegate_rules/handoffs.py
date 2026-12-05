@@ -123,15 +123,19 @@ def handoff_for(result: RuleResult, *, package_id: str, due_date: date | None = 
     """The hand-off for one failing or unresolved result."""
     if result.status is RuleStatus.PASS:
         raise ValueError(f"a passing {result.rule.value} result has nobody to hand off to")
-    if result.handoff is not None:
-        return result.handoff.to_handoff(result.rule, due_date)
     owner = DEFAULT_OWNERS[result.rule]
-    question = _fill(owner.question, package_id, result.inputs)
+    question = f"{RULE_TITLES[result.rule]}: {_fill(owner.question, package_id, result.inputs)}"
+    if result.handoff is not None:
+        handoff = result.handoff.to_handoff(result.rule, due_date)
+        if handoff.question is None:
+            # The rule named who and what; the rule's question template says what to ask.
+            handoff = handoff.model_copy(update={"question": question})
+        return handoff
     return Handoff(
         role=owner.role,
         reason=result.detail,
         evidence_needed=_fill(owner.evidence_needed, package_id, result.inputs),
-        question=f"{RULE_TITLES[result.rule]}: {question}",
+        question=question,
         rule=result.rule.value,
         due_date=due_date,
     )

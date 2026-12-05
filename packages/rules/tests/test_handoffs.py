@@ -34,6 +34,19 @@ def test_a_rule_hint_becomes_the_hand_off() -> None:
     assert (handoff.rule, handoff.due_date) == ("R5", date(2026, 12, 18))
 
 
+def test_a_hint_without_a_question_gets_the_rule_question() -> None:
+    hint = HINT.model_copy(update={"question": None})
+    failing = result(
+        RuleId.R2, RuleStatus.FAIL, handoff=hint, inputs={"submittal_number": "26 23 00-003"}
+    )
+    handoff = handoff_for(failing, package_id=PACKAGE)
+    assert (handoff.role, handoff.reason) == (hint.role, hint.reason)
+    assert handoff.question == (
+        "Controlling submittal revision identified: Which revision of 26 23 00-003 was last "
+        "reviewed for SWGR-A?"
+    )
+
+
 @pytest.mark.parametrize("rule", list(RuleId))
 def test_every_rule_has_a_default_owner_with_filled_templates(rule: RuleId) -> None:
     bare = result(rule, RuleStatus.UNRESOLVED, code="not_registered", detail="not evaluated")
