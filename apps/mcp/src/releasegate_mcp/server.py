@@ -3,6 +3,8 @@
 Document tools read one file sent as base64. Package tools take a ``PackageRecords``
 snapshot, load the project's release policy, resolve the controlling records and run
 one specialist; each returns the ``releasegate/1.0`` envelope its own tests check.
+``compute_release_window`` reads the same snapshot, and ``rank_release_priority`` ranks
+readiness verdicts and windows across projects.
 ``draft_actions`` turns those envelopes into drafts for a person to review and send, and
 ``calendar_events`` lists their due dates and release dates.
 Graph tools read the evidence graph from Neo4j when it is configured, otherwise from
@@ -41,6 +43,7 @@ from releasegate_core.executive_brief import (
 )
 from releasegate_core.ids import IdPrefix, content_id, new_id
 from releasegate_core.policy import Policy, PolicyError, load_policy
+from releasegate_core.priority import MAX_PRIORITY_ENVELOPES
 from releasegate_core.records import ExtractionIssue, PackageRecords, PoRevision
 from releasegate_core.release_evidence import ReleaseEvidencePacket, ReleaseEvidenceRequest
 from releasegate_core.revision_comparison import RevisionComparison, RevisionComparisonRequest
@@ -61,6 +64,8 @@ from releasegate_rules.authority import authority_envelope, check_authority
 from releasegate_rules.configuration import configuration_envelope, match_configuration
 from releasegate_rules.controlling import controlling_envelope, resolve_controlling_records
 from releasegate_rules.notes import notes_envelope, track_review_notes
+from releasegate_schedule.priority import PriorityInputError, rank_release_priority
+from releasegate_schedule.window import WindowInputError, compute_release_window
 
 log = logging.getLogger(__name__)
 
@@ -81,6 +86,14 @@ evidence, and a hand-off naming who must act when the answer is needs_human or b
 Start with resolve_controlling_records, then match_configuration, check_authority and
 track_review_notes. They never answer ready: the release decision comes from
 check_release_readiness, which is not served yet.
+
+compute_release_window takes the same snapshot, and optionally the package's readiness
+verdict, and returns the latest safe release date (conservative and optimistic), the
+slack in days and every input with its source. A quote that does not say what starts
+its lead-time clock, or whether its weeks are calendar or working weeks, comes back as
+needs_human with the exact question for the supplier. rank_release_priority takes the
+readiness verdicts and release windows of any packages, across projects, and ranks them
+with the next action, the role that owns it and the date it is due.
 
 draft_actions takes the envelopes of one package and drafts what they call for: a
 resubmittal request to the supplier, approval requests, RFIs, and a release letter only
@@ -371,6 +384,67 @@ def build_server(
             result, policy, run_id=new_id(IdPrefix.RUN), synthetic_data=records.synthetic_data
         )
         return _timed(envelope, started)
+
+    # Schedule tools -------------------------------------------------------------------
+
+    @mcp.tool(
+        name="compute_release_window",
+        title="Compute the release window",
+        annotations=_READ_ONLY,
+    )
+    def compute_release_window_tool(
+        records: PackageRecords,
+        readiness: Annotated[
+            Envelope | None,
+            Field(
+                description="The package's check_release_readiness envelope, when there is "
+                "one. It says whether a resubmittal is still needed (which takes a review "
+                "cycle off an approval-based window) and whether release is still gated by "
+                "drawings.",
+            ),
+        ] = None,
+    ) -> Envelope:
+        """Tool 7. The latest date the package can be released to manufacture and still
+        reach site by its required-on-site date: ROS less the site buffer, transit and the
+        quoted lead time, on the factory and site calendars of the project policy.
+        Returns the conservative (longest lead time) and optimistic (shortest) dates, the
+        slack in days from records.as_of (negative when the window has closed), the
+        schedule float and delay cost of the package, and every input with its source;
+        policy defaults are labeled as assumptions. A quote whose clock basis or week type
+        is missing or ambiguous gives needs_human with the question for the supplier."""
+        policy = tools.policy(records.project_id)
+        try:
+            return compute_release_window(records, policy, readiness=readiness)
+        except WindowInputError as exc:
+            raise ToolError(str(exc)) from exc
+
+    @mcp.tool(
+        name="rank_release_priority",
+        title="Rank packages by release priority",
+        annotations=_READ_ONLY,
+    )
+    def rank_release_priority_tool(
+        envelopes: Annotated[
+            list[Envelope],
+            Field(
+                min_length=1,
+                max_length=MAX_PRIORITY_ENVELOPES,
+                description="check_release_readiness and compute_release_window envelopes "
+                "of any packages and projects, at most one of each per package, exactly as "
+                "they were returned.",
+            ),
+        ],
+    ) -> Envelope:
+        """Tool 8. Rank the portfolio by what to chase first: blocked packages whose
+        window has closed, then blocked, needs_human, ready_partial and ready; within each,
+        the least slack, then critical and low-float schedule activities, then the highest
+        cost of delay, then project and package id. Each row gives the next action, the
+        role that owns it, the date it is due to keep the window, and its evidence. A
+        package with no readiness verdict is never ranked as ready."""
+        try:
+            return rank_release_priority(envelopes)
+        except PriorityInputError as exc:
+            raise ToolError(str(exc)) from exc
 
     # Drafts ---------------------------------------------------------------------------
 

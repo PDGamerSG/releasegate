@@ -37,6 +37,8 @@ def test_every_tool_is_listed_read_only(server: MCPServer) -> None:
         "match_configuration",
         "check_authority",
         "track_review_notes",
+        "compute_release_window",
+        "rank_release_priority",
         "draft_actions",
         "calendar_events",
         "graph_overview",

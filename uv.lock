@@ -1463,6 +1463,7 @@ dependencies = [
     { name = "releasegate-docai" },
     { name = "releasegate-graph" },
     { name = "releasegate-rules" },
+    { name = "releasegate-schedule" },
     { name = "starlette" },
     { name = "uvicorn" },
 ]
@@ -1478,6 +1479,7 @@ requires-dist = [
     { name = "releasegate-docai", editable = "packages/docai" },
     { name = "releasegate-graph", editable = "packages/graph" },
     { name = "releasegate-rules", editable = "packages/rules" },
+    { name = "releasegate-schedule", editable = "packages/schedule" },
     { name = "starlette", specifier = ">=0.46" },
     { name = "uvicorn", specifier = ">=0.35" },
 ]
