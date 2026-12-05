@@ -47,6 +47,7 @@ from releasegate_docai.extract.authority import read_authority_matrix
 from releasegate_docai.extract.closures import read_note_closures
 from releasegate_docai.extract.commercial import commercial_from_po
 from releasegate_docai.extract.delegation import read_delegation
+from releasegate_docai.extract.deposit import DepositConfirmation, read_deposit
 from releasegate_docai.extract.early_release import read_early_release
 from releasegate_docai.extract.po import read_purchase_order
 from releasegate_docai.extract.quote import read_quote
@@ -92,6 +93,9 @@ class Extracted:
     quotes: list[Quote] = field(default_factory=list[Quote])
     schedule_activities: list[ScheduleActivity] = field(default_factory=list[ScheduleActivity])
     issues: list[ExtractionIssue] = field(default_factory=list[ExtractionIssue])
+    deposits: list[DepositConfirmation] = field(default_factory=list[DepositConfirmation])
+    """Deposit confirmations with the order each names. Ingestion keeps, as commercial
+    status, only those whose order is one of the package's own."""
     package_types: list[PackageType] = field(default_factory=list[PackageType])
     """Package types the document's attribute tables matched, when no package type was
     given. Used only to infer the package type; never a record."""
@@ -230,6 +234,16 @@ def _addendum(data: bytes, context: ReadContext) -> Extracted:
     return Extracted(addenda=found, issues=result.issues)
 
 
+def _deposit(data: bytes, context: ReadContext) -> Extracted:
+    result = read_deposit(
+        data, doc_id=context.doc_id, sha256=context.sha256, file_name=context.file_name
+    )
+    if not result.confirmations:
+        # An ordinary email: that it confirms no deposit is not an issue.
+        return Extracted()
+    return Extracted(deposits=result.confirmations, issues=result.issues)
+
+
 def _schedule(data: bytes, context: ReadContext) -> Extracted:
     result = read_schedule(
         data, doc_id=context.doc_id, sha256=context.sha256, file_name=context.file_name
@@ -254,6 +268,8 @@ EARLY_RELEASE = Reader("early_release", _early_release)
 """Registered for release authorizations and for every email; an email that releases
 nothing gives nothing, not an issue."""
 SCHEDULE = Reader("schedule", _schedule)
+DEPOSIT = Reader("deposit", _deposit)
+"""Registered for every email; an email that confirms no deposit gives nothing."""
 ADDENDUM = Reader("addendum", _addendum)
 """Adds an addendum record only when the document prints an addendum number."""
 
@@ -263,7 +279,7 @@ DEFAULT_READERS: dict[DocType, tuple[Reader, ...]] = {
     DocType.SUBMITTAL: (SUBMITTAL, STAMP),
     DocType.TRANSMITTAL: (TRANSMITTAL, STAMP),
     DocType.REVIEW_COMMENTS: (REVIEW_COMMENTS,),
-    DocType.EMAIL: (NOTE_CLOSURES, DELEGATION, EARLY_RELEASE),
+    DocType.EMAIL: (NOTE_CLOSURES, DELEGATION, EARLY_RELEASE, DEPOSIT),
     DocType.RFI: (NOTE_CLOSURES,),
     DocType.QUOTE: (QUOTE,),
     DocType.AUTHORITY_MATRIX: (AUTHORITY_MATRIX,),
@@ -295,6 +311,7 @@ def with_readers(
 __all__ = [
     "ADDENDUM",
     "DEFAULT_READERS",
+    "DEPOSIT",
     "NOTE_CLOSURES",
     "PURCHASE_ORDER",
     "REVIEW_COMMENTS",

@@ -64,6 +64,7 @@ from releasegate_core.records import (
     SubmittalRevision,
 )
 from releasegate_docai.classify import Classification, Classifier
+from releasegate_docai.extract.deposit import DepositConfirmation
 from releasegate_docai.ingest.readers import (
     DEFAULT_READERS,
     Extracted,
@@ -442,6 +443,34 @@ def _commercial(
     )
 
 
+def _own_deposits(
+    found: Sequence[DepositConfirmation],
+    orders: Sequence[PoRevision],
+    issues: list[ExtractionIssue],
+) -> list[CommercialStatus]:
+    """The deposit confirmations that name one of the package's own orders.
+
+    A confirmation for another order (one filed with the project, say) never counts for
+    this package; it gets an issue so a person can see it was read and set aside.
+    """
+    own = {_key(order.po_number.value) for order in orders}
+    kept: list[CommercialStatus] = []
+    for confirmation in found:
+        if _key(confirmation.po_number.value) in own:
+            kept.append(confirmation.status)
+        else:
+            issues.append(
+                _issue(
+                    confirmation.status.doc_id,
+                    "commercial.deposit_paid",
+                    "other_order",
+                    f"the deposit is for {confirmation.po_number.value}, "
+                    "which is not an order of this package",
+                )
+            )
+    return kept
+
+
 def _schedule(
     found: Sequence[ScheduleActivity], issues: list[ExtractionIssue]
 ) -> list[ScheduleActivity]:
@@ -492,13 +521,15 @@ def _prefer_text_layer[R: SubmittalRevision | PoRevision](
     describe: Callable[[R], str],
     field_name: str,
     issues: list[ExtractionIssue],
+    originals: dict[str, str] | None = None,
 ) -> list[R]:
     """``found`` without OCR copies of a revision that a text-layer document also gives.
 
     A scan of a document that is also filed as a native PDF reads as a second copy of the
     same revision, with OCR's errors. The text-layer copy is used and the scan gets an
     issue naming it. Two copies read the same way (both native or both OCR) are both kept,
-    so the rules see the repeat and ask a person.
+    so the rules see the repeat and ask a person. ``originals`` collects, for each scan set
+    aside, the document used instead.
     """
     native = {
         identity(r): r for r in found if r.revision.evidence.method is not ExtractionMethod.OCR
@@ -516,6 +547,8 @@ def _prefer_text_layer[R: SubmittalRevision | PoRevision](
                     f"{original.doc_id}; that copy is used",
                 )
             )
+            if originals is not None:
+                originals[record.doc_id] = original.doc_id
             continue
         kept.append(record)
     return kept
@@ -563,7 +596,25 @@ def ingest_package(
         chosen, basis = _from_documents(package_id, run.extracted.package_types)
     found = run.extracted
     issues = run.issues
-    commercial = _commercial(found.commercial, issues)
+    originals: dict[str, str] = {}
+    submittal_revisions = _prefer_text_layer(
+        found.submittal_revisions,
+        lambda r: _key(r.submittal_number.value, r.revision.value),
+        lambda r: f"revision {r.revision.value} of {r.submittal_number.value}",
+        "submittal_revision",
+        issues,
+        originals,
+    )
+    po_revisions = _prefer_text_layer(
+        found.po_revisions,
+        lambda r: _key(r.po_number.value, r.revision.value),
+        lambda r: f"revision {r.revision.value} of {r.po_number.value}",
+        "po_revision",
+        issues,
+    )
+    commercial = _commercial(
+        [*found.commercial, *_own_deposits(found.deposits, po_revisions, issues)], issues
+    )
     records = PackageRecords(
         project_id=project_id,
         package_id=package_id,
@@ -573,20 +624,8 @@ def ingest_package(
         as_of=as_of,
         synthetic_data=synthetic_data,
         documents=run.documents,
-        po_revisions=_prefer_text_layer(
-            found.po_revisions,
-            lambda r: _key(r.po_number.value, r.revision.value),
-            lambda r: f"revision {r.revision.value} of {r.po_number.value}",
-            "po_revision",
-            issues,
-        ),
-        submittal_revisions=_prefer_text_layer(
-            found.submittal_revisions,
-            lambda r: _key(r.submittal_number.value, r.revision.value),
-            lambda r: f"revision {r.revision.value} of {r.submittal_number.value}",
-            "submittal_revision",
-            issues,
-        ),
+        po_revisions=po_revisions,
+        submittal_revisions=submittal_revisions,
         transmittals=found.transmittals,
         stamps=found.stamps,
         review_notes=found.review_notes,
