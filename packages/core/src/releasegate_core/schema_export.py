@@ -20,6 +20,7 @@ from releasegate_core.envelope import SCHEMA_VERSION, Envelope, ModelUsage
 from releasegate_core.evidence import Evidence, Finding, Handoff
 from releasegate_core.executive_brief import ExecutiveBrief, ExecutiveBriefRequest
 from releasegate_core.release_evidence import ReleaseEvidencePacket, ReleaseEvidenceRequest
+from releasegate_core.release_window import ReleaseWindowRequest, ReleaseWindowResult
 from releasegate_core.revision_comparison import RevisionComparison, RevisionComparisonRequest
 
 SCHEMA_DIR = Path(__file__).resolve().parents[2] / "schemas" / SCHEMA_VERSION.replace("/", "-")
@@ -41,6 +42,8 @@ PUBLIC_MODELS: dict[str, type[BaseModel]] = {
     "model_usage": ModelUsage,
     "release_evidence_packet": ReleaseEvidencePacket,
     "release_evidence_request": ReleaseEvidenceRequest,
+    "release_window_request": ReleaseWindowRequest,
+    "release_window_result": ReleaseWindowResult,
     "revision_comparison": RevisionComparison,
     "revision_comparison_request": RevisionComparisonRequest,
 }
