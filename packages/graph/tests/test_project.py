@@ -76,6 +76,16 @@ def test_swgr_a_purchase_order_revisions_chain_back_to_rev_0(alpha: Graph) -> No
     assert rev3.props["total_value"] == "1268500.00"
 
 
+def test_status_and_signature_keep_the_text_they_were_read_from(alpha: Graph) -> None:
+    """A hold or a missing signature can be cited from the graph without the PDF."""
+    revisions = [alpha.node(e.source) for e in alpha.of_type(EdgeType.REVISION_OF)]
+    assert revisions
+    for doc in revisions:
+        assert doc is not None
+        assert doc.props["status_quote"] == "Executed"
+        assert doc.props["executed_quote"] == "Executed"
+
+
 def test_purchase_orders_name_their_vendor_and_package(alpha: Graph) -> None:
     order = po_id("ALPHA", "PO-ALPHA-1001")
     supplied = {(e.source, e.target) for e in alpha.of_type(EdgeType.SUPPLIED_BY)}

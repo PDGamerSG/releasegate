@@ -142,6 +142,12 @@ class GraphBuilder:
         return Graph(nodes=nodes, edges=edges)
 
 
+def revision_order(revision: str) -> tuple[int, int, str]:
+    """Sort key for normalized revision labels: numbers before letters, each in natural
+    order, so 0, 1, 2, then A, B."""
+    return (0, int(revision), "") if revision.isdigit() else (1, 0, revision)
+
+
 def merge(*graphs: Graph) -> Graph:
     """One graph from several. Shared nodes (a vendor, a person) appear once."""
     builder = GraphBuilder()
@@ -163,4 +169,5 @@ __all__ = [
     "PropValue",
     "Props",
     "merge",
+    "revision_order",
 ]
