@@ -3,6 +3,8 @@
 Document tools read one file sent as base64. Package tools take a ``PackageRecords``
 snapshot, load the project's release policy, resolve the controlling records and run
 one specialist; each returns the ``releasegate/1.0`` envelope its own tests check.
+``check_release_readiness`` runs tools 2 to 5 and every registered rule R1 to R10 and
+returns the release decision.
 ``draft_actions`` turns those envelopes into drafts for a person to review and send, and
 ``calendar_events`` lists their due dates and release dates.
 Graph tools read the evidence graph from Neo4j when it is configured, otherwise from
@@ -61,6 +63,7 @@ from releasegate_rules.authority import authority_envelope, check_authority
 from releasegate_rules.configuration import configuration_envelope, match_configuration
 from releasegate_rules.controlling import controlling_envelope, resolve_controlling_records
 from releasegate_rules.notes import notes_envelope, track_review_notes
+from releasegate_rules.readiness import check_release_readiness
 
 log = logging.getLogger(__name__)
 
@@ -80,7 +83,10 @@ releasegate/1.0 envelope with findings, verbatim citations, a confidence compute
 evidence, and a hand-off naming who must act when the answer is needs_human or blocked.
 Start with resolve_controlling_records, then match_configuration, check_authority and
 track_review_notes. They never answer ready: the release decision comes from
-check_release_readiness, which is not served yet.
+check_release_readiness, which runs all four and the release rules R1 to R10 and
+answers ready, ready_partial, blocked or needs_human with a rule-by-rule proof trace.
+It answers ready only when every rule passes with cited evidence; a rule that has no
+check yet is unresolved.
 
 draft_actions takes the envelopes of one package and drafts what they call for: a
 resubmittal request to the supplier, approval requests, RFIs, and a release letter only
@@ -370,6 +376,26 @@ def build_server(
         envelope = notes_envelope(
             result, policy, run_id=new_id(IdPrefix.RUN), synthetic_data=records.synthetic_data
         )
+        return _timed(envelope, started)
+
+    @mcp.tool(
+        name="check_release_readiness",
+        title="Decide release readiness",
+        annotations=_READ_ONLY,
+    )
+    def check_release_readiness_tool(records: PackageRecords) -> Envelope:
+        """Tool 6. Decide whether the package may be released to manufacture as of
+        records.as_of: runs tools 2 to 5 and the release rules R1 to R10 under the
+        project's policy. Answers blocked (listing every failing rule), needs_human (with
+        the role, evidence and question for each unresolved rule), ready_partial (stating
+        the released scope exactly) or ready, only when every rule passes with cited
+        evidence. result.proof_trace shows each rule's results and citations."""
+        started = time.perf_counter()
+        policy = tools.policy(records.project_id)
+        try:
+            envelope = check_release_readiness(records, policy)
+        except ValueError as error:
+            raise ToolError(f"The records cannot be decided: {error}") from error
         return _timed(envelope, started)
 
     # Drafts ---------------------------------------------------------------------------
