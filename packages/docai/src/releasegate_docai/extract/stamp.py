@@ -38,6 +38,16 @@ class StampExtraction:
     report: GroundingReport = field(default_factory=GroundingReport)
 
 
+def has_stamp(pages: Sequence[Page]) -> bool:
+    """Whether a page prints a review stamp heading. A document without one carries no
+    stamp, so the ingestion pipeline adds no stamp record for it."""
+    return any(
+        normalize_label(" ".join(page.words[index].text for index in row)) == _HEADING
+        for page in pages
+        for row in block_rows(page)
+    )
+
+
 def _stamp_lines(pages: Sequence[Page], reader: FieldReader) -> list[Located]:
     lines = [
         Line(page.number, tuple(page.words[index] for index in row)).located
@@ -185,4 +195,4 @@ def read_stamp(data: bytes, *, doc_id: str, sha256: str) -> StampExtraction:
     return extract_stamp(read_pdf(data), doc_id=doc_id, sha256=sha256)
 
 
-__all__ = ["StampExtraction", "extract_stamp", "read_stamp"]
+__all__ = ["StampExtraction", "extract_stamp", "has_stamp", "read_stamp"]
