@@ -33,7 +33,12 @@ from releasegate_core.policy import Policy, PolicyError, load_policy
 from releasegate_core.records import ExtractionIssue, PackageRecords, PoRevision
 from releasegate_docai.classify import ACCEPT, Classification, Classifier
 from releasegate_docai.extract.po import read_purchase_order
-from releasegate_graph.insights import GraphStats, PersonActivity, VendorExposure
+from releasegate_graph.insights import (
+    GraphStats,
+    PersonActivity,
+    VendorExposure,
+    VendorScorecard,
+)
 from releasegate_graph.model import Graph, GraphNode
 from releasegate_graph.store import GraphStore
 from releasegate_mcp import __version__
@@ -432,6 +437,16 @@ def build_server(
         """Each vendor with the projects, packages, orders and revisions it appears on.
         Counts only; no predicted score."""
         return tools.ask_graph(tools.graph.vendors)
+
+    @mcp.tool(title="Vendor delivery-risk scorecard", annotations=_READ_ONLY)
+    def graph_vendor_scorecard() -> list[VendorScorecard]:
+        """Each vendor's delivery-risk signals, read from its documents: purchase order
+        revisions reissued after the first on file, revisions printed on hold or
+        cancelled, revisions not executed, and the review comment and submittal documents
+        filed under packages that only this vendor supplies. Every count lists the
+        documents it rests on, with file, sha256 and the printed text where kept. There is
+        no score or prediction; a zero means no such document is on file."""
+        return tools.ask_graph(tools.graph.vendor_scorecard)
 
     @mcp.tool(title="People on project email", annotations=_READ_ONLY)
     def graph_people() -> list[PersonActivity]:

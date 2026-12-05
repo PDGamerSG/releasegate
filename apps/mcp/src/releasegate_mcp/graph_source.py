@@ -17,10 +17,12 @@ from releasegate_graph.insights import (
     GraphStats,
     PersonActivity,
     VendorExposure,
+    VendorScorecard,
     people_activity,
     stats,
     subgraph,
     vendor_exposure,
+    vendor_scorecard,
 )
 from releasegate_graph.model import Graph, GraphBuilder, GraphNode, NodeLabel
 from releasegate_graph.project import project_corpus
@@ -37,6 +39,7 @@ class GraphSource(Protocol):
     def neighborhood(self, node_id: str, depth: int = 1, limit: int = 150) -> Graph: ...
     def search(self, text: str, limit: int = 20) -> list[GraphNode]: ...
     def vendors(self) -> list[VendorExposure]: ...
+    def vendor_scorecard(self) -> list[VendorScorecard]: ...
     def people(self) -> list[PersonActivity]: ...
 
 
@@ -94,6 +97,9 @@ class MemoryGraph:
     def vendors(self) -> list[VendorExposure]:
         return vendor_exposure(self.graph)
 
+    def vendor_scorecard(self) -> list[VendorScorecard]:
+        return vendor_scorecard(self.graph)
+
     def people(self) -> list[PersonActivity]:
         return people_activity(self.graph)
 
@@ -144,6 +150,9 @@ class FolderGraph:
 
     def vendors(self) -> list[VendorExposure]:
         return self.load().vendors()
+
+    def vendor_scorecard(self) -> list[VendorScorecard]:
+        return self.load().vendor_scorecard()
 
     def people(self) -> list[PersonActivity]:
         return self.load().people()

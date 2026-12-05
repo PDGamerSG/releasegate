@@ -29,7 +29,14 @@ from releasegate_core.records import PoRevision
 from releasegate_docai.classify import Classification, Classifier
 from releasegate_docai.extract.po import normalize_revision, read_purchase_order
 from releasegate_docai.mail import MailMessage, build_threads, parse_mail
-from releasegate_graph.model import EdgeType, Graph, GraphBuilder, NodeLabel, merge
+from releasegate_graph.model import (
+    EdgeType,
+    Graph,
+    GraphBuilder,
+    NodeLabel,
+    merge,
+    revision_order,
+)
 
 log = logging.getLogger(__name__)
 
@@ -129,11 +136,6 @@ def _classify(classifier: Classifier, file: ManifestFile, data: bytes) -> Classi
         return None
 
 
-def _revision_key(revision: str) -> tuple[int, int, str]:
-    """Numbers before letters, each in natural order: 0, 1, 2, then A, B."""
-    return (0, int(revision), "") if revision.isdigit() else (1, 0, revision)
-
-
 def _add_po(p: _Projection, file: ManifestFile, node: str, data: bytes) -> dict[str, Any]:
     try:
         extraction = read_purchase_order(data, doc_id=node, sha256=file.sha256)
@@ -170,8 +172,10 @@ def _add_po(p: _Projection, file: ManifestFile, node: str, data: bytes) -> dict[
         props["revision_date"] = record.revision_date.value.isoformat()
     if record.status is not None:
         props["po_status"] = record.status.value.value
+        props["status_quote"] = record.status.evidence.quote
     if record.executed is not None:
         props["executed"] = record.executed.value
+        props["executed_quote"] = record.executed.evidence.quote
     if record.total_value is not None:
         props["total_value"] = str(record.total_value.value)
     if record.package_tag is not None:
@@ -190,7 +194,7 @@ def _link_revisions(p: _Projection) -> None:
         by_revision: dict[str, list[_PoDoc]] = defaultdict(list[_PoDoc])
         for doc in docs:
             by_revision[normalize_revision(doc.record.revision.value)].append(doc)
-        ordered = sorted(by_revision, key=_revision_key)
+        ordered = sorted(by_revision, key=revision_order)
         for i, revision in enumerate(ordered):
             for doc in by_revision[revision]:
                 stated = doc.record.supersedes

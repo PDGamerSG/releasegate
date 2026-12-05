@@ -115,7 +115,15 @@ export function GraphExplorer({ overlay }: { overlay: Overlay }) {
 
   useEffect(() => {
     loadIndex()
-      .then(setIndex)
+      .then((found) => {
+        // `/graph?project=BETA&node=doc:…` opens one project with one node selected.
+        const params = new URLSearchParams(window.location.search);
+        const wanted = params.get("project")?.toUpperCase();
+        if (wanted && found.projects.includes(wanted)) setProject(wanted);
+        const node = params.get("node");
+        if (node) setSelected(node);
+        setIndex(found);
+      })
       .catch(() => setError("The graph could not be loaded."));
   }, []);
 

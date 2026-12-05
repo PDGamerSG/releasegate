@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from releasegate_graph.model import EdgeType, GraphBuilder, NodeLabel, merge
+from releasegate_graph.model import EdgeType, GraphBuilder, NodeLabel, merge, revision_order
 
 
 def test_builder_keeps_each_node_and_edge_once_and_fills_gaps() -> None:
@@ -48,3 +48,8 @@ def test_merge_shares_nodes_between_graphs() -> None:
     graph = merge(one.build(), two.build())
     assert len(graph.of_label(NodeLabel.VENDOR)) == 1
     assert len(graph.of_type(EdgeType.SUPPLIED_BY)) == 2
+
+
+def test_revision_order_puts_numbers_before_letters() -> None:
+    labels = ["B", "10", "A", "2", "0"]
+    assert sorted(labels, key=revision_order) == ["0", "2", "10", "A", "B"]

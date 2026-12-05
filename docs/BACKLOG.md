@@ -720,3 +720,8 @@ Add items here as they are taken from [`EXPANSION.md`](EXPANSION.md), using the 
   - Commits (8): Sarvam client · translate routes with the value guard and OpenAPI · tests · one API base URL in the web app · web translate control on hand-offs · Render and env settings · ADR · docs
   - Done when: a hand-off's reason, evidence needed and draft question can be read in ten Indian languages beside the English; the answer is labelled machine translation; any number, date or tag the translation lost is named; quotes are never sent; and without `RG_SARVAM_API_KEY` the routes answer 503 and the web app says so.
   - Note: tested against a stand-in for Sarvam; no live Sarvam call was made, because no key was available. See [ADR 0005](decisions/0005-handoff-translation.md).
+
+- [x] **RG-202 · Vendor delivery-risk scorecard (E-22)**
+  - Branch: `feat/vendor-scorecard` · Depends: RG-118 (graph, partial), RG-065
+  - Commits (13): PO status and signature text on the graph · scorecard counting with tests · Neo4j answer · snapshot index and regenerated snapshot · revision taken from the REVISION_OF link · API route and OpenAPI · MCP tool · graph deep links · `/vendors` page · snapshot contract test · ADR · docs
+  - Done when: each vendor shows how many PO revisions were reissued, held, cancelled or left unsigned, and how many review comments and submittals sit on packages only it supplies; every count lists its documents with sha256 and printed text; there is no score; Neo4j, the API, MCP and the snapshot give the same answer. See [ADR 0008](decisions/0008-vendor-scorecard.md).

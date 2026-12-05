@@ -25,6 +25,9 @@ def test_export_writes_an_index_and_one_file_per_project(tmp_path: Path) -> None
     ]
     graph = json.loads((tmp_path / "ALPHA.json").read_text())
     assert len(graph["nodes"]) == index["projects"][0]["nodes"]
+    vendors = [v["vendor_id"] for v in index["vendors"]]
+    assert [c["vendor_id"] for c in index["scorecard"]] == vendors
+    assert all(len(c["signals"]) == 6 for c in index["scorecard"])
 
 
 def test_sync_without_a_database_says_so(

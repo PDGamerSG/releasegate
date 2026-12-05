@@ -108,6 +108,17 @@ def test_vendor_exposure_counts_orders(server: MCPServer) -> None:
     assert acme["revisions"] == 2
 
 
+def test_vendor_scorecard_counts_the_reissue_and_cites_it(server: MCPServer) -> None:
+    out = call(server, "graph_vendor_scorecard").structured_content
+    assert out is not None
+    [acme] = out["result"]
+    signals = {s["key"]: s for s in acme["signals"]}
+    assert signals["po_reissue"]["count"] == 1
+    [reissue] = signals["po_reissue"]["documents"]
+    assert reissue["doc_id"] == "doc:b"
+    assert signals["po_hold"]["count"] == 0
+
+
 def test_a_graph_database_that_does_not_answer_is_a_tool_error() -> None:
     class Down(MemoryGraph):
         def vendors(self):  # type: ignore[override]
