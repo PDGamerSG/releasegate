@@ -1,0 +1,14 @@
+[project]
+name = "releasegate-actions"
+version = "0.1.0"
+description = "Drafts of release letters, resubmittal requests, approval requests and RFIs. Never sent."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic>=2.9",
+    "releasegate-core",
+]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"

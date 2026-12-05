@@ -3,6 +3,7 @@
 Document tools read one file sent as base64. Package tools take a ``PackageRecords``
 snapshot, load the project's release policy, resolve the controlling records and run
 one specialist; each returns the ``releasegate/1.0`` envelope its own tests check.
+``draft_actions`` turns those envelopes into drafts for a person to review and send.
 Graph tools read the evidence graph from Neo4j when it is configured, otherwise from
 the project folders. No tool writes, sends or contacts anyone.
 """
@@ -23,6 +24,8 @@ from mcp.types import ToolAnnotations
 from neo4j.exceptions import DriverError, Neo4jError
 from pydantic import BaseModel, ConfigDict, Field
 
+from releasegate_actions.engine import DraftInputError, draft_actions
+from releasegate_core.drafts import MAX_DRAFT_ENVELOPES, DraftRequest
 from releasegate_core.enums import DocType, PackageType
 from releasegate_core.envelope import Envelope
 from releasegate_core.ids import IdPrefix, content_id, new_id
@@ -60,6 +63,11 @@ evidence, and a hand-off naming who must act when the answer is needs_human or b
 Start with resolve_controlling_records, then match_configuration, check_authority and
 track_review_notes. They never answer ready: the release decision comes from
 check_release_readiness, which is not served yet.
+
+draft_actions takes the envelopes of one package and drafts what they call for: a
+resubmittal request to the supplier, approval requests, RFIs, and a release letter only
+from a ready verdict with nothing open. Every point cites its source. Drafts are never
+sent: a person reviews, approves and sends them.
 
 Graph tools read the evidence graph that links documents, purchase order revisions,
 vendors and people across projects.
@@ -341,6 +349,31 @@ def build_server(
             result, policy, run_id=new_id(IdPrefix.RUN), synthetic_data=records.synthetic_data
         )
         return _timed(envelope, started)
+
+    # Drafts ---------------------------------------------------------------------------
+
+    @mcp.tool(name="draft_actions", title="Draft letters and requests", annotations=_READ_ONLY)
+    def draft_actions_tool(
+        envelopes: Annotated[
+            list[Envelope],
+            Field(
+                min_length=1,
+                max_length=MAX_DRAFT_ENVELOPES,
+                description="releasegate/1.0 envelopes from the package tools, all for "
+                "the same project and package, exactly as they were returned.",
+            ),
+        ],
+    ) -> Envelope:
+        """Tool 9. Draft what one package's results call for: a request for resubmittal
+        to the supplier for each failing configuration or disposition check, a request for
+        approval or for information to each role a hand-off names, and a release letter
+        only from a ready verdict when no other result is open. Every point cites the
+        findings and documents it comes from. Nothing is sent: each draft names the role
+        that reviews, approves and sends it."""
+        try:
+            return draft_actions(DraftRequest(envelopes=envelopes))
+        except DraftInputError as exc:
+            raise ToolError(str(exc)) from exc
 
     # Graph tools ----------------------------------------------------------------------
 

@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "releasegate-core",
+    "releasegate-actions",
     "releasegate-docai",
     "releasegate-rules",
     "releasegate-schedule",
@@ -37,6 +38,7 @@ package = false
 
 [tool.uv.sources]
 releasegate-core = { workspace = true }
+releasegate-actions = { workspace = true }
 releasegate-docai = { workspace = true }
 releasegate-rules = { workspace = true }
 releasegate-schedule = { workspace = true }
@@ -86,6 +88,7 @@ select = [
 [tool.ruff.lint.isort]
 known-first-party = [
     "releasegate_core",
+    "releasegate_actions",
     "releasegate_docai",
     "releasegate_rules",
     "releasegate_schedule",

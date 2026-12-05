@@ -5,6 +5,7 @@ requires-python = "==3.12.*"
 [manifest]
 members = [
     "releasegate",
+    "releasegate-actions",
     "releasegate-api",
     "releasegate-connectors",
     "releasegate-core",
@@ -1250,6 +1251,7 @@ name = "releasegate"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "releasegate-actions" },
     { name = "releasegate-api" },
     { name = "releasegate-connectors" },
     { name = "releasegate-core" },
@@ -1279,6 +1281,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "releasegate-actions", editable = "packages/actions" },
     { name = "releasegate-api", editable = "apps/api" },
     { name = "releasegate-connectors", editable = "packages/connectors" },
     { name = "releasegate-core", editable = "packages/core" },
@@ -1307,6 +1310,21 @@ dev = [
 ]
 
 [[package]]
+name = "releasegate-actions"
+version = "0.1.0"
+source = { editable = "packages/actions" }
+dependencies = [
+    { name = "pydantic" },
+    { name = "releasegate-core" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "pydantic", specifier = ">=2.9" },
+    { name = "releasegate-core", editable = "packages/core" },
+]
+
+[[package]]
 name = "releasegate-api"
 version = "0.1.0"
 source = { editable = "apps/api" }
@@ -1315,6 +1333,7 @@ dependencies = [
     { name = "httpx" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
+    { name = "releasegate-actions" },
     { name = "releasegate-core" },
     { name = "releasegate-graph" },
     { name = "sqlalchemy" },
@@ -1327,6 +1346,7 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.28" },
     { name = "pydantic", specifier = ">=2.9" },
     { name = "pydantic-settings", specifier = ">=2.6" },
+    { name = "releasegate-actions", editable = "packages/actions" },
     { name = "releasegate-core", editable = "packages/core" },
     { name = "releasegate-graph", editable = "packages/graph" },
     { name = "sqlalchemy", specifier = ">=2.0.36" },
@@ -1422,6 +1442,7 @@ dependencies = [
     { name = "neo4j" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
+    { name = "releasegate-actions" },
     { name = "releasegate-core" },
     { name = "releasegate-docai" },
     { name = "releasegate-graph" },
@@ -1436,6 +1457,7 @@ requires-dist = [
     { name = "neo4j", specifier = ">=6.0" },
     { name = "pydantic", specifier = ">=2.9" },
     { name = "pydantic-settings", specifier = ">=2.6" },
+    { name = "releasegate-actions", editable = "packages/actions" },
     { name = "releasegate-core", editable = "packages/core" },
     { name = "releasegate-docai", editable = "packages/docai" },
     { name = "releasegate-graph", editable = "packages/graph" },
