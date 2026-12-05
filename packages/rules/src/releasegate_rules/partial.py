@@ -1,0 +1,127 @@
+"""What a valid partial release covers (SPEC §4.10, §6).
+
+An early or partial release lets the supplier manufacture a stated scope before the
+submittal review is complete: that is its whole purpose. So when R9 passes through
+``R9.partial_release``, the failures that only say the review is not complete pass
+*within the released scope*:
+
+- ``R2.superseded_without_review``: a newer revision is waiting for review.
+- ``R3.revise_and_resubmit`` and ``R3.for_record_only``: the reviewed revision does not
+  yet permit fabrication.
+- ``R4.note_open``: an open release-blocking note, only when the note names the
+  sections it concerns and none of them is released. A note that names no section, or a
+  release that names components rather than numbered sections, is not covered.
+
+Nothing else is covered. A rejected submittal, a configuration mismatch (R5), an
+unauthorized signer (R6), a later addendum (R7), a commercial prerequisite (R8) or
+missing evidence (R10) still blocks or holds the package, and an unresolved result is
+never covered. A covered result keeps its own evidence, adds the authorization's, and
+records the code it replaced, so the proof trace shows both. The decision built from the
+covered trace is ``ready_partial`` at best, never ``ready``.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Final
+
+from releasegate_core.enums import EvidenceKind, RuleId, RuleStatus
+from releasegate_rules.result import RuleResult
+from releasegate_rules.trace import ProofTrace, TraceEntry
+
+PARTIAL_RELEASE: Final = "R9.partial_release"
+COVERED_CODE: Final = "covered_by_partial_release"
+
+COVERED_FAILURES: Final = frozenset(
+    {"R2.superseded_without_review", "R3.revise_and_resubmit", "R3.for_record_only"}
+)
+NOTE_OPEN: Final = "R4.note_open"
+
+_SECTION_REF = re.compile(
+    r"\bsections?\s+(?:nos?\.?\s*)?(?P<first>\d{1,3})"
+    r"(?:\s*(?P<joint>-|\u2013|to|through|and|,)\s*(?P<second>\d{1,3}))?",
+    re.IGNORECASE,
+)
+
+
+def note_sections(result: RuleResult) -> set[int]:
+    """The section numbers the note's own text names (``Revise sections 3 to 5``)."""
+    found: set[int] = set()
+    for evidence in result.evidence:
+        if evidence.kind is not EvidenceKind.DOCUMENT:
+            continue
+        for match in _SECTION_REF.finditer(evidence.quote):
+            first = int(match["first"])
+            second = int(match["second"]) if match["second"] else first
+            if match["joint"] in {"-", "\u2013", "to", "through"} and second >= first:
+                found.update(range(first, second + 1))
+            else:
+                found.update({first, second})
+    return found
+
+
+def _released(release: RuleResult) -> set[int]:
+    text = release.inputs.get("sections", "")
+    return {int(part) for part in text.split(",") if part.strip().isdigit()}
+
+
+def _cover(result: RuleResult, release: RuleResult, released: set[int]) -> RuleResult:
+    if result.status is not RuleStatus.FAIL:
+        return result
+    scope = release.inputs.get("scope", "").strip() or "the released scope"
+    if result.code in COVERED_FAILURES:
+        detail = (
+            f"Passes for {scope} only, through the written early release (R9). "
+            f"Outside that scope: {result.detail}"
+        )
+    elif result.code == NOTE_OPEN:
+        concerned = note_sections(result)
+        if not concerned or not released or concerned & released:
+            return result
+        detail = (
+            f"The open note concerns sections {_listed(concerned)}, outside the released "
+            f"sections {_listed(released)}: {result.detail}"
+        )
+    else:
+        return result
+    return RuleResult.passed(
+        result.rule,
+        code=f"{result.rule.value}.{COVERED_CODE}",
+        detail=detail,
+        evidence=(result.evidence[0], *result.evidence[1:], *release.evidence[:1]),
+        subject=result.subject,
+        inputs={**result.inputs, "covered_code": result.code, "released_scope": scope},
+    )
+
+
+def _listed(numbers: set[int]) -> str:
+    return ", ".join(str(n) for n in sorted(numbers))
+
+
+def apply_partial_release(trace: ProofTrace) -> ProofTrace:
+    """The trace with the failures a valid partial release covers passed within its scope.
+
+    Unchanged unless R9 passes with exactly one ``R9.partial_release`` result.
+    """
+    r9 = trace.entry(RuleId.R9)
+    releases = [r for r in r9.results if r.code == PARTIAL_RELEASE]
+    if r9.status is not RuleStatus.PASS or len(releases) != 1:
+        return trace
+    release = releases[0]
+    released = _released(release)
+    entries: list[TraceEntry] = []
+    for entry in trace.entries:
+        if entry.rule in (RuleId.R2, RuleId.R3, RuleId.R4):
+            results = tuple(_cover(r, release, released) for r in entry.results)
+            entry = TraceEntry(rule=entry.rule, title=entry.title, results=results)
+        entries.append(entry)
+    return ProofTrace(entries=tuple(entries))
+
+
+__all__ = [
+    "COVERED_CODE",
+    "COVERED_FAILURES",
+    "NOTE_OPEN",
+    "apply_partial_release",
+    "note_sections",
+]

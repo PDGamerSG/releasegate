@@ -50,6 +50,7 @@ from releasegate_rules.controlling import (
 from releasegate_rules.decision import Decision, decide, hold_for_confidence
 from releasegate_rules.handoffs import CONFIDENCE_RULE, build_handoffs, confidence_handoff, where
 from releasegate_rules.notes import NotesResult, notes_envelope, track_review_notes
+from releasegate_rules.partial import apply_partial_release
 from releasegate_rules.registry import NOT_REGISTERED, RuleRegistry
 from releasegate_rules.rule import RULE_TITLES, Rule
 from releasegate_rules.trace import ProofTrace
@@ -261,7 +262,7 @@ def check_release_readiness(
         computed = dict(outputs)
     ctx = RuleContext(records=records, policy=policy, outputs=computed)
     registry = registry if registry is not None else default_registry()
-    trace = registry.evaluate(ctx)
+    trace = apply_partial_release(registry.evaluate(ctx))
 
     decision = decide(trace)
     confidence = assess_confidence(trace, decision, records, policy)
