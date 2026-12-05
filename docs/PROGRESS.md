@@ -94,7 +94,13 @@ Document AI lane, in order. Each item is one pull request.
     - a release letter only from a ready verdict when nothing else is open.
   - Every point cites its findings and documents. Drafts are always `draft`, and tests block sockets to prove that drafting opens no connection.
   - It is served as the MCP tool `draft_actions` (13 tools now) and as `POST /v1/drafts`.
-  - Next for drafts: RG-102, the review UI where a person edits, approves and exports them. Release letters from real verdicts wait on RG-055.
+  - Release letters from real verdicts wait on RG-055.
+- RG-102 adds the draft review page `/drafts` on `feat/web-drafts`:
+  - It lists each preview package's drafts. A person edits the subject and text, sees each point's citations, and approves the exact text under their name.
+  - Copy, `.eml` (an unsent draft for their own mail client) and `.txt` stay off until approval, and any later edit voids it. Nothing is sent.
+  - The page reads `apps/web/src/preview/drafts.json`, written by `just drafts-export`: the preview envelopes go through `draft_actions`. When `NEXT_PUBLIC_RG_API_URL` is set, "Redraft live" calls `POST /v1/drafts`.
+  - The preview envelopes now meet the contract: valid run ids, an R9 finding on the full releases of UPS-1 and GEN-1, and the supplier hand-off on the XFMR-2 window.
+  - Approvals are kept in the browser only, until accounts exist (RG-062). Rerun `just drafts-export` whenever `src/preview/alpha.ts` changes.
 - RG-201 adds hand-off translation on `feat/handoff-translate`. `POST /v1/translate` sends the reason, the evidence needed and the draft question to Sarvam (`mayura:v1`) and checks that every number, date and tag survives. The package page and the review queue show the translation under the English. To turn it on in the cloud, set `RG_SARVAM_API_KEY` on `releasegate-api` in the Render dashboard; until then the control says translation is not available. No live Sarvam call has been made yet.
 
 ## Status by milestone
