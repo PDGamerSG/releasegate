@@ -6,6 +6,8 @@
   `python -m releasegate_graph export` writes from the same projection code.
 */
 
+import { API_URL } from "@/lib/api";
+
 export type NodeLabel = "Project" | "Package" | "Document" | "PurchaseOrder" | "Vendor" | "Person";
 
 export type EdgeType =
@@ -84,7 +86,7 @@ interface SnapshotIndex {
   people: PersonActivity[];
 }
 
-const API = process.env.NEXT_PUBLIC_RG_API_URL?.replace(/\/$/, "") ?? "";
+const API = API_URL;
 const TIMEOUT_MS = 6000;
 
 async function getJson<T>(url: string): Promise<T> {
