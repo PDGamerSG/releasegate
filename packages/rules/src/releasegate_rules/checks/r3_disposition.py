@@ -10,14 +10,16 @@ policy line either way.
 **Unresolved** when no revision has a review stamp, when a stamp is unreadable
 (adversarial case 10: a rescan is requested), when no disposition is ticked or it was
 read below the policy's OCR threshold, or when a transmittal for the same revision
-states a different disposition.
+states a different disposition. A written approval (an email read as a stamp) is a
+second approval, not the returned stamp, so the transmittal is compared with the
+returned stamps when there are any.
 
 **Passes** on Approved or Approved as Noted. Approved as Noted notes are R4's concern.
 """
 
 from __future__ import annotations
 
-from releasegate_core.enums import Disposition, Role, RuleId
+from releasegate_core.enums import Disposition, ExtractionMethod, Role, RuleId
 from releasegate_core.records import Readability, Stamp
 from releasegate_rules.checks.inputs import controlling_records, low_confidence
 from releasegate_rules.context import RuleContext
@@ -191,7 +193,8 @@ class DispositionPermitsFabrication(Rule):
         inputs: dict[str, str],
         ctx: RuleContext,
     ) -> list[RuleResult]:
-        stamped = {s.disposition.value for s in sub.stamps if s.disposition is not None}
+        physical = [s for s in sub.stamps if s.method is not ExtractionMethod.EMAIL]
+        stamped = {s.disposition.value for s in physical or sub.stamps if s.disposition is not None}
         results: list[RuleResult] = []
         for transmittal in ctx.records.transmittals:
             sent = transmittal.transmittal_date

@@ -7,7 +7,14 @@ from typing import Any
 
 import pytest
 
-from releasegate_core.enums import Disposition, EvidenceKind, Role, RuleId, RuleStatus
+from releasegate_core.enums import (
+    Disposition,
+    EvidenceKind,
+    ExtractionMethod,
+    Role,
+    RuleId,
+    RuleStatus,
+)
 from releasegate_core.records import PoStatus, Readability, Stamp, SubmittalRevision, Transmittal
 from releasegate_rules.checks import (
     ControllingPoExecuted,
@@ -212,3 +219,34 @@ def test_dev_adversarial_submittal_records(
     assert (result.status, result.code) == (expected, code)
     assert result.handoff is not None
     assert trace.status_of(RuleId.R4) is RuleStatus.UNRESOLVED
+
+
+def test_a_written_approval_is_not_compared_with_the_returned_transmittal() -> None:
+    doc_id = "transmittal-b"
+    transmittal = Transmittal(
+        doc_id=doc_id,
+        transmittal_date=g(D3, D3.isoformat(), doc_id),
+        submittal_number=g("26 23 00-001", "26 23 00-001", doc_id),
+        revision=g("B", "B", doc_id),
+        disposition=g(Disposition.APPROVED_AS_NOTED, "APPROVED AS NOTED", doc_id),
+    )
+    returned = stamp("B", D2).model_copy(
+        update={"disposition": g(Disposition.APPROVED_AS_NOTED, "APPROVED AS NOTED", "stamp-b")}
+    )
+    owner = stamp("B", D3).model_copy(
+        update={
+            "doc_id": "owner-email",
+            "disposition": g(Disposition.APPROVED, "approves", "owner-email"),
+            "method": ExtractionMethod.EMAIL,
+        }
+    )
+    results = run_rule(
+        DispositionPermitsFabrication(),
+        make_context(
+            submittal_revisions=[sub("B", D1)],
+            stamps=[returned, owner],
+            transmittals=[transmittal],
+        ),
+    )
+    assert {r.status for r in results} == {RuleStatus.PASS}
+    assert {r.subject for r in results} >= {"owner-email"}
