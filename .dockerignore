@@ -1,0 +1,47 @@
+# Build context for apps/api, apps/mcp and apps/web images. Every image builds from the
+# repository root, so keep this list tight: what is not needed never reaches the daemon.
+
+# Version control, editors and agent settings
+.git
+.github
+.githooks
+.claude
+.vscode
+.idea
+**/.DS_Store
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+**/*.pem
+**/*.key
+
+# Python and Node build output and caches
+**/.venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+**/.hypothesis
+**/*.egg-info
+**/node_modules
+**/.next
+**/.turbo
+**/*.tsbuildinfo
+apps/web/out
+.data
+
+# Tests, evaluation and labels: never shipped, and code under apps/ and packages/ must
+# not read the answer keys or the evaluation lab
+tests
+packages/*/tests
+apps/*/tests
+eval
+data/answer_keys
+data/labels
+
+# Documents and research the services do not read
+docs
+research

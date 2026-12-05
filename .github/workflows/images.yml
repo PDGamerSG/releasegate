@@ -1,0 +1,109 @@
+name: images
+
+# Builds the API, MCP and web images, reports their sizes, and fails when Trivy finds a
+# critical vulnerability that has a fix. Nothing is pushed to a registry.
+on:
+  pull_request:
+    paths:
+      - apps/**
+      - packages/**
+      - policies/**
+      - data/synthetic/**
+      - pyproject.toml
+      - uv.lock
+      - .python-version
+      - .dockerignore
+      - deploy/**
+      - .github/workflows/images.yml
+  push:
+    branches: [main]
+    paths:
+      - apps/**
+      - packages/**
+      - policies/**
+      - data/synthetic/**
+      - pyproject.toml
+      - uv.lock
+      - .python-version
+      - .dockerignore
+      - deploy/**
+      - .github/workflows/images.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: images-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    name: Image (${{ matrix.image }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [api, mcp, web]
+    env:
+      TAG: releasegate-${{ matrix.image }}:ci
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Build
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: apps/${{ matrix.image }}/Dockerfile
+          # The address deploy/docker-compose.yml publishes the API on. Only the web
+          # image reads it; the Python images ignore the argument.
+          build-args: NEXT_PUBLIC_RG_API_URL=http://localhost:8000
+          tags: ${{ env.TAG }}
+          load: true
+          push: false
+          cache-from: type=gha,scope=${{ matrix.image }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image }}
+
+      - name: Report size and user
+        run: |
+          size=$(docker image inspect --format '{{.Size}}' "$TAG")
+          user=$(docker image inspect --format '{{.Config.User}}' "$TAG")
+          if [[ -z "$user" || "$user" == "root" || "$user" == "0" || "$user" == 0:* ]]; then
+            echo "::error::$TAG runs as root"
+            exit 1
+          fi
+          {
+            echo "### $TAG"
+            echo
+            echo "| Size | User |"
+            echo "|---|---|"
+            echo "| $(numfmt --to=iec-i --suffix=B "$size") | $user |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Pinned to a commit, not a tag: the action's tags were hijacked in March 2026
+      # (GHSA-69fq-xp46-6x23). v0.36.0 is an immutable release.
+      - name: Scan for high and critical vulnerabilities (report only)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.TAG }}
+          version: v0.70.0
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          # Vulnerabilities only. The secret scanner flags example JSON in third-party
+          # docstrings; the repository's own secrets check is gitleaks in pre-commit.
+          scanners: vuln
+          format: table
+          exit-code: "0"
+
+      - name: Fail on critical vulnerabilities with a fix
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.TAG }}
+          version: v0.70.0
+          severity: CRITICAL
+          ignore-unfixed: true
+          scanners: vuln
+          format: table
+          exit-code: "1"
+          skip-setup-trivy: true
