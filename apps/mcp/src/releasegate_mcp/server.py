@@ -1,0 +1,420 @@
+"""The ReleaseGate MCP server: the specialists that exist today, as read-only tools.
+
+Document tools read one file sent as base64. Package tools take a ``PackageRecords``
+snapshot, load the project's release policy, resolve the controlling records and run
+one specialist; each returns the ``releasegate/1.0`` envelope its own tests check.
+Graph tools read the evidence graph from Neo4j when it is configured, otherwise from
+the project folders. No tool writes, sends or contacts anyone.
+"""
+
+from __future__ import annotations
+
+import base64
+import binascii
+import hashlib
+import logging
+import time
+from collections.abc import Callable
+from typing import Annotated, Literal
+
+from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
+from mcp.types import ToolAnnotations
+from neo4j.exceptions import DriverError, Neo4jError
+from pydantic import BaseModel, ConfigDict, Field
+
+from releasegate_core.enums import DocType, PackageType
+from releasegate_core.envelope import Envelope
+from releasegate_core.ids import IdPrefix, content_id, new_id
+from releasegate_core.policy import Policy, PolicyError, load_policy
+from releasegate_core.records import ExtractionIssue, PackageRecords, PoRevision
+from releasegate_docai.classify import ACCEPT, Classification, Classifier
+from releasegate_docai.extract.po import read_purchase_order
+from releasegate_graph.insights import GraphStats, PersonActivity, VendorExposure
+from releasegate_graph.model import Graph, GraphNode
+from releasegate_graph.store import GraphStore
+from releasegate_mcp import __version__
+from releasegate_mcp.graph_source import FolderGraph, GraphSource
+from releasegate_mcp.settings import McpSettings
+from releasegate_rules.authority import authority_envelope, check_authority
+from releasegate_rules.configuration import configuration_envelope, match_configuration
+from releasegate_rules.controlling import controlling_envelope, resolve_controlling_records
+from releasegate_rules.notes import notes_envelope, track_review_notes
+
+log = logging.getLogger(__name__)
+
+MAX_FILE_BYTES = 20 * 1024 * 1024
+"""Largest document a tool reads, decoded."""
+_MAX_BASE64 = (MAX_FILE_BYTES + 2) // 3 * 4
+
+INSTRUCTIONS = """\
+ReleaseGate decides whether a long-lead electrical equipment package (switchgear,
+transformers, generators, UPS and similar) may be released to manufacture.
+
+Document tools read one file: classify_document says what it is, and
+extract_purchase_order reads a purchase order and keeps only values printed on it.
+
+Package tools take a PackageRecords snapshot of one package and return a
+releasegate/1.0 envelope with findings, verbatim citations, a confidence computed from
+evidence, and a hand-off naming who must act when the answer is needs_human or blocked.
+Start with resolve_controlling_records, then match_configuration, check_authority and
+track_review_notes. They never answer ready: the release decision comes from
+check_release_readiness, which is not served yet.
+
+Graph tools read the evidence graph that links documents, purchase order revisions,
+vendors and people across projects.
+
+Project data on this server is synthetic. Every tool is read-only.
+"""
+
+_READ_ONLY = ToolAnnotations(read_only_hint=True, open_world_hint=False, idempotent_hint=True)
+
+Base64File = Annotated[
+    str,
+    Field(
+        min_length=4,
+        max_length=_MAX_BASE64,
+        description="The file's bytes, base64-encoded. At most 20 MB once decoded.",
+    ),
+]
+FileName = Annotated[
+    str,
+    Field(
+        min_length=1,
+        max_length=255,
+        description="The file name with its extension, e.g. PO-ALPHA-1001_rev3.pdf. "
+        "The classifier reads cues from it.",
+    ),
+]
+
+
+class _Out(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+
+class DocumentClassification(_Out):
+    """What one document is, with the words that show it."""
+
+    file_name: str
+    doc_id: str
+    sha256: str
+    size_bytes: int
+    classification: Classification
+    needs_human: bool = Field(description="True when the type is unknown or uncertain.")
+
+
+class GroundingCounts(_Out):
+    proposed: dict[str, int]
+    kept: dict[str, int]
+    dropped: dict[str, int]
+
+
+class PurchaseOrderReading(_Out):
+    """A purchase order revision read from one PDF, every value grounded in its text."""
+
+    file_name: str
+    doc_id: str
+    sha256: str
+    status: Literal["read", "needs_human"]
+    reason: str | None = None
+    record: PoRevision | None
+    issues: list[ExtractionIssue]
+    grounding: GroundingCounts
+    package_type: PackageType | None
+
+
+class GraphOverview(_Out):
+    source: Literal["neo4j", "project_folders"]
+    projects: list[str]
+    stats: GraphStats
+
+
+def _decode(content_base64: str) -> bytes:
+    try:
+        data = base64.b64decode(content_base64, validate=True)
+    except (binascii.Error, ValueError) as error:
+        raise ToolError("content_base64 is not valid base64.") from error
+    if not data:
+        raise ToolError("The file is empty.")
+    if len(data) > MAX_FILE_BYTES:
+        raise ToolError("The file is larger than 20 MB.")
+    return data
+
+
+def _timed(envelope: Envelope, started: float) -> Envelope:
+    elapsed = int((time.perf_counter() - started) * 1000)
+    return envelope.model_copy(update={"timing_ms": elapsed})
+
+
+class ReleaseGateTools:
+    """Policy loading and the graph source, shared by every tool of one server."""
+
+    def __init__(self, settings: McpSettings, graph: GraphSource | None = None) -> None:
+        self.settings = settings
+        self.classifier = Classifier()
+        self._policies: dict[str, Policy] = {}
+        store = GraphStore.from_settings(settings) if graph is None else None
+        self.graph_source: Literal["neo4j", "project_folders"] = (
+            "neo4j" if store is not None else "project_folders"
+        )
+        self.graph: GraphSource = graph or store or FolderGraph(settings.corpus_dir)
+
+    def policy(self, project_id: str) -> Policy:
+        """The release policy of ``project_id``, loaded once from ``policies_dir``."""
+        key = project_id.strip().lower()
+        if key not in self._policies:
+            if not key.replace("-", "").replace("_", "").isalnum():
+                raise ToolError(f"{project_id!r} is not a project id.")
+            path = self.settings.policies_dir / f"{key}.yaml"
+            if not path.is_file():
+                raise ToolError(
+                    f"No release policy for project {project_id!r} on this server, so its "
+                    "records cannot be checked. A person must add policies/"
+                    f"{key}.yaml."
+                )
+            try:
+                policy = load_policy(path, relative_to=self.settings.policies_dir.parent)
+            except PolicyError as error:
+                raise ToolError(f"The policy for {project_id!r} is invalid: {error}") from error
+            if policy.project_id != project_id.strip().upper():
+                raise ToolError(
+                    f"policies/{key}.yaml is for project {policy.project_id}, not {project_id!r}."
+                )
+            self._policies[key] = policy
+        return self._policies[key]
+
+    def ask_graph[T](self, question: Callable[[], T]) -> T:
+        try:
+            return question()
+        except FileNotFoundError as error:
+            raise ToolError(f"The evidence graph is not available: {error}.") from error
+        except (DriverError, Neo4jError, OSError) as error:
+            log.warning("graph query failed: %s", type(error).__name__)
+            raise ToolError("The graph database did not answer. Try again later.") from error
+
+
+def build_server(
+    settings: McpSettings | None = None, *, graph: GraphSource | None = None, warm: bool = False
+) -> MCPServer:
+    """The MCP server with every tool registered. ``graph`` replaces the graph source;
+    ``warm`` projects the project folders in the background when no Neo4j is set."""
+    tools = ReleaseGateTools(settings or McpSettings(), graph)
+    if warm and isinstance(tools.graph, FolderGraph):
+        tools.graph.warm()
+    mcp = MCPServer(
+        "releasegate",
+        title="ReleaseGate",
+        description="Release-to-manufacture checks for long-lead electrical equipment.",
+        instructions=INSTRUCTIONS,
+        version=__version__,
+    )
+
+    # Document tools -------------------------------------------------------------------
+
+    @mcp.tool(title="Classify a project document", annotations=_READ_ONLY)
+    def classify_document(
+        file_name: FileName, content_base64: Base64File
+    ) -> DocumentClassification:
+        """Say what one project document is: purchase order, submittal, review stamp,
+        transmittal, authority matrix, contract, email, schedule and so on. Rules read the
+        file name and the text; the answer quotes the words that decided it. A scan with no
+        text layer comes back as unknown with needs_human set."""
+        data = _decode(content_base64)
+        sha256 = hashlib.sha256(data).hexdigest()
+        result = tools.classifier.classify(file_name, data)
+        return DocumentClassification(
+            file_name=file_name,
+            doc_id=content_id(sha256),
+            sha256=sha256,
+            size_bytes=len(data),
+            classification=result,
+            needs_human=result.doc_type is DocType.UNKNOWN or result.confidence < ACCEPT,
+        )
+
+    @mcp.tool(title="Read a purchase order", annotations=_READ_ONLY)
+    def extract_purchase_order(
+        file_name: FileName,
+        content_base64: Base64File,
+        package_type: Annotated[
+            PackageType | None,
+            Field(description="The equipment type, when known; chooses the attribute catalog."),
+        ] = None,
+    ) -> PurchaseOrderReading:
+        """Read one purchase order revision from a PDF with a text layer: number, revision,
+        date, status, whether it is executed, supersession, total and lines. A value is
+        kept only when it is printed in the document; every kept value cites its page,
+        box and quote. Dropped values are listed as issues. Put the record into a
+        PackageRecords snapshot to use it with the package tools."""
+        data = _decode(content_base64)
+        sha256 = hashlib.sha256(data).hexdigest()
+        doc_id = content_id(sha256)
+        try:
+            read = read_purchase_order(
+                data, doc_id=doc_id, sha256=sha256, package_type=package_type
+            )
+        except ValueError as error:
+            raise ToolError(
+                "The file could not be read as a PDF with a text layer. A scan needs OCR "
+                "or a person."
+            ) from error
+        reason = None
+        if read.record is None:
+            reason = "the purchase order number or revision could not be read from the text"
+        return PurchaseOrderReading(
+            file_name=file_name,
+            doc_id=doc_id,
+            sha256=sha256,
+            status="read" if read.record is not None else "needs_human",
+            reason=reason,
+            record=read.record,
+            issues=read.issues,
+            grounding=GroundingCounts(
+                proposed=dict(read.report.proposed),
+                kept=dict(read.report.kept),
+                dropped=dict(read.report.dropped),
+            ),
+            package_type=read.package_type,
+        )
+
+    # Package tools --------------------------------------------------------------------
+
+    @mcp.tool(
+        name="resolve_controlling_records",
+        title="Resolve the controlling records",
+        annotations=_READ_ONLY,
+    )
+    def resolve_controlling_records_tool(records: PackageRecords) -> Envelope:
+        """Tool 2. Work out which purchase order revision and which submittal revision
+        control the package as of records.as_of, and which stamps apply to the reviewed
+        submittal. Ambiguous or missing chains come back as needs_human with a hand-off."""
+        started = time.perf_counter()
+        policy = tools.policy(records.project_id)
+        result = resolve_controlling_records(records, policy)
+        envelope = controlling_envelope(
+            result, run_id=new_id(IdPrefix.RUN), synthetic_data=records.synthetic_data
+        )
+        return _timed(envelope, started)
+
+    @mcp.tool(
+        name="match_configuration",
+        title="Compare PO and approved submittal",
+        annotations=_READ_ONLY,
+    )
+    def match_configuration_tool(records: PackageRecords) -> Envelope:
+        """Tool 3. Compare each release-critical attribute (voltage, ampacity, short-circuit
+        rating, enclosure and so on) of the controlling purchase order with the approved
+        submittal, after unit normalization. A mismatch fails with a hand-off to the
+        engineer of record; an attribute stated on only one side is unresolved."""
+        started = time.perf_counter()
+        policy = tools.policy(records.project_id)
+        controlling = resolve_controlling_records(records, policy)
+        result = match_configuration(records, controlling, policy)
+        envelope = configuration_envelope(
+            result, run_id=new_id(IdPrefix.RUN), synthetic_data=records.synthetic_data
+        )
+        return _timed(envelope, started)
+
+    @mcp.tool(name="check_authority", title="Check signing authority", annotations=_READ_ONLY)
+    def check_authority_tool(records: PackageRecords) -> Envelope:
+        """Tool 4. Check that whoever approved the submittal and whoever authorized the
+        release had authority on that date, for that action and that order value, under the
+        project's authority matrix and any delegation in force."""
+        started = time.perf_counter()
+        policy = tools.policy(records.project_id)
+        controlling = resolve_controlling_records(records, policy)
+        result = check_authority(records, controlling, policy)
+        envelope = authority_envelope(
+            result, run_id=new_id(IdPrefix.RUN), synthetic_data=records.synthetic_data
+        )
+        return _timed(envelope, started)
+
+    @mcp.tool(name="track_review_notes", title="Track review notes", annotations=_READ_ONLY)
+    def track_review_notes_tool(records: PackageRecords) -> Envelope:
+        """Tool 5. List the reviewer's notes on the reviewed submittal, decide under the
+        project policy which ones block release, and whether each is closed by a later
+        revision, a transmittal response or an email."""
+        started = time.perf_counter()
+        policy = tools.policy(records.project_id)
+        controlling = resolve_controlling_records(records, policy)
+        result = track_review_notes(records, controlling, policy)
+        envelope = notes_envelope(
+            result, policy, run_id=new_id(IdPrefix.RUN), synthetic_data=records.synthetic_data
+        )
+        return _timed(envelope, started)
+
+    # Graph tools ----------------------------------------------------------------------
+
+    @mcp.tool(title="Evidence graph overview", annotations=_READ_ONLY)
+    def graph_overview() -> GraphOverview:
+        """The projects in the evidence graph and its node and link counts, and whether
+        the answer came from Neo4j or from the project folders."""
+        return GraphOverview(
+            source=tools.graph_source,
+            projects=tools.ask_graph(tools.graph.projects),
+            stats=tools.ask_graph(tools.graph.stats),
+        )
+
+    @mcp.tool(title="One project's evidence graph", annotations=_READ_ONLY)
+    def graph_project(
+        project: Annotated[str, Field(min_length=1, max_length=40, description="e.g. ALPHA")],
+        package: Annotated[
+            str | None, Field(max_length=60, description="e.g. SWGR-A, for one package only")
+        ] = None,
+    ) -> Graph:
+        """Documents, packages, purchase orders and their links for one project, with the
+        vendors and people linked to them."""
+        found = tools.ask_graph(lambda: tools.graph.subgraph(project.strip().upper(), package))
+        if not found.nodes:
+            raise ToolError(f"No project {project!r} in the evidence graph.")
+        return found
+
+    @mcp.tool(title="What a record links to", annotations=_READ_ONLY)
+    def graph_neighborhood(
+        node_id: Annotated[
+            str,
+            Field(min_length=3, max_length=200, description="e.g. po:ALPHA/PO-ALPHA-1001"),
+        ],
+        depth: Annotated[int, Field(ge=1, le=2)] = 1,
+        limit: Annotated[int, Field(ge=1, le=300)] = 150,
+    ) -> Graph:
+        """A node and what lies within one or two links of it: which documents revise a
+        purchase order, who sent an email, what a vendor supplies. Use graph_search to
+        find node ids."""
+        found = tools.ask_graph(lambda: tools.graph.neighborhood(node_id, depth, limit))
+        if not found.nodes:
+            raise ToolError(f"No node {node_id!r} in the evidence graph.")
+        return found
+
+    @mcp.tool(title="Find records by name", annotations=_READ_ONLY)
+    def graph_search(
+        text: Annotated[str, Field(min_length=2, max_length=80)],
+        limit: Annotated[int, Field(ge=1, le=50)] = 20,
+    ) -> list[GraphNode]:
+        """Nodes whose name contains the text, case ignored: a PO number, a vendor, a
+        person, a file name. Shortest names first."""
+        return tools.ask_graph(lambda: tools.graph.search(text, limit))
+
+    @mcp.tool(title="Vendor exposure across projects", annotations=_READ_ONLY)
+    def graph_vendors() -> list[VendorExposure]:
+        """Each vendor with the projects, packages, orders and revisions it appears on.
+        Counts only; no predicted score."""
+        return tools.ask_graph(tools.graph.vendors)
+
+    @mcp.tool(title="People on project email", annotations=_READ_ONLY)
+    def graph_people() -> list[PersonActivity]:
+        """People on project email, busiest first, with what they sent and received and
+        the projects and packages they touch."""
+        return tools.ask_graph(tools.graph.people)
+
+    return mcp
+
+
+__all__ = [
+    "INSTRUCTIONS",
+    "MAX_FILE_BYTES",
+    "DocumentClassification",
+    "GraphOverview",
+    "PurchaseOrderReading",
+    "ReleaseGateTools",
+    "build_server",
+]
