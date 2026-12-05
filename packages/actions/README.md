@@ -112,6 +112,18 @@ node apps/web/scripts/export-preview-envelopes.mjs \
   | jq '{envelopes: [.packages[].envelopes[]]}' > envelopes.json
 ```
 
+## Release evidence packet
+
+Save one readiness envelope as `verdict.json` and enable `RG_RELEASE_EVIDENCE_ENABLED=true` on the API. Export a copy you can open and print.
+
+```bash
+jq '{verdict: .}' verdict.json | curl --fail-with-body \
+  -H 'Content-Type: application/json' --data-binary @- \
+  http://localhost:8000/v1/release-evidence/print > release-evidence.html
+```
+
+Use `POST /v1/release-evidence` or MCP `release_evidence_packet` for the JSON index. Supply `controlling_records` for the same package and `as_of` time to include its cited revision numbers. Supply a later `newer_verdict` for the same package to mark the exported verdict superseded by that run. Otherwise freshness is unverified. The SHA-256 digest covers the canonical JSON of the original verdict. [ADR 0012](../../docs/decisions/0012-release-evidence-packet.md)
+
 ## Tests
 
 ```bash

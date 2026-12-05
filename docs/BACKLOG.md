@@ -740,3 +740,8 @@ Add items here as they are taken from [`EXPANSION.md`](EXPANSION.md), using the 
   - Branch: `feat/executive-brief` · Depends on RG-203 and RG-065 (partial)
   - Changes include the briefing model, schemas, deterministic report and plain-text rendering, and opt-in REST and MCP entry points.
   - Done when: the brief uses the latest supplied verdict per package, keeps its original source, findings and hand-offs, reports cited deadlines against the seven-day reporting period, and keeps missing dates unknown. Partial release scope remains visible in the email-ready copy. The preview defaults to off. See [ADR 0011](decisions/0011-executive-brief.md).
+
+- [x] **RG-206 · Release evidence packet preview (E-24)**
+  - Branch: `feat/release-evidence-packet` · Depends on RG-204 and RG-065 (partial)
+  - Includes JSON, printable HTML, MCP and tests of the supplied-verdict export.
+  - Done when: the packet keeps the verdict, digest, citation locations and quotes, required hand-offs and optional matching controlling revisions. Document versions stay distinct and a later supplied verdict marks the packet superseded. The preview defaults to off. Live freshness and replay remain part of the stored-verdict work. See [ADR 0012](decisions/0012-release-evidence-packet.md).
