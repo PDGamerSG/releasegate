@@ -3610,6 +3610,26 @@
         "title": "PoStatus",
         "type": "string"
       },
+      "PriorityRequest": {
+        "additionalProperties": false,
+        "description": "Input of ``POST /v1/priority`` and the MCP tool: readiness and window envelopes\nfrom any packages of any projects, exactly as they were returned.",
+        "properties": {
+          "envelopes": {
+            "items": {
+              "$ref": "#/components/schemas/Envelope"
+            },
+            "maxItems": 400,
+            "minItems": 1,
+            "title": "Envelopes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "envelopes"
+        ],
+        "title": "PriorityRequest",
+        "type": "object"
+      },
       "Problem": {
         "additionalProperties": false,
         "description": "An RFC 9457 problem details document.",
@@ -4223,6 +4243,30 @@
           "verdict"
         ],
         "title": "ReleaseEvidenceRequest",
+        "type": "object"
+      },
+      "ReleaseWindowRequest": {
+        "additionalProperties": false,
+        "description": "Input of ``POST /v1/release-window``: one package snapshot and, optionally, its\nreadiness verdict, which tells the window whether a resubmittal is still needed.",
+        "properties": {
+          "readiness": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Envelope"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "records": {
+            "$ref": "#/components/schemas/PackageRecords-Input"
+          }
+        },
+        "required": [
+          "records"
+        ],
+        "title": "ReleaseWindowRequest",
         "type": "object"
       },
       "ReviewNote": {
@@ -6173,6 +6217,60 @@
         ]
       }
     },
+    "/v1/priority": {
+      "post": {
+        "description": "Takes up to 400 `check_release_readiness` and `compute_release_window` envelopes, at most one of each per package. Returns a `rank_release_priority` envelope whose `result.rows` are sorted by SPEC §7.2: blocked with the window closed, blocked, needs_human, ready_partial, ready; then slack, schedule float (critical first) and cost of delay; ties by project and package id. Each row gives `next_action`, `owner_role`, `due_date` and evidence.",
+        "operationId": "priority_v1_priority_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PriorityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Rank packages by what to chase first",
+        "tags": [
+          "schedule"
+        ]
+      }
+    },
     "/v1/readiness": {
       "post": {
         "description": "Takes a `PackageRecords` snapshot of one package. Runs tools 2 to 5 and the release rules R1 to R10 under the project's policy and returns the `check_release_readiness` envelope: `blocked` lists every failing rule, `needs_human` names the role, evidence and question for each unresolved rule, `ready_partial` states the released scope, and `ready` appears only when every rule passes with cited evidence. `result.proof_trace` holds each rule's results.",
@@ -6331,6 +6429,60 @@
         "summary": "Render the verdict and evidence for printing",
         "tags": [
           "release-evidence"
+        ]
+      }
+    },
+    "/v1/release-window": {
+      "post": {
+        "description": "Takes a `PackageRecords` snapshot and, optionally, the package's `check_release_readiness` envelope. Returns a `compute_release_window` envelope whose `result` gives `latest_release` and `optimistic_release`, `slack_days` from the snapshot's `as_of` (negative when the window has closed), the binding event, the package's schedule float and delay cost, and every input with its source. Policy defaults are cited as assumptions. A quote with no clear clock basis or week type gives `needs_human` with the question for the supplier.",
+        "operationId": "release_window_v1_release_window_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseWindowRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Compute one package's latest safe release date",
+        "tags": [
+          "schedule"
         ]
       }
     },
