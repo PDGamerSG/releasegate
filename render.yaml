@@ -8,8 +8,9 @@
 #   releasegate-api   2 CPU, 4 GB   REST API; parses and checks uploaded documents
 #   releasegate-db    0.5 CPU, 1 GB Postgres 16, private network only
 #   releasegate-graph 1 CPU, 2 GB   Neo4j Community, the evidence graph, private network only
+#   releasegate-mcp   1 CPU, 2 GB   MCP server, streamable HTTP at /mcp behind a bearer token
 #
-# The MCP server and the worker join this file under RG-065 and RG-063.
+# The worker joins this file under RG-063.
 services:
   - type: web
     name: releasegate-web
@@ -114,6 +115,53 @@ services:
       # /v1/translate answers 503 and the web app says translation is not available.
       - key: RG_SARVAM_API_KEY
         sync: false
+
+  - type: web
+    name: releasegate-mcp
+    runtime: python
+    plan: 1c-2g
+    region: singapore
+    # The MCP server alone, with the workspace packages its tools call.
+    buildCommand: uv sync --frozen --no-dev --package releasegate-mcp
+    # Streamable HTTP at /mcp. Every request but /healthz needs the bearer token below;
+    # the server refuses to bind 0.0.0.0 without one.
+    startCommand: RG_MCP_PORT=$PORT uv run --no-sync python -m releasegate_mcp --transport http
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass
+    buildFilter:
+      paths:
+        - apps/mcp/**
+        - packages/**
+        - policies/**
+        - data/synthetic/**
+        - pyproject.toml
+        - uv.lock
+        - .python-version
+        - render.yaml
+    envVars:
+      - key: UV_VERSION
+        value: "0.12.13"
+      - key: RG_MCP_HOST
+        value: 0.0.0.0
+      # Generated once; the owner reads it in the dashboard and hands it to clients.
+      - key: RG_MCP_TOKEN
+        generateValue: true
+      - key: RG_POLICIES_DIR
+        value: policies
+      - key: RG_CORPUS_DIR
+        value: data/synthetic
+      # The same evidence graph the API reads, over the private network. The API's
+      # pre-deploy sync fills it.
+      - key: RG_NEO4J_HOST
+        fromService:
+          name: releasegate-graph
+          type: pserv
+          property: host
+      - key: RG_NEO4J_PASSWORD
+        fromService:
+          name: releasegate-graph
+          type: pserv
+          envVarKey: NEO4J_PASSWORD
 
   - type: pserv
     name: releasegate-graph

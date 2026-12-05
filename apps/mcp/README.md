@@ -1,3 +1,93 @@
 # releasegate-mcp
 
-MCP server that exposes the ReleaseGate specialists as tools, over stdio and streamable HTTP, so Amber or any MCP client can call them one at a time or chained.
+The MCP server. It exposes the ReleaseGate specialists as tools so that Amber, Claude Desktop or any MCP client can call them one at a time or chained. It serves both stdio and streamable HTTP.
+
+It is built on the official MCP Python SDK 2.x (`MCPServer`, formerly FastMCP).
+
+Every tool is read-only:
+- No tool writes, sends or contacts anyone.
+- No model is called. The classifier and the PO reader run deterministic rules over the text layer.
+
+## Tools
+
+| Tool | Input | Output |
+|---|---|---|
+| `classify_document` | `file_name`, `content_base64` | Document type, confidence, the words that decided it, sha256 and `doc_id`. `needs_human` when the type is unknown or the confidence is below 0.6. |
+| `extract_purchase_order` | `file_name`, `content_base64`, optional `package_type` | A `PoRevision` record. Every value cites page, box and quote, and values not printed in the document are dropped and listed as issues. `needs_human` when the number or revision cannot be read. |
+| `resolve_controlling_records` (tool 2) | `records`: a `PackageRecords` snapshot | A `releasegate/1.0` envelope |
+| `match_configuration` (tool 3) | `records` | A `releasegate/1.0` envelope |
+| `check_authority` (tool 4) | `records` | A `releasegate/1.0` envelope |
+| `track_review_notes` (tool 5) | `records` | A `releasegate/1.0` envelope |
+| `graph_overview` | none | The projects and node and link counts of the evidence graph, and which source answered |
+| `graph_project` | `project`, optional `package` | One project's documents, orders, packages, vendors and people, with their links |
+| `graph_neighborhood` | `node_id`, `depth` (1 or 2), `limit` | A node and what lies within one or two links of it |
+| `graph_search` | `text`, `limit` | Nodes whose name contains the text |
+| `graph_vendors` | none | Each vendor's projects, packages, orders and revisions |
+| `graph_people` | none | People on project email, busiest first |
+
+How the package tools work:
+- Each tool loads the project's policy from `policies/<project>.yaml` and resolves the controlling records first. The envelope it returns is the same one the rules package builds and tests; the server adds only the run id and `timing_ms`.
+- A project with no policy file is refused with a tool error. The server never falls back to a default policy.
+- The tools take a records snapshot because the stored records and the decision endpoints (RG-064) do not exist yet. When they do, the tools will also accept `project_id`, `package_id` and `as_of`.
+- `ingest_documents`, `check_release_readiness`, `compute_release_window` and `rank_release_priority` register here as they land. No tool on this server returns `ready`.
+
+The graph tools read Neo4j when `RG_NEO4J_URI` or `RG_NEO4J_HOST` is set. Otherwise they project the folders under `RG_CORPUS_DIR` in memory, with the same projection that fills Neo4j. That projection starts in the background when the server starts and takes about 7 seconds.
+
+## Run
+
+```bash
+uv run python -m releasegate_mcp                     # stdio, for a desktop client
+uv run python -m releasegate_mcp --transport http    # streamable HTTP at http://127.0.0.1:8001/mcp
+```
+
+HTTP access rules:
+- Over HTTP, every request except `GET /healthz` must carry `Authorization: Bearer $RG_MCP_TOKEN` once a token is set.
+- The server refuses to bind an address other than localhost without a token.
+- On localhost, the SDK's DNS-rebinding protection checks the `Host` and `Origin` headers.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `RG_MCP_HOST` | `127.0.0.1` | Interface the HTTP transport binds. Containers set `0.0.0.0`. |
+| `RG_MCP_PORT` | `8001` | HTTP port |
+| `RG_MCP_TOKEN` | unset | Bearer token for HTTP. Required off localhost. |
+| `RG_POLICIES_DIR` | `policies` | Per-project release policies |
+| `RG_CORPUS_DIR` | `data/synthetic` | Project folders for the graph tools when no Neo4j is set |
+| `RG_NEO4J_*` | unset | The evidence graph, as in [`packages/graph`](../../packages/graph/README.md) |
+
+Relative paths resolve against the working directory, so start the server from the repository root.
+
+## Claude Desktop
+
+Add this to `claude_desktop_config.json`, with the path of your clone:
+
+```json
+{
+  "mcpServers": {
+    "releasegate": {
+      "command": "uv",
+      "args": ["--directory", "/path/to/releasegate", "run", "python", "-m", "releasegate_mcp"]
+    }
+  }
+}
+```
+
+To reach the cloud server instead, give a client that supports streamable HTTP the URL `https://releasegate-mcp.onrender.com/mcp` and the header `Authorization: Bearer <token>`. The owner holds the token.
+
+A chained call takes three steps:
+1. Call `extract_purchase_order` on each PO revision PDF.
+2. Put the records into `PackageRecords.po_revisions`.
+3. Call `resolve_controlling_records`.
+
+The tests do exactly that with the Alpha SWGR-A revisions.
+
+## Tests
+
+`uv run pytest apps/mcp` calls every tool over an in-memory MCP session, including the error paths:
+- bad base64
+- a file that is not a PDF
+- a project with no policy, or a policy filed under another project
+- a project id containing a path
+- a graph database that does not answer
+- missing project folders
+
+It also checks the token gate.

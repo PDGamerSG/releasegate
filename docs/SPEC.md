@@ -279,7 +279,7 @@ All facts are append-only. Verdicts store the hash of the input snapshot, so any
 |---|---|
 | Language and tooling | Python 3.12 with `uv` workspaces. TypeScript with `pnpm` for the web app. |
 | API | FastAPI, Pydantic v2, SQLAlchemy 2 with Alembic |
-| MCP | FastMCP (MCP spec 2025-11-25), over both stdio and streamable HTTP |
+| MCP | The official MCP Python SDK 2.x (`MCPServer`, formerly FastMCP; MCP spec 2025-11-25), over both stdio and streamable HTTP ([ADR 0006](decisions/0006-mcp-server.md)) |
 | Workers | Redis with Dramatiq (or arq) |
 | Storage | Postgres 16, MinIO locally, S3 or R2 in the cloud. Neo4j 2025 Community for the evidence graph ([ADR 0004](decisions/0004-evidence-graph-neo4j.md)). |
 | Document AI | PyMuPDF, Docling (layout and tables), PaddleOCR PP-OCRv5 (scans), a vision LLM for stamps |
@@ -333,6 +333,12 @@ releasegate/
 
 **MCP tools:** the ten tools in [§5](#5-specialist-suite-mcp-tools). Each has a JSON Schema for its input and output, and a description written so Amber can choose the right tool.
 
+The server in `apps/mcp` ([ADR 0006](decisions/0006-mcp-server.md)) registers each specialist as it lands. Every tool is read-only.
+- **Document tools.** `classify_document` and `extract_purchase_order` read one file sent as base64.
+- **Specialists 2 to 5.** Until stored records exist (RG-064), they take a `PackageRecords` snapshot instead of `project_id`, `package_id` and `as_of`. Each loads the project's policy from `policies/` and returns the library's own envelope.
+- **Graph tools.** `graph_overview`, `graph_project`, `graph_neighborhood`, `graph_search`, `graph_vendors` and `graph_people` read Neo4j, or the project folders when no Neo4j is configured.
+- **Transports.** stdio, and streamable HTTP at `/mcp` with a bearer token (`RG_MCP_TOKEN`). The server refuses to bind any address other than localhost without a token.
+
 **REST:** OpenAPI is generated automatically.
 - `POST /v1/projects` and `GET /v1/projects/{id}`
 - `POST /v1/projects/{id}/documents` (upload) and `GET /v1/documents/{id}` (with pages and extractions)
@@ -378,7 +384,7 @@ releasegate/
 ## 16. Deployment
 
 1. **Local, one command:** `docker compose up` starts api, mcp, worker, web, postgres, redis, minio and neo4j, with seed data loaded.
-2. **Cloud demo URL:** web on Render (or Vercel), API, MCP and workers on Fly.io, Render or Cloud Run, Neon Postgres, and R2 or S3. Neo4j runs as a Render private service with a disk; each API deploy syncs the synthetic projects into it before going live. The MCP endpoint is public, using streamable HTTP with a token.
+2. **Cloud demo URL:** web on Render (or Vercel), API, MCP and workers on Fly.io, Render or Cloud Run, Neon Postgres, and R2 or S3. Neo4j runs as a Render private service with a disk; each API deploy syncs the synthetic projects into it before going live. The MCP endpoint is public, using streamable HTTP with a token: `releasegate-mcp` on Render, reading the same Neo4j.
 3. **Private / air-gapped:** local open-weight models through Ollama or vLLM, with no outbound network enforced in compose. This mode includes an accuracy comparison against cloud models, which covers the brief's "Private deployment" specialist.
 4. **Kubernetes (Round 2):** a Helm chart.
 5. **CI/CD:** GitHub Actions runs lint, types, unit and property tests, end-to-end smoke tests, and the **evaluation gate**. A merge fails if the false-ready count rises or decision accuracy drops.
