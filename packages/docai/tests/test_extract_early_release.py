@@ -20,9 +20,7 @@ from releasegate_docai.extract.early_release import (
 
 from .conftest import DATA, document, text_pdf
 
-DEV_EMAILS = sorted(
-    p for p in DATA.glob("*/*/*early-release*.eml") if p.parts[-3] != "ZETA"
-)
+DEV_EMAILS = sorted(p for p in DATA.glob("*/*/*early-release*.eml") if p.parts[-3] != "ZETA")
 
 
 def _read(data: bytes, name: str = "release.eml") -> EarlyReleaseExtraction:

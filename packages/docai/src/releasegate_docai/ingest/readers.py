@@ -42,6 +42,7 @@ from releasegate_core.records import (
     SubmittalRevision,
     Transmittal,
 )
+from releasegate_docai.extract.addendum import read_addendum
 from releasegate_docai.extract.authority import read_authority_matrix
 from releasegate_docai.extract.closures import read_note_closures
 from releasegate_docai.extract.commercial import commercial_from_po
@@ -223,6 +224,12 @@ def _early_release(data: bytes, context: ReadContext) -> Extracted:
     return Extracted(release_authorizations=result.authorizations, issues=result.issues)
 
 
+def _addendum(data: bytes, context: ReadContext) -> Extracted:
+    result = read_addendum(data, doc_id=context.doc_id, sha256=context.sha256)
+    found = [result.addendum] if result.addendum is not None else []
+    return Extracted(addenda=found, issues=result.issues)
+
+
 def _schedule(data: bytes, context: ReadContext) -> Extracted:
     result = read_schedule(
         data, doc_id=context.doc_id, sha256=context.sha256, file_name=context.file_name
@@ -247,6 +254,8 @@ EARLY_RELEASE = Reader("early_release", _early_release)
 """Registered for release authorizations and for every email; an email that releases
 nothing gives nothing, not an issue."""
 SCHEDULE = Reader("schedule", _schedule)
+ADDENDUM = Reader("addendum", _addendum)
+"""Adds an addendum record only when the document prints an addendum number."""
 
 
 DEFAULT_READERS: dict[DocType, tuple[Reader, ...]] = {
@@ -261,9 +270,9 @@ DEFAULT_READERS: dict[DocType, tuple[Reader, ...]] = {
     DocType.DELEGATION: (DELEGATION,),
     DocType.SCHEDULE: (SCHEDULE,),
     DocType.EARLY_RELEASE: (EARLY_RELEASE,),
+    DocType.ADDENDUM: (ADDENDUM,),
     # Empty slots: classified and listed, each document reported as ``no_reader``.
     DocType.CONTRACT: (),  # contract clauses
-    DocType.ADDENDUM: (),  # addenda
     DocType.PD_LOG: (),  # procurement and delivery log rows
 }
 """The registry :func:`~releasegate_docai.ingest.ingest_package` uses by default.
@@ -284,6 +293,7 @@ def with_readers(
 
 
 __all__ = [
+    "ADDENDUM",
     "DEFAULT_READERS",
     "NOTE_CLOSURES",
     "PURCHASE_ORDER",
