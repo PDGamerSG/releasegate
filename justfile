@@ -32,9 +32,9 @@ schemas:
 migrate *args='upgrade':
     uv run python -m releasegate_core.db.migrate {{args}}
 
-# Start Postgres, Redis and MinIO and wait until they are healthy
+# Start Postgres, Redis, MinIO and Neo4j and wait until they are healthy
 infra-up:
-    docker compose -f deploy/docker-compose.yml up -d --wait postgres redis minio
+    docker compose -f deploy/docker-compose.yml up -d --wait postgres redis minio neo4j
 
 # Stop the infrastructure services (data volumes are kept)
 infra-down:
@@ -44,7 +44,16 @@ infra-down:
 test-infra *args:
     RG_TEST_DATABASE_URL=postgresql+psycopg://releasegate:releasegate@localhost:55432/releasegate \
     RG_TEST_S3_ENDPOINT=http://localhost:59000 \
+    RG_TEST_NEO4J_URI=bolt://localhost:57687 \
     uv run pytest {{args}}
+
+# Project the synthetic documents into the evidence graph (RG_NEO4J_*)
+graph-sync *args:
+    uv run python -m releasegate_graph sync data/synthetic {{args}}
+
+# Rebuild the web app's graph snapshot from the synthetic documents
+graph-export:
+    uv run python -m releasegate_graph export data/synthetic --out-dir apps/web/public/graph
 
 # Start the whole stack locally
 up:

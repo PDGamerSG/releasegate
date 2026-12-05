@@ -1,7 +1,8 @@
 # ReleaseGate local stack.
-# Infrastructure only for now: Postgres 16, Redis and MinIO. Application services join
-# this file as they are built. Host ports are offset (55432, 56379, 59000) so the stack
-# does not collide with services already running on a developer machine.
+# Infrastructure only for now: Postgres 16, Redis, MinIO and Neo4j (the evidence graph).
+# Application services join this file as they are built. Host ports are offset (55432,
+# 56379, 59000, 57687) so the stack does not collide with services already running on a
+# developer machine.
 name: releasegate
 
 services:
@@ -56,7 +57,24 @@ services:
       retries: 20
     restart: unless-stopped
 
+  neo4j:
+    # The same image Render runs; NEO4J_PASSWORD becomes NEO4J_AUTH in its entrypoint.
+    build: ./neo4j
+    environment:
+      NEO4J_PASSWORD: releasegate-dev-only
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 256m
+    ports: ["127.0.0.1:57687:7687", "127.0.0.1:57474:7474"]
+    volumes: [neo4jdata:/data]
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "releasegate-dev-only", "RETURN 1"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+    restart: unless-stopped
+
 volumes:
   pgdata:
   redisdata:
   miniodata:
+  neo4jdata:
