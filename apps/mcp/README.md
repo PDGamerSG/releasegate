@@ -20,6 +20,8 @@ Every tool is read-only:
 | `check_authority` (tool 4) | `records` | A `releasegate/1.0` envelope |
 | `track_review_notes` (tool 5) | `records` | A `releasegate/1.0` envelope |
 | `check_release_readiness` (tool 6) | `records` | The release decision as a `releasegate/1.0` envelope: `ready`, `ready_partial`, `blocked` or `needs_human`, one finding per rule result, hand-offs, and `result.proof_trace` for R1 to R10. See [`packages/rules`](../../packages/rules/README.md#release-decision-tool-6-check_release_readiness). |
+| `compute_release_window` (tool 7) | `records`, optional `readiness`: the package's `check_release_readiness` envelope | A `releasegate/1.0` envelope whose `result` gives `latest_release`, `optimistic_release`, `slack_days`, the binding event, the package's schedule float and delay cost, and every input with its source. `needs_human` with the supplier's question when the quote's clock basis or week type is missing or ambiguous. See [`packages/schedule`](../../packages/schedule/README.md). |
+| `rank_release_priority` (tool 8) | `envelopes`: up to 400 readiness and window envelopes of any packages and projects | A `releasegate/1.0` envelope whose `result.rows` rank the packages by SPEC §7.2, each with `next_action`, `owner_role`, `due_date` and evidence |
 | `draft_actions` (tool 9) | `envelopes`: 1 to 20 envelopes from the tools above, for one package | A `releasegate/1.0` envelope whose `result.drafts` are cited requests and RFIs, and a release letter only from a ready verdict. Nothing is sent. See [`packages/actions`](../../packages/actions/README.md). |
 | `calendar_events` | `envelopes`: 1 to 200 envelopes from any packages of a project | A `CalendarResult`: each hand-off due date and each window's latest and optimistic release date as a cited all-day event, earliest first, and the windows that gave no date. See [ADR 0009](../../docs/decisions/0009-release-calendar.md). |
 | `compare_revisions` (preview) | `snapshots` with two `resolve_controlling_records` envelopes for one package | A `RevisionComparison` with cited before-and-after values, unknowns and both runs' original hand-offs. Set `RG_REVISION_COMPARISON_ENABLED=true` to register the tool. See [ADR 0010](../../docs/decisions/0010-revision-comparison.md). |
@@ -38,7 +40,7 @@ How the package tools work:
 - A project with no policy file is refused with a tool error. The server never falls back to a default policy.
 - The tools take a records snapshot because the stored records and the decision endpoints (RG-064) do not exist yet. When they do, the tools will also accept `project_id`, `package_id` and `as_of`.
 - `check_release_readiness` runs tools 2 to 5 and every rule class exported by `releasegate_rules.checks`, R1 to R10. It answers `ready` only when all ten rules pass with cited evidence. No other tool returns `ready`.
-- `compute_release_window` and `rank_release_priority` register here as they land.
+- `compute_release_window` loads the policy the same way but does not resolve the controlling records; a readiness verdict passed with it must be for the same project and package.
 
 The graph tools read Neo4j when `RG_NEO4J_URI` or `RG_NEO4J_HOST` is set. Otherwise they project the folders under `RG_CORPUS_DIR` in memory, with the same projection that fills Neo4j. That projection starts in the background when the server starts and takes about 7 seconds.
 
