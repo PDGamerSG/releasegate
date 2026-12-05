@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from fastapi import Request
 from sqlalchemy import Engine
 
+from releasegate_api.sarvam import SarvamClient
 from releasegate_api.settings import ApiSettings
 from releasegate_graph.store import GraphStore
 
@@ -24,6 +25,8 @@ class Resources:
     graph: GraphStore | None = None
     """The evidence graph in Neo4j, when ``RG_NEO4J_URI`` or ``RG_NEO4J_HOST`` is set. The
     driver connects lazily, on first use."""
+    translator: SarvamClient | None = None
+    """Hand-off translation through Sarvam, when ``RG_SARVAM_API_KEY`` is set."""
 
 
 def get_resources(request: Request) -> Resources:

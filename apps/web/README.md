@@ -43,3 +43,7 @@ just graph-export
 ```
 
 The layout is a static d3-force run (no animation), drawn in SVG with pan, zoom and node drag. [`src/lib/graph-overlay.ts`](src/lib/graph-overlay.ts) lays the Alpha preview decisions and citations over the graph, matching documents by sha256. Every node is also reachable by keyboard from the list under the graph.
+
+## Hand-off translation
+
+When `NEXT_PUBLIC_RG_API_URL` is set, every hand-off has a "Read this hand-off in" control ([`src/components/translate/HandoffTranslation.tsx`](src/components/translate/HandoffTranslation.tsx)). It sends the reason, the evidence needed and the draft question, never quotes, to `POST /v1/translate`. The answer is shown under the English with the `lang` attribute of its language, labelled machine translation, with a warning that names any number, date or tag that did not come through. When the API has no Sarvam key it answers 503 and the control says translation is not available.

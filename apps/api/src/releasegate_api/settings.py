@@ -9,9 +9,10 @@ from __future__ import annotations
 from functools import cache
 from typing import Annotated, Literal
 
-from pydantic import Field, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import NoDecode
 
+from releasegate_api.sarvam import SarvamModel
 from releasegate_core.settings import CoreSettings
 from releasegate_graph.settings import GraphSettings
 
@@ -20,7 +21,8 @@ LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR"]
 
 class ApiSettings(CoreSettings, GraphSettings):
     """Settings of the REST service. Each field maps to an ``RG_`` variable. The Neo4j
-    fields come from :class:`GraphSettings`; without them the graph routes answer 503."""
+    fields come from :class:`GraphSettings`; without them the graph routes answer 503.
+    Without ``RG_SARVAM_API_KEY`` the translation routes answer 503."""
 
     api_host: str = Field(
         default="127.0.0.1",
@@ -39,12 +41,26 @@ class ApiSettings(CoreSettings, GraphSettings):
         description="Connect and read timeout of each readiness check, in seconds.",
     )
 
+    sarvam_api_key: SecretStr | None = Field(
+        default=None,
+        description="Sarvam API key for hand-off translation. Without it, /v1/translate "
+        "answers 503.",
+    )
+    sarvam_base_url: str = "https://api.sarvam.ai"
+    sarvam_model: SarvamModel = "mayura:v1"
+    sarvam_timeout_s: float = Field(default=15.0, gt=0, le=60)
+
     @field_validator("cors_origins", mode="before")
     @classmethod
     def _split_origins(cls, value: object) -> object:
         if isinstance(value, str):
             return [origin.strip() for origin in value.split(",") if origin.strip()]
         return value
+
+    @field_validator("sarvam_api_key", mode="before")
+    @classmethod
+    def _empty_key_is_none(cls, value: object) -> object:
+        return None if isinstance(value, str) and not value.strip() else value
 
     @field_validator("log_level", mode="before")
     @classmethod

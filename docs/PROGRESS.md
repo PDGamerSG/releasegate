@@ -76,12 +76,13 @@ Document AI lane, in order. Each item is one pull request.
 
 - RG-125 adds the Evidence register on `feat/web-evidence-register`. It indexes cited Project Alpha documents and links their quotes to the existing package viewer.
 - RG-126 adds the Analytics view on `feat/web-analytics`: decision mix, release runway, rule outcomes, cost of delay by role, confidence, citation sources and the six-project corpus, each with a table view.
-- RG-118 (partial) adds the evidence graph on `feat/graph-neo4j`, stacked on `feat/web-analytics`:
+- RG-118 (partial) adds the evidence graph, merged in #61:
   - `packages/graph` projects all six synthetic projects (608 nodes, 818 edges) into Neo4j: documents by sha256, packages, PO revisions and what supersedes what, vendors, and email senders, recipients, replies and attachments. No model call.
   - The API serves read-only `/v1/graph` routes and answers `503 graph-unavailable` without Neo4j.
   - `render.yaml` adds `releasegate-graph`, a private Neo4j service with a 10 GB disk and a generated password. The API's pre-deploy step syncs `data/synthetic` into it.
   - `/graph` in the web app draws the graph with filters, search, a node inspector with two-link reach, Alpha preview decisions matched by sha256, and panels for vendor exposure, people, PO revision chains and duplicate files. It reads the API when it answers and the committed snapshot (`just graph-export`) otherwise.
   - Still open for RG-118: facts and verdicts in the graph, after RG-064. Regenerate the snapshot whenever `data/synthetic` changes.
+- RG-201 adds hand-off translation on `feat/handoff-translate`. `POST /v1/translate` sends the reason, the evidence needed and the draft question to Sarvam (`mayura:v1`) and checks that every number, date and tag survives. The package page and the review queue show the translation under the English. To turn it on in the cloud, set `RG_SARVAM_API_KEY` on `releasegate-api` in the Render dashboard; until then the control says translation is not available. No live Sarvam call has been made yet.
 
 ## Status by milestone
 
@@ -161,3 +162,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-04 | (web) Command menu and count-back meter | #54 | 4 | Cmd+K or Ctrl+K opens a command menu that jumps to any package, opens a cited document at its first citation, or moves between pages; the release-window section counts back from 343 days to 9 on a seven-segment panel meter. Both are adapted from 21st.dev community components and credited in the README. No backlog item; web preview only. |
 | 2026-12-04 | (web) Hero and section placement | #55 | 4 | The overview hero copy is centered beside the switchgear lineup instead of pinned to the bottom of the screen; the release-window section sets the count-back meter beside the slack chart; the envelope card stays in view beside Amber's tool chain. No backlog item; web preview only. |
 | 2026-12-05 | RG-126 Analytics view | #60 | 8 | `/analytics` charts counted by code from the preview envelopes, `policies/alpha.yaml` and the corpus manifests: decision mix, release runway against the fast end of each quote, a rule-by-package outcome grid, cost of delay by hand-off role, confidence against the policy floor, citation sources and files per project. Hover tooltips, keyboard focus and a table under every chart. |
+| 2026-12-05 | RG-118 Evidence graph (partial) | #61 | 26 | `packages/graph` projects all six synthetic projects into Neo4j (608 nodes, 818 edges) with a re-runnable sync; read-only `/v1/graph` routes with 503 without Neo4j; Neo4j in compose, CI and as a Render private service synced on each API deploy; `/graph` explorer with filters, search, two-link reach, Alpha preview overlay and graph panels, falling back to a committed snapshot. Verdicts join the graph after RG-064, so RG-118 stays open. |

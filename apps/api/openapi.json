@@ -214,6 +214,41 @@
         "title": "HealthReport",
         "type": "object"
       },
+      "LanguageInfo": {
+        "properties": {
+          "code": {
+            "enum": [
+              "bn-IN",
+              "gu-IN",
+              "hi-IN",
+              "kn-IN",
+              "ml-IN",
+              "mr-IN",
+              "od-IN",
+              "pa-IN",
+              "ta-IN",
+              "te-IN"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "native": {
+            "title": "Native",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "native"
+        ],
+        "title": "LanguageInfo",
+        "type": "object"
+      },
       "NodeLabel": {
         "description": "Node labels. Every node also carries ``Entity``, which holds the unique ``id``.",
         "enum": [
@@ -437,6 +472,170 @@
             "type": "boolean"
           }
         ]
+      },
+      "SourceText": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "description": "Caller's name for the text, e.g. reason.",
+            "pattern": "^[a-z][a-z_]{0,39}$",
+            "title": "Key",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "text"
+        ],
+        "title": "SourceText",
+        "type": "object"
+      },
+      "TranslateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "target": {
+            "enum": [
+              "bn-IN",
+              "gu-IN",
+              "hi-IN",
+              "kn-IN",
+              "ml-IN",
+              "mr-IN",
+              "od-IN",
+              "pa-IN",
+              "ta-IN",
+              "te-IN"
+            ],
+            "title": "Target",
+            "type": "string"
+          },
+          "texts": {
+            "items": {
+              "$ref": "#/components/schemas/SourceText"
+            },
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "Texts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "target",
+          "texts"
+        ],
+        "title": "TranslateRequest",
+        "type": "object"
+      },
+      "TranslatedText": {
+        "properties": {
+          "intact": {
+            "description": "Every number, date and tag of the source is in the text.",
+            "title": "Intact",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "missing": {
+            "description": "Values of the source the translation lost.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Missing",
+            "type": "array"
+          },
+          "source": {
+            "description": "The English text, unchanged. It stays the record.",
+            "title": "Source",
+            "type": "string"
+          },
+          "text": {
+            "description": "The machine translation.",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "source",
+          "text",
+          "intact",
+          "missing"
+        ],
+        "title": "TranslatedText",
+        "type": "object"
+      },
+      "TranslationResult": {
+        "properties": {
+          "language": {
+            "title": "Language",
+            "type": "string"
+          },
+          "machine_translation": {
+            "const": true,
+            "default": true,
+            "title": "Machine Translation",
+            "type": "boolean"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "native": {
+            "title": "Native",
+            "type": "string"
+          },
+          "notice": {
+            "default": "Machine translation by Sarvam. The English text is the record: check numbers, dates and tags against it before acting.",
+            "title": "Notice",
+            "type": "string"
+          },
+          "provider": {
+            "const": "sarvam",
+            "default": "sarvam",
+            "title": "Provider",
+            "type": "string"
+          },
+          "target": {
+            "enum": [
+              "bn-IN",
+              "gu-IN",
+              "hi-IN",
+              "kn-IN",
+              "ml-IN",
+              "mr-IN",
+              "od-IN",
+              "pa-IN",
+              "ta-IN",
+              "te-IN"
+            ],
+            "title": "Target",
+            "type": "string"
+          },
+          "texts": {
+            "items": {
+              "$ref": "#/components/schemas/TranslatedText"
+            },
+            "title": "Texts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "target",
+          "language",
+          "native",
+          "model",
+          "texts"
+        ],
+        "title": "TranslationResult",
+        "type": "object"
       },
       "VendorExposure": {
         "additionalProperties": false,
@@ -999,6 +1198,107 @@
         "summary": "Vendors with their orders across projects",
         "tags": [
           "graph"
+        ]
+      }
+    },
+    "/v1/translate": {
+      "post": {
+        "description": "Machine translation of short English texts through Sarvam. Each text comes back beside its English source, with `intact: false` and the `missing` values when a number, date or tag did not survive. Send hand-off wording only, never quotes.",
+        "operationId": "translate_v1_translate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TranslateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranslationResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Translate hand-off wording into an Indian language",
+        "tags": [
+          "translate"
+        ]
+      }
+    },
+    "/v1/translate/languages": {
+      "get": {
+        "operationId": "languages_v1_translate_languages_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/LanguageInfo"
+                  },
+                  "title": "Response Languages V1 Translate Languages Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Languages hand-offs can be translated into",
+        "tags": [
+          "translate"
         ]
       }
     }

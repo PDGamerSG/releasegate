@@ -16,6 +16,7 @@ from releasegate_api import health
 from releasegate_api.problems import PROBLEM_RESPONSES, install_problem_handlers
 from releasegate_api.request_id import HEADER, RequestIdMiddleware
 from releasegate_api.resources import Resources
+from releasegate_api.sarvam import SarvamClient
 from releasegate_api.settings import ApiSettings, get_api_settings
 from releasegate_api.v1 import build_v1_router
 from releasegate_api.version import service_version
@@ -30,8 +31,22 @@ DESCRIPTION = (
 )
 
 
-def create_app(settings: ApiSettings | None = None) -> FastAPI:
-    """Build the API. ``settings`` defaults to the ``RG_`` environment."""
+def _translator(settings: ApiSettings) -> SarvamClient | None:
+    if settings.sarvam_api_key is None:
+        return None
+    return SarvamClient(
+        settings.sarvam_api_key.get_secret_value(),
+        model=settings.sarvam_model,
+        base_url=settings.sarvam_base_url,
+        timeout_s=settings.sarvam_timeout_s,
+    )
+
+
+def create_app(
+    settings: ApiSettings | None = None, *, translator: SarvamClient | None = None
+) -> FastAPI:
+    """Build the API. ``settings`` defaults to the ``RG_`` environment. ``translator``
+    replaces the Sarvam client the settings would make, for tests."""
     settings = settings or get_api_settings()
     resources = Resources(
         settings=settings,
@@ -41,6 +56,7 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
             connect_timeout_s=settings.readiness_timeout_s,
         ),
         graph=GraphStore.from_settings(settings),
+        translator=translator or _translator(settings),
     )
 
     @asynccontextmanager
@@ -51,6 +67,8 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
             resources.engine.dispose()
             if resources.graph is not None:
                 resources.graph.close()
+            if resources.translator is not None:
+                await resources.translator.aclose()
 
     app = FastAPI(
         title=TITLE,

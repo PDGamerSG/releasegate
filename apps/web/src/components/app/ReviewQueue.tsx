@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Role } from "@/lib/releasegate/view";
 import { DecisionBadge, Nameplate } from "@/components/app/Status";
+import { HandoffTranslation } from "@/components/translate/HandoffTranslation";
 import { ROLE_LABEL } from "@/lib/status";
 import { cn, daysBetween, shortDate } from "@/lib/format";
 import { DEADLINE_FILTERS, matchesDeadline, reviewCsv, type DeadlineFilter, type QueueItem } from "@/lib/review";
@@ -123,6 +124,7 @@ export function ReviewQueue({ items, asOf }: { items: QueueItem[]; asOf: string 
                     </div>
                   )}
                 </dl>
+                <HandoffTranslation handoff={h} className="mt-4" />
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Link href={evidenceHref} className="inline-flex h-9 items-center rounded-full bg-text px-4 text-[13px] font-semibold text-bg transition-opacity hover:opacity-90">
                     Open the evidence

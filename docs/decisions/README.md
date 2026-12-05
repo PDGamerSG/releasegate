@@ -47,3 +47,4 @@ The cases or measurements that will show the decision was right, or wrong.
 | [0002](0002-table-extraction.md) | Table extraction with PyMuPDF and word alignment, not Docling | Accepted |
 | [0003](0003-evidence-register.md) | Index cited documents across the project | Accepted |
 | [0004](0004-evidence-graph-neo4j.md) | Evidence graph in Neo4j, with a snapshot fallback | Accepted |
+| [0005](0005-handoff-translation.md) | Hand-off translation through Sarvam, with a value guard | Accepted |

@@ -4,6 +4,7 @@ import { DecisionBadge, Nameplate, RulePill, SectionTitle } from "@/components/a
 import { EvidenceChip } from "@/components/app/EvidenceChip";
 import { WindowRuler } from "@/components/ui/WindowRuler";
 import { JsonBlock } from "@/components/ui/JsonBlock";
+import { HandoffTranslation } from "@/components/translate/HandoffTranslation";
 import { DECISION, ROLE_LABEL } from "@/lib/status";
 import { cn, daysBetween, longDate, shortDate } from "@/lib/format";
 import { documents } from "@/preview/documents";
@@ -124,6 +125,7 @@ export function HandoffPanel({ pkg: p, asOf }: { pkg: PackageView; asOf: string 
               <blockquote className="mt-1.5 text-[15px] leading-relaxed">{h.question}</blockquote>
             </figure>
           )}
+          <HandoffTranslation handoff={h} />
         </div>
       </div>
     </section>
