@@ -201,3 +201,88 @@ R4 fails when a release-blocking note is open. It is unresolved when one is uncl
 - A reviewed revision without notes passes and cites the review stamp.
 - The envelope is `ok` when every blocking note is decided, and `needs_human` with confidence 0 when any is unclear.
 - Hand-offs for open or unclear notes go to the first closure role. A package with no review goes to the document controller.
+
+## Release decision (tool 6, `check_release_readiness`)
+
+`check_release_readiness(records, policy)` in `readiness.py` decides whether one package may be released to manufacture as of `records.as_of`:
+1. It runs tools 2 to 5. A tool that raises is left out and named in `warnings`; the rules that need it then resolve it themselves or stay unresolved. Callers that already have the answers pass them as `outputs`.
+2. It evaluates `default_registry()`: one instance of every concrete `Rule` class exported by `releasegate_rules.checks`. A rule exported there takes part with no other change. A rule with no check is `unresolved` (`Rn.not_registered`) and named in `warnings`, so the package cannot be `ready` until all ten rules exist.
+3. It aggregates the proof trace (`decide`), computes confidence (`assess_confidence`), holds a ready decision below the policy floor (`hold_for_confidence`) and builds the hand-offs (`build_handoffs`).
+
+The envelope:
+- `findings` holds one finding per rule result, R1 to R10 in order, with `rule` set to the rule id (`"R5"`) and `code` to the result code (`"R5.attribute_mismatch"`).
+- `handoff` is the action that unblocks the package, and `handoffs` lists every one.
+- `result.decision` holds the status, the failing, unresolved and passing rules, the released scope and any confidence hold.
+- `result.proof_trace` holds each rule's title, status and results with their inputs and citations.
+- `result.specialists` summarizes tools 2 to 5 (status, confidence, summary, finding counts), without run ids.
+- `result.rules_registered`, `result.confidence_signals`, `result.input_hash` (sha256 of the canonical records, policy and supplied outputs) and `result.policy_source` are included too.
+- `synthetic_data` is true when the records or the policy are synthetic. No model is called, so `model_usage` is empty. The same inputs give the same envelope apart from `run_id` and `timing_ms`, which is what `releasegate_core.replay` checks.
+
+The MCP tool `check_release_readiness` and `POST /v1/readiness` take a `PackageRecords` snapshot and load the project's policy from `policies/`.
+
+### Decision (`decision.py`)
+
+| Status | When |
+|---|---|
+| `blocked` | Any rule fails. `failing` lists every failing rule, not only the first. |
+| `needs_human` | No rule fails, and a rule is unresolved, or a ready decision was held for low confidence. |
+| `ready_partial` | Every rule passes and R9 passes with `R9.partial_release`. `released_scope` repeats the authorization's `scope` and `sections` inputs and cites it. |
+| `ready` | Every result of every rule R1 to R10 passes and cites evidence. |
+
+`Decision` validates these invariants when it is built, so no code path can produce a ready decision the trace does not support. Two `hypothesis` properties check them over 10,000 generated examples each: one over rule outcomes, one over registries with missing, raising, empty and foreign rules.
+
+A `ready` or `ready_partial` decision whose confidence is below `confidence.min_decision_confidence` becomes `needs_human`. It gets a `confidence` finding (`confidence.below_floor`) citing the policy line and the weakest citation, and a hand-off asking the document controller to confirm that citation.
+
+### Confidence (`confidence.py`)
+
+Confidence comes from the evidence the decision rests on: the failing results when `blocked`, the passing results otherwise. It never comes from a model rating itself. It is the product of these factors, rounded down to two decimals:
+
+| Factor | Value |
+|---|---|
+| Reading | The lowest `Grounded.confidence` of a cited record value: 1.0 for a text layer, the OCR or vision confidence otherwise, lower when two extraction paths disagree. |
+| Method | 1.0 for a text layer, spreadsheet, schedule, email or structured input. 0.95 for OCR, vision or an unrecorded method. 0.9 for a hand-entered value. The citation's own method is used first, then its stamp's, then its document's. |
+| Ungrounded | 0.9 for each cited document location that matches no grounded value on file. |
+| Dropped | 0.95 for each value the grounding guard dropped (`records.issues`) from a cited document. |
+| Assumptions | 0.9 for each policy default cited as an `assumption`. |
+| Completeness | Rules that reached pass or fail, divided by ten. Not counted when `blocked`. |
+
+Every factor is monotonic, so better evidence never lowers confidence. A property test checks this.
+
+`confidence_basis` codes, in this order:
+
+| Code | Meaning |
+|---|---|
+| `grounded_all_fields` | Every decisive document citation is a grounded value on file, and no value was dropped from a cited document. |
+| `ungrounded_citations` | A decisive citation matches no grounded value on file. |
+| `dropped_values` | The grounding guard dropped values from a cited document. |
+| `no_document_evidence` | The decision cites no document. |
+| `native_text_layer`, `spreadsheet_cells`, `schedule_file`, `email_body`, `structured_input`, `ocr_text`, `vision_read`, `hand_entered` | How the decisive values were read, one code for each method present. |
+| `extraction_method_unknown` | How a decisive value was read is not recorded. |
+| `below_ocr_threshold` | A decisive value was read below `confidence.min_ocr_confidence`. |
+| `policy_settings` | The decision cites the project policy. |
+| `policy_assumption` | The decision rests on a policy default labeled as an assumption. |
+| `caller_input` | The decision cites a value supplied by the caller. |
+| `deterministic_rules` | Every rule ran as deterministic code. |
+| `rule_error` | A rule raised, returned nothing or returned another rule's results, so it is unresolved. |
+| `decisive_failures` | Blocked: confidence rests on the failing rules alone. |
+| `all_rules_decided`, `incomplete_rules` | Whether every rule R1 to R10 reached pass or fail. |
+| `rules_not_registered` | At least one rule has no registered check. |
+| `below_decision_floor` | Confidence is below `confidence.min_decision_confidence`, so a ready decision was held. |
+
+`BASIS_CODES` in `confidence.py` holds the same list. A test checks that every emitted code is in it.
+
+### Hand-offs (`handoffs.py`)
+
+A failing or unresolved result's own `HandoffHint` becomes its hand-off; a hint without a question gets the rule's question. A result without a hint, such as an unregistered or crashed rule, goes to the rule's default owner:
+
+| Rule | Default role |
+|---|---|
+| R1 | buyer |
+| R2, R10 | document controller |
+| R3, R4, R5 | engineer of record |
+| R6 | project manager |
+| R7 | project engineer |
+| R8 | procurement manager |
+| R9 | owner's representative |
+
+Each default hand-off asks for the rule's evidence. Its question is filled from the result's inputs, such as the PO number, the submittal number or the reviewed revision. Failing results come first, then unresolved ones, each in rule order. Hand-offs asking the same role for the same evidence with the same question are merged. A due date is set only when the caller passes one, for example from the release window.
