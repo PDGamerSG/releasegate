@@ -8,9 +8,9 @@ Deployment verified on 2026-12-05 (IST). The decision-engine and document work c
 
 | Lane | Items | State |
 |---|---|---|
-| Decision engine, schedule, platform | M3, M4, M5 | **RG-049 · Rules R1–R3** is open as PR #57 on `feat/rules-r1-r3`. |
-| Document AI | M2 (RG-035 to RG-043) | RG-035 is merged (#47). **RG-036 · Submittal extraction** is open as PR #56 on `feat/docai-submittal`. |
-| Features | RG-204 · Cited revision comparison | Preview implemented on `feat/revision-comparison`. Set `RG_REVISION_COMPARISON_ENABLED=true` to enable it. Vendor scorecard (#66), release calendar (#67) and cloud graph rollout (#68) are merged. |
+| Decision engine, schedule, platform | M3, M4, M5 | **RG-049 · Rules R1–R3** is a draft PR (#57) on `feat/rules-r1-r3` with conflicts against `main`. |
+| Document AI | M2 (RG-035 to RG-043) | RG-035 is merged (#47). **RG-036 · Submittal extraction** is a draft PR (#56) on `feat/docai-submittal` with conflicts against `main`. |
+| Features | RG-205 · Weekly executive release brief | Preview implemented on `feat/executive-brief`. Set `RG_EXECUTIVE_BRIEF_ENABLED=true` to enable it. Cited revision comparison (#69) merged as `f4295fc` with all six checks passing. |
 
 Live checks confirmed 608 graph nodes and 818 edges across six synthetic projects. Both REST calendar formats and the MCP tool returned the expected cited events. The Alpha subscription feed parsed with 15 events. A Hindi hand-off kept its rating and date, and a separate request flagged a changed equipment tag.
 
@@ -35,7 +35,7 @@ The draft passes `ruff` and `pyright` but **has no tests yet**. To finish RG-049
 
 ## Next
 
-The [feature research](../research/releasegate_feature_priorities_2026-12-05.md) prioritizes the judge-run readiness workflow and independent evaluation. Once RG-204 lands, the next independent feature candidate is the executive briefing (E-10). Project-specific response mapping belongs with the disposition rules. Revision-driven verdict and date changes wait for the readiness and schedule services.
+The [feature research](../research/releasegate_feature_priorities_2026-12-05.md) prioritizes the judge-run readiness workflow and independent evaluation. Project-specific response mapping belongs with the disposition rules. Release evidence packets need authoritative verdict and replay records. Factory-slot confirmation and revision-driven date changes wait for grounded extraction and the release-window service.
 
 Decision-engine lane, in order. Each item is one pull request.
 1. **RG-049 · Rules R1–R3.** Finish it as described above.
@@ -133,7 +133,7 @@ Document AI lane, in order. Each item is one pull request.
 | M8 Deployment and security | 5 | 0 | The web app, the API and Postgres already run on paid Render plans (PRs #32 and #45). This is groundwork for RG-091, which stays open. |
 | M9 Submission | 5 | 0 | |
 | R2 Round 2 | 22 | 2 | RG-101 and RG-102 merged early (#64, #65). |
-| Expansion | 4 | 3 | RG-201 (#62), RG-202 (#66) and RG-203 (#67) merged. RG-204 is implemented on `feat/revision-comparison` and awaits merge. |
+| Expansion | 5 | 4 | RG-201 (#62), RG-202 (#66), RG-203 (#67) and RG-204 (#69) merged. RG-205 is implemented on `feat/executive-brief` and awaits merge. |
 
 ## Merged pull requests
 
@@ -205,3 +205,4 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-05 | RG-202 Vendor delivery-risk scorecard | #66 | 13 | `vendor_scorecard` counts each vendor's PO reissues, holds, cancellations and unsigned revisions, and the review comments and submittals on packages only it supplies, each count listing its documents with sha256 and printed text; no score. Served over Neo4j, the API, MCP, the graph snapshot and `/vendors`. |
 | 2026-12-05 | RG-203 Release calendar feed | #67 | 15 | Hand-off due dates and release window dates as cited all-day events, merged across envelopes; RFC 5545 output with date-free UIDs, parsed back by `icalendar` in tests. Served over `POST /v1/calendar` and `/ics`, the MCP tool `calendar_events`, the `/calendar` page and the `/calendar/alpha.ics` feed. |
 | 2026-12-05 | (deploy) Evidence graph on Neo4j AuraDB | #68 | 3 | The Render Neo4j service never started: its generated password contained `/`, which `NEO4J_AUTH` rejects. Every API deploy since #61 then failed in its pre-deploy sync, so production stayed on #47. The API and MCP now read Neo4j AuraDB Free (`c83b5229`) over TLS, with the password set in the Render dashboard. The Render service is removed from the Blueprint, and a failed graph sync no longer blocks a deploy. Synced from a developer machine: 608 nodes, 818 edges. |
+| 2026-12-05 | RG-204 Cited revision comparison | #69 | 2 | An opt-in REST and MCP view compares two controlling-record envelopes and keeps both sets of evidence, unresolved observations and hand-offs. Enable with `RG_REVISION_COMPARISON_ENABLED=true`. |

@@ -27,11 +27,17 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from releasegate_actions.calendar import calendar_events
 from releasegate_actions.engine import DraftInputError, draft_actions
+from releasegate_actions.executive_brief import BriefInputError, executive_brief
 from releasegate_actions.revision_comparison import RevisionComparisonError, compare_revisions
 from releasegate_core.calendar import MAX_CALENDAR_ENVELOPES, CalendarRequest, CalendarResult
 from releasegate_core.drafts import MAX_DRAFT_ENVELOPES, DraftRequest
 from releasegate_core.enums import DocType, PackageType
 from releasegate_core.envelope import Envelope
+from releasegate_core.executive_brief import (
+    MAX_BRIEF_ENVELOPES,
+    ExecutiveBrief,
+    ExecutiveBriefRequest,
+)
 from releasegate_core.ids import IdPrefix, content_id, new_id
 from releasegate_core.policy import Policy, PolicyError, load_policy
 from releasegate_core.records import ExtractionIssue, PackageRecords, PoRevision
@@ -425,6 +431,24 @@ def build_server(
             try:
                 return compare_revisions(RevisionComparisonRequest(snapshots=snapshots))
             except RevisionComparisonError as exc:
+                raise ToolError(str(exc)) from exc
+
+    if tools.settings.executive_brief_enabled:
+
+        @mcp.tool(name="executive_brief", title="Weekly release briefing", annotations=_READ_ONLY)
+        def executive_brief_tool(
+            envelopes: Annotated[
+                list[Envelope], Field(min_length=1, max_length=MAX_BRIEF_ENVELOPES)
+            ],
+        ) -> ExecutiveBrief:
+            """Summarize existing readiness verdicts and optional release windows for a week.
+
+            Every package names its original run and carries evidence and hand-offs.
+            Provide readiness for every package. Missing release dates stay unknown.
+            """
+            try:
+                return executive_brief(ExecutiveBriefRequest(envelopes=envelopes))
+            except BriefInputError as exc:
                 raise ToolError(str(exc)) from exc
 
     # Graph tools ----------------------------------------------------------------------

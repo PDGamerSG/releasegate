@@ -1,6 +1,122 @@
 {
   "components": {
     "schemas": {
+      "BriefPackage": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "title": "Findings",
+            "type": "array"
+          },
+          "handoffs": {
+            "items": {
+              "$ref": "#/components/schemas/Handoff"
+            },
+            "title": "Handoffs",
+            "type": "array"
+          },
+          "package_id": {
+            "title": "Package Id",
+            "type": "string"
+          },
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/DecisionStatus"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "synthetic_data": {
+            "title": "Synthetic Data",
+            "type": "boolean"
+          },
+          "window": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BriefWindow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "project_id",
+          "package_id",
+          "run_id",
+          "as_of",
+          "status",
+          "synthetic_data",
+          "summary",
+          "findings",
+          "handoffs",
+          "window"
+        ],
+        "title": "BriefPackage",
+        "type": "object"
+      },
+      "BriefWindow": {
+        "additionalProperties": false,
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "minItems": 1,
+            "title": "Citations",
+            "type": "array"
+          },
+          "days_left": {
+            "title": "Days Left",
+            "type": "integer"
+          },
+          "due_this_week": {
+            "title": "Due This Week",
+            "type": "boolean"
+          },
+          "latest_release": {
+            "format": "date",
+            "title": "Latest Release",
+            "type": "string"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "as_of",
+          "latest_release",
+          "days_left",
+          "due_this_week",
+          "citations"
+        ],
+        "title": "BriefWindow",
+        "type": "object"
+      },
       "CalendarEvent": {
         "additionalProperties": false,
         "description": "One all-day date in the release calendar, with what it rests on.",
@@ -334,6 +450,17 @@
         ],
         "title": "CitedDocument",
         "type": "object"
+      },
+      "DecisionStatus": {
+        "description": "Release decision for one package (SPEC §6).\n\nOrdered from most to least severe in :data:`DECISION_SEVERITY`. ``ready`` is only\never produced when every rule passes with evidence; nothing defaults to it.",
+        "enum": [
+          "blocked",
+          "needs_human",
+          "ready_partial",
+          "ready"
+        ],
+        "title": "DecisionStatus",
+        "type": "string"
       },
       "DraftRequest": {
         "additionalProperties": false,
@@ -672,6 +799,59 @@
         ],
         "title": "EvidenceKind",
         "type": "string"
+      },
+      "ExecutiveBrief": {
+        "additionalProperties": false,
+        "properties": {
+          "packages": {
+            "items": {
+              "$ref": "#/components/schemas/BriefPackage"
+            },
+            "title": "Packages",
+            "type": "array"
+          },
+          "synthetic_data": {
+            "title": "Synthetic Data",
+            "type": "boolean"
+          },
+          "week_ends": {
+            "format": "date",
+            "title": "Week Ends",
+            "type": "string"
+          },
+          "week_starts": {
+            "format": "date",
+            "title": "Week Starts",
+            "type": "string"
+          }
+        },
+        "required": [
+          "week_starts",
+          "week_ends",
+          "synthetic_data",
+          "packages"
+        ],
+        "title": "ExecutiveBrief",
+        "type": "object"
+      },
+      "ExecutiveBriefRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "envelopes": {
+            "items": {
+              "$ref": "#/components/schemas/Envelope"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Envelopes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "envelopes"
+        ],
+        "title": "ExecutiveBriefRequest",
+        "type": "object"
       },
       "ExtractionMethod": {
         "description": "How a value was read from its source. Drives confidence (SPEC §6).",
@@ -2104,6 +2284,113 @@
         "summary": "Draft the letters and requests one package's results call for",
         "tags": [
           "drafts"
+        ]
+      }
+    },
+    "/v1/executive-brief": {
+      "post": {
+        "description": "Enable the brief with `RG_EXECUTIVE_BRIEF_ENABLED=true`.",
+        "operationId": "weekly_brief_v1_executive_brief_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExecutiveBriefRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecutiveBrief"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Build a weekly release brief",
+        "tags": [
+          "executive-brief"
+        ]
+      }
+    },
+    "/v1/executive-brief/text": {
+      "post": {
+        "operationId": "weekly_brief_text_v1_executive_brief_text_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExecutiveBriefRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/problem+json": {},
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/problem+json": {},
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Render the weekly release brief as email-ready plain text",
+        "tags": [
+          "executive-brief"
         ]
       }
     },

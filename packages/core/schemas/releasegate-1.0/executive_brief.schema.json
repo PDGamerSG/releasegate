@@ -1,0 +1,483 @@
+{
+  "$defs": {
+    "BriefPackage": {
+      "additionalProperties": false,
+      "properties": {
+        "as_of": {
+          "format": "date-time",
+          "title": "As Of",
+          "type": "string"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "handoffs": {
+          "items": {
+            "$ref": "#/$defs/Handoff"
+          },
+          "title": "Handoffs",
+          "type": "array"
+        },
+        "package_id": {
+          "title": "Package Id",
+          "type": "string"
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/DecisionStatus"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "synthetic_data": {
+          "title": "Synthetic Data",
+          "type": "boolean"
+        },
+        "window": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BriefWindow"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "project_id",
+        "package_id",
+        "run_id",
+        "as_of",
+        "status",
+        "synthetic_data",
+        "summary",
+        "findings",
+        "handoffs",
+        "window"
+      ],
+      "title": "BriefPackage",
+      "type": "object"
+    },
+    "BriefWindow": {
+      "additionalProperties": false,
+      "properties": {
+        "as_of": {
+          "format": "date-time",
+          "title": "As Of",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        },
+        "days_left": {
+          "title": "Days Left",
+          "type": "integer"
+        },
+        "due_this_week": {
+          "title": "Due This Week",
+          "type": "boolean"
+        },
+        "latest_release": {
+          "format": "date",
+          "title": "Latest Release",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "as_of",
+        "latest_release",
+        "days_left",
+        "due_this_week",
+        "citations"
+      ],
+      "title": "BriefWindow",
+      "type": "object"
+    },
+    "DecisionStatus": {
+      "description": "Release decision for one package (SPEC \u00a76).\n\nOrdered from most to least severe in :data:`DECISION_SEVERITY`. ``ready`` is only\never produced when every rule passes with evidence; nothing defaults to it.",
+      "enum": [
+        "blocked",
+        "needs_human",
+        "ready_partial",
+        "ready"
+      ],
+      "title": "DecisionStatus",
+      "type": "string"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "One citation.\n\nFor ``document`` evidence, ``doc_id`` and ``sha256`` are required, plus at least one\nlocation: ``page`` (with an optional ``bbox``), ``row`` (spreadsheets), or\n``locator`` (for example ``body`` of an email). ``assumption`` and ``policy``\nevidence must name their ``source``.",
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bbox"
+        },
+        "column": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column"
+        },
+        "doc_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doc Id"
+        },
+        "kind": {
+          "$ref": "#/$defs/EvidenceKind",
+          "default": "document"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locator"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExtractionMethod"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "row": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Row"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "sheet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sheet"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "quote"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "EvidenceKind": {
+      "description": "What a piece of evidence points at.",
+      "enum": [
+        "document",
+        "assumption",
+        "policy",
+        "input"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "ExtractionMethod": {
+      "description": "How a value was read from its source. Drives confidence (SPEC \u00a76).",
+      "enum": [
+        "native_text",
+        "ocr",
+        "vision",
+        "spreadsheet",
+        "email",
+        "schedule",
+        "structured_input",
+        "manual"
+      ],
+      "title": "ExtractionMethod",
+      "type": "string"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "description": "One rule or check outcome with its evidence.\n\n``pass`` and ``fail`` must cite at least one piece of evidence. Only ``unresolved``\nmay stand without it, because missing evidence is exactly what it reports.",
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "rule": {
+          "minLength": 1,
+          "title": "Rule",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/RuleStatus"
+        }
+      },
+      "required": [
+        "rule",
+        "status",
+        "detail"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "Handoff": {
+      "additionalProperties": false,
+      "description": "Who must act, why, and exactly what evidence would settle the question.",
+      "properties": {
+        "due_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Due Date"
+        },
+        "evidence_needed": {
+          "minLength": 1,
+          "title": "Evidence Needed",
+          "type": "string"
+        },
+        "question": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/Role"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule"
+        }
+      },
+      "required": [
+        "role",
+        "reason",
+        "evidence_needed"
+      ],
+      "title": "Handoff",
+      "type": "object"
+    },
+    "Role": {
+      "description": "Project role that owns an action or an approval. Used in hand-offs.",
+      "enum": [
+        "buyer",
+        "procurement_manager",
+        "project_engineer",
+        "engineer_of_record",
+        "project_manager",
+        "owner_representative",
+        "supplier",
+        "contracts_manager",
+        "document_controller",
+        "scheduler"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "RuleStatus": {
+      "description": "Outcome of one release rule or one checker finding.",
+      "enum": [
+        "pass",
+        "fail",
+        "unresolved"
+      ],
+      "title": "RuleStatus",
+      "type": "string"
+    }
+  },
+  "$id": "https://github.com/PDGamerSG/releasegate/schemas/releasegate/1.0/executive_brief.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "packages": {
+      "items": {
+        "$ref": "#/$defs/BriefPackage"
+      },
+      "title": "Packages",
+      "type": "array"
+    },
+    "synthetic_data": {
+      "title": "Synthetic Data",
+      "type": "boolean"
+    },
+    "week_ends": {
+      "format": "date",
+      "title": "Week Ends",
+      "type": "string"
+    },
+    "week_starts": {
+      "format": "date",
+      "title": "Week Starts",
+      "type": "string"
+    }
+  },
+  "required": [
+    "week_starts",
+    "week_ends",
+    "synthetic_data",
+    "packages"
+  ],
+  "title": "ExecutiveBrief",
+  "type": "object"
+}

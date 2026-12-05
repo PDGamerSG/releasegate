@@ -53,3 +53,4 @@ The cases or measurements that will show the decision was right, or wrong.
 | [0008](0008-vendor-scorecard.md) | A vendor scorecard of cited counts, with no score | Accepted |
 | [0009](0009-release-calendar.md) | A release calendar of cited dates, as JSON and as an ICS feed | Accepted |
 | [0010](0010-revision-comparison.md) | Cited revision comparison | Accepted |
+| [0011](0011-executive-brief.md) | Weekly executive release brief | Accepted |
