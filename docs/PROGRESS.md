@@ -76,6 +76,12 @@ Document AI lane, in order. Each item is one pull request.
 
 - RG-125 adds the Evidence register on `feat/web-evidence-register`. It indexes cited Project Alpha documents and links their quotes to the existing package viewer.
 - RG-126 adds the Analytics view on `feat/web-analytics`: decision mix, release runway, rule outcomes, cost of delay by role, confidence, citation sources and the six-project corpus, each with a table view.
+- RG-118 (partial) adds the evidence graph on `feat/graph-neo4j`, stacked on `feat/web-analytics`:
+  - `packages/graph` projects all six synthetic projects (608 nodes, 818 edges) into Neo4j: documents by sha256, packages, PO revisions and what supersedes what, vendors, and email senders, recipients, replies and attachments. No model call.
+  - The API serves read-only `/v1/graph` routes and answers `503 graph-unavailable` without Neo4j.
+  - `render.yaml` adds `releasegate-graph`, a private Neo4j service with a 10 GB disk and a generated password. The API's pre-deploy step syncs `data/synthetic` into it.
+  - `/graph` in the web app draws the graph with filters, search, a node inspector with two-link reach, Alpha preview decisions matched by sha256, and panels for vendor exposure, people, PO revision chains and duplicate files. It reads the API when it answers and the committed snapshot (`just graph-export`) otherwise.
+  - Still open for RG-118: facts and verdicts in the graph, after RG-064. Regenerate the snapshot whenever `data/synthetic` changes.
 
 ## Status by milestone
 

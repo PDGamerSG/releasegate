@@ -67,8 +67,18 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U releasegate"
           --health-interval 5s --health-timeout 5s --health-retries 10
+      neo4j:
+        image: neo4j:2025.09
+        env:
+          NEO4J_AUTH: neo4j/releasegate-dev-only
+        ports: ["7687:7687"]
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p releasegate-dev-only 'RETURN 1'"
+          --health-interval 5s --health-timeout 10s --health-retries 24
     env:
       RG_TEST_DATABASE_URL: postgresql+psycopg://releasegate:releasegate@localhost:5432/releasegate
+      RG_TEST_NEO4J_URI: bolt://localhost:7687
+      RG_TEST_NEO4J_PASSWORD: releasegate-dev-only
       RG_TEST_S3_ENDPOINT: http://localhost:9000
     steps:
       - uses: actions/checkout@v4

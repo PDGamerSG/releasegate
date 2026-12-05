@@ -7,6 +7,7 @@
 #   releasegate-web   1 CPU, 2 GB   the web app (Next.js)
 #   releasegate-api   2 CPU, 4 GB   REST API; parses and checks uploaded documents
 #   releasegate-db    0.5 CPU, 1 GB Postgres 16, private network only
+#   releasegate-graph 1 CPU, 2 GB   Neo4j Community, the evidence graph, private network only
 #
 # The MCP server and the worker join this file under RG-065 and RG-063.
 services:
@@ -38,6 +39,10 @@ services:
         value: "22"
       - key: NEXT_TELEMETRY_DISABLED
         value: "1"
+      # Inlined at build time. The evidence graph view reads /v1/graph from here and
+      # falls back to the snapshot in public/graph when the API does not answer.
+      - key: NEXT_PUBLIC_RG_API_URL
+        value: https://releasegate-api.onrender.com
 
   - type: web
     name: releasegate-api
@@ -47,8 +52,12 @@ services:
     # Python comes from .python-version (3.12) and uv from uv.lock at the repository
     # root. Only the API package and the workspace packages it uses are installed.
     buildCommand: uv sync --frozen --no-dev --package releasegate-api
-    # Runs once per deploy, before the new version takes traffic.
-    preDeployCommand: uv run --no-sync python -m releasegate_core.db.migrate upgrade
+    # Runs once per deploy, before the new version takes traffic: migrate Postgres, then
+    # project the synthetic documents into the evidence graph (about 10 s). The sync
+    # waits up to 5 minutes for Neo4j, which matters on the first deploy of the graph.
+    preDeployCommand: >-
+      uv run --no-sync python -m releasegate_core.db.migrate upgrade &&
+      uv run --no-sync python -m releasegate_graph sync data/synthetic --wait 300
     startCommand: >-
       uv run --no-sync uvicorn releasegate_api.main:app
       --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips "*"
@@ -59,6 +68,7 @@ services:
         - apps/api/**
         - packages/**
         - policies/**
+        - data/synthetic/**
         - pyproject.toml
         - uv.lock
         - .python-version
@@ -89,6 +99,44 @@ services:
       # Recorded model responses only, until the owner adds an API key.
       - key: RG_LLM_MODE
         value: replay
+      # The evidence graph, reached over the private network.
+      - key: RG_NEO4J_HOST
+        fromService:
+          name: releasegate-graph
+          type: pserv
+          property: host
+      - key: RG_NEO4J_PASSWORD
+        fromService:
+          name: releasegate-graph
+          type: pserv
+          envVarKey: NEO4J_PASSWORD
+
+  - type: pserv
+    name: releasegate-graph
+    runtime: docker
+    plan: 1c-2g
+    region: singapore
+    # Neo4j Community with its password composed from a generated secret; see the
+    # Dockerfile. A private service: only this account's services can reach port 7687.
+    dockerfilePath: ./deploy/neo4j/Dockerfile
+    dockerContext: ./deploy/neo4j
+    autoDeployTrigger: checksPass
+    buildFilter:
+      paths:
+        - deploy/neo4j/**
+    disk:
+      name: graph
+      mountPath: /data
+      sizeGB: 10
+    envVars:
+      - key: NEO4J_PASSWORD
+        generateValue: true
+      - key: NEO4J_server_memory_heap_initial__size
+        value: 512m
+      - key: NEO4J_server_memory_heap_max__size
+        value: 768m
+      - key: NEO4J_server_memory_pagecache_size
+        value: 512m
 
 databases:
   - name: releasegate-db

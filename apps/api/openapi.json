@@ -36,6 +36,22 @@
         "title": "CheckResult",
         "type": "object"
       },
+      "EdgeType": {
+        "enum": [
+          "HAS_PACKAGE",
+          "FILED_UNDER",
+          "REVISION_OF",
+          "SUPERSEDES",
+          "SUPPLIED_BY",
+          "ORDERED_FOR",
+          "SENT",
+          "SENT_TO",
+          "REPLIES_TO",
+          "ATTACHES"
+        ],
+        "title": "EdgeType",
+        "type": "string"
+      },
       "FieldError": {
         "additionalProperties": false,
         "properties": {
@@ -70,6 +86,109 @@
         "title": "FieldError",
         "type": "object"
       },
+      "Graph": {
+        "additionalProperties": false,
+        "description": "Nodes and edges, each edge between two nodes of the graph.",
+        "properties": {
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/GraphEdge"
+            },
+            "title": "Edges",
+            "type": "array"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/GraphNode"
+            },
+            "title": "Nodes",
+            "type": "array"
+          }
+        },
+        "title": "Graph",
+        "type": "object"
+      },
+      "GraphEdge": {
+        "additionalProperties": false,
+        "properties": {
+          "props": {
+            "$ref": "#/components/schemas/Props"
+          },
+          "source": {
+            "minLength": 1,
+            "title": "Source",
+            "type": "string"
+          },
+          "target": {
+            "minLength": 1,
+            "title": "Target",
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/EdgeType"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "type"
+        ],
+        "title": "GraphEdge",
+        "type": "object"
+      },
+      "GraphNode": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "label": {
+            "$ref": "#/components/schemas/NodeLabel"
+          },
+          "name": {
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "props": {
+            "$ref": "#/components/schemas/Props"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "name"
+        ],
+        "title": "GraphNode",
+        "type": "object"
+      },
+      "GraphStats": {
+        "additionalProperties": false,
+        "properties": {
+          "edges": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Edges",
+            "type": "object"
+          },
+          "nodes": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Nodes",
+            "type": "object"
+          }
+        },
+        "required": [
+          "nodes",
+          "edges"
+        ],
+        "title": "GraphStats",
+        "type": "object"
+      },
       "HealthReport": {
         "additionalProperties": false,
         "properties": {
@@ -93,6 +212,82 @@
           "version"
         ],
         "title": "HealthReport",
+        "type": "object"
+      },
+      "NodeLabel": {
+        "description": "Node labels. Every node also carries ``Entity``, which holds the unique ``id``.",
+        "enum": [
+          "Project",
+          "Package",
+          "Document",
+          "PurchaseOrder",
+          "Vendor",
+          "Person"
+        ],
+        "title": "NodeLabel",
+        "type": "string"
+      },
+      "PersonActivity": {
+        "additionalProperties": false,
+        "description": "Someone who sent or received project email.",
+        "properties": {
+          "address": {
+            "title": "Address",
+            "type": "string"
+          },
+          "domain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Domain"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "packages": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Packages",
+            "type": "array"
+          },
+          "person_id": {
+            "title": "Person Id",
+            "type": "string"
+          },
+          "projects": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Projects",
+            "type": "array"
+          },
+          "received": {
+            "title": "Received",
+            "type": "integer"
+          },
+          "sent": {
+            "title": "Sent",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "person_id",
+          "name",
+          "address",
+          "domain",
+          "sent",
+          "received",
+          "projects",
+          "packages"
+        ],
+        "title": "PersonActivity",
         "type": "object"
       },
       "Problem": {
@@ -169,6 +364,28 @@
         "title": "Problem",
         "type": "object"
       },
+      "PropValue": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Scalar"
+          },
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "Props": {
+        "additionalProperties": {
+          "$ref": "#/components/schemas/PropValue"
+        },
+        "type": "object"
+      },
       "ReadinessReport": {
         "additionalProperties": false,
         "properties": {
@@ -203,6 +420,68 @@
           "checks"
         ],
         "title": "ReadinessReport",
+        "type": "object"
+      },
+      "Scalar": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          }
+        ]
+      },
+      "VendorExposure": {
+        "additionalProperties": false,
+        "description": "A supplier and every order that names it, across projects.",
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "orders": {
+            "title": "Orders",
+            "type": "integer"
+          },
+          "packages": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Packages",
+            "type": "array"
+          },
+          "projects": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Projects",
+            "type": "array"
+          },
+          "revisions": {
+            "title": "Revisions",
+            "type": "integer"
+          },
+          "vendor_id": {
+            "title": "Vendor Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "vendor_id",
+          "name",
+          "projects",
+          "packages",
+          "orders",
+          "revisions"
+        ],
+        "title": "VendorExposure",
         "type": "object"
       }
     }
@@ -310,6 +589,416 @@
         "summary": "Readiness probe",
         "tags": [
           "health"
+        ]
+      }
+    },
+    "/v1/graph/neighborhood": {
+      "get": {
+        "operationId": "neighborhood_v1_graph_neighborhood_get",
+        "parameters": [
+          {
+            "description": "Node id, e.g. po:ALPHA/PO-ALPHA-1001",
+            "in": "query",
+            "name": "node",
+            "required": true,
+            "schema": {
+              "description": "Node id, e.g. po:ALPHA/PO-ALPHA-1001",
+              "maxLength": 200,
+              "minLength": 3,
+              "title": "Node",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "depth",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "maximum": 2,
+              "minimum": 1,
+              "title": "Depth",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 150,
+              "maximum": 300,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Graph"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "A node and what lies within one or two hops",
+        "tags": [
+          "graph"
+        ]
+      }
+    },
+    "/v1/graph/people": {
+      "get": {
+        "operationId": "people_v1_graph_people_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PersonActivity"
+                  },
+                  "title": "Response People V1 Graph People Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "People on project email, busiest first",
+        "tags": [
+          "graph"
+        ]
+      }
+    },
+    "/v1/graph/projects": {
+      "get": {
+        "operationId": "graph_projects_v1_graph_projects_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "title": "Response Graph Projects V1 Graph Projects Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Projects in the graph",
+        "tags": [
+          "graph"
+        ]
+      }
+    },
+    "/v1/graph/projects/{project}": {
+      "get": {
+        "description": "Documents, packages, orders and their links, with the people and vendors linked to them. With `package`, only that package's part.",
+        "operationId": "project_graph_v1_graph_projects__project__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project",
+            "required": true,
+            "schema": {
+              "title": "Project",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "package",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 60,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Package"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Graph"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "One project's graph",
+        "tags": [
+          "graph"
+        ]
+      }
+    },
+    "/v1/graph/search": {
+      "get": {
+        "operationId": "search_v1_graph_search_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "maxLength": 80,
+              "minLength": 2,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/GraphNode"
+                  },
+                  "title": "Response Search V1 Graph Search Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Find nodes by name",
+        "tags": [
+          "graph"
+        ]
+      }
+    },
+    "/v1/graph/stats": {
+      "get": {
+        "operationId": "graph_stats_v1_graph_stats_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphStats"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Count nodes by label and relationships by type",
+        "tags": [
+          "graph"
+        ]
+      }
+    },
+    "/v1/graph/vendors": {
+      "get": {
+        "operationId": "vendors_v1_graph_vendors_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/VendorExposure"
+                  },
+                  "title": "Response Vendors V1 Graph Vendors Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Vendors with their orders across projects",
+        "tags": [
+          "graph"
         ]
       }
     }

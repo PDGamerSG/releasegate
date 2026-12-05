@@ -1,6 +1,6 @@
 # ReleaseGate web
 
-The ReleaseGate web app: a landing page, the release board, package proof traces with cited evidence, the review queue, the priority list, analytics, the evidence register and the policy viewer. It is a Next.js app with strict TypeScript and Tailwind CSS.
+The ReleaseGate web app: a landing page, the release board, package proof traces with cited evidence, the review queue, the priority list, analytics, the evidence graph, the evidence register and the policy viewer. It is a Next.js app with strict TypeScript and Tailwind CSS.
 
 ## Run it
 
@@ -33,3 +33,13 @@ The script needs Blender 4.2 or later. Add `--preview /tmp/swgr-a.png` to the fi
 ## Analytics
 
 `/analytics` draws its charts in plain HTML and SVG, with no chart library. The figures come from [`src/lib/analytics.ts`](src/lib/analytics.ts), which counts them from the envelopes and the policy, and [`src/lib/corpus.ts`](src/lib/corpus.ts), which reads `data/synthetic/*/manifest.json` at build time. Each chart sits in a `Panel` that names its source and offers the numbers as a table; marks are focusable and show a tooltip on hover or focus. The series colours (`--series-1` to `--series-5` in `globals.css`) keep a fixed order and pass a colour-vision separation check against both theme surfaces.
+
+## Evidence graph
+
+`/graph` explores the Neo4j evidence graph built by `packages/graph`. [`src/lib/graph.ts`](src/lib/graph.ts) reads `/v1/graph` from `NEXT_PUBLIC_RG_API_URL` when it is set and the API answers within six seconds; otherwise it reads the snapshot in `public/graph/`, and the page shows which source it used. The API and the snapshot return the same shapes. Rebuild the snapshot whenever `data/synthetic` changes:
+
+```bash
+just graph-export
+```
+
+The layout is a static d3-force run (no animation), drawn in SVG with pan, zoom and node drag. [`src/lib/graph-overlay.ts`](src/lib/graph-overlay.ts) lays the Alpha preview decisions and citations over the graph, matching documents by sha256. Every node is also reachable by keyboard from the list under the graph.
