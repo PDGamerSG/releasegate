@@ -1,3 +1,5 @@
 # Generator output must stay byte-identical: no line-ending conversion.
 data/synthetic/** -text
 data/labels/** -text
+# RFC 5545 calendars use CRLF line ends and must reach the browser byte for byte.
+*.ics -text
