@@ -1,0 +1,778 @@
+{
+  "$defs": {
+    "Envelope": {
+      "additionalProperties": false,
+      "description": "Structured, cited answer from one specialist.",
+      "properties": {
+        "as_of": {
+          "format": "date-time",
+          "title": "As Of",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "confidence_basis": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Confidence Basis",
+          "type": "array"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "handoff": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Handoff"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "handoffs": {
+          "items": {
+            "$ref": "#/$defs/Handoff"
+          },
+          "title": "Handoffs",
+          "type": "array"
+        },
+        "model_usage": {
+          "items": {
+            "$ref": "#/$defs/ModelUsage"
+          },
+          "title": "Model Usage",
+          "type": "array"
+        },
+        "package_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Package Id"
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Id"
+        },
+        "result": {
+          "additionalProperties": true,
+          "title": "Result",
+          "type": "object"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "schema": {
+          "const": "releasegate/1.0",
+          "default": "releasegate/1.0",
+          "title": "Schema",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/EnvelopeStatus"
+        },
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "synthetic_data": {
+          "title": "Synthetic Data",
+          "type": "boolean"
+        },
+        "timing_ms": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Timing Ms",
+          "type": "integer"
+        },
+        "tool": {
+          "$ref": "#/$defs/ToolName"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tool",
+        "run_id",
+        "as_of",
+        "synthetic_data",
+        "status",
+        "confidence",
+        "summary"
+      ],
+      "title": "Envelope",
+      "type": "object"
+    },
+    "EnvelopeStatus": {
+      "description": "Top-level ``status`` of a ``releasegate/1.0`` envelope.\n\n``check_release_readiness`` uses the four decision values. Other specialists use\n``ok`` when they produced a complete answer, ``needs_human`` when they abstained,\nand ``error`` when the input could not be processed.",
+      "enum": [
+        "ready",
+        "ready_partial",
+        "blocked",
+        "needs_human",
+        "ok",
+        "error"
+      ],
+      "title": "EnvelopeStatus",
+      "type": "string"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "One citation.\n\nFor ``document`` evidence, ``doc_id`` and ``sha256`` are required, plus at least one\nlocation: ``page`` (with an optional ``bbox``), ``row`` (spreadsheets), or\n``locator`` (for example ``body`` of an email). ``assumption`` and ``policy``\nevidence must name their ``source``.",
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bbox"
+        },
+        "column": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column"
+        },
+        "doc_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doc Id"
+        },
+        "kind": {
+          "$ref": "#/$defs/EvidenceKind",
+          "default": "document"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locator"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExtractionMethod"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "row": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Row"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "sheet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sheet"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "quote"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "EvidenceKind": {
+      "description": "What a piece of evidence points at.",
+      "enum": [
+        "document",
+        "assumption",
+        "policy",
+        "input"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "ExtractionMethod": {
+      "description": "How a value was read from its source. Drives confidence (SPEC \u00a76).",
+      "enum": [
+        "native_text",
+        "ocr",
+        "vision",
+        "spreadsheet",
+        "email",
+        "schedule",
+        "structured_input",
+        "manual"
+      ],
+      "title": "ExtractionMethod",
+      "type": "string"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "description": "One rule or check outcome with its evidence.\n\n``pass`` and ``fail`` must cite at least one piece of evidence. Only ``unresolved``\nmay stand without it, because missing evidence is exactly what it reports.",
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "rule": {
+          "minLength": 1,
+          "title": "Rule",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/RuleStatus"
+        }
+      },
+      "required": [
+        "rule",
+        "status",
+        "detail"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "Grounded_str_": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "evidence"
+      ],
+      "title": "Grounded[str]",
+      "type": "object"
+    },
+    "Handoff": {
+      "additionalProperties": false,
+      "description": "Who must act, why, and exactly what evidence would settle the question.",
+      "properties": {
+        "due_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Due Date"
+        },
+        "evidence_needed": {
+          "minLength": 1,
+          "title": "Evidence Needed",
+          "type": "string"
+        },
+        "question": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/Role"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule"
+        }
+      },
+      "required": [
+        "role",
+        "reason",
+        "evidence_needed"
+      ],
+      "title": "Handoff",
+      "type": "object"
+    },
+    "ModelUsage": {
+      "additionalProperties": false,
+      "description": "One language-model call, metered (SPEC \u00a719 rule 8).",
+      "properties": {
+        "cached": {
+          "default": false,
+          "title": "Cached",
+          "type": "boolean"
+        },
+        "cost_usd": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Cost Usd",
+          "type": "number"
+        },
+        "input_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "latency_ms": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Latency Ms",
+          "type": "integer"
+        },
+        "model": {
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "output_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "prompt_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Hash"
+        },
+        "prompt_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Id"
+        },
+        "prompt_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Version"
+        },
+        "purpose": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purpose"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "title": "ModelUsage",
+      "type": "object"
+    },
+    "PacketControllingRecords": {
+      "additionalProperties": false,
+      "properties": {
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "handoffs": {
+          "items": {
+            "$ref": "#/$defs/Handoff"
+          },
+          "title": "Handoffs",
+          "type": "array"
+        },
+        "revisions": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Revisions",
+          "type": "object"
+        },
+        "run": {
+          "$ref": "#/$defs/PacketRun"
+        }
+      },
+      "required": [
+        "run",
+        "revisions",
+        "findings",
+        "handoffs"
+      ],
+      "title": "PacketControllingRecords",
+      "type": "object"
+    },
+    "PacketDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "references": {
+          "items": {
+            "$ref": "#/$defs/PacketReference"
+          },
+          "title": "References",
+          "type": "array"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "doc_id",
+        "sha256",
+        "references"
+      ],
+      "title": "PacketDocument",
+      "type": "object"
+    },
+    "PacketReference": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "field",
+        "evidence"
+      ],
+      "title": "PacketReference",
+      "type": "object"
+    },
+    "PacketRun": {
+      "additionalProperties": false,
+      "properties": {
+        "as_of": {
+          "format": "date-time",
+          "title": "As Of",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "as_of"
+      ],
+      "title": "PacketRun",
+      "type": "object"
+    },
+    "Role": {
+      "description": "Project role that owns an action or an approval. Used in hand-offs.",
+      "enum": [
+        "buyer",
+        "procurement_manager",
+        "project_engineer",
+        "engineer_of_record",
+        "project_manager",
+        "owner_representative",
+        "supplier",
+        "contracts_manager",
+        "document_controller",
+        "scheduler"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "RuleStatus": {
+      "description": "Outcome of one release rule or one checker finding.",
+      "enum": [
+        "pass",
+        "fail",
+        "unresolved"
+      ],
+      "title": "RuleStatus",
+      "type": "string"
+    },
+    "ToolName": {
+      "description": "The ten specialists (SPEC \u00a75).",
+      "enum": [
+        "ingest_documents",
+        "resolve_controlling_records",
+        "match_configuration",
+        "check_authority",
+        "track_review_notes",
+        "check_release_readiness",
+        "compute_release_window",
+        "rank_release_priority",
+        "draft_actions",
+        "watch_changes"
+      ],
+      "title": "ToolName",
+      "type": "string"
+    }
+  },
+  "$id": "https://github.com/PDGamerSG/releasegate/schemas/releasegate/1.0/release_evidence_packet.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "controlling_records": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PacketControllingRecords"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "documents": {
+      "items": {
+        "$ref": "#/$defs/PacketDocument"
+      },
+      "title": "Documents",
+      "type": "array"
+    },
+    "superseded_by": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PacketRun"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "verdict": {
+      "$ref": "#/$defs/Envelope"
+    },
+    "verdict_sha256": {
+      "title": "Verdict Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "verdict",
+    "verdict_sha256",
+    "controlling_records",
+    "superseded_by",
+    "documents"
+  ],
+  "title": "ReleaseEvidencePacket",
+  "type": "object"
+}
