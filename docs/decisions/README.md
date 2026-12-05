@@ -54,3 +54,4 @@ The cases or measurements that will show the decision was right, or wrong.
 | [0009](0009-release-calendar.md) | A release calendar of cited dates, as JSON and as an ICS feed | Accepted |
 | [0010](0010-revision-comparison.md) | Cited revision comparison | Accepted |
 | [0011](0011-executive-brief.md) | Weekly executive release brief | Accepted |
+| [0012](0012-release-evidence-packet.md) | Release evidence packet | Accepted |
