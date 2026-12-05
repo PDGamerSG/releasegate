@@ -53,6 +53,14 @@
   --ann-glow-mix: 22%;
   --ann-ink-mix: 55%;
 
+  /* Chart series: fixed categorical order, checked for colour-vision separation. */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --grid: #e1e5e3;
+
   color-scheme: light;
 }
 
@@ -85,6 +93,13 @@
   --ann-lit-mix: 24%;
   --ann-glow-mix: 38%;
   --ann-ink-mix: 70%;
+
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --grid: #343b41;
 
   color-scheme: dark;
 }
