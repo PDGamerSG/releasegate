@@ -120,6 +120,7 @@ def test_a_window_gives_its_latest_and_optimistic_release_dates() -> None:
     ]
     latest = result.events[0]
     assert latest.role is None
+    assert "Latest safe release date for ALPHA/SWGR-A: 2026-12-16." in latest.description
     assert "9 days left as of 2026-12-07" in latest.description
     assert {c.quote for c in latest.citations} == {
         "38-44 calendar weeks after release to manufacture",
@@ -295,3 +296,35 @@ def test_escaped_text_round_trips_through_a_parser() -> None:
     ics = to_ics(result.model_copy(update={"events": [event]}))
     (parsed,) = parsed_events(ics)
     assert str(parsed["SUMMARY"]) == title
+
+
+def test_a_handoff_whose_rule_passes_cites_that_rule() -> None:
+    passing = Finding(
+        rule="R3",
+        status=RuleStatus.PASS,
+        detail="Passes for sections 1 and 2 only.",
+        evidence=[cite("[X] REVISE AND RESUBMIT", "sub-262300-004-ra")],
+    )
+    handoff = Handoff(
+        role=Role.ENGINEER_OF_RECORD,
+        rule="R3",
+        reason="Rev B is still under review, so sections 3 to 5 stay on hold.",
+        evidence_needed="A disposition on Rev B that covers sections 3 to 5.",
+        due_date=date(2026, 12, 8),
+    )
+    env = at(envelope(ToolName.MATCH_CONFIGURATION, EnvelopeStatus.OK, [passing], [handoff]))
+    (event,) = run(env).events
+    assert [c.quote for c in event.citations] == ["[X] REVISE AND RESUBMIT"]
+
+
+def test_a_handoff_with_nothing_to_cite_says_so() -> None:
+    handoff = Handoff(
+        role=Role.BUYER,
+        reason="The conservative release window closed on 1 December 2026.",
+        evidence_needed="Written confirmation of a 50-week production slot.",
+        due_date=date(2026, 12, 7),
+    )
+    env = at(envelope(ToolName.MATCH_CONFIGURATION, EnvelopeStatus.OK, [], [handoff]))
+    (event,) = run(env).events
+    assert event.citations == []
+    assert event.description.endswith("Evidence: none attached in the source run.")

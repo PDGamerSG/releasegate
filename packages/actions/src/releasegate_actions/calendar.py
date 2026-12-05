@@ -141,13 +141,19 @@ def _plan_handoff(planned: dict[str, _Event], envelope: Envelope, handoff: Hando
 
 
 def _handoff_evidence(envelope: Envelope, handoff: Handoff) -> list[Evidence]:
-    """Evidence of the open findings behind a hand-off: those of its rule, else all open ones."""
+    """Evidence behind a hand-off, from the envelope that raised it.
+
+    The open findings of the hand-off's rule come first. When its rule has only passing
+    findings (a partial release, say), those are cited. Otherwise every open finding of
+    the envelope is cited, which may be none.
+    """
     open_findings = [f for f in envelope.findings if f.status is not RuleStatus.PASS]
     if handoff.rule is not None:
         names = (handoff.rule, *RULE_FAMILIES.get(handoff.rule, ()))
-        matching = [f for f in open_findings if _in_family(f, names)]
-        if matching:
-            open_findings = matching
+        in_rule = [f for f in envelope.findings if _in_family(f, names)]
+        chosen = [f for f in in_rule if f in open_findings] or in_rule
+        if chosen:
+            return _evidence(chosen)
     return _evidence(open_findings)
 
 
@@ -209,7 +215,7 @@ def _render(event: _Event, *, today: dt.date, synthetic: bool) -> CalendarEvent:
     else:
         title = f"{event.package or where}: {RELEASE_LABELS[event.kind]}"
         lines = [
-            f"{sentence(RELEASE_LABELS[event.kind])} date for {where}: {date.isoformat()}.",
+            f"{RELEASE_LABELS[event.kind].capitalize()} date for {where}: {date.isoformat()}.",
             _slack(date, today),
         ]
     description = "\n".join(
@@ -219,7 +225,8 @@ def _render(event: _Event, *, today: dt.date, synthetic: bool) -> CalendarEvent:
             "",
             "Sources:",
             *(_source_line(s) for s in event.sources),
-            *(["", "Evidence:"] if event.citations else []),
+            "",
+            "Evidence:" if event.citations else "Evidence: none attached in the source run.",
             *(f"[{n}] {_citation_line(c)}" for n, c in enumerate(event.citations, 1)),
         ]
     )
