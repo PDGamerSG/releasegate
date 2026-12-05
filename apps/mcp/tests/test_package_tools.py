@@ -2,24 +2,20 @@
 
 from __future__ import annotations
 
-import hashlib
 import shutil
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 import pytest
 from mcp.server import MCPServer
 
-from releasegate_core.enums import PackageType
-from releasegate_core.ids import IdPrefix, content_id, new_id
+from releasegate_core.ids import IdPrefix, new_id
 from releasegate_core.policy import load_policy
-from releasegate_core.records import PackageRecords, PoRevision
-from releasegate_docai.extract.po import read_purchase_order
+from releasegate_core.records import PackageRecords
 from releasegate_mcp.server import build_server
 from releasegate_rules.controlling import controlling_envelope, resolve_controlling_records
 
-from .conftest import POLICIES, SWGR_A, call, error_text, make_settings
+from .conftest import POLICIES, call, error_text, make_settings, swgr_a_records
 
 PACKAGE_TOOLS = (
     "resolve_controlling_records",
@@ -30,30 +26,9 @@ PACKAGE_TOOLS = (
 RUN_FIELDS = {"run_id", "timing_ms"}
 
 
-def _po_chain() -> list[PoRevision]:
-    chain: list[PoRevision] = []
-    for path in sorted(SWGR_A.glob("PO-ALPHA-1001_rev*.pdf")):
-        data = path.read_bytes()
-        sha256 = hashlib.sha256(data).hexdigest()
-        read = read_purchase_order(
-            data, doc_id=content_id(sha256), sha256=sha256, package_type=PackageType.SWITCHGEAR
-        )
-        assert read.record is not None
-        chain.append(read.record)
-    return chain
-
-
 @pytest.fixture(scope="module")
 def records() -> PackageRecords:
-    """SWGR-A as of 4 Dec 2026 with its four PO revisions and no submittal yet."""
-    return PackageRecords(
-        project_id="ALPHA",
-        package_id="SWGR-A",
-        package_type=PackageType.SWITCHGEAR,
-        as_of=datetime(2026, 12, 4, 4, 30, tzinfo=UTC),
-        synthetic_data=True,
-        po_revisions=_po_chain(),
-    )
+    return swgr_a_records()
 
 
 @pytest.fixture(scope="module")

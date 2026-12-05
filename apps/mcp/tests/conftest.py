@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import hashlib
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -11,6 +13,10 @@ from mcp import Client
 from mcp.server import MCPServer
 from mcp.types import CallToolResult
 
+from releasegate_core.enums import PackageType
+from releasegate_core.ids import content_id
+from releasegate_core.records import PackageRecords, PoRevision
+from releasegate_docai.extract.po import read_purchase_order
 from releasegate_mcp.settings import McpSettings
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -50,3 +56,29 @@ def error_text(result: CallToolResult) -> str:
     assert result.is_error, result.structured_content
     first = result.content[0]
     return getattr(first, "text", "")
+
+
+def po_chain() -> list[PoRevision]:
+    """The four revisions of PO-ALPHA-1001, read from their synthetic PDFs."""
+    chain: list[PoRevision] = []
+    for path in sorted(SWGR_A.glob("PO-ALPHA-1001_rev*.pdf")):
+        data = path.read_bytes()
+        sha256 = hashlib.sha256(data).hexdigest()
+        read = read_purchase_order(
+            data, doc_id=content_id(sha256), sha256=sha256, package_type=PackageType.SWITCHGEAR
+        )
+        assert read.record is not None
+        chain.append(read.record)
+    return chain
+
+
+def swgr_a_records() -> PackageRecords:
+    """SWGR-A as of 4 Dec 2026 with its four PO revisions and no submittal yet."""
+    return PackageRecords(
+        project_id="ALPHA",
+        package_id="SWGR-A",
+        package_type=PackageType.SWITCHGEAR,
+        as_of=datetime(2026, 12, 4, 4, 30, tzinfo=UTC),
+        synthetic_data=True,
+        po_revisions=po_chain(),
+    )
