@@ -2,7 +2,7 @@
 
 The decision engine. It resolves controlling records, matches configuration, checks approver authority, tracks review notes, and evaluates rules R1 to R10 against a project policy to produce a `ready`, `ready_partial`, `blocked` or `needs_human` verdict with a proof trace.
 
-All logic here is deterministic and tested. No language model is called.
+All checks in this package run deterministically.
 
 ## Rule framework
 
@@ -15,6 +15,16 @@ All logic here is deterministic and tested. No language model is called.
 | `trace.py` | `ProofTrace`, one `TraceEntry` per rule in order, with helpers for the status of each rule and the envelope findings. |
 
 Rules never load a policy themselves; it is injected through the context, so one run decides under one policy. There is no switch that turns a rule off: a policy-optional check such as R8 passes only with a citation of the policy setting that makes it optional.
+
+## Purchase order and submittal checks (R1 to R3)
+
+| Rule | What it checks |
+|---|---|
+| R1 | The latest PO revision has a readable executed status. An unsigned, held or cancelled revision blocks release. |
+| R2 | The review names the latest submittal revision. A confirmed review of an older revision blocks release after supersession. Ambiguous revision evidence needs clarification. |
+| R3 | The stamp's disposition permits fabrication. Unreadable stamps require a clearer copy. A transmittal dated on or before the decision can surface a discrepancy. |
+
+Register `ControllingPoExecuted`, `ControllingSubmittalIdentified` and `DispositionPermitsFabrication` from `releasegate_rules.checks` to include the checks in a `ProofTrace`. The checks use the controlling-record result supplied in `RuleContext`, or resolve the same package records directly when that result is absent.
 
 ## Controlling records (tool 2, `resolve_controlling_records`)
 
