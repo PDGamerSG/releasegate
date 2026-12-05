@@ -1,6 +1,7 @@
 """The ReleaseGate MCP server: the specialists that exist today, as read-only tools.
 
-Document tools read one file sent as base64. Package tools take a ``PackageRecords``
+Document tools read files sent as base64; ``ingest_documents`` reads a whole package's
+files into a ``PackageRecords`` snapshot. Package tools take a ``PackageRecords``
 snapshot, load the project's release policy, resolve the controlling records and run
 one specialist; each returns the ``releasegate/1.0`` envelope its own tests check.
 ``draft_actions`` turns those envelopes into drafts for a person to review and send, and
@@ -17,6 +18,7 @@ import hashlib
 import logging
 import time
 from collections.abc import Callable
+from datetime import datetime
 from typing import Annotated, Literal
 
 from mcp.server import MCPServer
@@ -46,6 +48,12 @@ from releasegate_core.release_evidence import ReleaseEvidencePacket, ReleaseEvid
 from releasegate_core.revision_comparison import RevisionComparison, RevisionComparisonRequest
 from releasegate_docai.classify import ACCEPT, Classification, Classifier
 from releasegate_docai.extract.po import read_purchase_order
+from releasegate_docai.ingest import (
+    IngestedDocuments,
+    InputFile,
+    PackageTypeError,
+    ingest_documents,
+)
 from releasegate_graph.insights import (
     GraphStats,
     PersonActivity,
@@ -67,6 +75,10 @@ log = logging.getLogger(__name__)
 MAX_FILE_BYTES = 20 * 1024 * 1024
 """Largest document a tool reads, decoded."""
 _MAX_BASE64 = (MAX_FILE_BYTES + 2) // 3 * 4
+MAX_INGEST_FILES = 100
+"""Most files one ``ingest_documents`` call reads."""
+MAX_INGEST_BYTES = 60 * 1024 * 1024
+"""Most bytes, decoded, one ``ingest_documents`` call reads."""
 
 INSTRUCTIONS = """\
 ReleaseGate decides whether a long-lead electrical equipment package (switchgear,
@@ -74,6 +86,9 @@ transformers, generators, UPS and similar) may be released to manufacture.
 
 Document tools read one file: classify_document says what it is, and
 extract_purchase_order reads a purchase order and keeps only values printed on it.
+ingest_documents reads all of one package's files (and its project's files) into a
+PackageRecords snapshot for the package tools; every value cites the document that
+prints it, and files it cannot classify are listed for a person.
 
 Package tools take a PackageRecords snapshot of one package and return a
 releasegate/1.0 envelope with findings, verbatim citations, a confidence computed from
@@ -151,6 +166,15 @@ class PurchaseOrderReading(_Out):
     issues: list[ExtractionIssue]
     grounding: GroundingCounts
     package_type: PackageType | None
+
+
+class UploadedFile(BaseModel):
+    """One file for ingest_documents."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    file_name: FileName
+    content_base64: Base64File
 
 
 class GraphOverview(_Out):
@@ -305,6 +329,67 @@ def build_server(
             ),
             package_type=read.package_type,
         )
+
+    @mcp.tool(name="ingest_documents", title="Ingest a package's documents", annotations=_READ_ONLY)
+    def ingest_documents_tool(
+        project_id: Annotated[str, Field(min_length=1, max_length=64, description="e.g. ALPHA")],
+        package_id: Annotated[
+            str, Field(min_length=1, max_length=64, description="The package tag, e.g. SWGR-A")
+        ],
+        as_of: Annotated[
+            datetime,
+            Field(description="The moment the records describe, with a time zone."),
+        ],
+        files: Annotated[
+            list[UploadedFile],
+            Field(
+                min_length=1,
+                max_length=MAX_INGEST_FILES,
+                description="The package's files and its project's files (contract, "
+                "authority matrix, schedule): PDF, .eml/.msg, .xlsx/.csv, .xer/.xml.",
+            ),
+        ],
+        package_type: Annotated[
+            PackageType | None,
+            Field(
+                description="The equipment type. Optional when the tag names it (SWGR, "
+                "SWBD, XFMR, GEN, UPS, PDU, ATS) or the documents' attribute tables do."
+            ),
+        ] = None,
+        synthetic_data: Annotated[
+            bool, Field(description="True when the files are synthetic test documents.")
+        ] = False,
+    ) -> IngestedDocuments:
+        """Tool 1. Read one package's documents into a PackageRecords snapshot: purchase
+        order revisions, submittal revisions, review stamps, transmittals, numbered review
+        notes and the emails or letters that close them or keep them open. Each file is
+        hashed (a second copy of the same bytes is listed as a duplicate and read once),
+        classified from its own text, and read by the extractors for its type. A value is
+        kept only when the document prints it, and cites page and box or email part with
+        the quote. Unknown files are listed and not read, with a hand-off. Pass the
+        returned result.records to the package tools."""
+        if as_of.tzinfo is None:
+            raise ToolError("as_of needs a time zone, e.g. 2026-12-07T12:00:00Z.")
+        uploads: list[InputFile] = []
+        total = 0
+        for upload in files:
+            data = _decode(upload.content_base64)
+            total += len(data)
+            if total > MAX_INGEST_BYTES:
+                raise ToolError("The files are larger than 60 MB together.")
+            uploads.append(InputFile(name=upload.file_name, data=data))
+        try:
+            return ingest_documents(
+                uploads,
+                project_id=project_id,
+                package_id=package_id,
+                as_of=as_of,
+                package_type=package_type,
+                classifier=tools.classifier,
+                synthetic_data=synthetic_data,
+            )
+        except PackageTypeError as error:
+            raise ToolError(str(error)) from error
 
     # Package tools --------------------------------------------------------------------
 
@@ -562,6 +647,8 @@ def build_server(
 __all__ = [
     "INSTRUCTIONS",
     "MAX_FILE_BYTES",
+    "MAX_INGEST_BYTES",
+    "MAX_INGEST_FILES",
     "DocumentClassification",
     "GraphOverview",
     "PurchaseOrderReading",

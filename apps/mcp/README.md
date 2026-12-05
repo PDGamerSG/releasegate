@@ -6,7 +6,7 @@ It is built on the official MCP Python SDK 2.x (`MCPServer`, formerly FastMCP).
 
 Every tool is read-only:
 - No tool writes, sends or contacts anyone.
-- No model is called. The classifier and the PO reader run deterministic rules over the text layer.
+- No model is called. The classifier and the document readers run deterministic rules over the text layer.
 
 ## Tools
 
@@ -14,6 +14,7 @@ Every tool is read-only:
 |---|---|---|
 | `classify_document` | `file_name`, `content_base64` | Document type, confidence, the words that decided it, sha256 and `doc_id`. `needs_human` when the type is unknown or the confidence is below 0.6. |
 | `extract_purchase_order` | `file_name`, `content_base64`, optional `package_type` | A `PoRevision` record. Every value cites page, box and quote, and values not printed in the document are dropped and listed as issues. `needs_human` when the number or revision cannot be read. |
+| `ingest_documents` (tool 1) | `project_id`, `package_id`, `as_of` (with a zone), `files` (1 to 100, each `file_name` and `content_base64`, 60 MB together), optional `package_type` and `synthetic_data` | `envelope` (a `releasegate/1.0` envelope, `needs_human` with a hand-off to the document controller when a file cannot be classified) and `result`: the `PackageRecords` snapshot, one report per file (type, the words that decided it, readers run, record counts, `duplicate_of`), every extraction issue and the unknown files. See [`packages/docai`](../../packages/docai/README.md#ingestion-releasegate_docaiingest). |
 | `resolve_controlling_records` (tool 2) | `records`: a `PackageRecords` snapshot | A `releasegate/1.0` envelope |
 | `match_configuration` (tool 3) | `records` | A `releasegate/1.0` envelope |
 | `check_authority` (tool 4) | `records` | A `releasegate/1.0` envelope |
@@ -35,7 +36,7 @@ How the package tools work:
 - Each tool loads the project's policy from `policies/<project>.yaml` and resolves the controlling records first. The envelope it returns is the same one the rules package builds and tests; the server adds only the run id and `timing_ms`.
 - A project with no policy file is refused with a tool error. The server never falls back to a default policy.
 - The tools take a records snapshot because the stored records and the decision endpoints (RG-064) do not exist yet. When they do, the tools will also accept `project_id`, `package_id` and `as_of`.
-- `ingest_documents`, `check_release_readiness`, `compute_release_window` and `rank_release_priority` register here as they land. No tool on this server returns `ready`.
+- `check_release_readiness`, `compute_release_window` and `rank_release_priority` register here as they land. No tool on this server returns `ready`.
 
 The graph tools read Neo4j when `RG_NEO4J_URI` or `RG_NEO4J_HOST` is set. Otherwise they project the folders under `RG_CORPUS_DIR` in memory, with the same projection that fills Neo4j. That projection starts in the background when the server starts and takes about 7 seconds.
 
