@@ -50,6 +50,14 @@ envelope = draft_actions(DraftRequest(envelopes=[configuration_envelope, notes_e
 
 The MCP server serves it as the `draft_actions` tool, and the API serves it as `POST /v1/drafts`.
 
+From the command line, draft every package of a JSON file of envelopes:
+
+```bash
+uv run python -m releasegate_actions envelopes.json --out drafts.json
+```
+
+The file holds `{"packages": [{"project_id", "package_id", "envelopes": [...]}]}`, and the output has one `draft_actions` envelope per package. `just drafts-export` uses it to rebuild the web app's draft snapshot from the preview envelopes.
+
 ## Tests
 
 ```bash
