@@ -66,10 +66,12 @@ from releasegate_core.release_window import (
     BindingEvent,
     InputSource,
     ReleaseWindowResult,
+    ScheduleLink,
     TransitSource,
     WindowInput,
 )
 from releasegate_schedule.calendars import BasisNeeded, CalendarError, WorkCalendar
+from releasegate_schedule.critical_path import critical_path
 
 RESUBMITTAL_RULES: Final = frozenset({"R2", "R3", "R5", "R7"})
 """Readiness rules whose failure means the drawings need another review cycle."""
@@ -201,6 +203,8 @@ def compute_release_window(
     transit, transit_source = _transit(quote, policy, plan)
     _calendars(policy, plan)
     _supplier_handoff(quote, plan)
+    link = _schedule_link(records, site, today, plan)
+    cost = _cost_of_delay(records.package_id, policy, plan)
 
     approval = ApprovalStatus.UNKNOWN if readiness is None else _approval_status(readiness)[0]
 
@@ -278,6 +282,8 @@ def compute_release_window(
         days_closed=-dates.slack if closed and dates.slack is not None else None,
         gated_by_drawings=gated,
         action_due_date=action_due,
+        schedule_activity=link,
+        cost_of_delay_per_day_usd=cost,
         inputs=plan.inputs,
     )
     if status is EnvelopeStatus.OK:
@@ -642,6 +648,83 @@ def _calendars(policy: Policy, plan: _Plan) -> None:
             ],
         )
     )
+
+
+def _schedule_link(
+    records: PackageRecords, site: WorkCalendar, today: date, plan: _Plan
+) -> ScheduleLink | None:
+    """The package's schedule activity with the least total float, for priority ranking.
+
+    Printed float is used when the schedule prints it; otherwise the critical path is
+    computed over the whole schedule on the site calendar from ``as_of``.
+    """
+    package = _tag(records.package_id)
+    mine = sorted(
+        (
+            a
+            for a in records.schedule_activities
+            if a.package_tag is not None and _tag(a.package_tag.value) == package
+        ),
+        key=lambda a: a.activity_code,
+    )
+    if not mine:
+        return None
+    computed: dict[str, int] = {}
+    if any(a.total_float_days is None for a in mine):
+        cpm = critical_path(records.schedule_activities, site, today)
+        computed = {a.activity_code: a.computed_total_float_days for a in cpm.activities}
+        plan.warnings += [f"Schedule: {issue.detail}" for issue in cpm.issues]
+    links: list[ScheduleLink] = []
+    for activity in mine:
+        printed = activity.total_float_days
+        days = printed.value if printed is not None else computed.get(activity.activity_code)
+        source = None
+        if printed is not None:
+            source = "printed"
+        elif days is not None:
+            source = "computed"
+        critical = activity.critical
+        if critical is None and days is not None:
+            critical = days <= 0
+        links.append(
+            ScheduleLink(
+                activity_code=activity.activity_code,
+                total_float_days=days,
+                float_source=source,
+                critical=critical,
+                evidence=[printed.evidence if printed is not None else activity.name.evidence],
+            )
+        )
+    known = [k for k in links if k.total_float_days is not None]
+    chosen = min(known, key=lambda k: k.total_float_days or 0) if known else links[0]
+    shown = None if chosen.total_float_days is None else f"{chosen.total_float_days} days"
+    plan.inputs.append(
+        WindowInput(
+            name="total_float",
+            value=shown,
+            source=InputSource.SCHEDULE if chosen.float_source else InputSource.MISSING,
+            evidence=chosen.evidence,
+        )
+    )
+    return chosen
+
+
+def _cost_of_delay(package: str, policy: Policy, plan: _Plan) -> Decimal | None:
+    cost = policy.priority.cost_of_delay(package)
+    if cost is None:
+        return None
+    path = "priority.cost_of_delay_per_day_usd"
+    if package in policy.priority.by_package_usd:
+        path = f"priority.by_package_usd.{package}"
+    plan.inputs.append(
+        WindowInput(
+            name="cost_of_delay_per_day_usd",
+            value=str(cost),
+            source=InputSource.POLICY,
+            evidence=[policy.cite(path, f"{path.rsplit('.', 1)[-1]}: {cost}")],
+        )
+    )
+    return cost
 
 
 def _supplier_handoff(quote: Quote | None, plan: _Plan) -> None:

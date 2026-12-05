@@ -21,10 +21,15 @@ from releasegate_core.enums import (
     ToolName,
     WeekType,
 )
+from releasegate_core.records import ActivityLink, ScheduleActivity
 from releasegate_core.release_window import ReleaseWindowResult
+from releasegate_schedule.calendars import WorkCalendar
+from releasegate_schedule.critical_path import critical_path
 from releasegate_schedule.window import WindowInputError, compute_release_window
 
-from .conftest import ALPHA_POLICY, po, quote, readiness, records, stamp
+from .conftest import ALPHA_POLICY, g, po, quote, readiness, records, ros_activity, stamp
+
+SITE = WorkCalendar.from_policy(ALPHA_POLICY.window.site_calendar)
 
 
 def window(*args: object, **kwargs: object) -> ReleaseWindowResult:
@@ -420,6 +425,8 @@ def test_every_input_carries_its_source() -> None:
         "clock_basis": "quote",
         "week_type": "quote",
         "transit": "assumption",
+        "total_float": "schedule",
+        "cost_of_delay_per_day_usd": "policy",
     }
     assert all(i.evidence for i in result.inputs)
     for finding in envelope.findings:
@@ -433,3 +440,56 @@ def test_every_input_carries_its_source() -> None:
     assert assumption.source.endswith("window.default_transit_days")
     # Transit came from a default, so one of five document inputs is missing.
     assert envelope.confidence == 0.8
+
+
+# --- what priority ranking reads -------------------------------------------------------
+
+
+def test_the_window_carries_printed_float_and_the_policy_delay_cost() -> None:
+    printed = ros_activity(date(2027, 11, 15), float_days=42)
+    package = records(quote(), ros=None, activities=(printed,))
+    envelope = compute_release_window(package, ALPHA_POLICY)
+    result = ReleaseWindowResult.model_validate(envelope.result)
+    link = result.schedule_activity
+    assert link is not None
+    assert (link.activity_code, link.total_float_days, link.float_source) == (
+        "SWGR-A-ROS",
+        42,
+        "printed",
+    )
+    assert link.critical is False
+    assert link.evidence[0].quote == "TF 42"
+    assert result.cost_of_delay_per_day_usd == 120000
+    cost = next(i for i in result.inputs if i.name == "cost_of_delay_per_day_usd")
+    assert cost.source == "policy"
+    assert (cost.evidence[0].source or "").endswith("priority.by_package_usd.SWGR-A")
+
+
+def test_without_printed_float_the_critical_path_is_computed() -> None:
+    other = ScheduleActivity(
+        doc_id="schedule-xer",
+        activity_code="OTHER",
+        name=g("Long unrelated work", "schedule-xer", "OTHER"),
+        duration_days=400,
+    )
+    manufacture = ScheduleActivity(
+        doc_id="schedule-xer",
+        activity_code="SWGR-A-MFG",
+        name=g("SWGR-A: Manufacture", "schedule-xer", "SWGR-A-MFG"),
+        package_tag=g("SWGR-A", "schedule-xer", "SWGR-A"),
+        duration_days=200,
+    )
+    delivered = ros_activity(date(2027, 11, 15)).model_copy(
+        update={"predecessors": [ActivityLink(predecessor="SWGR-A-MFG")]}
+    )
+    package = records(quote(), ros=None, activities=(other, manufacture, delivered))
+    result = window(package, ALPHA_POLICY)
+    link = result.schedule_activity
+    assert link is not None
+    assert link.float_source == "computed"
+    cpm = critical_path(package.schedule_activities, SITE, date(2026, 12, 7))
+    expected = min(a.computed_total_float_days for a in cpm.activities if a.package_tag)
+    assert link.total_float_days == expected
+    assert expected > 0
+    assert link.critical is False
+    assert result.latest_release == date(2026, 12, 16)
