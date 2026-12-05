@@ -8,6 +8,7 @@ import { HandoffTranslation } from "@/components/translate/HandoffTranslation";
 import { DECISION, ROLE_LABEL } from "@/lib/status";
 import { cn, daysBetween, longDate, shortDate } from "@/lib/format";
 import { documents } from "@/preview/documents";
+import { packetFor, packetHref } from "@/lib/brief";
 
 const BASIS: Record<string, string> = {
   grounded_all_fields: "Every value found in its source",
@@ -63,6 +64,14 @@ export function PackageHeader({ pkg: p }: { pkg: PackageView }) {
             <DecisionBadge decision={r.status} size="lg" className="bg-transparent px-0" />
             <span className="text-[12px] text-text-3">check_release_readiness</span>
           </div>
+          {(() => {
+            const packet = packetFor(r.project_id ?? "ALPHA", p.tag);
+            return packet ? (
+              <a href={packetHref(packet)} target="_blank" rel="noopener" className="mt-2 inline-block text-[12.5px] font-medium text-accent hover:underline">
+                Printable evidence packet
+              </a>
+            ) : null;
+          })()}
           <p className="mt-3 text-[16px] leading-relaxed text-text">{r.summary}</p>
           {p.released_scope && <p className="mt-2 text-[14px] leading-relaxed text-text-2">Released scope: {p.released_scope}</p>}
           <div className="mt-5 border-t border-line pt-4">
