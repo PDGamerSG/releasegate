@@ -1,6 +1,202 @@
 {
   "components": {
     "schemas": {
+      "ActivityLink": {
+        "additionalProperties": false,
+        "properties": {
+          "lag_days": {
+            "default": 0,
+            "title": "Lag Days",
+            "type": "integer"
+          },
+          "link_type": {
+            "$ref": "#/components/schemas/LinkType",
+            "default": "FS"
+          },
+          "predecessor": {
+            "minLength": 1,
+            "title": "Predecessor",
+            "type": "string"
+          }
+        },
+        "required": [
+          "predecessor"
+        ],
+        "title": "ActivityLink",
+        "type": "object"
+      },
+      "Addendum": {
+        "additionalProperties": false,
+        "properties": {
+          "affected_evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Evidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "affected_package_types": {
+            "items": {
+              "$ref": "#/components/schemas/PackageType"
+            },
+            "title": "Affected Package Types",
+            "type": "array"
+          },
+          "changes": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Grounded_str_"
+            },
+            "title": "Changes",
+            "type": "object"
+          },
+          "doc_id": {
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "issue_date": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "number": {
+            "$ref": "#/components/schemas/Grounded_str_"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "doc_id",
+          "number"
+        ],
+        "title": "Addendum",
+        "type": "object"
+      },
+      "AuthorityAction": {
+        "description": "What an authority matrix row or a delegation lets a person do (SPEC §4.7).",
+        "enum": [
+          "approve_submittal",
+          "release_to_manufacture",
+          "early_release",
+          "approve_change_order"
+        ],
+        "title": "AuthorityAction",
+        "type": "string"
+      },
+      "AuthorityEntry": {
+        "additionalProperties": false,
+        "description": "One row of the authority matrix.",
+        "properties": {
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/AuthorityAction"
+            },
+            "title": "Actions",
+            "type": "array"
+          },
+          "actions_evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Evidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "doc_id": {
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "effective_date": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "package_types": {
+            "items": {
+              "$ref": "#/components/schemas/PackageType"
+            },
+            "title": "Package Types",
+            "type": "array"
+          },
+          "package_types_evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Evidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "person_name": {
+            "$ref": "#/components/schemas/Grounded_str_"
+          },
+          "role": {
+            "$ref": "#/components/schemas/Grounded_Role_"
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "value_limit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_Decimal_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "doc_id",
+          "person_name",
+          "role"
+        ],
+        "title": "AuthorityEntry",
+        "type": "object"
+      },
       "BriefPackage": {
         "additionalProperties": false,
         "properties": {
@@ -451,6 +647,99 @@
         "title": "CitedDocument",
         "type": "object"
       },
+      "ClockBasis": {
+        "description": "Event that starts a supplier's lead-time clock (SPEC §7.1).",
+        "enum": [
+          "aro",
+          "from_drawing_approval",
+          "from_release",
+          "unstated"
+        ],
+        "title": "ClockBasis",
+        "type": "string"
+      },
+      "ClosureSource": {
+        "description": "Kind of document that closes a review note (SPEC §4.6).",
+        "enum": [
+          "email",
+          "revised_sheet",
+          "rfi",
+          "other"
+        ],
+        "title": "ClosureSource",
+        "type": "string"
+      },
+      "CommercialStatus": {
+        "additionalProperties": false,
+        "properties": {
+          "deposit_paid": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_bool_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "doc_id": {
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "price_confirmed": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_bool_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "doc_id"
+        ],
+        "title": "CommercialStatus",
+        "type": "object"
+      },
+      "ContractClause": {
+        "additionalProperties": false,
+        "properties": {
+          "doc_id": {
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "kind": {
+            "minLength": 1,
+            "title": "Kind",
+            "type": "string"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref"
+          },
+          "text": {
+            "$ref": "#/components/schemas/Grounded_str_"
+          }
+        },
+        "required": [
+          "doc_id",
+          "kind",
+          "text"
+        ],
+        "title": "ContractClause",
+        "type": "object"
+      },
       "DecisionStatus": {
         "description": "Release decision for one package (SPEC §6).\n\nOrdered from most to least severe in :data:`DECISION_SEVERITY`. ``ready`` is only\never produced when every rule passes with evidence; nothing defaults to it.",
         "enum": [
@@ -460,6 +749,169 @@
           "ready"
         ],
         "title": "DecisionStatus",
+        "type": "string"
+      },
+      "Delegation": {
+        "additionalProperties": false,
+        "description": "A delegation of approval authority for a date window.",
+        "properties": {
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/AuthorityAction"
+            },
+            "title": "Actions",
+            "type": "array"
+          },
+          "actions_evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Evidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "doc_id": {
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "from_person": {
+            "$ref": "#/components/schemas/Grounded_str_"
+          },
+          "package_types": {
+            "items": {
+              "$ref": "#/components/schemas/PackageType"
+            },
+            "title": "Package Types",
+            "type": "array"
+          },
+          "package_types_evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Evidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "role": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_Role_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timezone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timezone"
+          },
+          "to_person": {
+            "$ref": "#/components/schemas/Grounded_str_"
+          },
+          "value_limit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_Decimal_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "doc_id",
+          "from_person",
+          "to_person"
+        ],
+        "title": "Delegation",
+        "type": "object"
+      },
+      "Disposition": {
+        "description": "Reviewer disposition on a submittal review stamp (SPEC §4.5).\n\nA stamp is only valid for the revision it names.",
+        "enum": [
+          "approved",
+          "approved_as_noted",
+          "revise_and_resubmit",
+          "rejected",
+          "for_record_only"
+        ],
+        "title": "Disposition",
+        "type": "string"
+      },
+      "DocType": {
+        "description": "Kind of project document, as decided by the classifier.",
+        "enum": [
+          "purchase_order",
+          "submittal",
+          "transmittal",
+          "review_comments",
+          "email",
+          "authority_matrix",
+          "delegation",
+          "contract",
+          "addendum",
+          "quote",
+          "schedule",
+          "pd_log",
+          "rfi",
+          "early_release",
+          "unknown"
+        ],
+        "title": "DocType",
         "type": "string"
       },
       "DraftRequest": {
@@ -853,6 +1305,57 @@
         "title": "ExecutiveBriefRequest",
         "type": "object"
       },
+      "ExtractionIssue": {
+        "additionalProperties": false,
+        "description": "A value an extractor could not keep, and why.",
+        "properties": {
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          },
+          "doc_id": {
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "field": {
+            "minLength": 1,
+            "title": "Field",
+            "type": "string"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "reason": {
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "doc_id",
+          "field",
+          "reason"
+        ],
+        "title": "ExtractionIssue",
+        "type": "object"
+      },
       "ExtractionMethod": {
         "description": "How a value was read from its source. Drives confidence (SPEC §6).",
         "enum": [
@@ -1049,6 +1552,370 @@
         "title": "GraphStats",
         "type": "object"
       },
+      "Grounded_AwareDatetime_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "default": 1.0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value": {
+            "format": "date-time",
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "evidence"
+        ],
+        "title": "Grounded[AwareDatetime]",
+        "type": "object"
+      },
+      "Grounded_ClockBasis_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "default": 1.0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value": {
+            "$ref": "#/components/schemas/ClockBasis"
+          }
+        },
+        "required": [
+          "value",
+          "evidence"
+        ],
+        "title": "Grounded[ClockBasis]",
+        "type": "object"
+      },
+      "Grounded_Decimal_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "default": 1.0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "value",
+          "evidence"
+        ],
+        "title": "Grounded[Decimal]",
+        "type": "object"
+      },
+      "Grounded_Disposition_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "default": 1.0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value": {
+            "$ref": "#/components/schemas/Disposition"
+          }
+        },
+        "required": [
+          "value",
+          "evidence"
+        ],
+        "title": "Grounded[Disposition]",
+        "type": "object"
+      },
+      "Grounded_PoStatus_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "default": 1.0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value": {
+            "$ref": "#/components/schemas/PoStatus"
+          }
+        },
+        "required": [
+          "value",
+          "evidence"
+        ],
+        "title": "Grounded[PoStatus]",
+        "type": "object"
+      },
+      "Grounded_Role_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "default": 1.0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value": {
+            "$ref": "#/components/schemas/Role"
+          }
+        },
+        "required": [
+          "value",
+          "evidence"
+        ],
+        "title": "Grounded[Role]",
+        "type": "object"
+      },
+      "Grounded_WeekType_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "default": 1.0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value": {
+            "$ref": "#/components/schemas/WeekType"
+          }
+        },
+        "required": [
+          "value",
+          "evidence"
+        ],
+        "title": "Grounded[WeekType]",
+        "type": "object"
+      },
+      "Grounded_bool_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "default": 1.0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value": {
+            "title": "Value",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "value",
+          "evidence"
+        ],
+        "title": "Grounded[bool]",
+        "type": "object"
+      },
+      "Grounded_date_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "default": 1.0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value": {
+            "format": "date",
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "evidence"
+        ],
+        "title": "Grounded[date]",
+        "type": "object"
+      },
+      "Grounded_int_": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "default": 1.0,
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "value": {
+            "title": "Value",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value",
+          "evidence"
+        ],
+        "title": "Grounded[int]",
+        "type": "object"
+      },
       "Grounded_str_": {
         "additionalProperties": false,
         "properties": {
@@ -1205,6 +2072,17 @@
         "title": "LanguageInfo",
         "type": "object"
       },
+      "LinkType": {
+        "description": "Schedule relationship type between two activities.",
+        "enum": [
+          "FS",
+          "SS",
+          "FF",
+          "SF"
+        ],
+        "title": "LinkType",
+        "type": "string"
+      },
       "ModelUsage": {
         "additionalProperties": false,
         "description": "One language-model call, metered (SPEC §19 rule 8).",
@@ -1305,6 +2183,311 @@
           "Person"
         ],
         "title": "NodeLabel",
+        "type": "string"
+      },
+      "NoteClosure": {
+        "additionalProperties": false,
+        "description": "A response to one or more review notes: usually one that closes them.\n\n``closes`` is ``False`` for a response that says a note stays open (\"comment 1 is\nstill open\"), and ``None`` when the wording does not settle it.",
+        "properties": {
+          "closed_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_AwareDatetime_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "closed_by": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "closer_role": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_Role_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "closes": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": true,
+            "title": "Closes"
+          },
+          "closure_date": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "doc_id": {
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "full_coverage": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Full Coverage"
+          },
+          "note_numbers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Note Numbers",
+            "type": "array"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ClosureSource",
+            "default": "other"
+          },
+          "statement": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "submittal_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Submittal Number"
+          }
+        },
+        "required": [
+          "doc_id"
+        ],
+        "title": "NoteClosure",
+        "type": "object"
+      },
+      "PackageRecords": {
+        "additionalProperties": false,
+        "description": "Everything known about one package as of a moment: the input to tools 2 to 8.\n\nProject-wide records (authority matrix, delegations, contract clauses, addenda,\nschedule) are included in full; tools decide what applies to the package.",
+        "properties": {
+          "addenda": {
+            "items": {
+              "$ref": "#/components/schemas/Addendum"
+            },
+            "title": "Addenda",
+            "type": "array"
+          },
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "authority_entries": {
+            "items": {
+              "$ref": "#/components/schemas/AuthorityEntry"
+            },
+            "title": "Authority Entries",
+            "type": "array"
+          },
+          "commercial": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CommercialStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contract_clauses": {
+            "items": {
+              "$ref": "#/components/schemas/ContractClause"
+            },
+            "title": "Contract Clauses",
+            "type": "array"
+          },
+          "delegations": {
+            "items": {
+              "$ref": "#/components/schemas/Delegation"
+            },
+            "title": "Delegations",
+            "type": "array"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/SourceDocument"
+            },
+            "title": "Documents",
+            "type": "array"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/ExtractionIssue"
+            },
+            "title": "Issues",
+            "type": "array"
+          },
+          "note_closures": {
+            "items": {
+              "$ref": "#/components/schemas/NoteClosure"
+            },
+            "title": "Note Closures",
+            "type": "array"
+          },
+          "owner_furnished": {
+            "default": false,
+            "title": "Owner Furnished",
+            "type": "boolean"
+          },
+          "package_id": {
+            "minLength": 1,
+            "title": "Package Id",
+            "type": "string"
+          },
+          "package_type": {
+            "$ref": "#/components/schemas/PackageType"
+          },
+          "po_revisions": {
+            "items": {
+              "$ref": "#/components/schemas/PoRevision"
+            },
+            "title": "Po Revisions",
+            "type": "array"
+          },
+          "project_id": {
+            "minLength": 1,
+            "title": "Project Id",
+            "type": "string"
+          },
+          "quotes": {
+            "items": {
+              "$ref": "#/components/schemas/Quote"
+            },
+            "title": "Quotes",
+            "type": "array"
+          },
+          "release_authorizations": {
+            "items": {
+              "$ref": "#/components/schemas/ReleaseAuthorization"
+            },
+            "title": "Release Authorizations",
+            "type": "array"
+          },
+          "review_notes": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewNote"
+            },
+            "title": "Review Notes",
+            "type": "array"
+          },
+          "schedule_activities": {
+            "items": {
+              "$ref": "#/components/schemas/ScheduleActivity"
+            },
+            "title": "Schedule Activities",
+            "type": "array"
+          },
+          "stamps": {
+            "items": {
+              "$ref": "#/components/schemas/Stamp"
+            },
+            "title": "Stamps",
+            "type": "array"
+          },
+          "submittal_revisions": {
+            "items": {
+              "$ref": "#/components/schemas/SubmittalRevision"
+            },
+            "title": "Submittal Revisions",
+            "type": "array"
+          },
+          "synthetic_data": {
+            "title": "Synthetic Data",
+            "type": "boolean"
+          },
+          "transmittals": {
+            "items": {
+              "$ref": "#/components/schemas/Transmittal"
+            },
+            "title": "Transmittals",
+            "type": "array"
+          }
+        },
+        "required": [
+          "project_id",
+          "package_id",
+          "package_type",
+          "as_of",
+          "synthetic_data"
+        ],
+        "title": "PackageRecords",
+        "type": "object"
+      },
+      "PackageType": {
+        "description": "Equipment package type. Each type has its own attribute catalog.",
+        "enum": [
+          "switchgear",
+          "switchboard",
+          "transformer",
+          "generator",
+          "ups",
+          "pdu",
+          "ats",
+          "other"
+        ],
+        "title": "PackageType",
         "type": "string"
       },
       "PacketControllingRecords": {
@@ -1484,6 +2667,176 @@
         "title": "PersonActivity",
         "type": "object"
       },
+      "PoLine": {
+        "additionalProperties": false,
+        "properties": {
+          "attributes": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Grounded_str_"
+            },
+            "title": "Attributes",
+            "type": "object"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "line_number": {
+            "minimum": 1.0,
+            "title": "Line Number",
+            "type": "integer"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "line_number"
+        ],
+        "title": "PoLine",
+        "type": "object"
+      },
+      "PoRevision": {
+        "additionalProperties": false,
+        "description": "One revision of a purchase order, as printed on its own document.",
+        "properties": {
+          "attributes": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Grounded_str_"
+            },
+            "title": "Attributes",
+            "type": "object"
+          },
+          "change_summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "doc_id": {
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "executed": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_bool_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/PoLine"
+            },
+            "title": "Lines",
+            "type": "array"
+          },
+          "package_tag": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "po_number": {
+            "$ref": "#/components/schemas/Grounded_str_"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Grounded_str_"
+          },
+          "revision_date": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_PoStatus_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "supersedes": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "supplier_name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "total_value": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_Decimal_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "doc_id",
+          "po_number",
+          "revision"
+        ],
+        "title": "PoRevision",
+        "type": "object"
+      },
+      "PoStatus": {
+        "description": "Commercial state of a purchase order revision.",
+        "enum": [
+          "active",
+          "on_hold",
+          "cancelled"
+        ],
+        "title": "PoStatus",
+        "type": "string"
+      },
       "Problem": {
         "additionalProperties": false,
         "description": "An RFC 9457 problem details document.",
@@ -1580,6 +2933,160 @@
         },
         "type": "object"
       },
+      "Quote": {
+        "additionalProperties": false,
+        "description": "A supplier quote with its lead-time basis (SPEC §4.11).\n\n``week_type`` and ``clock_basis`` are ``None`` when the quote does not state them.\n``ambiguities`` lists wording that could mean more than one basis; a quote with an\nambiguity is never assigned a basis.",
+        "properties": {
+          "ambiguities": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Ambiguities",
+            "type": "array"
+          },
+          "clock_basis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_ClockBasis_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "doc_id": {
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "incoterms": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lead_time_max_weeks": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_Decimal_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lead_time_min_weeks": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_Decimal_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "package_tag": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quote_date": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quote_number": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "supplier_name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "supplier_question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Question"
+          },
+          "transit_days": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_int_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "validity_date": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "week_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_WeekType_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "doc_id"
+        ],
+        "title": "Quote",
+        "type": "object"
+      },
+      "Readability": {
+        "description": "How well a stamp or a page region could be read.",
+        "enum": [
+          "clear",
+          "degraded",
+          "unreadable"
+        ],
+        "title": "Readability",
+        "type": "string"
+      },
       "ReadinessReport": {
         "additionalProperties": false,
         "properties": {
@@ -1614,6 +3121,110 @@
           "checks"
         ],
         "title": "ReadinessReport",
+        "type": "object"
+      },
+      "ReleaseAuthorization": {
+        "additionalProperties": false,
+        "description": "A written early or partial release authorization (SPEC §4.10).",
+        "properties": {
+          "doc_id": {
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "package_tag": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scope_text": {
+            "$ref": "#/components/schemas/Grounded_str_"
+          },
+          "sections": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sections"
+          },
+          "signed_at": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_AwareDatetime_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "signed_date": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "signer_name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "signer_role": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_Role_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "doc_id",
+          "scope_text"
+        ],
+        "title": "ReleaseAuthorization",
         "type": "object"
       },
       "ReleaseEvidencePacket": {
@@ -1695,6 +3306,76 @@
           "verdict"
         ],
         "title": "ReleaseEvidenceRequest",
+        "type": "object"
+      },
+      "ReviewNote": {
+        "additionalProperties": false,
+        "description": "One numbered review note on a submittal revision.\n\n``blocking`` is decided by the project policy, not by a model. ``classification_basis``\nnames the policy rule that decided it, so the decision traces back to policy.",
+        "properties": {
+          "blocking": {
+            "title": "Blocking",
+            "type": "boolean"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "classification_basis": {
+            "minLength": 1,
+            "title": "Classification Basis",
+            "type": "string"
+          },
+          "doc_id": {
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "note_number": {
+            "minLength": 1,
+            "title": "Note Number",
+            "type": "string"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
+          },
+          "submittal_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Submittal Number"
+          },
+          "text": {
+            "$ref": "#/components/schemas/Grounded_str_"
+          }
+        },
+        "required": [
+          "doc_id",
+          "note_number",
+          "text",
+          "blocking",
+          "classification_basis"
+        ],
+        "title": "ReviewNote",
         "type": "object"
       },
       "RevisionChange": {
@@ -1889,6 +3570,122 @@
           }
         ]
       },
+      "ScheduleActivity": {
+        "additionalProperties": false,
+        "properties": {
+          "activity_code": {
+            "minLength": 1,
+            "title": "Activity Code",
+            "type": "string"
+          },
+          "calendar": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calendar"
+          },
+          "critical": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Critical"
+          },
+          "doc_id": {
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "duration_days": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Days"
+          },
+          "finish_date": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "name": {
+            "$ref": "#/components/schemas/Grounded_str_"
+          },
+          "package_tag": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "predecessors": {
+            "items": {
+              "$ref": "#/components/schemas/ActivityLink"
+            },
+            "title": "Predecessors",
+            "type": "array"
+          },
+          "ros_date": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "total_float_days": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_int_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "doc_id",
+          "activity_code",
+          "name"
+        ],
+        "title": "ScheduleActivity",
+        "type": "object"
+      },
       "SignalKey": {
         "description": "What the vendor scorecard counts. Each is a fact printed on a document.",
         "enum": [
@@ -1901,6 +3698,70 @@
         ],
         "title": "SignalKey",
         "type": "string"
+      },
+      "SourceDocument": {
+        "additionalProperties": false,
+        "description": "A document that records were read from.",
+        "properties": {
+          "doc_id": {
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "doc_type": {
+            "$ref": "#/components/schemas/DocType"
+          },
+          "duplicate_of": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duplicate Of"
+          },
+          "file_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Name"
+          },
+          "method": {
+            "$ref": "#/components/schemas/ExtractionMethod",
+            "default": "native_text"
+          },
+          "received_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Received At"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "doc_id",
+          "sha256",
+          "doc_type"
+        ],
+        "title": "SourceDocument",
+        "type": "object"
       },
       "SourceText": {
         "additionalProperties": false,
@@ -1923,6 +3784,168 @@
           "text"
         ],
         "title": "SourceText",
+        "type": "object"
+      },
+      "Stamp": {
+        "additionalProperties": false,
+        "description": "A review stamp. It is only valid for the revision it names (SPEC §4.5).",
+        "properties": {
+          "applies_to_revision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "disposition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_Disposition_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "doc_id": {
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "method": {
+            "$ref": "#/components/schemas/ExtractionMethod",
+            "default": "native_text"
+          },
+          "readability": {
+            "$ref": "#/components/schemas/Readability",
+            "default": "clear"
+          },
+          "reviewer_name": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reviewer_role": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_Role_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stamp_date": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "submittal_number": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "doc_id"
+        ],
+        "title": "Stamp",
+        "type": "object"
+      },
+      "SubmittalRevision": {
+        "additionalProperties": false,
+        "description": "One revision of a shop drawing or product data submittal.",
+        "properties": {
+          "attributes": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Grounded_str_"
+            },
+            "title": "Attributes",
+            "type": "object"
+          },
+          "doc_id": {
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "package_tag": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "$ref": "#/components/schemas/Grounded_str_"
+          },
+          "revision_date": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sheets": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Sheets",
+            "type": "array"
+          },
+          "spec_section": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "submittal_number": {
+            "$ref": "#/components/schemas/Grounded_str_"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "doc_id",
+          "submittal_number",
+          "revision"
+        ],
+        "title": "SubmittalRevision",
         "type": "object"
       },
       "ToolName": {
@@ -2083,6 +4106,91 @@
         "title": "TranslationResult",
         "type": "object"
       },
+      "Transmittal": {
+        "additionalProperties": false,
+        "properties": {
+          "disposition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_Disposition_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "doc_id": {
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "recipient": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sender": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "submittal_number": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "transmittal_date": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_date_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "transmittal_number": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "doc_id"
+        ],
+        "title": "Transmittal",
+        "type": "object"
+      },
       "VendorExposure": {
         "additionalProperties": false,
         "description": "A supplier and every order that names it, across projects.",
@@ -2211,6 +4319,16 @@
         ],
         "title": "VendorSignal",
         "type": "object"
+      },
+      "WeekType": {
+        "description": "Whether a lead time in weeks counts calendar weeks or working weeks.",
+        "enum": [
+          "calendar",
+          "working",
+          "unstated"
+        ],
+        "title": "WeekType",
+        "type": "string"
       }
     }
   },
@@ -3044,6 +5162,60 @@
         "summary": "Each vendor's delivery-risk signals, counted and cited",
         "tags": [
           "graph"
+        ]
+      }
+    },
+    "/v1/readiness": {
+      "post": {
+        "description": "Takes a `PackageRecords` snapshot of one package. Runs tools 2 to 5 and the release rules R1 to R10 under the project's policy and returns the `check_release_readiness` envelope: `blocked` lists every failing rule, `needs_human` names the role, evidence and question for each unresolved rule, `ready_partial` states the released scope, and `ready` appears only when every rule passes with cited evidence. `result.proof_trace` holds each rule's results.",
+        "operationId": "readiness_v1_readiness_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PackageRecords"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Decide whether one package may be released to manufacture",
+        "tags": [
+          "readiness"
         ]
       }
     },

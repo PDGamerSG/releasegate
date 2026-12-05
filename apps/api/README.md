@@ -19,6 +19,7 @@ The interactive documentation is served at `http://localhost:8000/docs`.
 | `GET /healthz` | Liveness. Answers while the process can serve requests; checks no dependency. |
 | `GET /readyz` | Readiness. Runs `SELECT 1` on the database and writes a probe to the object store (or `HeadBucket` on S3), each bounded by `RG_READINESS_TIMEOUT_S`. Answers 503 with the failed checks when either fails. |
 | `GET /docs`, `GET /openapi.json` | Interactive documentation and the OpenAPI document. |
+| `POST /v1/readiness` | `check_release_readiness` (tool 6, RG-055) on a `PackageRecords` snapshot under the project's policy from `RG_POLICIES_DIR`: the `releasegate/1.0` envelope with the decision, one finding per rule result, hand-offs and the proof trace. 404 `policy-not-found` when the project has no policy file, 422 for records that cannot be decided. Stores nothing. |
 | `GET /v1/graph/...` | The evidence graph in Neo4j (RG-118). 503 without Neo4j. |
 | `POST /v1/translate`, `GET /v1/translate/languages` | Hand-off wording in ten Indian languages through Sarvam, each text beside its English with any lost number, date or tag named (RG-201). 503 without `RG_SARVAM_API_KEY`. |
 | `POST /v1/revision-comparison` | Cited differences between two `resolve_controlling_records` envelopes for the same package (RG-204). Enable with `RG_REVISION_COMPARISON_ENABLED=true`. See [input and output examples](../../packages/actions/README.md#revision-comparison). |
@@ -31,7 +32,7 @@ More `/v1` routes join as their backlog items land (RG-062 documents, RG-064 dec
 
 - **Request ids.** Every response carries `X-Request-ID`. A caller may send its own; it is kept when it is at most 128 characters of `A-Z a-z 0-9 . _ : -`, and replaced by a new `req_` id otherwise, so a header cannot inject text into logs.
 - **Errors.** Every error is an RFC 9457 problem document (`application/problem+json`) with `type`, `title`, `status`, `detail`, `instance` and `request_id`, plus `errors` for invalid input. An unexpected failure answers 500 with a generic detail; the exception is logged with the request id and never sent to the caller. Routes raise `ProblemError(status, slug, detail)` for a specific problem type.
-- **Settings.** Environment variables with the `RG_` prefix (see [`.env.example`](../../.env.example)): `RG_API_HOST`, `RG_API_PORT`, `RG_CORS_ORIGINS` (comma-separated), `RG_LOG_LEVEL`, `RG_READINESS_TIMEOUT_S`, `RG_SARVAM_API_KEY`, `RG_SARVAM_MODEL` (`mayura:v1`), `RG_SARVAM_BASE_URL` and `RG_SARVAM_TIMEOUT_S`, plus the Neo4j settings and the database and storage settings shared with the worker and MCP server.
+- **Settings.** Environment variables with the `RG_` prefix (see [`.env.example`](../../.env.example)): `RG_API_HOST`, `RG_API_PORT`, `RG_CORS_ORIGINS` (comma-separated), `RG_LOG_LEVEL`, `RG_POLICIES_DIR` (`policies`), `RG_READINESS_TIMEOUT_S`, `RG_SARVAM_API_KEY`, `RG_SARVAM_MODEL` (`mayura:v1`), `RG_SARVAM_BASE_URL` and `RG_SARVAM_TIMEOUT_S`, plus the Neo4j settings and the database and storage settings shared with the worker and MCP server.
 
 ## OpenAPI document
 
