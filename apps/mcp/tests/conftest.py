@@ -31,6 +31,7 @@ def make_settings(**overrides: object) -> McpSettings:
         "neo4j_uri": None,
         "neo4j_host": None,
         "mcp_token": None,
+        "revision_comparison_enabled": False,
         "policies_dir": POLICIES,
         "corpus_dir": SYNTHETIC,
     }

@@ -339,6 +339,7 @@ The server in `apps/mcp` ([ADR 0006](decisions/0006-mcp-server.md)) registers ea
 - **Specialists 2 to 5.** Until stored records exist (RG-064), they take a `PackageRecords` snapshot instead of `project_id`, `package_id` and `as_of`. Each loads the project's policy from `policies/` and returns the library's own envelope.
 - **Drafts.** `draft_actions` takes the envelopes of one package and returns cited drafts. Nothing is sent ([ADR 0007](decisions/0007-draft-actions.md)).
 - **Calendar.** `calendar_events` takes envelopes from any packages of a project and returns their hand-off due dates and release dates, each cited. It is a view, not a specialist, so it returns a `CalendarResult` rather than an envelope ([ADR 0009](decisions/0009-release-calendar.md)).
+- **Revision comparison.** The opt-in `compare_revisions` view compares two `resolve_controlling_records` envelopes for one package. It returns a `RevisionComparison` of cited revision and attribute changes, unknown values and the runs' existing findings and hand-offs. Enable with `RG_REVISION_COMPARISON_ENABLED=true`. [ADR 0010](decisions/0010-revision-comparison.md)
 - **Graph tools.** `graph_overview`, `graph_project`, `graph_neighborhood`, `graph_search`, `graph_vendors`, `graph_vendor_scorecard` and `graph_people` read Neo4j, or the project folders when no Neo4j is configured.
 - **Transports.** stdio, and streamable HTTP at `/mcp` with a bearer token (`RG_MCP_TOKEN`). The server refuses to bind any address other than localhost without a token.
 
@@ -350,6 +351,7 @@ The server in `apps/mcp` ([ADR 0006](decisions/0006-mcp-server.md)) registers ea
 - `GET /v1/runs/{id}/usage` (model usage, cost and latency)
 - `POST /v1/drafts`: `draft_actions` on one package's envelopes. It returns drafts only and has no way to send them.
 - `POST /v1/calendar` and `POST /v1/calendar/ics`: the release calendar of up to 200 envelopes, as JSON or as an RFC 5545 `text/calendar` file. Each hand-off due date and each window's latest and optimistic release date is an all-day event that cites its evidence. A UID leaves out the date, so a re-run moves the same entry ([ADR 0009](decisions/0009-release-calendar.md)).
+- `POST /v1/revision-comparison` compares two controlling-record snapshots and preserves each run's citations and unknowns. Enable with `RG_REVISION_COMPARISON_ENABLED=true`. [ADR 0010](decisions/0010-revision-comparison.md)
 - `POST /v1/translate` and `GET /v1/translate/languages`: machine translation of hand-off wording into ten Indian languages through Sarvam, each text beside its English with the numbers, dates and tags it lost. `503 translation-unavailable` without a key.
 - `GET /v1/graph/stats`, `/projects`, `/projects/{project}`, `/neighborhood`, `/search`, `/vendors`, `/vendors/scorecard` and `/people`: read-only evidence graph queries over Neo4j. The scorecard counts each vendor's delivery-risk signals and lists the documents behind each count, with no score ([ADR 0008](decisions/0008-vendor-scorecard.md)). `503 graph-unavailable` when no graph is configured or Neo4j does not answer.
 - `POST /v1/webhooks` (Round 2)

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
-from releasegate_api import calendar, drafts, graph, translate
+from releasegate_api import calendar, drafts, graph, revision_comparison, translate
 
 API_PREFIX = "/v1"
 
@@ -23,4 +23,5 @@ def build_v1_router() -> APIRouter:
     router.include_router(translate.router)
     router.include_router(drafts.router)
     router.include_router(calendar.router)
+    router.include_router(revision_comparison.router)
     return router

@@ -4,13 +4,15 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Now
 
-Work paused on 2026-12-05 in the evening (IST). Sessions build in parallel, each in its own lane:
+Deployment verified on 2026-12-05 (IST). The decision-engine and document work continue in separate lanes.
 
 | Lane | Items | State |
 |---|---|---|
 | Decision engine, schedule, platform | M3, M4, M5 | **RG-049 · Rules R1–R3** is open as PR #57 on `feat/rules-r1-r3`. |
 | Document AI | M2 (RG-035 to RG-043) | RG-035 is merged (#47). **RG-036 · Submittal extraction** is open as PR #56 on `feat/docai-submittal`. |
-| Features | Ranked in `research/feature_research_2026-12-05.md` | RG-202 · Vendor scorecard is merged (#66). **RG-203 · Release calendar feed** is open as PR #67 on `feat/calendar-feed`. Next candidates are in [HANDOFF §2.1](../HANDOFF.md#21-where-the-last-session-stopped-5-december-evening-ist). |
+| Features | RG-204 · Cited revision comparison | Preview implemented on `feat/revision-comparison`. Set `RG_REVISION_COMPARISON_ENABLED=true` to enable it. Vendor scorecard (#66), release calendar (#67) and cloud graph rollout (#68) are merged. |
+
+Live checks confirmed 608 graph nodes and 818 edges across six synthetic projects. Both REST calendar formats and the MCP tool returned the expected cited events. The Alpha subscription feed parsed with 15 events. A Hindi hand-off kept its rating and date, and a separate request flagged a changed equipment tag.
 
 **RG-049, where it stopped on 4 December.** It is now open as PR #57, so read that pull request before following the steps below. At the time, the branch had one draft commit (`f6c3afa`). It adds `packages/rules/src/releasegate_rules/checks/`:
 - `inputs.py` reads tool 2's output from the context, or resolves the controlling records when tool 2 has not run. It also gives the shared OCR-threshold check.
@@ -32,6 +34,8 @@ The draft passes `ruff` and `pyright` but **has no tests yet**. To finish RG-049
 4. Rebuild the branch as the three planned commits (R1, R2, R3, each with its tests) before opening the pull request. Merges never squash, and the branch is not shared, so rewriting it is safe. Never force-push `main`.
 
 ## Next
+
+The [feature research](../research/releasegate_feature_priorities_2026-12-05.md) prioritizes the judge-run readiness workflow and independent evaluation. Once RG-204 lands, the next independent feature candidate is the executive briefing (E-10). Project-specific response mapping belongs with the disposition rules. Revision-driven verdict and date changes wait for the readiness and schedule services.
 
 Decision-engine lane, in order. Each item is one pull request.
 1. **RG-049 · Rules R1–R3.** Finish it as described above.
@@ -62,7 +66,7 @@ Document AI lane, in order. Each item is one pull request.
 
 ## Blocked
 
-- Nothing is blocked on keys any more: the owner provided `ANTHROPIC_API_KEY` and `RG_SARVAM_API_KEY` on 2026-12-05. They are in the local `.env` only, and the Sarvam key is also set on `releasegate-api` in Render. The first live Sarvam call translated a hand-off into Hindi, and every number and date was kept.
+- `ANTHROPIC_API_KEY` is available in the local `.env`. The Render API uses replay mode for document extraction. Both Render services have the AuraDB password, and `releasegate-api` has the Sarvam key.
 
 ## Open questions for the owner
 
@@ -71,6 +75,7 @@ Document AI lane, in order. Each item is one pull request.
 - License for the code. Note: `xerparser`, which SPEC §12 and RG-042 plan to use for P6 import, is GPL-3.0 (today it is only a test dependency), and PyMuPDF is AGPL-3.0. If the chosen license is not GPL-compatible, RG-042 will need its own XER reader.
 - Who writes the held-out answer keys for Project Zeta (RG-025)? It must not be whoever writes the rules code. They run `uv run python -m eval.author` for each Zeta package (see `eval/README.md`), and a check rejects held-out keys from a rules author.
 - Cloud hosts: on 2026-12-04 the owner chose Render, on the owner's account, with paid plans only (never the free plan, about $450 of credit). The web app, the API and Render Postgres 16 run there (PR #45). Still open for RG-091: object storage (R2 or S3), and who owns that account.
+- Retiring the legacy `releasegate-graph` service on Render requires owner approval. The API and MCP server use AuraDB.
 
 ## Web preview
 
@@ -111,7 +116,7 @@ Document AI lane, in order. Each item is one pull request.
   - `to_ics` writes RFC 5545. The UID leaves out the date, so a subscribed calendar moves the entry when a re-run moves the date. Every output is parsed back with `icalendar` in the tests.
   - It is served as `POST /v1/calendar` (JSON), `POST /v1/calendar/ics` (`text/calendar`), the MCP tool `calendar_events` (15 tools now), and the `/calendar` page with download and `webcal://` subscribe controls. The deployed site serves the preview feed at `/calendar/alpha.ics`.
   - On the Alpha preview: 15 events (5 hand-offs, 5 latest and 5 optimistic release dates). GEN-1's latest release date has passed, and XFMR-2's window gives no date. Rerun `just calendar-export` whenever `src/preview/alpha.ts` changes.
-- RG-201 adds hand-off translation on `feat/handoff-translate`. `POST /v1/translate` sends the reason, the evidence needed and the draft question to Sarvam (`mayura:v1`) and checks that every number, date and tag survives. The package page and the review queue show the translation under the English. To turn it on in the cloud, set `RG_SARVAM_API_KEY` on `releasegate-api` in the Render dashboard; until then the control says translation is not available. No live Sarvam call has been made yet.
+- RG-201 adds hand-off translation on `feat/handoff-translate`. `POST /v1/translate` sends the reason, the evidence needed and the draft question to Sarvam (`mayura:v1`) and checks that every number, date and tag survives. The package page and the review queue show the translation under the English. The deployed API translated a synthetic hand-off into Hindi using `RG_SARVAM_API_KEY`.
 
 ## Status by milestone
 
@@ -128,7 +133,7 @@ Document AI lane, in order. Each item is one pull request.
 | M8 Deployment and security | 5 | 0 | The web app, the API and Postgres already run on paid Render plans (PRs #32 and #45). This is groundwork for RG-091, which stays open. |
 | M9 Submission | 5 | 0 | |
 | R2 Round 2 | 22 | 2 | RG-101 and RG-102 merged early (#64, #65). |
-| Expansion | 3 | 2 | RG-201 (#62) and RG-202 (#66) merged. RG-203 is open as PR #67. |
+| Expansion | 4 | 3 | RG-201 (#62), RG-202 (#66) and RG-203 (#67) merged. RG-204 is implemented on `feat/revision-comparison` and awaits merge. |
 
 ## Merged pull requests
 

@@ -18,6 +18,7 @@ from releasegate_core.calendar import CalendarEvent, CalendarRequest, CalendarRe
 from releasegate_core.drafts import Draft, DraftActionsResult, DraftRequest
 from releasegate_core.envelope import SCHEMA_VERSION, Envelope, ModelUsage
 from releasegate_core.evidence import Evidence, Finding, Handoff
+from releasegate_core.revision_comparison import RevisionComparison, RevisionComparisonRequest
 
 SCHEMA_DIR = Path(__file__).resolve().parents[2] / "schemas" / SCHEMA_VERSION.replace("/", "-")
 SCHEMA_BASE_URI = "https://github.com/PDGamerSG/releasegate/schemas/" + SCHEMA_VERSION
@@ -34,6 +35,8 @@ PUBLIC_MODELS: dict[str, type[BaseModel]] = {
     "finding": Finding,
     "handoff": Handoff,
     "model_usage": ModelUsage,
+    "revision_comparison": RevisionComparison,
+    "revision_comparison_request": RevisionComparisonRequest,
 }
 """File stem to model. Tool input and result models are added here as tools are built."""
 
