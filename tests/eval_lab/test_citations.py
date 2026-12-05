@@ -59,3 +59,18 @@ def test_policy_citations_and_unknown_files_are_not_checked(index: dict[str, Pat
     assert citation_found(policy, index) is None
     unknown = Evidence(doc_id="x", sha256="f" * 64, page=1, quote="x")
     assert citation_found(unknown, index) is None
+
+
+def test_every_citation_the_web_brief_shows_is_printed_where_it_is_cited(
+    index: dict[str, Path],
+) -> None:
+    from releasegate_actions.views_export import BriefSnapshot
+
+    path = ROOT / "apps" / "web" / "src" / "preview" / "brief.json"
+    brief = BriefSnapshot.model_validate_json(path.read_text(encoding="utf-8")).brief
+    cited = [e for p in brief.packages for f in p.findings for e in f.evidence]
+    cited += [e for p in brief.packages if p.window for e in p.window.citations]
+    results = [citation_found(e, index) for e in cited]
+    checked = [r for r in results if r is not None]
+    assert len(checked) >= 40
+    assert all(checked)

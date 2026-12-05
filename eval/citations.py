@@ -4,7 +4,9 @@ The runner checks every document citation of every envelope it scores. A citatio
 its document by sha256, so the check opens the file with that hash from the corpus
 manifests and looks for the quote:
 
-* a PDF page, inside the cited box when there is one (the grounding guard's own matcher);
+* a PDF page, inside the cited box when there is one (the grounding guard's own matcher,
+  with the box one point larger on every side, as the extractors ground it, so a box
+  rounded to whole points still holds the words on its edge);
 * a spreadsheet row, in any cell of that row on the cited sheet;
 * an email, in its subject or body.
 
@@ -20,6 +22,7 @@ from pathlib import Path
 
 from releasegate_core.enums import EvidenceKind
 from releasegate_core.evidence import Evidence
+from releasegate_docai.extract.reader import padded
 from releasegate_docai.grounding.guard import is_grounded_in
 from releasegate_docai.mail import MailError, parse_mail
 from releasegate_docai.pages import read_pdf
@@ -77,7 +80,8 @@ def citation_found(evidence: Evidence, index: dict[str, Path]) -> bool | None:
     data = path.read_bytes()
     suffix = path.suffix.lower()
     if suffix == ".pdf":
-        return is_grounded_in(evidence, read_pdf(data))
+        region = padded(evidence.bbox) if evidence.bbox is not None else None
+        return is_grounded_in(evidence.model_copy(update={"bbox": region}), read_pdf(data))
     if suffix in {".xlsx", ".csv"} and evidence.row is not None:
         return _in_sheet(evidence, path, data)
     if suffix in {".eml", ".msg"}:
