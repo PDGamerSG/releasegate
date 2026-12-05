@@ -82,9 +82,10 @@ Whoever continues this work, person or coding agent, should first read **[`HANDO
 
 **The next action** is the first-session setup in [BUILD_GUIDE §4](docs/BUILD_GUIDE.md#4-first-session-setup), followed by backlog item **RG-001 · Workspace scaffold**.
 
-## Web app preview (runs today)
+## Web app
 
-The web app runs on its own while the API is being built. Its views read hand-written `releasegate/1.0` envelopes for synthetic Project Alpha, cited to the committed Alpha documents and labeled as preview, not engine output.
+The web app runs on its own, with no API or key. Its views read a committed snapshot of the engine's own output for synthetic Project Alpha: `just engine-export` runs ingestion, rules R1 to R10, the configuration match, the release window and the priority ranking over every Alpha package folder, writes the envelopes to `apps/web/src/preview/engine/`, and renders each cited page for the evidence viewer. `just web-snapshots` also rebuilds the drafts, the calendar, the weekly brief and the evidence packets from that run.
+
 
 ```bash
 pnpm --dir apps/web install

@@ -1,0 +1,538 @@
+{
+ "synthetic_data": true,
+ "documents": [
+  {
+   "doc_id": "doc_0aaeca246e42998d5fed2bfd",
+   "file": "Q-SG-2231.pdf",
+   "title": "Quote, Q-SG-2231.pdf",
+   "sha256": "0aaeca246e42998d5fed2bfd64c1f682eca50a28e4a3b9291ad1ef9c94c9e1fd",
+   "doc_type": "quote",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 1,
+   "images": {
+    "1": "/evidence/doc_0aaeca246e42998d5fed2bfd-p1.png"
+   }
+  },
+  {
+   "doc_id": "doc_1838cd1aa6095fe72ec18842",
+   "file": "PO-ALPHA-1007_rev0.pdf",
+   "title": "Purchase order, PO-ALPHA-1007_rev0.pdf",
+   "sha256": "1838cd1aa6095fe72ec1884290f7325443e965e78974fcdbc38a87b3b5614590",
+   "doc_type": "purchase_order",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 2,
+   "images": {
+    "1": "/evidence/doc_1838cd1aa6095fe72ec18842-p1.png",
+    "2": "/evidence/doc_1838cd1aa6095fe72ec18842-p2.png"
+   }
+  },
+  {
+   "doc_id": "doc_1c2669e650681ac804d5f89b",
+   "file": "PO-ALPHA-1001_rev0.pdf",
+   "title": "Purchase order, PO-ALPHA-1001_rev0.pdf",
+   "sha256": "1c2669e650681ac804d5f89ba898fee9b83c4783d5e3af99db0dd86ff313e328",
+   "doc_type": "purchase_order",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 2,
+   "images": {
+    "1": "/evidence/doc_1c2669e650681ac804d5f89b-p1.png"
+   }
+  },
+  {
+   "doc_id": "doc_37fb56c1885500b426b6a0ba",
+   "file": "263213-001_RevA_comments.pdf",
+   "title": "Review comments, 263213-001_RevA_comments.pdf",
+   "sha256": "37fb56c1885500b426b6a0baf86439de7242726087cc7a45203a4c2afd844aeb",
+   "doc_type": "review_comments",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 1,
+   "images": {
+    "1": "/evidence/doc_37fb56c1885500b426b6a0ba-p1.png"
+   }
+  },
+  {
+   "doc_id": "doc_42480c9175f28bbe635719bb",
+   "file": "262413-001_RevA_reviewed.pdf",
+   "title": "Submittal, 262413-001_RevA_reviewed.pdf",
+   "sha256": "42480c9175f28bbe635719bbfaca222321c7dbedcec946d8751271de6828d990",
+   "doc_type": "submittal",
+   "kind": "pdf",
+   "width": 792.0,
+   "height": 612.0,
+   "page_count": 3,
+   "images": {
+    "1": "/evidence/doc_42480c9175f28bbe635719bb-p1.png",
+    "2": "/evidence/doc_42480c9175f28bbe635719bb-p2.png",
+    "3": "/evidence/doc_42480c9175f28bbe635719bb-p3.png"
+   }
+  },
+  {
+   "doc_id": "doc_43c4f3040832fa03377e5292",
+   "file": "PO1012 revised delivery.pdf",
+   "title": "Purchase order, PO1012 revised delivery.pdf",
+   "sha256": "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f",
+   "doc_type": "purchase_order",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 2,
+   "images": {
+    "1": "/evidence/doc_43c4f3040832fa03377e5292-p1.png"
+   }
+  },
+  {
+   "doc_id": "doc_4c36621eeb8981982b843be6",
+   "file": "swbd-1-comment-1-2.eml",
+   "title": "Email, swbd-1-comment-1-2.eml",
+   "sha256": "4c36621eeb8981982b843be653a8513c8a2102c0a19f6c326d62b3c4c8a01c12",
+   "doc_type": "email",
+   "kind": "email",
+   "from": "Bram Zielinski",
+   "to": "Nikhil Deverell",
+   "date": "2026-08-24 09:10 +0530",
+   "subject": "Re: SWBD-1 comment 1, main breaker trip",
+   "body": [
+    "Sheet E-101 does not yet address comment 1 on 26 24 13-001 Rev A. The comment remains open.",
+    "Regards, Bram Zielinski Engineer of Record"
+   ],
+   "quoted": [
+    "The supplier confirms the trip unit is adjustable and will be set at 3000AT. Please confirm comment 1 can be closed.",
+    "Regards, Nikhil Deverell Project Engineer",
+    "-- SYNTHETIC MESSAGE generated for ReleaseGate evaluation. All names are fictional."
+   ]
+  },
+  {
+   "doc_id": "doc_57d2f304306b39fbb4ba2224",
+   "file": "263353-001_RevA_comments.pdf",
+   "title": "Review comments, 263353-001_RevA_comments.pdf",
+   "sha256": "57d2f304306b39fbb4ba2224a7c8a11bd083447dbc472f2eed7686f9f80d3b1c",
+   "doc_type": "review_comments",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 1,
+   "images": {
+    "1": "/evidence/doc_57d2f304306b39fbb4ba2224-p1.png"
+   }
+  },
+  {
+   "doc_id": "doc_57e1507e61fc984da4ba1472",
+   "file": "262300-003_RevB_reviewed.pdf",
+   "title": "Submittal, 262300-003_RevB_reviewed.pdf",
+   "sha256": "57e1507e61fc984da4ba14725c005982f0615fe4eb6a40b54d435b2e8c0e7fda",
+   "doc_type": "submittal",
+   "kind": "pdf",
+   "width": 792.0,
+   "height": 612.0,
+   "page_count": 4,
+   "images": {
+    "1": "/evidence/doc_57e1507e61fc984da4ba1472-p1.png",
+    "2": "/evidence/doc_57e1507e61fc984da4ba1472-p2.png",
+    "3": "/evidence/doc_57e1507e61fc984da4ba1472-p3.png"
+   }
+  },
+  {
+   "doc_id": "doc_66e8d1568de138d5db6743a6",
+   "file": "263353-001_RevA_reviewed.pdf",
+   "title": "Submittal, 263353-001_RevA_reviewed.pdf",
+   "sha256": "66e8d1568de138d5db6743a678e98dbca5c54be786d52a0046a3d2376df97591",
+   "doc_type": "submittal",
+   "kind": "pdf",
+   "width": 792.0,
+   "height": 612.0,
+   "page_count": 3,
+   "images": {
+    "1": "/evidence/doc_66e8d1568de138d5db6743a6-p1.png",
+    "2": "/evidence/doc_66e8d1568de138d5db6743a6-p2.png",
+    "3": "/evidence/doc_66e8d1568de138d5db6743a6-p3.png"
+   }
+  },
+  {
+   "doc_id": "doc_69b4b20913f01df2921bd363",
+   "file": "Q-GN-5502.pdf",
+   "title": "Quote, Q-GN-5502.pdf",
+   "sha256": "69b4b20913f01df2921bd363d191299d646825faa751157b15c25b4b44d5fb5c",
+   "doc_type": "quote",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 1,
+   "images": {
+    "1": "/evidence/doc_69b4b20913f01df2921bd363-p1.png"
+   }
+  },
+  {
+   "doc_id": "doc_7299f235e38c4996c720df67",
+   "file": "262300-004_RevA_comments.pdf",
+   "title": "Review comments, 262300-004_RevA_comments.pdf",
+   "sha256": "7299f235e38c4996c720df679f3ba4cd3bcbb2cada92e4531cf2a75cd5818dd3",
+   "doc_type": "review_comments",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 1,
+   "images": {
+    "1": "/evidence/doc_7299f235e38c4996c720df67-p1.png"
+   }
+  },
+  {
+   "doc_id": "doc_8719f17414b165433db85597",
+   "file": "262413-001_RevA_comments.pdf",
+   "title": "Review comments, 262413-001_RevA_comments.pdf",
+   "sha256": "8719f17414b165433db855974f13807c5711ef4b084e12408e3d2193d056f1ef",
+   "doc_type": "review_comments",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 1,
+   "images": {
+    "1": "/evidence/doc_8719f17414b165433db85597-p1.png"
+   }
+  },
+  {
+   "doc_id": "doc_8897bfc3d98a10326c591377",
+   "file": "swgr-b-early-release-2.eml",
+   "title": "Early release, swgr-b-early-release-2.eml",
+   "sha256": "8897bfc3d98a10326c5913770abc37f1e6d1902577e1b6099860afc3651ddbc1",
+   "doc_type": "early_release",
+   "kind": "email",
+   "from": "Wren Yardley",
+   "to": "Wren Deverell",
+   "date": "2026-11-30 15:05 +0530",
+   "subject": "Re: SWGR-B early release of sections 1 and 2",
+   "body": [
+    "On behalf of the Owner, you are authorized to release sections 1-2 of SWGR-B to manufacture, effective December 1, 2026 through January 15, 2027. This is a partial release only and is not approval of the submittal.",
+    "Regards, Wren Yardley Owner's Representative"
+   ],
+   "quoted": [
+    "The factory needs a release by 10 December to hold the SWGR-B production slot. Sections 1 and 2 are not affected by the open comments on Rev A. Could the Owner release those two sections early?",
+    "Regards, Wren Deverell Project Manager",
+    "-- SYNTHETIC MESSAGE generated for ReleaseGate evaluation. All names are fictional."
+   ],
+   "cc": "Rhea Zielinski, Bram Zielinski"
+  },
+  {
+   "doc_id": "doc_8ddcd6fd9a7e3b770af40e08",
+   "file": "263213-001_RevA_reviewed.pdf",
+   "title": "Submittal, 263213-001_RevA_reviewed.pdf",
+   "sha256": "8ddcd6fd9a7e3b770af40e08e905ca46488983baefea518fcc334a0538c97aea",
+   "doc_type": "submittal",
+   "kind": "pdf",
+   "width": 792.0,
+   "height": 612.0,
+   "page_count": 3,
+   "images": {
+    "1": "/evidence/doc_8ddcd6fd9a7e3b770af40e08-p1.png",
+    "2": "/evidence/doc_8ddcd6fd9a7e3b770af40e08-p2.png",
+    "3": "/evidence/doc_8ddcd6fd9a7e3b770af40e08-p3.png"
+   }
+  },
+  {
+   "doc_id": "doc_8df4c655fd1c688e3a27dbe1",
+   "file": "PO-ALPHA-1012_rev0.pdf",
+   "title": "Purchase order, PO-ALPHA-1012_rev0.pdf",
+   "sha256": "8df4c655fd1c688e3a27dbe15d48700af1e0091c9961ccfc24fd4d0aa4b2afd3",
+   "doc_type": "purchase_order",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 2,
+   "images": {
+    "1": "/evidence/doc_8df4c655fd1c688e3a27dbe1-p1.png"
+   }
+  },
+  {
+   "doc_id": "doc_90f1c818f7d4cee57d8b815d",
+   "file": "PO-ALPHA-1009_rev0.pdf",
+   "title": "Purchase order, PO-ALPHA-1009_rev0.pdf",
+   "sha256": "90f1c818f7d4cee57d8b815d099a843822e2bd5e88f52f483ed5f5cb5606c2ac",
+   "doc_type": "purchase_order",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 2,
+   "images": {
+    "1": "/evidence/doc_90f1c818f7d4cee57d8b815d-p1.png",
+    "2": "/evidence/doc_90f1c818f7d4cee57d8b815d-p2.png"
+   }
+  },
+  {
+   "doc_id": "doc_9fb4a4372f56ac3b47aaff33",
+   "file": "PO-ALPHA-1001_rev2.pdf",
+   "title": "Purchase order, PO-ALPHA-1001_rev2.pdf",
+   "sha256": "9fb4a4372f56ac3b47aaff33ae40dc5c6cdd7401f805c30b272a81991edb7b50",
+   "doc_type": "purchase_order",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 2,
+   "images": {
+    "1": "/evidence/doc_9fb4a4372f56ac3b47aaff33-p1.png"
+   }
+  },
+  {
+   "doc_id": "doc_a14b9f7a69a31d483d5547fc",
+   "file": "262300-004_RevB.pdf",
+   "title": "Submittal, 262300-004_RevB.pdf",
+   "sha256": "a14b9f7a69a31d483d5547fc559dd6d49c2391a97f3a5b64a44509e56098fa49",
+   "doc_type": "submittal",
+   "kind": "pdf",
+   "width": 792.0,
+   "height": 612.0,
+   "page_count": 4,
+   "images": {
+    "1": "/evidence/doc_a14b9f7a69a31d483d5547fc-p1.png"
+   }
+  },
+  {
+   "doc_id": "doc_a15bd2d8c1befb3afc548c5d",
+   "file": "PO-ALPHA-1001_rev3.pdf",
+   "title": "Purchase order, PO-ALPHA-1001_rev3.pdf",
+   "sha256": "a15bd2d8c1befb3afc548c5daf5a7b38868437537eac1577ba8cac83a02b07d3",
+   "doc_type": "purchase_order",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 2,
+   "images": {
+    "1": "/evidence/doc_a15bd2d8c1befb3afc548c5d-p1.png",
+    "2": "/evidence/doc_a15bd2d8c1befb3afc548c5d-p2.png"
+   }
+  },
+  {
+   "doc_id": "doc_aa98bbd083e534cabaebc7e9",
+   "file": "PO-ALPHA-1004_rev0.pdf",
+   "title": "Purchase order, PO-ALPHA-1004_rev0.pdf",
+   "sha256": "aa98bbd083e534cabaebc7e94e4d3bc87a8038edcdba39f78faa89e5d151e25c",
+   "doc_type": "purchase_order",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 2,
+   "images": {
+    "1": "/evidence/doc_aa98bbd083e534cabaebc7e9-p1.png",
+    "2": "/evidence/doc_aa98bbd083e534cabaebc7e9-p2.png"
+   }
+  },
+  {
+   "doc_id": "doc_bc6679924f8d886d14ca48a8",
+   "file": "262300-004_RevA_reviewed.pdf",
+   "title": "Submittal, 262300-004_RevA_reviewed.pdf",
+   "sha256": "bc6679924f8d886d14ca48a8b1577761c20365f818caeaec99c8ecae29e98d00",
+   "doc_type": "submittal",
+   "kind": "pdf",
+   "width": 792.0,
+   "height": 612.0,
+   "page_count": 4,
+   "images": {
+    "1": "/evidence/doc_bc6679924f8d886d14ca48a8-p1.png",
+    "2": "/evidence/doc_bc6679924f8d886d14ca48a8-p2.png",
+    "3": "/evidence/doc_bc6679924f8d886d14ca48a8-p3.png"
+   }
+  },
+  {
+   "doc_id": "doc_dffb79daae3a2944f02309f4",
+   "file": "ALPHA_authority_matrix_rev0.xlsx",
+   "title": "Authority matrix, ALPHA_authority_matrix_rev0.xlsx",
+   "sha256": "dffb79daae3a2944f02309f43d823c0b443f4e0f75e6a599e637af37b286ad71",
+   "doc_type": "authority_matrix",
+   "kind": "sheet",
+   "sheet": "Authority matrix",
+   "header": [
+    "Name",
+    "Role",
+    "Email",
+    "Package types",
+    "Approve submittals",
+    "Release to manufacture",
+    "Early release",
+    "Approve PO changes",
+    "Value limit (USD)",
+    "Effective from",
+    "Effective to"
+   ],
+   "rows": [
+    {
+     "row": 7,
+     "cells": [
+      "Bram Zielinski",
+      "engineer of record",
+      "b.zielinski@aldermoor-consulting-engineers.example",
+      "switchgear, switchboard, transformer, generator, ups, pdu, ats, other",
+      "Y",
+      "",
+      "",
+      "",
+      "No limit",
+      "2026-03-16",
+      "Until revoked"
+     ]
+    },
+    {
+     "row": 8,
+     "cells": [
+      "Zara Iyengar",
+      "engineer of record",
+      "z.iyengar@aldermoor-consulting-engineers.example",
+      "switchgear, switchboard, transformer, generator, ups, pdu, ats, other",
+      "Y",
+      "",
+      "",
+      "",
+      "No limit",
+      "2026-03-16",
+      "Until revoked"
+     ]
+    },
+    {
+     "row": 9,
+     "cells": [
+      "Wren Yardley",
+      "owner representative",
+      "w.yardley@rowanbrae-campus-holdings.example",
+      "switchgear, switchboard, transformer, generator, ups, pdu, ats, other",
+      "",
+      "Y",
+      "Y",
+      "",
+      "5000000",
+      "2026-03-16",
+      "Until revoked"
+     ]
+    },
+    {
+     "row": 10,
+     "cells": [
+      "Carys Yardley",
+      "procurement manager",
+      "c.yardley@glenwarrick-delivery-group.example",
+      "switchgear, switchboard, transformer, generator, ups, pdu, ats, other",
+      "",
+      "",
+      "",
+      "Y",
+      "2000000",
+      "2026-03-16",
+      "Until revoked"
+     ]
+    }
+   ]
+  },
+  {
+   "doc_id": "doc_e076955d454a14151bbd99ce",
+   "file": "Q-UPS-0418.pdf",
+   "title": "Quote, Q-UPS-0418.pdf",
+   "sha256": "e076955d454a14151bbd99ce61b6916e40ec9154482c45ca7e54bcac769bcc73",
+   "doc_type": "quote",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 1,
+   "images": {
+    "1": "/evidence/doc_e076955d454a14151bbd99ce-p1.png"
+   }
+  },
+  {
+   "doc_id": "doc_e23194c9b1be7dd3f310c665",
+   "file": "261219-002_RevA_reviewed.pdf",
+   "title": "Submittal, 261219-002_RevA_reviewed.pdf",
+   "sha256": "e23194c9b1be7dd3f310c66524619ec5c6ee9e57cc2553bf44fe18553e391153",
+   "doc_type": "submittal",
+   "kind": "pdf",
+   "width": 792.0,
+   "height": 612.0,
+   "page_count": 3,
+   "images": {
+    "1": "/evidence/doc_e23194c9b1be7dd3f310c665-p1.png",
+    "2": "/evidence/doc_e23194c9b1be7dd3f310c665-p2.png",
+    "3": "/evidence/doc_e23194c9b1be7dd3f310c665-p3.png"
+   }
+  },
+  {
+   "doc_id": "doc_e3b808e8e48067d53851ae82",
+   "file": "Q-7731.pdf",
+   "title": "Quote, Q-7731.pdf",
+   "sha256": "e3b808e8e48067d53851ae82c3da45e019dee04b37071975e2277fe1078b3c0a",
+   "doc_type": "quote",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 1,
+   "images": {
+    "1": "/evidence/doc_e3b808e8e48067d53851ae82-p1.png"
+   }
+  },
+  {
+   "doc_id": "doc_e7cd888f8b864c6de1ffd6db",
+   "file": "Q-SB-1190.pdf",
+   "title": "Quote, Q-SB-1190.pdf",
+   "sha256": "e7cd888f8b864c6de1ffd6db89b61fd7ac5e6846885fb4681d55e1c547416548",
+   "doc_type": "quote",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 1,
+   "images": {
+    "1": "/evidence/doc_e7cd888f8b864c6de1ffd6db-p1.png"
+   }
+  },
+  {
+   "doc_id": "doc_f2b09138750036f808c7b3b7",
+   "file": "Q-SG-2240.pdf",
+   "title": "Quote, Q-SG-2240.pdf",
+   "sha256": "f2b09138750036f808c7b3b7061275fd2711d6b94ae7bfc2e0a4191509ad6168",
+   "doc_type": "quote",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 1,
+   "images": {
+    "1": "/evidence/doc_f2b09138750036f808c7b3b7-p1.png"
+   }
+  },
+  {
+   "doc_id": "doc_fedee818a1a4a1011c9b2273",
+   "file": "PO-ALPHA-1015_rev0.pdf",
+   "title": "Purchase order, PO-ALPHA-1015_rev0.pdf",
+   "sha256": "fedee818a1a4a1011c9b22732ef680dc694984fd6ddad4e529bbd628e12eadcb",
+   "doc_type": "purchase_order",
+   "kind": "pdf",
+   "width": 612.0,
+   "height": 792.0,
+   "page_count": 2,
+   "images": {
+    "1": "/evidence/doc_fedee818a1a4a1011c9b2273-p1.png"
+   }
+  },
+  {
+   "doc_id": "doc_ffc5543afa1a500c8d126f6f",
+   "file": "gen-1-comment-1-2.eml",
+   "title": "Email, gen-1-comment-1-2.eml",
+   "sha256": "ffc5543afa1a500c8d126f6fdf977acf20e76ccf5e829f9bcc90ba2dd02c1530",
+   "doc_type": "email",
+   "kind": "email",
+   "from": "Bram Zielinski",
+   "to": "Nikhil Deverell",
+   "date": "2026-07-08 16:45 +0530",
+   "subject": "Re: GEN-1 comment 1, fuel tank vent",
+   "body": [
+    "Confirming that review comment 1 on submittal 26 32 13-001 Rev A is closed. The revised sheet E-102 resolves it.",
+    "Regards, Bram Zielinski Engineer of Record"
+   ],
+   "quoted": [
+    "The revised yard layout moves the vent 3 m from the generator air intake. Please confirm comment 1 is closed.",
+    "Regards, Nikhil Deverell Project Engineer",
+    "-- SYNTHETIC MESSAGE generated for ReleaseGate evaluation. All names are fictional."
+   ],
+   "cc": "Rhea Zielinski"
+  }
+ ]
+}

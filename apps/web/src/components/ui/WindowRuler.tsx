@@ -1,4 +1,4 @@
-import type { WindowResult } from "@/lib/releasegate/view";
+import { leadRange, longestLead, type WindowResult } from "@/lib/releasegate/view";
 import { addDays, daysBetween, dayMonth, shortDate } from "@/lib/format";
 import { cn } from "@/lib/format";
 
@@ -8,26 +8,33 @@ import { cn } from "@/lib/format";
  * SPEC §7.1, conservative case (longest quoted lead time).
  */
 export function WindowRuler({ result, asOf, tone = "dark" }: { result: WindowResult; asOf: string; tone?: "dark" | "light" }) {
-  if (!result.latest_release || result.slack_days === null) {
+  const lead = longestLead(result);
+  const ros = result.ros_date;
+  if (!result.latest_release || result.slack_days === null || lead === null || ros === null) {
+    const range = leadRange(result);
     return (
       <div className={cn("rounded-lg border border-dashed p-5 text-[15px]", tone === "dark" ? "border-white/25 text-paper/80" : "border-line-strong text-text-2")}>
-        No window yet. The lead time of {result.lead_time_weeks[0]}–{result.lead_time_weeks[1]} weeks has no stated clock basis, so the latest release date cannot be computed. Required on site {shortDate(result.ros_date)}.
+        No window yet.{" "}
+        {range === null
+          ? "No quote states a lead time, so the latest release date cannot be computed."
+          : `The lead time of ${range} weeks has no stated clock basis or week type, so the latest release date cannot be computed.`}{" "}
+        {ros ? `Required on site ${shortDate(ros)}.` : "No required-on-site date is known."}
       </div>
     );
   }
 
   const start = result.slack_days < 0 ? result.latest_release : asOf.slice(0, 10);
-  const total = daysBetween(start, result.ros_date);
-  const leadDays = result.lead_time_weeks[1] * 7;
+  const total = daysBetween(start, ros);
+  const leadDays = lead * 7;
   const factoryEnd = addDays(result.latest_release, leadDays);
   const transitEnd = addDays(factoryEnd, result.transit_days ?? 0);
   const pct = (iso: string) => (daysBetween(start, iso) / total) * 100;
 
   const segments = [
     { key: "slack", from: asOf.slice(0, 10), to: result.latest_release, label: result.slack_days < 0 ? `${-result.slack_days} days late` : `${result.slack_days} days to release`, cls: result.slack_days < 0 ? "bg-[#f0524f]" : "bg-[#3fcf8e]" },
-    { key: "factory", from: result.latest_release, to: factoryEnd, label: `${result.lead_time_weeks[1]} weeks in the factory`, cls: tone === "dark" ? "bg-[#59626a]" : "bg-line-strong" },
+    { key: "factory", from: result.latest_release, to: factoryEnd, label: `${lead} weeks in the factory`, cls: tone === "dark" ? "bg-[#59626a]" : "bg-line-strong" },
     { key: "transit", from: factoryEnd, to: transitEnd, label: `${result.transit_days} days transit`, cls: "bg-[#6cb8f5]" },
-    { key: "site", from: transitEnd, to: result.ros_date, label: `${result.site_buffer_days} days on site`, cls: "bg-[#f2a93b]" },
+    { key: "site", from: transitEnd, to: ros, label: `${result.site_buffer_days} days on site`, cls: "bg-[#f2a93b]" },
   ];
   const ink = tone === "dark" ? "text-paper" : "text-text";
   const muted = tone === "dark" ? "text-ansi61" : "text-text-3";
@@ -53,7 +60,7 @@ export function WindowRuler({ result, asOf, tone = "dark" }: { result: WindowRes
         {/* Ticks */}
         <Tick at={pct(asOf.slice(0, 10))} label="Today" date={dayMonth(asOf)} align="start" ink={ink} muted={muted} top />
         <Tick at={pct(result.latest_release)} label="Latest release" date={shortDate(result.latest_release)} align={result.slack_days < 0 ? "start" : "start"} ink={ink} muted={muted} offset={result.slack_days >= 0 && result.slack_days < 30 ? 1 : 0} />
-        <Tick at={100} label="Required on site" date={shortDate(result.ros_date)} align="end" ink={ink} muted={muted} />
+        <Tick at={100} label="Required on site" date={shortDate(ros)} align="end" ink={ink} muted={muted} />
       </div>
       <figcaption className={cn("mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px]", muted)}>
         {segments.map((s) => (

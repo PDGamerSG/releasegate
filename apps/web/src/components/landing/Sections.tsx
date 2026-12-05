@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { PackageView, PdfDocument } from "@/lib/releasegate/view";
+import { longestLead, type PackageView, type PdfDocument } from "@/lib/releasegate/view";
 import { DocumentPage } from "@/components/ui/DocumentPage";
 import { JsonBlock } from "@/components/ui/JsonBlock";
 import { SlackChart, WindowRuler } from "@/components/ui/WindowRuler";
@@ -23,11 +23,13 @@ export function WindowSection({ packages, asOf }: { packages: PackageView[]; asO
       note: p.window.result.latest_release ? `Release by ${shortDate(p.window.result.latest_release)}` : "Ask the supplier",
     }));
   const w = swgrA.window.result;
+  const ros = w.ros_date ?? asOf.slice(0, 10);
+  const lead = longestLead(w) ?? 0;
   const steps: MeterStep[] = [
-    { label: "Required on site", detail: shortDate(w.ros_date), delta: daysBetween(asOf.slice(0, 10), w.ros_date) },
+    { label: "Required on site", detail: shortDate(ros), delta: daysBetween(asOf.slice(0, 10), ros) },
     { label: "Site buffer", detail: "receiving and setting", delta: -w.site_buffer_days },
     { label: "Transit", detail: "from the quote", delta: -(w.transit_days ?? 0) },
-    { label: "Factory", detail: `${w.lead_time_weeks[1]} weeks, longest quote`, delta: -w.lead_time_weeks[1] * 7 },
+    { label: "Factory", detail: `${lead} weeks, longest quote`, delta: -lead * 7 },
     { label: "Latest safe release", detail: shortDate(w.latest_release!), delta: 0 },
   ];
 
@@ -66,6 +68,9 @@ export function HandoffSection({ packages }: { packages: PackageView[] }) {
   const xfmr = get("XFMR-2");
   const swbd = get("SWBD-1");
   const swgrB = get("SWGR-B");
+  // The quote line the engine cites for XFMR-2's lead time.
+  const leadCite = xfmr.window.findings?.find((f) => f.rule === "lead_time")?.evidence?.find((e) => e.doc_id && e.page);
+  const leadBox = leadCite?.bbox && leadCite.bbox.length === 4 ? (leadCite.bbox as [number, number, number, number]) : null;
 
   return (
     <section id="handoffs" className="bg-paper text-[#15191c]" aria-labelledby="handoffs-title">
@@ -82,15 +87,15 @@ export function HandoffSection({ packages }: { packages: PackageView[] }) {
             pkg={xfmr}
             evidence={
               <DocumentPage
-                doc={documents["quote-q-7731"] as PdfDocument}
-                page={1}
+                doc={documents[leadCite?.doc_id ?? ""] as PdfDocument}
+                page={leadCite?.page ?? 1}
                 frame={[50, 179, 536, 349]}
-                marks={[{ bbox: [62, 246, 523, 273], tone: "warn" }]}
+                marks={leadBox ? [{ bbox: leadBox, tone: "warn" }] : []}
                 aspect={0.36}
                 fill={1}
               />
             }
-            source="Q-7731.pdf, page 1"
+            source={`${documents[leadCite?.doc_id ?? ""]?.file ?? "Quote"}, page ${leadCite?.page ?? 1}`}
           />
           <HandoffRow
             pkg={swbd}

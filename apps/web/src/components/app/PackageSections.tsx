@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ConfigRow, ConfigState, PackageView } from "@/lib/releasegate/view";
+import { leadRange, type ConfigRow, type ConfigState, type PackageView } from "@/lib/releasegate/view";
 import { DecisionBadge, Nameplate, RulePill, SectionTitle } from "@/components/app/Status";
 import { EvidenceChip } from "@/components/app/EvidenceChip";
 import { WindowRuler } from "@/components/ui/WindowRuler";
@@ -16,6 +16,18 @@ const BASIS: Record<string, string> = {
   deterministic_rules: "Decided by code",
   missing_clock_basis: "Lead-time clock not stated",
   email_body: "Read from the email body",
+  spreadsheet_cells: "Read from spreadsheet cells",
+  abstained: "Abstained where evidence is missing",
+  all_rules_decided: "Every rule decided",
+  incomplete_rules: "Some rules undecided",
+  decisive_failures: "A failing rule decides it",
+  document_completeness: "Every document read",
+  grounding_floor: "Weakest grounded value",
+  deterministic_comparison: "Compared by code",
+  deterministic_date_arithmetic: "Dates computed by code",
+  normalized_units: "Units normalized",
+  policy_assumption: "Uses a policy default",
+  policy_settings: "Policy settings applied",
 };
 
 export function PackageHeader({ pkg: p }: { pkg: PackageView }) {
@@ -151,10 +163,10 @@ const CLOCK: Record<string, string> = {
 export function WindowPanel({ pkg: p, asOf }: { pkg: PackageView; asOf: string }) {
   const w = p.window.result;
   const facts = [
-    ["Lead time", `${w.lead_time_weeks[0]}–${w.lead_time_weeks[1]} ${w.week_type === "unstated" ? "" : `${w.week_type} `}weeks ${CLOCK[w.clock_basis]}`],
+    ["Lead time", leadRange(w) === null ? "No quoted lead time" : `${leadRange(w)} ${w.week_type === "unstated" ? "" : `${w.week_type} `}weeks ${CLOCK[w.clock_basis]}`],
     ["Transit", w.transit_days === null ? "Unknown" : `${w.transit_days} days, ${w.transit_source === "quote" ? "from the quote" : "policy default (assumption)"}`],
     ["Site buffer", `${w.site_buffer_days} days, from policy`],
-    ["Required on site", longDate(w.ros_date)],
+    ["Required on site", w.ros_date ? longDate(w.ros_date) : "Not known"],
     ["Latest safe release", w.latest_release ? longDate(w.latest_release) : "Cannot be computed"],
     ["Optimistic release", w.optimistic_release ? `${longDate(w.optimistic_release)}, shortest lead time` : "Not computed"],
   ];
@@ -197,6 +209,8 @@ const STATE: Record<ConfigState, { label: string; color: string; tint: string }>
   match: { label: "Match", color: "var(--st-ready)", tint: "var(--st-ready-bg)" },
   mismatch: { label: "Differs", color: "var(--st-human)", tint: "var(--st-human-bg)" },
   missing: { label: "Missing", color: "var(--st-human)", tint: "var(--st-human-bg)" },
+  unreadable: { label: "Unreadable", color: "var(--st-human)", tint: "var(--st-human-bg)" },
+  review: { label: "Needs review", color: "var(--st-human)", tint: "var(--st-human-bg)" },
   changed_after_approval: { label: "Changed after approval", color: "var(--st-blocked)", tint: "var(--st-blocked-bg)" },
 };
 

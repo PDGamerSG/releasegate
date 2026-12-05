@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader, SectionTitle } from "@/components/app/Status";
 import { alphaPolicy as policy, POLICY_PATH } from "@/lib/policy";
-import { getDocument } from "@/preview/documents";
+import { documentByType } from "@/preview/documents";
 import type { SheetDocument } from "@/lib/releasegate/view";
 import { cn, shortDate, shortHash } from "@/lib/format";
 
@@ -57,8 +57,10 @@ function Tags({ items, tone = "plain" }: { items: string[]; tone?: "plain" | "bl
 const yes = (b: boolean) => (b ? "Yes" : "No");
 
 export default function PolicyPage() {
-  const matrix = getDocument("authority-matrix") as SheetDocument;
-  const perms = matrix.header.slice(2, 6);
+  const matrix = documentByType("authority_matrix") as SheetDocument;
+  const column = (name: string) => matrix.header.findIndex((h) => h.toLowerCase().startsWith(name.toLowerCase()));
+  const perms = ["Approve submittals", "Release to manufacture", "Early release", "Approve PO changes"].filter((h) => column(h) >= 0);
+  const cell = (cells: string[], name: string) => (column(name) >= 0 ? (cells[column(name)] ?? "") : "");
 
   return (
     <>
@@ -108,9 +110,12 @@ export default function PolicyPage() {
             </thead>
             <tbody className="divide-y divide-line">
               {matrix.rows.map((r) => {
-                const [name, role, ...rest] = r.cells;
-                const flags = rest.slice(0, 4);
-                const [limit, from, to] = rest.slice(4);
+                const name = cell(r.cells, "Name");
+                const role = cell(r.cells, "Role");
+                const flags = perms.map((h) => cell(r.cells, h));
+                const limit = cell(r.cells, "Value limit");
+                const from = cell(r.cells, "Effective from");
+                const to = cell(r.cells, "Effective to");
                 return (
                   <tr key={r.row}>
                     <td className="px-4 py-3 font-mono text-[12px] text-text-3">{r.row}</td>

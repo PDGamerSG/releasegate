@@ -55,6 +55,16 @@ graph-sync *args:
 graph-export:
     uv run python -m releasegate_graph export data/synthetic --out-dir apps/web/public/graph
 
+# Run the engine over Project Alpha and rebuild the web app's snapshot and page renders
+engine-export:
+    rm -f apps/web/public/evidence/*.png
+    uv run python -m releasegate_worker web-export data/synthetic/ALPHA \
+        --as-of 2026-12-07T09:00:00+05:30 --out apps/web/src/preview/engine/alpha.json \
+        --image-dir apps/web/public/evidence
+
+# Rebuild every web snapshot from a fresh engine run
+web-snapshots: engine-export drafts-export calendar-export views-export
+
 # Rebuild the web app's draft snapshot: preview envelopes through draft_actions
 drafts-export:
     #!/usr/bin/env bash

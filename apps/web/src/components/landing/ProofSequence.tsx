@@ -20,7 +20,7 @@ interface Step {
 const STEPS: Step[] = [
   {
     upTo: 0,
-    doc: "po-alpha-1001-r3",
+    doc: "doc_a15bd2d8c1befb3afc548c5d",
     page: 1,
     frame: [334, 10, 612, 194],
     marks: [
@@ -31,7 +31,7 @@ const STEPS: Step[] = [
   },
   {
     upTo: 3,
-    doc: "sub-262300-003-rb",
+    doc: "doc_57e1507e61fc984da4ba1472",
     page: 1,
     frame: [486, 34, 758, 226],
     marks: [
@@ -43,7 +43,7 @@ const STEPS: Step[] = [
   },
   {
     upTo: 4,
-    doc: "po-alpha-1001-r3",
+    doc: "doc_a15bd2d8c1befb3afc548c5d",
     page: 1,
     frame: [44, 470, 330, 656],
     marks: [
@@ -55,7 +55,7 @@ const STEPS: Step[] = [
   },
   {
     upTo: 4,
-    doc: "sub-262300-003-rb",
+    doc: "doc_57e1507e61fc984da4ba1472",
     page: 2,
     frame: [30, 40, 394, 270],
     marks: [
@@ -67,7 +67,7 @@ const STEPS: Step[] = [
   },
   {
     upTo: 9,
-    doc: "sub-262300-003-rb",
+    doc: "doc_57e1507e61fc984da4ba1472",
     page: 2,
     frame: [0, 0, 792, 612],
     marks: [{ bbox: [43, 131, 207, 142], tone: "fail" }],
