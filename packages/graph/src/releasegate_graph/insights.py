@@ -172,7 +172,7 @@ SCORECARD_DOC_TYPES = tuple(sorted(_PACKAGE_SIGNALS))
 """Types of package document the scorecard counts."""
 
 
-def _cited(doc: GraphNode, quote: str | None) -> CitedDocument:
+def _cited(doc: GraphNode, quote: str | None, revision: str | None = None) -> CitedDocument:
     return CitedDocument(
         doc_id=doc.id,
         file=_text(doc, "file") or doc.name,
@@ -181,7 +181,7 @@ def _cited(doc: GraphNode, quote: str | None) -> CitedDocument:
         package=_text(doc, "package"),
         doc_type=_text(doc, "doc_type"),
         po_number=_text(doc, "po_number"),
-        revision=_text(doc, "revision"),
+        revision=revision or _text(doc, "revision"),
         revision_date=_text(doc, "revision_date"),
         quote=quote,
     )
@@ -192,29 +192,28 @@ def _package_name(node: GraphNode) -> str:
 
 
 def _order_signals(
-    nodes: dict[str, GraphNode], revisions: list[str]
+    nodes: dict[str, GraphNode], revisions: list[tuple[str, str]]
 ) -> dict[SignalKey, list[CitedDocument]]:
-    """Signals printed on one order's revision documents.
+    """Signals printed on one order's revision documents, given as (document, revision)
+    pairs from the ``REVISION_OF`` links.
 
     Copies of one revision count once; the copy with the first file name is cited.
     """
     by_revision: dict[str, GraphNode] = {}
-    for doc in sorted((nodes[r] for r in revisions), key=lambda d: (d.name, d.id)):
-        revision = _text(doc, "revision")
-        if revision is not None:
-            by_revision.setdefault(revision, doc)
+    for doc_id, revision in sorted(revisions, key=lambda r: (nodes[r[0]].name, r[0])):
+        by_revision.setdefault(revision, nodes[doc_id])
     found: dict[SignalKey, list[CitedDocument]] = defaultdict(list[CitedDocument])
     ordered = sorted(by_revision, key=revision_order)
     for revision in ordered[1:]:
         doc = by_revision[revision]
-        found[SignalKey.PO_REISSUE].append(_cited(doc, _text(doc, "revision_quote")))
+        found[SignalKey.PO_REISSUE].append(_cited(doc, _text(doc, "revision_quote"), revision))
     for revision in ordered:
         doc = by_revision[revision]
         status = _PO_STATUS_SIGNALS.get(_text(doc, "po_status") or "")
         if status is not None:
-            found[status].append(_cited(doc, _text(doc, "status_quote")))
+            found[status].append(_cited(doc, _text(doc, "status_quote"), revision))
         if doc.props.get("executed") is False:
-            found[SignalKey.PO_UNSIGNED].append(_cited(doc, _text(doc, "executed_quote")))
+            found[SignalKey.PO_UNSIGNED].append(_cited(doc, _text(doc, "executed_quote"), revision))
     return found
 
 
@@ -229,9 +228,11 @@ def vendor_scorecard(graph: Graph) -> list[VendorScorecard]:
     vendors_of_order: dict[str, set[str]] = defaultdict(set)
     for edge in graph.of_type(EdgeType.SUPPLIED_BY):
         vendors_of_order[edge.source].add(edge.target)
-    revisions_of_order: dict[str, list[str]] = defaultdict(list)
+    revisions_of_order: dict[str, list[tuple[str, str]]] = defaultdict(list)
     for edge in graph.of_type(EdgeType.REVISION_OF):
-        revisions_of_order[edge.target].append(edge.source)
+        revision = edge.props.get("revision")
+        if isinstance(revision, str):
+            revisions_of_order[edge.target].append((edge.source, revision))
     packages_of_order: dict[str, set[str]] = defaultdict(set)
     vendors_of_package: dict[str, set[str | None]] = defaultdict(set)
     for edge in graph.of_type(EdgeType.ORDERED_FOR):
