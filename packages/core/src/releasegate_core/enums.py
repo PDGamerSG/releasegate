@@ -271,6 +271,19 @@ class ToolName(StrEnum):
     WATCH_CHANGES = "watch_changes"
 
 
+class DraftKind(StrEnum):
+    """Kinds of document ``draft_actions`` writes (SPEC §5, tool 9). Drafts are never sent."""
+
+    RELEASE_LETTER = "release_letter"
+    """Release to manufacture, addressed to the supplier. Only from a ready verdict."""
+    RESUBMITTAL_REQUEST = "resubmittal_request"
+    """Asks the supplier to resubmit, listing each failing submittal check."""
+    APPROVAL_REQUEST = "approval_request"
+    """Asks an approving role, usually the engineer of record, for an approval."""
+    RFI = "rfi"
+    """Request for information: the evidence or answer a hand-off needs."""
+
+
 class RuleId(StrEnum):
     """Release decision rules (SPEC §6)."""
 
