@@ -4,14 +4,15 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Now
 
-Work paused on 2026-12-04 in the evening (IST). Two sessions build in parallel, each in its own lane:
+Work paused on 2026-12-05 in the evening (IST). Sessions build in parallel, each in its own lane:
 
 | Lane | Items | State |
 |---|---|---|
-| Decision engine, schedule, platform | M3, M4, M5 | **RG-049 · Rules R1–R3** is in progress on `feat/rules-r1-r3`. That branch is pushed, but no pull request exists yet. |
-| Document AI | M2 (RG-035 to RG-043) | **RG-035 · Purchase order extractor** is open as PR #47 on `feat/docai-po`, and its CI passes. |
+| Decision engine, schedule, platform | M3, M4, M5 | **RG-049 · Rules R1–R3** is open as PR #57 on `feat/rules-r1-r3`. |
+| Document AI | M2 (RG-035 to RG-043) | RG-035 is merged (#47). **RG-036 · Submittal extraction** is open as PR #56 on `feat/docai-submittal`. |
+| Features | Ranked in `research/feature_research_2026-12-05.md` | **RG-202 · Vendor scorecard** is open as PR #66 with auto-merge on. **RG-203 · Calendar feed** has started on `feat/calendar-feed`; its agreed design and next steps are in [HANDOFF §2.1](../HANDOFF.md#21-where-the-last-session-stopped-5-december-evening-ist). |
 
-**RG-049, where it stopped.** The branch has one draft commit (`f6c3afa`). It adds `packages/rules/src/releasegate_rules/checks/`:
+**RG-049, where it stopped on 4 December.** It is now open as PR #57, so read that pull request before following the steps below. At the time, the branch had one draft commit (`f6c3afa`). It adds `packages/rules/src/releasegate_rules/checks/`:
 - `inputs.py` reads tool 2's output from the context, or resolves the controlling records when tool 2 has not run. It also gives the shared OCR-threshold check.
 - `r1_po.py` · `ControllingPoExecuted`:
   - fails on an unsigned latest revision, or on a hold or cancellation;
