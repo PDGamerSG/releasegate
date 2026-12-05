@@ -74,6 +74,16 @@ calendar-export:
     uv run python -m releasegate_actions.calendar_export "$envelopes" \
         --json apps/web/src/preview/calendar.json --ics apps/web/public/calendar/alpha.ics
 
+# Rebuild the web app's weekly brief and printable evidence packets from the preview envelopes
+views-export:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    envelopes="$(mktemp)"
+    trap 'rm -f "$envelopes"' EXIT
+    node apps/web/scripts/export-preview-envelopes.mjs > "$envelopes"
+    uv run python -m releasegate_actions.views_export "$envelopes" \
+        --brief apps/web/src/preview/brief.json --evidence-dir apps/web/public/packets
+
 # Start the whole stack locally
 up:
     docker compose -f deploy/docker-compose.yml up --build
