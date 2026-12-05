@@ -16,7 +16,13 @@ import time
 from pathlib import Path
 from typing import Any
 
-from releasegate_graph.insights import people_activity, stats, subgraph, vendor_exposure
+from releasegate_graph.insights import (
+    people_activity,
+    stats,
+    subgraph,
+    vendor_exposure,
+    vendor_scorecard,
+)
 from releasegate_graph.model import Graph, NodeLabel
 from releasegate_graph.project import project_corpus
 from releasegate_graph.settings import GraphSettings
@@ -50,6 +56,7 @@ def snapshot(graph: Graph) -> dict[str, Any]:
         "stats": stats(graph).model_dump(),
         "projects": sorted(projects, key=lambda p: p["project"]),
         "vendors": [v.model_dump() for v in vendor_exposure(graph)],
+        "scorecard": [c.model_dump(mode="json") for c in vendor_scorecard(graph)],
         "people": [p.model_dump() for p in people_activity(graph)],
     }
 
