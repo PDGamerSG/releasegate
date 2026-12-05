@@ -15,8 +15,9 @@ services:
     runtime: node
     plan: 1c-2g
     region: singapore
-    # No rootDir on purpose: the policy view reads policies/alpha.yaml from the
-    # repository root at build time, and Render hides files outside a rootDir.
+    # No rootDir on purpose: the policy view reads policies/alpha.yaml and the
+    # analytics view reads data/synthetic/*/manifest.json from the repository root
+    # at build time, and Render hides files outside a rootDir.
     buildCommand: cd apps/web && pnpm install --frozen-lockfile && pnpm build
     startCommand: cd apps/web && pnpm start
     healthCheckPath: /
@@ -29,6 +30,7 @@ services:
       paths:
         - apps/web/**
         - policies/**
+        - data/synthetic/*/manifest.json
         - render.yaml
     envVars:
       # Same major version as the web job in CI.
