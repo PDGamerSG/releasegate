@@ -118,6 +118,13 @@ services:
       # /v1/translate answers 503 and the web app says translation is not available.
       - key: RG_SARVAM_API_KEY
         sync: false
+      # Read-only preview views over supplied envelopes (ADRs 0010 to 0012).
+      - key: RG_REVISION_COMPARISON_ENABLED
+        value: "true"
+      - key: RG_EXECUTIVE_BRIEF_ENABLED
+        value: "true"
+      - key: RG_RELEASE_EVIDENCE_ENABLED
+        value: "true"
 
   - type: web
     name: releasegate-mcp
@@ -153,6 +160,13 @@ services:
         value: policies
       - key: RG_CORPUS_DIR
         value: data/synthetic
+      # Read-only preview views over supplied envelopes (ADRs 0010 to 0012).
+      - key: RG_REVISION_COMPARISON_ENABLED
+        value: "true"
+      - key: RG_EXECUTIVE_BRIEF_ENABLED
+        value: "true"
+      - key: RG_RELEASE_EVIDENCE_ENABLED
+        value: "true"
       # The same evidence graph the API reads; the API's pre-deploy sync fills it. Set
       # the password in the Render dashboard.
       - key: RG_NEO4J_URI
