@@ -52,6 +52,11 @@ ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     HOSTNAME=0.0.0.0 \
     PORT=3000
+# The server needs node alone. The package managers bundled with the base image carry
+# their own dependencies (and their vulnerabilities), so they are removed.
+RUN rm -rf /usr/local/lib/node_modules /opt/yarn-* \
+        /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+        /usr/local/bin/yarn /usr/local/bin/yarnpkg
 # The image's unprivileged node user (uid 1000) runs the server. It owns the app folder
 # because Next.js writes its cache under .next at run time; the repository files stay
 # read-only.
