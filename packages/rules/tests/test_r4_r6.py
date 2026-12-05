@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from datetime import date, timedelta
+from decimal import Decimal
 from typing import Any
 
 import pytest
@@ -20,13 +21,15 @@ from releasegate_core.enums import (
 from releasegate_core.policy import Policy
 from releasegate_core.records import (
     AuthorityEntry,
+    Delegation,
     NoteClosure,
     PoRevision,
     ReviewNote,
     Stamp,
     SubmittalRevision,
 )
-from releasegate_rules.checks import ConfigurationMatches, ReviewNotesClosed
+from releasegate_rules.authority import check_authority
+from releasegate_rules.checks import ApproverAuthorized, ConfigurationMatches, ReviewNotesClosed
 from releasegate_rules.configuration import match_configuration
 from releasegate_rules.context import RuleContext
 from releasegate_rules.controlling import resolve_controlling_records
@@ -34,6 +37,7 @@ from releasegate_rules.notes import track_review_notes
 from releasegate_rules.registry import run_rule
 from releasegate_rules.result import RuleResult
 
+from . import authority_records as ar
 from . import configuration_records as cr
 from . import notes_records as nr
 from .conftest import make_policy, make_records
@@ -473,3 +477,155 @@ def test_r5_reads_the_tool_output_and_rejects_a_wrong_type() -> None:
     wrong = ctx.model_copy(update={"outputs": {ToolName.MATCH_CONFIGURATION: notes}})
     (result,) = run_rule(ConfigurationMatches(), wrong)
     assert (result.status, result.code) == (RuleStatus.UNRESOLVED, "R5.rule_error")
+
+
+# --- R6: approver authority ----------------------------------------------------------
+
+
+def authority_context(
+    stamps: list[Stamp],
+    *,
+    matrix: list[AuthorityEntry] | None = None,
+    delegations: list[Delegation] | None = None,
+    value: Decimal | None = ar.VALUE,
+    tool_output: bool = False,
+    **records: Any,
+) -> RuleContext:
+    package = make_records(
+        project_id="DELTA",
+        package_id="GEN-D105",
+        package_type=PackageType.GENERATOR,
+        po_revisions=[ar.po(value)],
+        submittal_revisions=[ar.submittal()],
+        stamps=stamps,
+        authority_entries=ar.MATRIX if matrix is None else matrix,
+        delegations=delegations or [],
+        **records,
+    )
+    policy = make_policy(project_id="DELTA", timezone="America/Chicago")
+    outputs: dict[ToolName, BaseModel] = {}
+    if tool_output:
+        controlling = resolve_controlling_records(package, policy)
+        outputs[ToolName.CHECK_AUTHORITY] = check_authority(package, controlling, policy)
+    return RuleContext(records=package, policy=policy, outputs=outputs)
+
+
+def r6(*args: Any, **kwargs: Any) -> tuple[RuleResult, ...]:
+    return run_rule(ApproverAuthorized(), authority_context(*args, **kwargs))
+
+
+@both_paths
+def test_engineer_of_record_in_the_matrix_passes(tool_output: bool) -> None:
+    results = r6([ar.stamp_by(ar.EOR)], tool_output=tool_output)
+    assert codes(results) == ["R6.signer_authorized", "R6.role_approved"]
+    approval, role = results
+    assert approval.subject == "dt-510"
+    assert {e.doc_id for e in approval.evidence} == {"dt-510", "delta-authority-matrix"}
+    assert approval.inputs["authority_role"] == "engineer_of_record"
+    assert role.subject == "role.engineer_of_record"
+    assert any(e.kind is EvidenceKind.POLICY for e in role.evidence)
+
+
+@both_paths
+def test_delegation_that_ended_the_day_before_signing_fails(tool_output: bool) -> None:
+    """Adversarial case 5."""
+    expired = ar.delegation(date(2026, 6, 3), date(2026, 6, 16))
+    results = r6([ar.stamp_by(ar.PE)], delegations=[expired], tool_output=tool_output)
+    assert codes(results) == ["R6.signer_not_authorized", "R6.role_missing"]
+    approval, role = results
+    assert approval.status is role.status is RuleStatus.FAIL
+    assert "delegation DEL-D105 ended on 2026-06-16, 1 day before the signature" in approval.detail
+    assert any(e.doc_id == "del-d105" and e.quote == "2026-06-16" for e in approval.evidence)
+    assert approval.handoff is not None
+    assert approval.handoff.role is Role.ENGINEER_OF_RECORD
+    assert role.handoff is not None
+    assert role.handoff.role is Role.ENGINEER_OF_RECORD
+
+
+def test_delegation_in_force_on_the_signing_date_passes() -> None:
+    valid = ar.delegation(date(2026, 6, 3), date(2026, 6, 30))
+    results = r6([ar.stamp_by(ar.PE)], delegations=[valid])
+    assert overall(results) is RuleStatus.PASS
+    assert results[0].inputs["authority_basis"] == "delegation"
+
+
+def test_value_above_the_signers_limit_fails_and_an_unknown_value_is_unresolved() -> None:
+    capped = [ar.row(ar.EOR, Role.ENGINEER_OF_RECORD, limit=500_000)]
+    over = r6([ar.stamp_by(ar.EOR)], matrix=capped)
+    assert codes(over) == ["R6.signer_not_authorized", "R6.role_missing"]
+    unknown = r6([ar.stamp_by(ar.EOR)], matrix=capped, value=None)
+    assert codes(unknown) == ["R6.value_unknown", "R6.role_unconfirmed"]
+    assert unknown[0].handoff is not None
+    assert unknown[0].handoff.role is Role.BUYER
+
+
+def test_owner_furnished_package_without_the_owners_approval_fails() -> None:
+    results = r6([ar.stamp_by(ar.EOR)], owner_furnished=True)
+    roles = {r.subject: r for r in results if r.subject and r.subject.startswith("role.")}
+    assert roles["role.engineer_of_record"].code == "R6.role_approved"
+    missing = roles["role.owner_representative"]
+    assert (missing.status, missing.code) == (RuleStatus.FAIL, "R6.role_missing")
+    assert missing.handoff is not None
+    assert missing.handoff.role is Role.OWNER_REPRESENTATIVE
+    both = r6([ar.stamp_by(ar.EOR), ar.stamp_by(ar.OWNER, doc="dt-511")], owner_furnished=True)
+    assert overall(both) is RuleStatus.PASS
+
+
+@both_paths
+def test_missing_matrix_is_unresolved(tool_output: bool) -> None:
+    results = r6([ar.stamp_by(ar.EOR)], matrix=[], tool_output=tool_output)
+    assert codes(results) == ["R6.no_matrix", "R6.role_unconfirmed"]
+    assert results[0].handoff is not None
+    assert results[0].handoff.role is Role.PROJECT_MANAGER
+    assert overall(results) is RuleStatus.UNRESOLVED
+
+
+def test_ambiguous_signer_identity_is_unresolved() -> None:
+    (approval, _) = r6([ar.stamp_by("C. Lindqvist")])
+    assert (approval.status, approval.code) == (RuleStatus.UNRESOLVED, "R6.identity_unclear")
+    assert approval.handoff is not None
+    assert approval.handoff.role is Role.DOCUMENT_CONTROLLER
+    assert approval.handoff.question is not None
+    assert "'Carys Lindqvist'" in approval.handoff.question
+
+
+@pytest.mark.parametrize(
+    ("stamp", "code"),
+    [
+        (ar.stamp_by(None), "R6.signer_unreadable"),
+        (ar.stamp_by(ar.EOR, day=None), "R6.date_unknown"),
+    ],
+)
+def test_unreadable_signer_or_date_is_unresolved(stamp: Stamp, code: str) -> None:
+    approval = r6([stamp])[0]
+    assert (approval.status, approval.code) == (RuleStatus.UNRESOLVED, code)
+    assert approval.handoff is not None
+
+
+def test_low_confidence_signer_is_unresolved_even_when_authorized() -> None:
+    stamp = ar.stamp_by(ar.EOR)
+    assert stamp.reviewer_name is not None
+    blurred = stamp.model_copy(
+        update={"reviewer_name": stamp.reviewer_name.model_copy(update={"confidence": 0.5})}
+    )
+    approval = r6([blurred])[0]
+    assert (approval.status, approval.code) == (RuleStatus.UNRESOLVED, "R6.low_confidence")
+    assert approval.evidence
+
+
+def test_without_an_approval_or_a_matrix_both_are_asked_for() -> None:
+    assert codes(r6([])) == ["R6.no_approval"]
+    assert codes(r6([], matrix=[])) == ["R6.no_approval", "R6.no_matrix"]
+
+
+def test_r6_reads_the_tool_output_and_rejects_a_wrong_type() -> None:
+    expired = ar.delegation(date(2026, 6, 3), date(2026, 6, 16))
+    other = authority_context([ar.stamp_by(ar.PE)], delegations=[expired], tool_output=True)
+    valid = ar.delegation(date(2026, 6, 3), date(2026, 6, 30))
+    ctx = authority_context([ar.stamp_by(ar.PE)], delegations=[valid])
+    used = run_rule(ApproverAuthorized(), ctx.model_copy(update={"outputs": other.outputs}))
+    assert overall(used) is RuleStatus.FAIL
+    controlling = resolve_controlling_records(ctx.records, ctx.policy)
+    wrong = ctx.model_copy(update={"outputs": {ToolName.CHECK_AUTHORITY: controlling}})
+    (result,) = run_rule(ApproverAuthorized(), wrong)
+    assert (result.status, result.code) == (RuleStatus.UNRESOLVED, "R6.rule_error")

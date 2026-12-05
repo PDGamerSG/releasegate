@@ -5,8 +5,10 @@ from releasegate_rules.checks.r2_submittal import ControllingSubmittalIdentified
 from releasegate_rules.checks.r3_disposition import DispositionPermitsFabrication
 from releasegate_rules.checks.r4_notes import ReviewNotesClosed
 from releasegate_rules.checks.r5_configuration import ConfigurationMatches
+from releasegate_rules.checks.r6_authority import ApproverAuthorized
 
 __all__ = [
+    "ApproverAuthorized",
     "ConfigurationMatches",
     "ControllingPoExecuted",
     "ControllingSubmittalIdentified",

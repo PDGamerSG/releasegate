@@ -14,7 +14,7 @@ records the rule as ``unresolved``, never ``pass``.
 from __future__ import annotations
 
 from releasegate_core.enums import Role, ToolName
-from releasegate_rules.authority import AuthorityCheck, Unknown
+from releasegate_rules.authority import AuthorityCheck, AuthorityResult, Unknown, check_authority
 from releasegate_rules.configuration import ConfigurationMatch, match_configuration
 from releasegate_rules.context import RuleContext
 from releasegate_rules.controlling import ControllingRecords, resolve_controlling_records
@@ -26,7 +26,7 @@ class StaleOutputError(ValueError):
     """A specialist output describes another package, project or moment."""
 
 
-def _current[T: ControllingRecords | ConfigurationMatch | NotesResult](
+def _current[T: ControllingRecords | ConfigurationMatch | AuthorityResult | NotesResult](
     tool: ToolName, found: T, ctx: RuleContext
 ) -> T:
     records = ctx.records
@@ -58,6 +58,15 @@ def configuration_match(ctx: RuleContext) -> ConfigurationMatch:
     found = ctx.output(tool, ConfigurationMatch)
     if found is None:
         return match_configuration(ctx.records, controlling_records(ctx), ctx.policy)
+    return _current(tool, found, ctx)
+
+
+def authority_result(ctx: RuleContext) -> AuthorityResult:
+    """Tool 4's output for the package in ``ctx``."""
+    tool = ToolName.CHECK_AUTHORITY
+    found = ctx.output(tool, AuthorityResult)
+    if found is None:
+        return check_authority(ctx.records, controlling_records(ctx), ctx.policy)
     return _current(tool, found, ctx)
 
 
