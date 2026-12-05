@@ -13,6 +13,7 @@ dependencies = [
     "pyyaml>=6.0",
     "releasegate-core",
     "python-oxmsg>=0.0.2",
+    "defusedxml>=0.7.1",
 ]
 
 [build-system]
