@@ -146,33 +146,48 @@ def po(day: date, revision: str = "0", *, executed: bool = True) -> PoRevision:
 
 
 def readiness(
-    status: EnvelopeStatus, failing: tuple[str, ...] = (), *, package: str = "SWGR-A"
+    status: EnvelopeStatus,
+    failing: tuple[str, ...] = (),
+    *,
+    package: str = "SWGR-A",
+    project: str = "ALPHA",
+    unresolved: tuple[str, ...] = (),
+    role: Role = Role.ENGINEER_OF_RECORD,
+    due: date | None = None,
 ) -> Envelope:
-    """A readiness verdict: every rule passes except ``failing``."""
+    """A readiness verdict: every rule passes except ``failing`` and ``unresolved``."""
+
+    def outcome(rule: str) -> RuleStatus:
+        if rule in failing:
+            return RuleStatus.FAIL
+        return RuleStatus.UNRESOLVED if rule in unresolved else RuleStatus.PASS
+
     findings = [
         Finding(
             rule=rule.value,
-            status=RuleStatus.FAIL if rule.value in failing else RuleStatus.PASS,
-            detail=f"{rule.value} {'fails' if rule.value in failing else 'passes'}.",
-            evidence=[cite("sub-262300-003-rb", f"{rule.value} evidence")],
+            status=outcome(rule.value),
+            detail=f"{rule.value} is {outcome(rule.value).value}.",
+            evidence=[cite(f"doc-{package.lower()}", f"{rule.value} evidence")],
         )
         for rule in RuleId
     ]
+    open_rules = (*failing, *unresolved)
     handoff = (
         Handoff(
-            role=Role.ENGINEER_OF_RECORD,
-            reason="Configuration changed after approval",
+            role=role,
+            reason=f"{open_rules[0]} is open",
             evidence_needed="An approved resubmittal",
-            rule=failing[0],
+            rule=open_rules[0],
+            due_date=due,
         )
-        if failing
+        if open_rules
         else None
     )
     return Envelope(
         tool=ToolName.CHECK_RELEASE_READINESS,
         run_id=new_id(IdPrefix.RUN),
         as_of=AS_OF,
-        project_id="ALPHA",
+        project_id=project,
         package_id=package,
         synthetic_data=True,
         status=status,
