@@ -92,7 +92,7 @@ pnpm --dir apps/web dev          # http://localhost:3000
 ```
 
 - `/` is the overview: the SWGR-A hold, its proof trace on the cited pages, the release window, the hand-offs and the envelope Amber reads.
-- `/board`, `/packages/swgr-a`, `/review`, `/priority`, `/analytics`, `/documents` and `/policy` are the app views. Any citation opens its page in the evidence viewer.
+- `/board`, `/packages/swgr-a`, `/review`, `/drafts`, `/priority`, `/analytics`, `/documents` and `/policy` are the app views. `/drafts` shows the cited drafts `draft_actions` writes, for a person to edit, approve and send themselves. Any citation opens its page in the evidence viewer.
 - Every hand-off, on the package page and in the review queue, can be read in ten Indian languages through Sarvam when the API has a Sarvam key. The English stays on screen, and the page names any number, date or tag the translation lost.
 - `/graph` is the evidence graph: all six synthetic projects as documents, packages, purchase order revisions, vendors and email, read from Neo4j through the API, or from a committed snapshot when the API does not answer.
 

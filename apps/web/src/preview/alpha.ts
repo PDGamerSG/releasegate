@@ -11,6 +11,7 @@ import type {
   ConfigRow,
   Evidence,
   Finding,
+  Handoff,
   PackageView,
   ProjectView,
   WindowResult,
@@ -48,9 +49,25 @@ function input(source: string, quote: string): Evidence {
   return { kind: "input", source, quote };
 }
 
+/** Preview packages in a fixed order, which numbers their run ids. */
+const RUN_ORDER = ["SWGR-A", "SWBD-1", "XFMR-2", "SWGR-B", "GEN-1", "UPS-1"];
+
+/**
+  A fixed `run_<ULID>` id for one preview envelope, so every envelope meets the
+  `releasegate/1.0` contract and can be sent to the API as it is.
+*/
+function runId(kind: "readiness" | "window", tag: string): string {
+  const n = RUN_ORDER.indexOf(tag);
+  if (n < 0) throw new Error(`Unknown preview package ${tag}`);
+  return `run_01KC00SYNTHPREV000000000${kind === "readiness" ? "R" : "W"}${n}`;
+}
+
 const EOR_AUTHORITY = row("authority-matrix", "Authority matrix", 7, "Approve submittals", "Bram Zielinski");
 const NO_ADDENDA = input("Alpha document set index", "No addendum documents in the set");
 const ALL_CITED = input("Proof trace", "Every applied rule cites a source");
+const NO_EARLY_RELEASE = input("Alpha document set index", "No early release authorization in the set for this package");
+/** R9 on a full release: no exception is claimed, so the rule passes on the document index. */
+const FULL_RELEASE: Finding = { rule: "R9", status: "pass", detail: "No early or partial release is claimed: the package is released in full.", evidence: [NO_EARLY_RELEASE] };
 const BUFFER = policy("window.site_buffer_days", "site_buffer_days: 14");
 
 function windowEnvelope(
@@ -59,11 +76,12 @@ function windowEnvelope(
   summary: string,
   findings: Finding[],
   status: "ok" | "needs_human" = "ok",
+  handoff: Handoff | null = null,
 ): PackageView["window"] {
   return {
     schema: "releasegate/1.0",
     tool: "compute_release_window",
-    run_id: `preview-alpha-window-${tag.toLowerCase()}`,
+    run_id: runId("window", tag),
     as_of: AS_OF,
     project_id: "ALPHA",
     package_id: tag,
@@ -73,6 +91,7 @@ function windowEnvelope(
     confidence_basis: status === "ok" ? ["grounded_all_fields", "deterministic_rules"] : ["missing_clock_basis"],
     summary,
     findings,
+    handoff,
     model_usage: [],
     result,
   };
@@ -112,7 +131,7 @@ const swgrA: PackageView = {
   readiness: {
     schema: "releasegate/1.0",
     tool: "check_release_readiness",
-    run_id: "preview-alpha-readiness-swgr-a",
+    run_id: runId("readiness", "SWGR-A"),
     as_of: AS_OF,
     project_id: "ALPHA",
     package_id: "SWGR-A",
@@ -262,6 +281,18 @@ const swgrA: PackageView = {
 
 /* ------------------------------------------------------------------ XFMR-2 */
 
+/** XFMR-2 waits on the supplier: the quote gives no clock basis, so neither the decision nor the window can close. */
+const XFMR2_QUOTE: Handoff = {
+  role: "supplier",
+  rule: "R10",
+  reason: "Quote Q-7731 does not state the lead-time clock basis, the week type or the transit time.",
+  evidence_needed:
+    "A written quote revision from Rowanbrae Energy Apparatus that states what starts the 30 to 36 week clock, whether the weeks are calendar or working weeks, and the transit time to site.",
+  question:
+    "For quote Q-7731, does the 30–36 week lead time start at purchase order, at drawing approval, or at release to manufacture? Are these calendar or working weeks, and what transit time should we plan from your factory to Fernhallow Data Park?",
+  due_date: "2026-12-09",
+};
+
 const xfmr2: PackageView = {
   tag: "XFMR-2",
   type: "Transformer",
@@ -274,7 +305,7 @@ const xfmr2: PackageView = {
   readiness: {
     schema: "releasegate/1.0",
     tool: "check_release_readiness",
-    run_id: "preview-alpha-readiness-xfmr-2",
+    run_id: runId("readiness", "XFMR-2"),
     as_of: AS_OF,
     project_id: "ALPHA",
     package_id: "XFMR-2",
@@ -301,16 +332,7 @@ const xfmr2: PackageView = {
         evidence: [pdf("quote-q-7731", 1, [62, 246, 523, 273], "Delivery: Approximately 30–36 weeks, subject to factory loading. Freight is excluded and transit time will be confirmed at order.")],
       },
     ],
-    handoff: {
-      role: "supplier",
-      rule: "R10",
-      reason: "Quote Q-7731 does not state the lead-time clock basis, the week type or the transit time.",
-      evidence_needed:
-        "A written quote revision from Rowanbrae Energy Apparatus that states what starts the 30 to 36 week clock, whether the weeks are calendar or working weeks, and the transit time to site.",
-      question:
-        "For quote Q-7731, does the 30–36 week lead time start at purchase order, at drawing approval, or at release to manufacture? Are these calendar or working weeks, and what transit time should we plan from your factory to Fernhallow Data Park?",
-      due_date: "2026-12-09",
-    },
+    handoff: XFMR2_QUOTE,
     model_usage: [],
   },
   window: windowEnvelope(
@@ -334,6 +356,7 @@ const xfmr2: PackageView = {
       { rule: "ros", status: "pass", detail: "Required on site 15 September 2027.", evidence: [pdf("po-alpha-1007-r0", 1, [60, 245, 285, 258], "Delivery required by: September 15, 2027")] },
     ],
     "needs_human",
+    XFMR2_QUOTE,
   ),
   config: [
     cfg("kva_rating", "kVA rating", ["2500 kVA", pdf("po-alpha-1007-r0", 1, [60, 293, 270, 306], "Rating 2500 kVA")], ["2500 kVA", pdf("sub-261219-002-ra", 1, [48, 307, 306, 320], "kVA rating 2500 kVA")], "match"),
@@ -366,7 +389,7 @@ const ups1: PackageView = {
   readiness: {
     schema: "releasegate/1.0",
     tool: "check_release_readiness",
-    run_id: "preview-alpha-readiness-ups-1",
+    run_id: runId("readiness", "UPS-1"),
     as_of: AS_OF,
     project_id: "ALPHA",
     package_id: "UPS-1",
@@ -394,6 +417,7 @@ const ups1: PackageView = {
       { rule: "R6", status: "pass", detail: "Reviewed by Bram Zielinski, Engineer of Record, as the authority matrix allows.", evidence: [pdf("sub-263353-001-ra", 1, [506, 123, 594, 132], "Reviewed by: Bram Zielinski"), EOR_AUTHORITY] },
       { rule: "R7", status: "pass", detail: "No addendum in the document set is dated after the approval.", evidence: [NO_ADDENDA] },
       { rule: "R8", status: "pass", detail: "The executed PO confirms the price.", evidence: [pdf("po-alpha-1012-r1", 1, [92, 415, 538, 427], "Order total USD 998,500.00")] },
+      FULL_RELEASE,
       { rule: "R10", status: "pass", detail: "Every applied rule cites a source document.", evidence: [ALL_CITED] },
     ],
     handoff: null,
@@ -452,7 +476,7 @@ const swgrB: PackageView = {
   readiness: {
     schema: "releasegate/1.0",
     tool: "check_release_readiness",
-    run_id: "preview-alpha-readiness-swgr-b",
+    run_id: runId("readiness", "SWGR-B"),
     as_of: AS_OF,
     project_id: "ALPHA",
     package_id: "SWGR-B",
@@ -546,7 +570,7 @@ const swbd1: PackageView = {
   readiness: {
     schema: "releasegate/1.0",
     tool: "check_release_readiness",
-    run_id: "preview-alpha-readiness-swbd-1",
+    run_id: runId("readiness", "SWBD-1"),
     as_of: AS_OF,
     project_id: "ALPHA",
     package_id: "SWBD-1",
@@ -643,7 +667,7 @@ const gen1: PackageView = {
   readiness: {
     schema: "releasegate/1.0",
     tool: "check_release_readiness",
-    run_id: "preview-alpha-readiness-gen-1",
+    run_id: runId("readiness", "GEN-1"),
     as_of: AS_OF,
     project_id: "ALPHA",
     package_id: "GEN-1",
@@ -662,6 +686,7 @@ const gen1: PackageView = {
       { rule: "R6", status: "pass", detail: "Reviewed and closed by Bram Zielinski, Engineer of Record, as the authority matrix allows.", evidence: [pdf("sub-263213-001-ra", 1, [506, 123, 594, 132], "Reviewed by: Bram Zielinski"), EOR_AUTHORITY] },
       { rule: "R7", status: "pass", detail: "No addendum in the document set is dated after the approval.", evidence: [NO_ADDENDA] },
       { rule: "R8", status: "pass", detail: "The executed PO confirms the price.", evidence: [pdf("po-alpha-1015-r0", 1, [92, 399, 545, 411], "Order total USD 1,138,500.00")] },
+      FULL_RELEASE,
       { rule: "R10", status: "pass", detail: "Every applied rule cites a source document.", evidence: [ALL_CITED] },
     ],
     handoff: {

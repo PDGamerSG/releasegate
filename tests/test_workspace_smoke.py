@@ -6,6 +6,7 @@ import pytest
 
 MEMBERS = [
     "releasegate_core",
+    "releasegate_actions",
     "releasegate_docai",
     "releasegate_rules",
     "releasegate_schedule",

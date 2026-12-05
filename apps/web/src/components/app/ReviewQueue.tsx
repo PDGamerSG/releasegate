@@ -132,6 +132,9 @@ export function ReviewQueue({ items, asOf }: { items: QueueItem[]; asOf: string 
                   <Link href={`/packages/${tag.toLowerCase()}`} className="inline-flex h-9 items-center rounded-full border border-line px-4 text-[13px] font-medium text-text-2 transition-colors hover:border-line-strong hover:text-text">
                     Full proof trace
                   </Link>
+                  <Link href={`/drafts?package=${tag.toLowerCase()}`} className="inline-flex h-9 items-center rounded-full border border-line px-4 text-[13px] font-medium text-text-2 transition-colors hover:border-line-strong hover:text-text">
+                    Drafts for this package
+                  </Link>
                 </div>
               </div>
             </li>

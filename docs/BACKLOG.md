@@ -602,10 +602,11 @@ Start these only when M0–M9 are merged. Round 2 judging rewards improvement, s
   - Done when: a test proves that no network call leaves the service when a draft is created.
   - Status (5 Dec, built before RG-055, see [ADR 0007](decisions/0007-draft-actions.md)): it takes envelopes from tools 2 to 8, so a tool 6 verdict needs no change here. Until RG-055 serves real verdicts, the release letter is tested only on verdicts built in the tests.
 
-- [ ] **RG-102 · Draft review UI**
+- [x] **RG-102 · Draft review UI**
   - Branch: `feat/web-drafts` · Depends: RG-101
   - Commits (2): draft list and editor · approve, copy and download (.docx or .eml), done by a person
   - Done when: drafts can be edited and exported, and never sent.
+  - Status (5 Dec): `/drafts` exports `.eml` (opened as an unsent draft) and `.txt`; `.docx` was left out. Approvals live in the browser's local storage until user accounts exist (RG-062).
 
 - [ ] **RG-103 · Dependency graph**
   - Branch: `feat/watch-dependency-graph` · Depends: RG-011

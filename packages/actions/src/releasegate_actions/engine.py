@@ -277,7 +277,9 @@ def _findings_behind(envelope: Envelope, handoff: Handoff) -> list[Finding]:
 def _plan_handoffs(plan: _Plan, envelope: Envelope) -> None:
     for handoff in _handoffs_of(envelope):
         behind = _findings_behind(envelope, handoff)
-        text = f"{sentence(handoff.reason)} Please provide {handoff.evidence_needed.rstrip('.')}."
+        # "Needed:" keeps the hand-off's own capitalization: lowercasing its first word
+        # would also lowercase a name or a tag that starts it.
+        text = f"{sentence(handoff.reason)} Needed: {sentence(handoff.evidence_needed)}"
         if handoff.question:
             text += f" Question: {handoff.question}"
         sources = [_source(envelope, handoff.rule or "handoff", None)]
