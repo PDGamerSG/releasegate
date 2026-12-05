@@ -28,6 +28,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from releasegate_actions.calendar import calendar_events
 from releasegate_actions.engine import DraftInputError, draft_actions
 from releasegate_actions.executive_brief import BriefInputError, executive_brief
+from releasegate_actions.release_evidence import PacketInputError, release_evidence_packet
 from releasegate_actions.revision_comparison import RevisionComparisonError, compare_revisions
 from releasegate_core.calendar import MAX_CALENDAR_ENVELOPES, CalendarRequest, CalendarResult
 from releasegate_core.drafts import MAX_DRAFT_ENVELOPES, DraftRequest
@@ -41,6 +42,7 @@ from releasegate_core.executive_brief import (
 from releasegate_core.ids import IdPrefix, content_id, new_id
 from releasegate_core.policy import Policy, PolicyError, load_policy
 from releasegate_core.records import ExtractionIssue, PackageRecords, PoRevision
+from releasegate_core.release_evidence import ReleaseEvidencePacket, ReleaseEvidenceRequest
 from releasegate_core.revision_comparison import RevisionComparison, RevisionComparisonRequest
 from releasegate_docai.classify import ACCEPT, Classification, Classifier
 from releasegate_docai.extract.po import read_purchase_order
@@ -449,6 +451,35 @@ def build_server(
             try:
                 return executive_brief(ExecutiveBriefRequest(envelopes=envelopes))
             except BriefInputError as exc:
+                raise ToolError(str(exc)) from exc
+
+    if tools.settings.release_evidence_enabled:
+
+        @mcp.tool(
+            name="release_evidence_packet",
+            title="Index a verdict's evidence",
+            annotations=_READ_ONLY,
+        )
+        def release_evidence_tool(
+            verdict: Envelope,
+            controlling_records: Envelope | None = None,
+            newer_verdict: Envelope | None = None,
+        ) -> ReleaseEvidencePacket:
+            """Export the supplied readiness verdict and its citations by document and hash.
+
+            Supply optional matching controlling records and a later verdict for the same package.
+            The result records the submitted runs and their evidence without checking freshness
+            against stored verdicts or rerunning the decision.
+            """
+            try:
+                return release_evidence_packet(
+                    ReleaseEvidenceRequest(
+                        verdict=verdict,
+                        controlling_records=controlling_records,
+                        newer_verdict=newer_verdict,
+                    )
+                )
+            except PacketInputError as exc:
                 raise ToolError(str(exc)) from exc
 
     # Graph tools ----------------------------------------------------------------------
