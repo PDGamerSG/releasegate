@@ -9,6 +9,7 @@ dependencies = [
     "httpx>=0.28",
     "pydantic>=2.9",
     "pydantic-settings>=2.6",
+    "releasegate-actions",
     "releasegate-core",
     "releasegate-graph",
     "sqlalchemy>=2.0.36",
