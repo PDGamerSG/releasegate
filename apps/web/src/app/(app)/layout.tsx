@@ -52,23 +52,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <AppNav items={NAV} variant="strip" className="px-3 pb-2.5 md:px-7" />
         </header>
 
-        <PreviewNotice />
         <CommandMenu entries={menuEntries()} />
         <main id="main" className="mx-auto max-w-[1320px] px-4 pb-24 pt-8 md:px-8 lg:pt-10">
           {children}
         </main>
       </div>
-    </div>
-  );
-}
-
-function PreviewNotice() {
-  return (
-    <div role="note" className="border-b border-line bg-surface-2/50">
-      <p className="mx-auto max-w-[1320px] px-4 py-2 text-[13px] leading-snug text-text-3 md:px-8">
-        <span className="font-medium text-text-2">Synthetic data.</span> Every verdict, window and rank is the engine&apos;s own{" "}
-        <code className="font-mono text-[12px]">releasegate/1.0</code> output for fictional Project Alpha, run over its documents as of 7 December 2026.
-      </p>
     </div>
   );
 }
