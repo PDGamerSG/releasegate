@@ -1,8 +1,21 @@
-# ReleaseGate local stack.
-# Infrastructure only for now: Postgres 16, Redis, MinIO and Neo4j (the evidence graph).
-# Application services join this file as they are built. Host ports are offset (55432,
-# 56379, 59000, 57687) so the stack does not collide with services already running on a
-# developer machine.
+# ReleaseGate local stack, one command from the repository root:
+#
+#   docker compose -f deploy/docker-compose.yml up --build      (or: just up)
+#
+#   web  http://localhost:3000        the web app
+#   api  http://localhost:8000/docs   REST API; probes at /healthz and /readyz
+#   mcp  http://localhost:8001/mcp    MCP over streamable HTTP, bearer token below
+#
+# On every start the API migrates Postgres, then projects the synthetic projects in
+# data/synthetic into Neo4j (the evidence graph), then serves. A failed graph sync does
+# not stop the API: /v1/graph answers 503 and the web app falls back to its snapshot.
+#
+# Infrastructure: Postgres 16, Redis, MinIO and Neo4j. Their host ports are offset
+# (55432, 56379, 59000, 57687) so the stack does not collide with services already
+# running on a developer machine. Every port listens on 127.0.0.1 only.
+#
+# Every password and token in this file is a development default for this machine
+# alone. Never reuse them anywhere reachable from a network.
 name: releasegate
 
 services:
@@ -73,8 +86,96 @@ services:
       retries: 30
     restart: unless-stopped
 
+  api:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    environment:
+      RG_DATABASE_URL: postgresql+psycopg://releasegate:releasegate@postgres:5432/releasegate
+      RG_NEO4J_URI: bolt://neo4j:7687
+      RG_NEO4J_USER: neo4j
+      RG_NEO4J_PASSWORD: releasegate-dev-only
+      RG_NEO4J_DATABASE: neo4j
+      RG_CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      # Recorded model responses unless the shell sets RG_LLM_MODE=live and a key.
+      RG_LLM_MODE: ${RG_LLM_MODE:-replay}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # Hand-off translation; without a key /v1/translate answers 503.
+      RG_SARVAM_API_KEY: ${RG_SARVAM_API_KEY:-}
+      # Read-only preview views over supplied envelopes, as on the cloud demo.
+      RG_REVISION_COMPARISON_ENABLED: "true"
+      RG_EXECUTIVE_BRIEF_ENABLED: "true"
+      RG_RELEASE_EVIDENCE_ENABLED: "true"
+    # Migrate (a failure stops the container), seed the evidence graph (best effort),
+    # then serve on 8000.
+    command:
+      - sh
+      - -c
+      - >-
+        python -m releasegate_core.db.migrate upgrade &&
+        { python -m releasegate_graph sync data/synthetic --wait 60 ||
+        echo "evidence graph sync failed; /v1/graph answers 503 until the next start" >&2; } &&
+        exec python -m releasegate_api
+    depends_on:
+      postgres:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [objects:/var/lib/releasegate/objects]
+    healthcheck:
+      # Ready means the database answers and the object store is writable.
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=4)
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 120s
+    restart: unless-stopped
+
+  mcp:
+    build:
+      context: ..
+      dockerfile: apps/mcp/Dockerfile
+    environment:
+      # Development-only token. Every request but /healthz must send
+      # "Authorization: Bearer releasegate-dev-only".
+      RG_MCP_TOKEN: releasegate-dev-only
+      RG_NEO4J_URI: bolt://neo4j:7687
+      RG_NEO4J_USER: neo4j
+      RG_NEO4J_PASSWORD: releasegate-dev-only
+      RG_NEO4J_DATABASE: neo4j
+      RG_REVISION_COMPARISON_ENABLED: "true"
+      RG_EXECUTIVE_BRIEF_ENABLED: "true"
+      RG_RELEASE_EVIDENCE_ENABLED: "true"
+    depends_on:
+      neo4j:
+        condition: service_healthy
+    ports: ["127.0.0.1:8001:8001"]
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      args:
+        # Inlined into the browser bundle: the API as the browser on this machine sees it.
+        NEXT_PUBLIC_RG_API_URL: http://localhost:8000
+    # Started, not healthy: the web app falls back to its committed snapshots whenever
+    # the API does not answer, so it serves even if the API fails to start.
+    depends_on:
+      api:
+        condition: service_started
+    ports: ["127.0.0.1:3000:3000"]
+    restart: unless-stopped
+
 volumes:
   pgdata:
   redisdata:
   miniodata:
   neo4jdata:
+  # Uploaded documents, stored by content hash.
+  objects:

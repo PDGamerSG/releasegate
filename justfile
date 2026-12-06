@@ -94,6 +94,10 @@ views-export:
     uv run python -m releasegate_actions.views_export "$envelopes" \
         --brief apps/web/src/preview/brief.json --evidence-dir apps/web/public/packets
 
-# Start the whole stack locally
+# Build and start the whole stack: web on 3000, API on 8000, MCP on 8001, seeded on start
 up:
     docker compose -f deploy/docker-compose.yml up --build
+
+# Stop the whole stack (data volumes are kept)
+down:
+    docker compose -f deploy/docker-compose.yml down
