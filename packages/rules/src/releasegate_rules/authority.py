@@ -568,7 +568,9 @@ def check_act(act: Act, records: PackageRecords, policy: Policy) -> AuthorityChe
             paths=paths,
             unknowns=list(dict.fromkeys(unknowns)),
             possible_names=list(dict.fromkeys(unclear_names)),
-            detail=f"{act.signer}'s authority on {act.day} could not be confirmed: "
+            detail=f"{act.signer}'s authority"
+            + (f" on {act.day}" if act.day is not None else "")
+            + " could not be confirmed: "
             + "; ".join(details),
         )
     if not paths:

@@ -19,6 +19,16 @@ import type { RuleStatus } from "@/lib/releasegate/envelope";
 
 const PROJECTS = ["ALPHA", "BETA", "GAMMA", "DELTA", "EPSILON", "ZETA"];
 const ACCEPT = ".pdf,.eml,.msg,.xlsx,.csv,.xer,.xml";
+const PACKAGE_TYPES = [
+  ["switchgear", "Switchgear"],
+  ["switchboard", "Switchboard"],
+  ["transformer", "Transformer"],
+  ["generator", "Generator"],
+  ["ups", "UPS"],
+  ["pdu", "PDU"],
+  ["ats", "ATS"],
+  ["other", "Other (no attribute catalog)"],
+] as const;
 
 interface Evidence {
   doc_id?: string | null;
@@ -105,6 +115,7 @@ function ManualTag() {
 export function TryPackage() {
   const [project, setProject] = useState("ALPHA");
   const [pkg, setPkg] = useState("");
+  const [packageType, setPackageType] = useState("");
   const [asOf, setAsOf] = useState("");
   const [files, setFiles] = useState<File[]>([]);
   const [entries, setEntries] = useState<EditableEntry[]>([]);
@@ -134,6 +145,7 @@ export function TryPackage() {
     form.set("project_id", project);
     form.set("package_id", pkg.trim());
     form.set("as_of", asOf || today());
+    if (packageType) form.set("package_type", packageType);
     for (const f of files) form.append("files", f, f.name);
 
     const uploadedNames = new Set(files.map((file) => file.name));
@@ -163,6 +175,11 @@ export function TryPackage() {
       const body = await response.json().catch(() => null);
       if (!response.ok) {
         const detail = body && typeof body === "object" && "detail" in body ? String(body.detail) : response.statusText;
+        const problem = body && typeof body === "object" && "type" in body ? String(body.type) : "";
+        if (problem.endsWith("/package-type-unknown")) {
+          setError(`The package type could not be told from the tag ${pkg.trim()} or its files. Choose it under Package type and decide again.`);
+          return;
+        }
         setError(`The API answered ${response.status}: ${detail}`);
         return;
       }
@@ -176,7 +193,7 @@ export function TryPackage() {
 
   return (
     <div className="space-y-8">
-      <form onSubmit={submit} className="grid gap-5 rounded-2xl border border-line bg-surface p-5 md:grid-cols-[repeat(3,minmax(0,1fr))]">
+      <form onSubmit={submit} className="grid gap-5 rounded-2xl border border-line bg-surface p-5 md:grid-cols-[repeat(4,minmax(0,1fr))]">
         <label className="grid gap-1.5 text-[13px] text-text-2">
           Project policy
           <select value={project} onChange={(e) => setProject(e.target.value)} className="h-10 rounded-lg border border-line bg-bg px-3 text-[14px] text-text">
@@ -192,10 +209,21 @@ export function TryPackage() {
           <input value={pkg} onChange={(e) => setPkg(e.target.value)} placeholder="e.g. SWGR-A" className="h-10 rounded-lg border border-line bg-bg px-3 font-mono text-[14px] text-text" />
         </label>
         <label className="grid gap-1.5 text-[13px] text-text-2">
+          Package type
+          <select value={packageType} onChange={(e) => setPackageType(e.target.value)} className="h-10 rounded-lg border border-line bg-bg px-3 text-[14px] text-text">
+            <option value="">From the tag or files</option>
+            {PACKAGE_TYPES.map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="grid gap-1.5 text-[13px] text-text-2">
           Decide as of (today when empty)
           <input type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} className="h-10 rounded-lg border border-line bg-bg px-3 text-[14px] text-text" />
         </label>
-        <label className="grid gap-1.5 text-[13px] text-text-2 md:col-span-3">
+        <label className="grid gap-1.5 text-[13px] text-text-2 md:col-span-4">
           Files: PDF, .eml or .msg, .xlsx or .csv, .xer or .xml.
           <input
             type="file"
@@ -206,7 +234,7 @@ export function TryPackage() {
           />
         </label>
         <ManualEntries entries={entries} onChange={setEntries} />
-        <div className="flex flex-wrap items-center gap-4 md:col-span-3">
+        <div className="flex flex-wrap items-center gap-4 md:col-span-4">
           <button type="submit" disabled={busy} className="btn btn-primary btn-lg disabled:opacity-60">
             {busy ? "Reading and deciding…" : "Decide release"}
             <ButtonArrow />
@@ -249,7 +277,7 @@ function AssessmentView({ result, manualNames }: AssessmentRun) {
         </p>
         <p className="mt-2 max-w-[80ch] text-[15px] leading-relaxed">{result.summary}</p>
         <p className="mt-3 text-[12.5px] text-text-3">
-          {result.files.length} files read in {(result.timing_ms / 1000).toFixed(1)} s · model cost ${result.model_cost_usd.toFixed(4)} · {passed.length} rule results pass
+          {result.files.length} file{result.files.length === 1 ? "" : "s"} read in {(result.timing_ms / 1000).toFixed(1)} s · model cost ${result.model_cost_usd.toFixed(4)} · {passed.length} rule results pass
         </p>
       </div>
 
