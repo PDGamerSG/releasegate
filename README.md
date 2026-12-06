@@ -86,7 +86,6 @@ Whoever continues this work, person or coding agent, should first read **[`HANDO
 
 The web app runs on its own, with no API or key. Its views read a committed snapshot of the engine's own output for synthetic Project Alpha: `just engine-export` runs ingestion, rules R1 to R10, the configuration match, the release window and the priority ranking over every Alpha package folder, writes the envelopes to `apps/web/src/preview/engine/`, and renders each cited page for the evidence viewer. `just web-snapshots` also rebuilds the drafts, the calendar, the weekly brief and the evidence packets from that run.
 
-
 ```bash
 pnpm --dir apps/web install
 pnpm --dir apps/web dev          # http://localhost:3000
@@ -101,19 +100,28 @@ pnpm --dir apps/web dev          # http://localhost:3000
 
 The same preview is deployed at **<https://releasegate.pallabdas.me>** (Render's own address, <https://releasegate-web.onrender.com>, serves the same service). [`render.yaml`](render.yaml) is the Blueprint. Every service runs on a paid plan, so nothing sleeps between visits: the web app on 1 CPU and 2 GB, the API (<https://releasegate-api.onrender.com>, probes at `/healthz` and `/readyz`, documentation at `/docs`) on 2 CPU and 4 GB with a 10 GB disk for uploads, and Postgres 16 on 0.5 CPU and 1 GB, reachable only from Render's private network. The evidence graph lives in a Neo4j AuraDB instance, reached over TLS. Migrations and the evidence graph sync run before each API deploy, and a failed graph sync leaves the graph routes answering 503 without blocking the deploy. Render redeploys a service for each commit on `main` once its CI checks pass, and only when that service's files or the Blueprint changed. The MCP server (<https://releasegate-mcp.onrender.com/mcp>, streamable HTTP with a bearer token that the owner hands out) runs on 1 CPU and 2 GB and reads the same Neo4j AuraDB instance. The worker joins the Blueprint under RG-063.
 
-## Running it (planned)
+## Quick start
 
-These commands describe the target. They will work once the scaffold from the build plan exists.
+You need Docker with Compose v2. Nothing else: no Python, Node or API key. From the repository root:
 
 ```bash
-cp .env.example .env              # add ANTHROPIC_API_KEY
-docker compose -f deploy/docker-compose.yml up
+docker compose -f deploy/docker-compose.yml up --build    # or: just up
 ```
 
+The first build takes a few minutes. When the API logs `Uvicorn running`, open:
+
 - Web app: <http://localhost:3000>
-- REST API and docs: <http://localhost:8000/docs>
-- MCP over streamable HTTP: `http://localhost:8001/mcp`
-- MCP over stdio, for Claude Desktop or Amber: `uv run releasegate-mcp` (the tools and a Claude Desktop config are in [`apps/mcp`](apps/mcp/README.md))
+- REST API and docs: <http://localhost:8000/docs> (probes at `/healthz` and `/readyz`)
+- MCP over streamable HTTP: `http://localhost:8001/mcp`, with the header `Authorization: Bearer releasegate-dev-only`
+- Neo4j Browser: <http://localhost:57474> (user `neo4j`, password `releasegate-dev-only`)
+
+On every start the API applies the database migrations, then loads the six synthetic projects in `data/synthetic` into the evidence graph, then serves. Model calls replay recorded responses, so no key is needed. Every password and token in [`deploy/docker-compose.yml`](deploy/docker-compose.yml) is a local development default, and every port listens on `127.0.0.1` only. To turn on live extraction or hand-off translation, set `RG_LLM_MODE=live` with `ANTHROPIC_API_KEY`, or `RG_SARVAM_API_KEY`, in your shell before `up`.
+
+`just down` stops the stack and keeps its data. `docker compose -f deploy/docker-compose.yml down -v` also deletes the database, graph and uploads, so the next start seeds from scratch.
+
+Each service also builds on its own, from the repository root: `docker build -f apps/api/Dockerfile .`, and the same for `apps/mcp` and `apps/web`. The images run as unprivileged users. CI builds all three and fails on any critical vulnerability with a fix ([`.github/workflows/images.yml`](.github/workflows/images.yml)).
+
+MCP over stdio, for Claude Desktop or Amber, runs from source: `uv run releasegate-mcp` (the tools and a Claude Desktop config are in [`apps/mcp`](apps/mcp/README.md)).
 
 ```bash
 uv sync
