@@ -12,7 +12,7 @@ DTEND;VALUE=DATE:20261202
 SUMMARY:GEN-1: latest safe release
 DESCRIPTION:SYNTHETIC DATA.\nLatest safe release date for ALPHA/GEN-1: 2026
  -12-01.\nClosed: this date passed 6 days before 2026-12-07.\n\nSources:\n-
-  run run_01M957Z8P2NY94KE50HARKXTC1\, tool compute_release_window\n\nEvide
+  run run_01M9599F2X60N16EDWR96NT47N\, tool compute_release_window\n\nEvide
  nce:\n[1] doc_e2ad12b7944bde7f7abbfd76\, TASK row 59: "2028-01-25 17:00" (
  sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer
  _days: "site_buffer_days: 14"\n[3] doc_69b4b20913f01df2921bd363\, page 1: 
@@ -39,7 +39,7 @@ DESCRIPTION:SYNTHETIC DATA.\nDue 2026-12-07 for the buyer on ALPHA/GEN-1.\n
  dence needed: Written confirmation from the supplier that GEN-1 can leave 
  the factory by 2027-12-28\, or a revised required-on-site date.\nQuestion:
   Can GEN-1 still leave your factory by 2027-12-28 if we act today (quote Q
- -GN-5502)?\n\nSources:\n- run run_01M957Z8P2NY94KE50HARKXTC1\, tool comput
+ -GN-5502)?\n\nSources:\n- run run_01M9599F2X60N16EDWR96NT47N\, tool comput
  e_release_window\n\nEvidence:\n[1] doc_69b4b20913f01df2921bd363\, page 1: 
  "2026-06-30" (sha256 69b4b20913f0)
 CATEGORIES:HAND-OFF
@@ -55,7 +55,7 @@ DESCRIPTION:SYNTHETIC DATA.\nDue 2026-12-07 for the buyer on ALPHA/GEN-1.\n
  Reason: Quote Q-GN-5502 was valid until 30 June 2026\, so its lead time is
   no longer confirmed.\nEvidence needed: A written reconfirmation or revisi
  on of the quoted lead time.\nQuestion: Is the 50-56 week lead time in quot
- e Q-GN-5502 still valid?\n\nSources:\n- run run_01M957Z8P2NY94KE50HARKXTC1
+ e Q-GN-5502 still valid?\n\nSources:\n- run run_01M9599F2X60N16EDWR96NT47N
  \, tool compute_release_window\n\nEvidence:\n[1] doc_69b4b20913f01df2921bd
  363\, page 1: "2026-06-30" (sha256 69b4b20913f0)
 CATEGORIES:HAND-OFF
@@ -71,8 +71,8 @@ DESCRIPTION:SYNTHETIC DATA.\nDue 2026-12-08 for the buyer on ALPHA/SWGR-B.\
  nReason: Quote Q-SG-2240 was valid until 24 July 2026\, so its lead time i
  s no longer confirmed.\nEvidence needed: A written reconfirmation or revis
  ion of the quoted lead time.\nQuestion: Is the 46-52 week lead time in quo
- te Q-SG-2240 still valid?\n\nSources:\n- run run_01M957ZVVN39Z8HWKR7BZ1XTA
- N\, tool compute_release_window\n\nEvidence:\n[1] doc_f2b09138750036f808c7
+ te Q-SG-2240 still valid?\n\nSources:\n- run run_01M9599ZFA9803T4GP65SZ984
+ C\, tool compute_release_window\n\nEvidence:\n[1] doc_f2b09138750036f808c7
  b3b7\, page 1: "2026-07-24" (sha256 f2b091387500)
 CATEGORIES:HAND-OFF
 TRANSP:TRANSPARENT
@@ -85,7 +85,7 @@ DTEND;VALUE=DATE:20261211
 SUMMARY:SWGR-B: latest safe release
 DESCRIPTION:SYNTHETIC DATA.\nLatest safe release date for ALPHA/SWGR-B: 202
  6-12-10.\nOpen: 3 days left as of 2026-12-07.\n\nSources:\n- run run_01M95
- 7ZVVN39Z8HWKR7BZ1XTAN\, tool compute_release_window\n\nEvidence:\n[1] doc_
+ 99ZFA9803T4GP65SZ984C\, tool compute_release_window\n\nEvidence:\n[1] doc_
  e2ad12b7944bde7f7abbfd76\, TASK row 45: "2028-01-03 17:00" (sha256 e2ad12b
  7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_b
  uffer_days: 14"\n[3] doc_f2b09138750036f808c7b3b7\, page 1: "46-52 calenda
@@ -109,8 +109,8 @@ DESCRIPTION:SYNTHETIC DATA.\nDue 2026-12-14 for the buyer on ALPHA/SWGR-A.\
  nReason: Quote Q-SG-2231 was valid until 10 July 2026\, so its lead time i
  s no longer confirmed.\nEvidence needed: A written reconfirmation or revis
  ion of the quoted lead time.\nQuestion: Is the 38-44 week lead time in quo
- te Q-SG-2231 still valid?\n\nSources:\n- run run_01M957ZV9C7TX1H7H3Z89V475
- 8\, tool compute_release_window\n\nEvidence:\n[1] doc_0aaeca246e42998d5fed
+ te Q-SG-2231 still valid?\n\nSources:\n- run run_01M9599YRWNESDZHH0ATM23VX
+ F\, tool compute_release_window\n\nEvidence:\n[1] doc_0aaeca246e42998d5fed
  2bfd\, page 1: "2026-07-10" (sha256 0aaeca246e42)
 CATEGORIES:HAND-OFF
 TRANSP:TRANSPARENT
@@ -123,7 +123,7 @@ DTEND;VALUE=DATE:20261217
 SUMMARY:SWGR-A: latest safe release
 DESCRIPTION:SYNTHETIC DATA.\nLatest safe release date for ALPHA/SWGR-A: 202
  6-12-16.\nOpen: 9 days left as of 2026-12-07.\n\nSources:\n- run run_01M95
- 7ZV9C7TX1H7H3Z89V4758\, tool compute_release_window\n\nEvidence:\n[1] doc_
+ 99YRWNESDZHH0ATM23VXF\, tool compute_release_window\n\nEvidence:\n[1] doc_
  e2ad12b7944bde7f7abbfd76\, TASK row 24: "2027-11-15 17:00" (sha256 e2ad12b
  7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_b
  uffer_days: 14"\n[3] doc_0aaeca246e42998d5fed2bfd\, page 1: "38-44 calenda
@@ -147,8 +147,8 @@ DESCRIPTION:SYNTHETIC DATA.\nDue 2026-12-19 for the buyer on ALPHA/SWBD-1.\
  nReason: Quote Q-SB-1190 was valid until 2 August 2026\, so its lead time 
  is no longer confirmed.\nEvidence needed: A written reconfirmation or revi
  sion of the quoted lead time.\nQuestion: Is the 26-30 week lead time in qu
- ote Q-SB-1190 still valid?\n\nSources:\n- run run_01M957Z97254GPZCAKHQPP13
- GE\, tool compute_release_window\n\nEvidence:\n[1] doc_e7cd888f8b864c6de1f
+ ote Q-SB-1190 still valid?\n\nSources:\n- run run_01M9599FJ5XAZWCH1M13N2MC
+ JK\, tool compute_release_window\n\nEvidence:\n[1] doc_e7cd888f8b864c6de1f
  fd6db\, page 1: "2026-08-02" (sha256 e7cd888f8b86)
 CATEGORIES:HAND-OFF
 TRANSP:TRANSPARENT
@@ -161,7 +161,7 @@ DTEND;VALUE=DATE:20261223
 SUMMARY:SWBD-1: latest safe release
 DESCRIPTION:SYNTHETIC DATA.\nLatest safe release date for ALPHA/SWBD-1: 202
  6-12-22.\nOpen: 15 days left as of 2026-12-07.\n\nSources:\n- run run_01M9
- 57Z97254GPZCAKHQPP13GE\, tool compute_release_window\n\nEvidence:\n[1] doc
+ 599FJ5XAZWCH1M13N2MCJK\, tool compute_release_window\n\nEvidence:\n[1] doc
  _e2ad12b7944bde7f7abbfd76\, TASK row 52: "2027-08-10 17:00" (sha256 e2ad12
  b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_
  buffer_days: 14"\n[3] doc_e7cd888f8b864c6de1ffd6db\, page 1: "26-30 calend
@@ -185,8 +185,8 @@ DESCRIPTION:SYNTHETIC DATA.\nDue 2027-01-04 for the buyer on ALPHA/UPS-1.\n
  Reason: Quote Q-UPS-0418 was valid until 12 August 2026\, so its lead time
   is no longer confirmed.\nEvidence needed: A written reconfirmation or rev
  ision of the quoted lead time.\nQuestion: Is the 24-28 week lead time in q
- uote Q-UPS-0418 still valid?\n\nSources:\n- run run_01M957ZW89903R5Q6SNEW4
- NJY7\, tool compute_release_window\n\nEvidence:\n[1] doc_e076955d454a14151
+ uote Q-UPS-0418 still valid?\n\nSources:\n- run run_01M959A01G3NN59V9DNCKZ
+ DJ03\, tool compute_release_window\n\nEvidence:\n[1] doc_e076955d454a14151
  bbd99ce\, page 1: "2026-08-12" (sha256 e076955d454a)
 CATEGORIES:HAND-OFF
 TRANSP:TRANSPARENT
@@ -199,7 +199,7 @@ DTEND;VALUE=DATE:20270107
 SUMMARY:UPS-1: latest safe release
 DESCRIPTION:SYNTHETIC DATA.\nLatest safe release date for ALPHA/UPS-1: 2027
  -01-06.\nOpen: 30 days left as of 2026-12-07.\n\nSources:\n- run run_01M95
- 7ZW89903R5Q6SNEW4NJY7\, tool compute_release_window\n\nEvidence:\n[1] doc_
+ 9A01G3NN59V9DNCKZDJ03\, tool compute_release_window\n\nEvidence:\n[1] doc_
  e2ad12b7944bde7f7abbfd76\, TASK row 38: "2027-08-11 17:00" (sha256 e2ad12b
  7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_b
  uffer_days: 14"\n[3] doc_e076955d454a14151bbd99ce\, page 1: "24 to 28 cale
@@ -220,8 +220,8 @@ DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:GEN-1: optimistic release
 DESCRIPTION:SYNTHETIC DATA.\nOptimistic release date for ALPHA/GEN-1: 2027-
- 01-12.\nOpen: 36 days left as of 2026-12-07.\n\nSources:\n- run run_01M957
- Z8P2NY94KE50HARKXTC1\, tool compute_release_window\n\nEvidence:\n[1] doc_e
+ 01-12.\nOpen: 36 days left as of 2026-12-07.\n\nSources:\n- run run_01M959
+ 9F2X60N16EDWR96NT47N\, tool compute_release_window\n\nEvidence:\n[1] doc_e
  2ad12b7944bde7f7abbfd76\, TASK row 59: "2028-01-25 17:00" (sha256 e2ad12b7
  944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_bu
  ffer_days: 14"\n[3] doc_69b4b20913f01df2921bd363\, page 1: "50-56 calendar
@@ -243,7 +243,7 @@ DTEND;VALUE=DATE:20270120
 SUMMARY:SWBD-1: optimistic release
 DESCRIPTION:SYNTHETIC DATA.\nOptimistic release date for ALPHA/SWBD-1: 2027
  -01-19.\nOpen: 43 days left as of 2026-12-07.\n\nSources:\n- run run_01M95
- 7Z97254GPZCAKHQPP13GE\, tool compute_release_window\n\nEvidence:\n[1] doc_
+ 99FJ5XAZWCH1M13N2MCJK\, tool compute_release_window\n\nEvidence:\n[1] doc_
  e2ad12b7944bde7f7abbfd76\, TASK row 52: "2027-08-10 17:00" (sha256 e2ad12b
  7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_b
  uffer_days: 14"\n[3] doc_e7cd888f8b864c6de1ffd6db\, page 1: "26-30 calenda
@@ -265,7 +265,7 @@ DTEND;VALUE=DATE:20270122
 SUMMARY:SWGR-B: optimistic release
 DESCRIPTION:SYNTHETIC DATA.\nOptimistic release date for ALPHA/SWGR-B: 2027
  -01-21.\nOpen: 45 days left as of 2026-12-07.\n\nSources:\n- run run_01M95
- 7ZVVN39Z8HWKR7BZ1XTAN\, tool compute_release_window\n\nEvidence:\n[1] doc_
+ 99ZFA9803T4GP65SZ984C\, tool compute_release_window\n\nEvidence:\n[1] doc_
  e2ad12b7944bde7f7abbfd76\, TASK row 45: "2028-01-03 17:00" (sha256 e2ad12b
  7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_b
  uffer_days: 14"\n[3] doc_f2b09138750036f808c7b3b7\, page 1: "46-52 calenda
@@ -287,7 +287,7 @@ DTEND;VALUE=DATE:20270128
 SUMMARY:SWGR-A: optimistic release
 DESCRIPTION:SYNTHETIC DATA.\nOptimistic release date for ALPHA/SWGR-A: 2027
  -01-27.\nOpen: 51 days left as of 2026-12-07.\n\nSources:\n- run run_01M95
- 7ZV9C7TX1H7H3Z89V4758\, tool compute_release_window\n\nEvidence:\n[1] doc_
+ 99YRWNESDZHH0ATM23VXF\, tool compute_release_window\n\nEvidence:\n[1] doc_
  e2ad12b7944bde7f7abbfd76\, TASK row 24: "2027-11-15 17:00" (sha256 e2ad12b
  7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_b
  uffer_days: 14"\n[3] doc_0aaeca246e42998d5fed2bfd\, page 1: "38-44 calenda
@@ -308,8 +308,8 @@ DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:UPS-1: optimistic release
 DESCRIPTION:SYNTHETIC DATA.\nOptimistic release date for ALPHA/UPS-1: 2027-
- 02-03.\nOpen: 58 days left as of 2026-12-07.\n\nSources:\n- run run_01M957
- ZW89903R5Q6SNEW4NJY7\, tool compute_release_window\n\nEvidence:\n[1] doc_e
+ 02-03.\nOpen: 58 days left as of 2026-12-07.\n\nSources:\n- run run_01M959
+ A01G3NN59V9DNCKZDJ03\, tool compute_release_window\n\nEvidence:\n[1] doc_e
  2ad12b7944bde7f7abbfd76\, TASK row 38: "2027-08-11 17:00" (sha256 e2ad12b7
  944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_bu
  ffer_days: 14"\n[3] doc_e076955d454a14151bbd99ce\, page 1: "24 to 28 calen
