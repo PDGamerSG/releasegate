@@ -24,7 +24,7 @@ Two fixes in #71 matter beyond their files: `snapshot_hash` now sorts a model's 
 1. Merge #71 once its checks pass. Then redeploy and rerun `just web-snapshots`, since the committed snapshot's input hashes predate the hashing fix. After the deploy, check `https://releasegate.pallabdas.me/try` with the SWGR-A files and `POST https://releasegate-api.onrender.com/v1/assess`.
 2. **Submission (owner).** Video of at most five minutes, an 8 to 10 slide deck, track, division and team affiliations on Devpost by 20:00 IST. Lead the pitch with the SWGR-A 3200 A to 4000 A change. Decide how judges get the hosted MCP bearer token.
 3. **Buyer check (owner).** Ask one procurement or submittal reviewer to run the SWGR-A case: would they hold the release, who must act, what evidence would change their mind, and how long the same review takes by hand.
-4. **Held-out keys.** The ReleaseGate team writes and freezes the Project Zeta keys under an author id not listed in `rules_authors` (RG-086, `eval/README.md`; `author-a` and `author-b` are refused), then run `--split held_out --publish` once and publish it as it is.
+4. **Held-out keys.** A person who has not written rules code writes and freezes the Project Zeta keys (RG-086, `eval/README.md`; keys from any id in `rules_authors` are refused), then run `--split held_out --publish` once and publish it as it is.
 5. Open items, in cut order (SPEC §20): RG-064 verdict and replay endpoints over stored verdicts; RG-065 Claude Desktop check; RG-062 and RG-063 (stored records, worker queue); RG-038 classifier on scans; RG-039 vision stamp reader; RG-042 P&D log import; RG-066 to RG-069; RG-085 nightly live run; RG-091 to RG-098 submission.
 
 **Carry-overs.**
