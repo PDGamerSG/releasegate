@@ -4,65 +4,28 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Now
 
-Deployment verified on 2026-12-05 (IST). The decision-engine and document work continue in separate lanes.
+6 December 2026, afternoon (IST). At the owner's request, the rest of Round 1 is built in **one pull request, #71** (`feat/round1-completion`), in small commits merged with a merge commit. It is not merged yet.
 
-| Lane | Items | State |
-|---|---|---|
-| Decision engine, schedule, platform | M3, M4, M5 | **RG-049 · Rules R1–R3** is a draft PR (#57) on `feat/rules-r1-r3` with conflicts against `main`. |
-| Document AI | M2 (RG-035 to RG-043) | RG-035 is merged (#47). **RG-036 · Submittal extraction** is a draft PR (#56) on `feat/docai-submittal` with conflicts against `main`. |
-| Features | RG-206 · Release evidence packet | The opt-in supplied-verdict export is implemented on `feat/release-evidence-packet`. The weekly executive release brief (#70) merged as `d1ba086` with all six checks passing. |
+What #71 contains, all verified on this machine:
+- **Document AI.** Submittal, transmittal and stamp reading; review notes and closures; quotes; authority matrix and delegations; early releases; commercial status and deposits; addenda; written approvals; P6 XER and MS Project XML schedules; OCR through Tesseract for pages with no text layer ([ADR 0013](decisions/0013-ocr-tesseract.md)); and the ingestion pipeline (`ingest_documents`, `POST /v1/ingest`).
+- **Decision engine.** Rules R1 to R10, partial release coverage, the decision with its 10,000-example invariants, confidence, hand-offs and `check_release_readiness`. Verdicts are stored with their input snapshot and replay identically for every Alpha package (`releasegate_rules.verdicts`).
+- **Schedule.** Release window, critical path and float (matching every synthetic XER), and priority ranking.
+- **Platform.** REST routes for readiness, release window and priority; MCP tools 1 to 8; API and MCP images with Tesseract; `docker compose -f deploy/docker-compose.yml up --build` (or `just up`) runs the web app, API, MCP server, Postgres and Neo4j, migrates and seeds the graph.
+- **Web.** Every view reads the engine's own run over Project Alpha (`just engine-export`), with the cited pages rendered for the evidence viewer.
+- **Evaluation.** `uv run python -m eval.run --split dev` runs the whole engine on each dev case and scores it. The first run is in [`eval/reports/dev.md`](../eval/reports/dev.md): 25 cases, all 2,333 checked citations found where they point. No dev case has a frozen key yet, so decision accuracy is not scored. CI runs the dev split on every pull request.
 
-Live checks confirmed 608 graph nodes and 818 edges across six synthetic projects. Both REST calendar formats and the MCP tool returned the expected cited events. The Alpha subscription feed parsed with 15 events. A Hindi hand-off kept its rating and date, and a separate request flagged a changed equipment tag.
+Engine outcome on Alpha as of 7 December: SWGR-A blocked (R5), SWBD-1 blocked (R4), XFMR-2 needs_human, SWGR-B ready_partial, GEN-1 ready (window closed 6 days ago), UPS-1 ready. Every Alpha quote's validity has lapsed by then, so `draft_actions` withholds the release letters and says why.
 
-**RG-049, where it stopped on 4 December.** It is now open as PR #57, so read that pull request before following the steps below. At the time, the branch had one draft commit (`f6c3afa`). It adds `packages/rules/src/releasegate_rules/checks/`:
-- `inputs.py` reads tool 2's output from the context, or resolves the controlling records when tool 2 has not run. It also gives the shared OCR-threshold check.
-- `r1_po.py` · `ControllingPoExecuted`:
-  - fails on an unsigned latest revision, or on a hold or cancellation;
-  - is unresolved on a missing PO, any ambiguity from tool 2, or a signature or status read below `confidence.min_ocr_confidence`.
-- `r2_submittal.py` · `ControllingSubmittalIdentified`:
-  - fails when the latest revision has been superseded without its own review (adversarial case 4);
-  - is unresolved on a missing submittal, no review, ambiguities, or a stamp revision read with low confidence.
-- `r3_disposition.py` · `DispositionPermitsFabrication`:
-  - checks every stamp on the reviewed revision;
-  - fails on Revise and Resubmit or Rejected, and on For Record Only unless `approvals.for_record_only_permits_release` allows it. The policy line is cited either way;
-  - is unresolved on an unreadable stamp (adversarial case 10, with a rescan hand-off), no disposition, a low-confidence disposition, or a transmittal that states a different disposition.
-
-The draft passes `ruff` and `pyright` but **has no tests yet**. To finish RG-049:
-1. Write tests for each rule covering pass, fail and unresolved, taken from SPEC §6, including adversarial cases 4 and 10.
-2. Add a dev-split regression from the labels (Alpha, Beta, Delta only), following `test_notes_synthetic.py`.
-3. Add a README section in `packages/rules/README.md`.
-4. Rebuild the branch as the three planned commits (R1, R2, R3, each with its tests) before opening the pull request. Merges never squash, and the branch is not shared, so rewriting it is safe. Never force-push `main`.
+Two fixes in #71 matter beyond their files: `snapshot_hash` now sorts a model's set fields, so the same inputs give the same input hash in every process; and the API tests no longer shadow the repository's `tests` folder, which had stopped CI at collection.
 
 ## Next
 
-The [feature research](../research/releasegate_feature_priorities_2026-12-05.md) prioritizes the judge-run readiness workflow and independent evaluation. Project-specific response mapping belongs with the disposition rules. Live evidence packets need authoritative verdict and replay records. Factory-slot confirmation and revision-driven date changes wait for grounded extraction and the release-window service.
-
-Decision-engine lane, in order. Each item is one pull request.
-1. **RG-049 · Rules R1–R3.** Finish it as described above.
-2. **RG-050 · Rules R4–R6.** Turn the outputs of tools 5, 3 and 4 into rules in `checks/`:
-   - R4 from `NotesResult.status`, with a result per note;
-   - R5 from the `match_configuration` outcome, including blocking changes after approval;
-   - R6 from `AuthorityResult.approval_status` and the required roles.
-3. **RG-051 · Rules R7–R10.** These are addenda after approval, commercial prerequisites, the early-release exception, and evidence completeness. R9 reuses `check_authority` releases and gives `ready_partial` scope.
-4. **RG-052 · Decision aggregator.** Add a hypothesis invariant over at least 10,000 examples: no `fail` and no `unresolved`, or the verdict is never `ready`.
-5. **RG-053 to RG-055.** These are the confidence model, the hand-off builder and the `check_release_readiness` service.
-6. **RG-057 to RG-059.** These are the release window, critical path and float, and priority.
-7. **RG-061 to RG-069.** These are the platform items. The MCP server is already in `render.yaml` (RG-065, partial). Add the worker on a paid plan only (see RG-091).
-
-**Review queue preview.** The `feat/web-review-brief` branch adds owner and deadline filters and a CSV export with source links. RG-075 remains open for live resolution and reruns.
-
-**End-to-end target for Alpha.** It should give 2 `ready` (UPS-1, GEN-1), 1 `ready_partial` (SWGR-B), 2 `blocked` (SWGR-A, SWBD-1) and 1 `needs_human` (XFMR-2). Each label scenario's description states the expected outcome. Product code never reads the labels.
+1. Merge #71 once its checks pass. Then redeploy and rerun `just web-snapshots`, since the committed snapshot's input hashes predate the hashing fix.
+2. **Answer keys.** Someone who did not write the rules writes and freezes the dev keys, so the evaluation scores accuracy and the CI gate can catch a false ready, and the held-out Zeta keys for RG-086 (`eval/README.md`).
+3. Open items, in cut order (SPEC §20): RG-064 verdict and replay endpoints over stored verdicts; RG-065 Claude Desktop check; RG-062 and RG-063 (stored records, worker queue); RG-038 classifier on scans; RG-039 vision stamp reader; RG-042 P&D log import; RG-066 to RG-069; RG-085 nightly live run; RG-091 to RG-098 submission.
 
 **Carry-overs.**
 - The database tables `authority_entries` and `delegations` do not have the fields added in RG-047. Those are the actions and their evidence, the row end date, the delegation reference, and the release `signed_at`. The note-closure table also lacks the RG-048 fields `revision`, `closes` and `closed_at`. Add them with an Alembic migration in RG-062.
-- The extractors should fill those same fields:
-  - RG-041 · Authority and delegation extractor;
-  - RG-037 · Review note extractor, together with the email closures from RG-033.
-
-Document AI lane, in order. Each item is one pull request.
-1. RG-036 · Submittal and transmittal extractor
-2. RG-040 · Quote extractor
-3. RG-041 · Authority and delegation extractor
 
 ## Blocked
 
