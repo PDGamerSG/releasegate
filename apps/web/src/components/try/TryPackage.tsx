@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ButtonArrow } from "@/components/ui/ButtonArrow";
 import { API_URL } from "@/lib/api";
 import { DECISION, ROLE_LABEL, RULE_STATUS } from "@/lib/status";
 import { cn } from "@/lib/format";
@@ -166,9 +167,9 @@ export function TryPackage() {
           />
         </label>
         <div className="flex flex-wrap items-center gap-4 md:col-span-3">
-          <button type="submit" disabled={busy} className="btn btn-paper h-11 pl-5 pr-5 text-[14.5px] disabled:opacity-60">
-            <span className="btn-lamp" aria-hidden />
+          <button type="submit" disabled={busy} className="btn btn-primary btn-lg disabled:opacity-60">
             {busy ? "Reading and deciding…" : "Decide release"}
+            <ButtonArrow />
           </button>
           <p className="text-[12.5px] text-text-3">
             {files.length > 0 ? `${files.length} file${files.length === 1 ? "" : "s"} selected. ` : ""}The project&apos;s policy decides; a project without one is refused. Scans are read by OCR and can take longer.

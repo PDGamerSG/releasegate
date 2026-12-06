@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ButtonArrow } from "@/components/ui/ButtonArrow";
 import { gsap, ScrollTrigger, SplitText, useGSAP, prefersReducedMotion } from "@/components/motion/gsap";
 
 const LineupScene = dynamic(() => import("./LineupScene"), { ssr: false });
@@ -128,22 +129,22 @@ export function Hero() {
           <h1 data-hero-question className="type-display text-[clamp(2.5rem,4.3vw,4.15rem)]">
             Can <span className="whitespace-nowrap">SWGR-A</span> go to the factory today?
           </h1>
-          <p data-hero-answer className="mt-7 max-w-[30rem] text-[clamp(1.05rem,1.35vw,1.25rem)] leading-[1.5] text-paper/85">
+          <p data-hero-answer className="type-lead mt-7 max-w-[30rem] text-[clamp(1.05rem,1.35vw,1.25rem)] leading-[1.5] text-white/70">
             <strong className="font-semibold text-[#ff8a87]">No.</strong> PO Rev 3 raised the main bus and main breaker to 4000&nbsp;A after Rev&nbsp;B of the drawings was approved at 3200&nbsp;A. The Engineer of Record must approve a resubmittal, and the release window closes in 9&nbsp;days.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <CiteChip href="/packages/swgr-a?evidence=doc_a15bd2d8c1befb3afc548c5d:1" label="PO-ALPHA-1001 Rev 3" where="page 1" />
             <CiteChip href="/packages/swgr-a?evidence=doc_57e1507e61fc984da4ba1472:2" label="26 23 00-003 Rev B" where="page 2" />
           </div>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link data-hero-cta href="/board" className="btn btn-paper h-12 pl-6 pr-5 text-[15px]">
+          <div className="mt-9 flex flex-wrap gap-2.5">
+            <Link data-hero-cta href="/board" className="btn btn-primary">
               Open the release board
-              <span className="btn-lamp" aria-hidden />
+              <ButtonArrow />
             </Link>
-            <Link data-hero-cta href="/try" className="btn btn-ghost h-12 px-6 text-[15px] font-medium backdrop-blur-sm">
+            <Link data-hero-cta href="/try" className="btn btn-secondary">
               Try your own package
             </Link>
-            <a data-hero-cta href="#proof" className="btn btn-ghost h-12 px-6 text-[15px] font-medium backdrop-blur-sm">
+            <a data-hero-cta href="#proof" className="btn btn-secondary">
               See how it decided
             </a>
           </div>

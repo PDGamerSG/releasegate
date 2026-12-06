@@ -274,7 +274,7 @@ ReleaseGate is built on these open-source projects:
 | [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk), [Starlette](https://www.starlette.io) and [Uvicorn](https://www.uvicorn.org) | the MCP server and its HTTP transport | MIT, BSD-3-Clause, BSD-3-Clause |
 | [yaml](https://eemeli.org/yaml/) | reading policies in the web app | ISC |
 | [json-schema-to-typescript](https://github.com/bcherny/json-schema-to-typescript) | envelope types for the web app | MIT |
-| [Geist and Geist Mono](https://github.com/vercel/geist-font) | typefaces | SIL Open Font License 1.1 |
+| [Inter](https://rsms.me/inter/) and [Geist Mono](https://github.com/vercel/geist-font) | typefaces | SIL Open Font License 1.1 |
 
 Hand-off translation calls [Sarvam](https://www.sarvam.ai)'s hosted translation API (`mayura:v1`) when `RG_SARVAM_API_KEY` is set.
 
