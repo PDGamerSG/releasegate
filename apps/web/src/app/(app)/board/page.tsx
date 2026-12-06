@@ -22,7 +22,7 @@ export default function BoardPage() {
         }
       />
 
-      <BoardView packages={packages} />
+      <BoardView packages={packages} projectId={alpha.project_id} asOf={alpha.as_of} />
 
       <section aria-labelledby="windows-title" className="mt-14 rounded-xl border border-line bg-surface p-5 md:p-7">
         <SectionTitle
@@ -30,8 +30,8 @@ export default function BoardPage() {
           title="Release windows"
           lead={
             late
-              ? `${late} ${late === 1 ? "package has" : "packages have"} already passed the conservative release date. Ranking puts holds first, then the tightest windows.`
-              : "Ranking puts holds first, then the tightest windows."
+              ? `${late} ${late === 1 ? "package has" : "packages have"} already passed the conservative release date.`
+              : undefined
           }
         />
         <SlackChart

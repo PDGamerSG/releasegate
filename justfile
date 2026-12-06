@@ -59,12 +59,18 @@ graph-export:
 demo:
     uv run python scripts/demo_switchgear.py
 
-# Run the engine over Project Alpha and rebuild the web app's snapshot and page renders
-engine-export:
-    rm -f apps/web/public/evidence/*.png
+# Rebuild the Alpha snapshot and page renders (override with as_of=YYYY-MM-DD)
+engine-export as_of='2026-12-07':
+    #!/usr/bin/env bash
+    set -euo pipefail
+    staging="$(mktemp -d)"
+    trap 'rm -rf "$staging"' EXIT
     uv run python -m releasegate_worker web-export data/synthetic/ALPHA \
-        --as-of 2026-12-07T09:00:00+05:30 --out apps/web/src/preview/engine/alpha.json \
-        --image-dir apps/web/public/evidence
+        --as-of {{quote(trim_start_match(as_of, "as_of=") + "T09:00:00+05:30")}} \
+        --out "$staging/alpha.json" --image-dir "$staging/evidence"
+    rm -f apps/web/public/evidence/*.png
+    find "$staging/evidence" -name '*.png' -exec mv {} apps/web/public/evidence/ \;
+    mv "$staging/alpha.json" "$staging/alpha-documents.json" apps/web/src/preview/engine/
 
 # Rebuild every web snapshot from a fresh engine run
 web-snapshots: engine-export drafts-export calendar-export views-export

@@ -7,7 +7,7 @@
       {
         "project_id": "ALPHA",
         "package_id": "GEN-1",
-        "run_id": "run_01M9599F2P3VR54PR882EDGKP9",
+        "run_id": "run_01M95FRFHB8WBA8NYVP8J18TZE",
         "as_of": "2026-12-07T09:00:00+05:30",
         "status": "ready",
         "synthetic_data": true,
@@ -1395,7 +1395,7 @@
         ],
         "handoffs": [],
         "window": {
-          "run_id": "run_01M9599F2X60N16EDWR96NT47N",
+          "run_id": "run_01M95FRFHHNPFEBCNH9YX5ES3X",
           "as_of": "2026-12-07T09:00:00+05:30",
           "latest_release": "2026-12-01",
           "days_left": -6,
@@ -1539,7 +1539,7 @@
       {
         "project_id": "ALPHA",
         "package_id": "SWBD-1",
-        "run_id": "run_01M9599FHXMXS6PSZ3SGCBC0RD",
+        "run_id": "run_01M95FRFWYACPFS72RRJFNW7PN",
         "as_of": "2026-12-07T09:00:00+05:30",
         "status": "blocked",
         "synthetic_data": true,
@@ -2936,7 +2936,7 @@
           }
         ],
         "window": {
-          "run_id": "run_01M9599FJ5XAZWCH1M13N2MCJK",
+          "run_id": "run_01M95FRFX59TD1FESFVE0J7J7N",
           "as_of": "2026-12-07T09:00:00+05:30",
           "latest_release": "2026-12-22",
           "days_left": 15,
@@ -3080,7 +3080,7 @@
       {
         "project_id": "ALPHA",
         "package_id": "SWGR-A",
-        "run_id": "run_01M9599YR80XXJPF8Q6VFY0NJ5",
+        "run_id": "run_01M95FRVP564QSG4G94RQGK2YC",
         "as_of": "2026-12-07T09:00:00+05:30",
         "status": "blocked",
         "synthetic_data": true,
@@ -4745,7 +4745,7 @@
           }
         ],
         "window": {
-          "run_id": "run_01M9599YRWNESDZHH0ATM23VXF",
+          "run_id": "run_01M95FRVPE0QVRQT1FT9QAAMKD",
           "as_of": "2026-12-07T09:00:00+05:30",
           "latest_release": "2026-12-16",
           "days_left": 9,
@@ -4889,7 +4889,7 @@
       {
         "project_id": "ALPHA",
         "package_id": "SWGR-B",
-        "run_id": "run_01M9599ZERP1N8GHMH0JT7B6H7",
+        "run_id": "run_01M95FRW47KKX9NRB56XFXPV3Y",
         "as_of": "2026-12-07T09:00:00+05:30",
         "status": "ready_partial",
         "synthetic_data": true,
@@ -6578,7 +6578,7 @@
         ],
         "handoffs": [],
         "window": {
-          "run_id": "run_01M9599ZFA9803T4GP65SZ984C",
+          "run_id": "run_01M95FRW4EDY351QY924JD5978",
           "as_of": "2026-12-07T09:00:00+05:30",
           "latest_release": "2026-12-10",
           "days_left": 3,
@@ -6722,7 +6722,7 @@
       {
         "project_id": "ALPHA",
         "package_id": "UPS-1",
-        "run_id": "run_01M959A0192GWF75PHCHD8Q8XT",
+        "run_id": "run_01M95FRWFRHK0GQMEZ79YRC2N4",
         "as_of": "2026-12-07T09:00:00+05:30",
         "status": "ready",
         "synthetic_data": true,
@@ -8035,7 +8035,7 @@
         ],
         "handoffs": [],
         "window": {
-          "run_id": "run_01M959A01G3NN59V9DNCKZDJ03",
+          "run_id": "run_01M95FRWFZP2XKNXF4AWQQ0VNB",
           "as_of": "2026-12-07T09:00:00+05:30",
           "latest_release": "2027-01-06",
           "days_left": 30,
@@ -8179,7 +8179,7 @@
       {
         "project_id": "ALPHA",
         "package_id": "XFMR-2",
-        "run_id": "run_01M959A0CN03XZ5TGFXX0WR6CB",
+        "run_id": "run_01M95FRWTJVMR0882Y3E8QPV3J",
         "as_of": "2026-12-07T09:00:00+05:30",
         "status": "needs_human",
         "synthetic_data": true,
@@ -9413,5 +9413,5 @@
       }
     ]
   },
-  "text": "Weekly release briefing | 2026-12-07 to 2026-12-13 (UTC)\nContains SYNTHETIC DATA.\n\nALPHA/GEN-1 (synthetic) | Ready on 2026-12-07 [run_01M9599F2P3VR54PR882EDGKP9]\nGEN-1 is ready for release: every rule R1 to R10 passes with cited evidence.\n- Latest safe release on 2026-12-01 (overdue) | 6 days past the release deadline. Window from 2026-12-07 [run_01M9599F2X60N16EDWR96NT47N].\n\nALPHA/SWBD-1 (synthetic) | Blocked on 2026-12-07 [run_01M9599FHXMXS6PSZ3SGCBC0RD]\nSWBD-1 is blocked by 1 failing rule: R4 (Approved-as-noted notes closed): On revision A of 26 24 13-001, note 1 (release-blocking, notes.blocking_keywords: trip) is open: doc_4c36621eeb8981982b843be6 says the note is still open by Bram Zielinski.\n- engineer of record | Written confirmation from the engineer of record that note 1 on revision A is fully resolved, or a revised submittal.\n- document controller | A native PDF or a legible rescan of 262413-001_RevA_reviewed_photo.jpg, or a note saying what the document is.\n- Latest safe release on 2026-12-22 | 15 days left. Window from 2026-12-07 [run_01M9599FJ5XAZWCH1M13N2MCJK].\n\nALPHA/SWGR-A (synthetic) | Blocked on 2026-12-07 [run_01M9599YR80XXJPF8Q6VFY0NJ5]\nSWGR-A is blocked by 1 failing rule: R5 (Configuration match): Main bus ampacity changed from 3200 A to 4000 A by PO Rev 3 after the 2026-08-14 approval; approved submittal Rev B shows 3200 A, so the change is not covered and needs a new approval.\n- engineer of record | An approved resubmittal showing main bus ampacity 4000 A as PO Rev 3 requires, or a PO revision that matches approved submittal Rev B.\n- engineer of record | An approved resubmittal showing main breaker frame 4000 A as PO Rev 3 requires, or a PO revision that matches approved submittal Rev B.\n- engineer of record | An approved resubmittal showing main breaker trip 4000 A as PO Rev 3 requires, or a PO revision that matches approved submittal Rev B.\n- Latest safe release on 2026-12-16 | 9 days left. Window from 2026-12-07 [run_01M9599YRWNESDZHH0ATM23VXF].\n\nALPHA/SWGR-B (synthetic) | Ready partial on 2026-12-07 [run_01M9599ZERP1N8GHMH0JT7B6H7]\nSWGR-B may be released in part: only sections 1-2 (sections 1,2), under the R9 early or partial release exception. Everything outside that scope stays on hold.\n- Partial release scope | Wren Yardley released 'sections 1-2' of SWGR-B on 2026-11-30, in force through 2027-01-15; Wren Yardley was authorized to authorize an early or partial release on 2026-11-30 as owner representative through the matrix row for Wren Yardley. Only this scope may release, never the whole package.\n- Latest safe release on 2026-12-10 (this week) | 3 days left. Window from 2026-12-07 [run_01M9599ZFA9803T4GP65SZ984C].\n\nALPHA/UPS-1 (synthetic) | Ready on 2026-12-07 [run_01M959A0192GWF75PHCHD8Q8XT]\nUPS-1 is ready for release: every rule R1 to R10 passes with cited evidence.\n- Latest safe release on 2027-01-06 | 30 days left. Window from 2026-12-07 [run_01M959A01G3NN59V9DNCKZDJ03].\n\nALPHA/XFMR-2 (synthetic) | Needs human on 2026-12-07 [run_01M959A0CN03XZ5TGFXX0WR6CB]\nXFMR-2 needs a person: 1 rule unresolved (R10). Quote Q-7731 does not state what event starts the lead-time clock or whether the weeks are calendar or working weeks, so the latest release date cannot be computed. The lead time is given as '30–36 weeks' without saying whether these are calendar weeks or working weeks. The quote gives a lead time of '30–36 weeks' but does not say what event starts the clock.\n- supplier | A written quote revision from Rowanbrae Energy Apparatus that states what event starts the lead-time clock or whether the weeks are calendar or working weeks.\n- Latest safe release is unknown.\n"
+  "text": "Weekly release briefing | 2026-12-07 to 2026-12-13 (UTC)\nContains SYNTHETIC DATA.\n\nALPHA/GEN-1 (synthetic) | Ready on 2026-12-07 [run_01M95FRFHB8WBA8NYVP8J18TZE]\nGEN-1 is ready for release: every rule R1 to R10 passes with cited evidence.\n- Latest safe release on 2026-12-01 (overdue) | 6 days past the release deadline. Window from 2026-12-07 [run_01M95FRFHHNPFEBCNH9YX5ES3X].\n\nALPHA/SWBD-1 (synthetic) | Blocked on 2026-12-07 [run_01M95FRFWYACPFS72RRJFNW7PN]\nSWBD-1 is blocked by 1 failing rule: R4 (Approved-as-noted notes closed): On revision A of 26 24 13-001, note 1 (release-blocking, notes.blocking_keywords: trip) is open: doc_4c36621eeb8981982b843be6 says the note is still open by Bram Zielinski.\n- engineer of record | Written confirmation from the engineer of record that note 1 on revision A is fully resolved, or a revised submittal.\n- document controller | A native PDF or a legible rescan of 262413-001_RevA_reviewed_photo.jpg, or a note saying what the document is.\n- Latest safe release on 2026-12-22 | 15 days left. Window from 2026-12-07 [run_01M95FRFX59TD1FESFVE0J7J7N].\n\nALPHA/SWGR-A (synthetic) | Blocked on 2026-12-07 [run_01M95FRVP564QSG4G94RQGK2YC]\nSWGR-A is blocked by 1 failing rule: R5 (Configuration match): Main bus ampacity changed from 3200 A to 4000 A by PO Rev 3 after the 2026-08-14 approval; approved submittal Rev B shows 3200 A, so the change is not covered and needs a new approval.\n- engineer of record | An approved resubmittal showing main bus ampacity 4000 A as PO Rev 3 requires, or a PO revision that matches approved submittal Rev B.\n- engineer of record | An approved resubmittal showing main breaker frame 4000 A as PO Rev 3 requires, or a PO revision that matches approved submittal Rev B.\n- engineer of record | An approved resubmittal showing main breaker trip 4000 A as PO Rev 3 requires, or a PO revision that matches approved submittal Rev B.\n- Latest safe release on 2026-12-16 | 9 days left. Window from 2026-12-07 [run_01M95FRVPE0QVRQT1FT9QAAMKD].\n\nALPHA/SWGR-B (synthetic) | Ready partial on 2026-12-07 [run_01M95FRW47KKX9NRB56XFXPV3Y]\nSWGR-B may be released in part: only sections 1-2 (sections 1,2), under the R9 early or partial release exception. Everything outside that scope stays on hold.\n- Partial release scope | Wren Yardley released 'sections 1-2' of SWGR-B on 2026-11-30, in force through 2027-01-15; Wren Yardley was authorized to authorize an early or partial release on 2026-11-30 as owner representative through the matrix row for Wren Yardley. Only this scope may release, never the whole package.\n- Latest safe release on 2026-12-10 (this week) | 3 days left. Window from 2026-12-07 [run_01M95FRW4EDY351QY924JD5978].\n\nALPHA/UPS-1 (synthetic) | Ready on 2026-12-07 [run_01M95FRWFRHK0GQMEZ79YRC2N4]\nUPS-1 is ready for release: every rule R1 to R10 passes with cited evidence.\n- Latest safe release on 2027-01-06 | 30 days left. Window from 2026-12-07 [run_01M95FRWFZP2XKNXF4AWQQ0VNB].\n\nALPHA/XFMR-2 (synthetic) | Needs human on 2026-12-07 [run_01M95FRWTJVMR0882Y3E8QPV3J]\nXFMR-2 needs a person: 1 rule unresolved (R10). Quote Q-7731 does not state what event starts the lead-time clock or whether the weeks are calendar or working weeks, so the latest release date cannot be computed. The lead time is given as '30–36 weeks' without saying whether these are calendar weeks or working weeks. The quote gives a lead time of '30–36 weeks' but does not say what event starts the clock.\n- supplier | A written quote revision from Rowanbrae Energy Apparatus that states what event starts the lead-time clock or whether the weeks are calendar or working weeks.\n- Latest safe release is unknown.\n"
 }

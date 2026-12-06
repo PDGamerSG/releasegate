@@ -141,6 +141,8 @@ See [Third-party software](#third-party-software) for the full dependency credit
 
 The web app runs on its own, with no API or key. Its views in this checkout read a committed snapshot of the engine's output for synthetic Project Alpha. `just engine-export` runs ingestion, rules R1 to R10, the configuration match, the release window and the priority ranking over every Alpha package folder, writes the envelopes to `apps/web/src/preview/engine/`, and renders each cited page for the evidence viewer. `just web-snapshots` also rebuilds the drafts, the calendar, the weekly brief and the evidence packets from that run.
 
+The engine export defaults to 7 December 2026. Run `just engine-export as_of=YYYY-MM-DD` to regenerate the board for another date.
+
 ```bash
 pnpm --dir apps/web install
 pnpm --dir apps/web dev          # http://localhost:3000

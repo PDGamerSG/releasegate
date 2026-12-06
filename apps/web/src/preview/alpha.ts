@@ -21,7 +21,7 @@ import type {
   TimelineEvent,
   WindowResult,
 } from "@/lib/releasegate/view";
-import { documentByFile } from "./documents";
+import { documentByFile, getDocument } from "./documents";
 import snapshot from "./engine/alpha.json";
 
 /* ------------------------------------------------------- engine output shapes */
@@ -80,6 +80,7 @@ interface PriorityResultRow {
   next_action: string;
   owner_role: Role;
   due_date: string | null;
+  evidence: Evidence[];
 }
 
 interface EnginePackage {
@@ -246,7 +247,17 @@ function priorityRow(tag: string): PriorityRow {
   const rows = (engine.priority?.result?.rows ?? []) as PriorityResultRow[];
   const row = rows.find((r) => r.package_id === tag);
   if (!row) throw new Error(`The engine snapshot ranks no package ${tag}; rerun just engine-export`);
-  return { rank: row.rank, next_action: row.next_action, owner_role: row.owner_role, due_date: row.due_date };
+  const citation = row.evidence.find((evidence) => getDocument(evidence.doc_id))
+    ?? row.evidence.find((evidence) => evidence.doc_id);
+  return {
+    rank: row.rank,
+    next_action: row.next_action,
+    owner_role: row.owner_role,
+    due_date: row.due_date,
+    primary_citation: citation?.doc_id
+      ? { document: getDocument(citation.doc_id)?.file ?? citation.doc_id, page: citation.page, quote: citation.quote }
+      : undefined,
+  };
 }
 
 function revision(number: string, ref: RevisionRef | null): string {

@@ -31,7 +31,7 @@ export default function PriorityPage() {
     <>
       <PageHeader
         title="Priority"
-        lead="What to work on first. Code sorts by decision severity, then days of slack, then schedule float, then cost of delay, as SPEC §7.2 sets out. A model never ranks."
+        lead="Overdue packages that can be released come first, starting with the fewest days of slack. The remaining packages are ranked by decision severity, then slack, schedule float and cost of delay."
       />
 
       <section aria-labelledby="ranking-title" className="mb-14">
@@ -50,7 +50,7 @@ export default function PriorityPage() {
                   Package
                 </th>
                 <th scope="col" className="px-4 py-3 font-medium">
-                  1. Severity
+                  1. Urgency
                 </th>
                 <th scope="col" className="px-4 py-3 font-medium">
                   2. Slack

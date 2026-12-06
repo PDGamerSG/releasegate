@@ -1,9 +1,9 @@
 """rank_release_priority: SPEC §7.2 sort keys over the synthetic Alpha portfolio.
 
 The six Alpha packages are ranked from their readiness verdicts and computed windows
-(as of Monday 7 December 2026). By SPEC §7.2 the order is SWGR-A and SWBD-1 (blocked,
-9 and 15 days of slack), XFMR-2 (needs a person), SWGR-B (partial release), then GEN-1
-(ready, window closed 6 days ago) and UPS-1 (ready, 30 days of slack).
+(as of Monday 7 December 2026). By SPEC §7.2 the order is GEN-1 (ready, window closed
+6 days ago), SWGR-A and SWBD-1 (blocked, 9 and 15 days of slack), XFMR-2 (needs a
+person), SWGR-B (partial release) and UPS-1 (ready, 30 days of slack).
 """
 
 from __future__ import annotations
@@ -72,17 +72,17 @@ def test_the_alpha_portfolio_in_spec_order() -> None:
     assert envelope.package_id is None
     result = PriorityResult.model_validate(envelope.result)
     assert [r.package_id for r in result.rows] == [
+        "GEN-1",
         "SWGR-A",
         "SWBD-1",
         "XFMR-2",
         "SWGR-B",
-        "GEN-1",
         "UPS-1",
     ]
     assert [r.rank for r in result.rows] == [1, 2, 3, 4, 5, 6]
-    assert [r.slack_days for r in result.rows] == [9, 15, None, 3, -6, 30]
+    assert [r.slack_days for r in result.rows] == [-6, 9, 15, None, 3, 30]
     assert result.as_of_date == date(2026, 12, 7)
-    assert envelope.summary.startswith("6 packages ranked across ALPHA. First: ALPHA/SWGR-A")
+    assert envelope.summary.startswith("6 packages ranked across ALPHA. First: ALPHA/GEN-1")
 
 
 def test_each_row_says_what_to_do_who_does_it_and_by_when() -> None:
@@ -120,14 +120,14 @@ def test_rows_cite_their_evidence_and_sources() -> None:
     assert "delay costs USD 120,000 a day" in swgr_a.reason
 
 
-def test_blocked_with_a_closed_window_comes_first() -> None:
+def test_blocked_with_a_closed_window_comes_after_overdue_releases() -> None:
     late = [
         readiness(EnvelopeStatus.BLOCKED, ("R6",), package="SWGR-C"),
         computed_window("SWGR-C", date(2028, 1, 25), ("50", "56"), 14),
     ]
     result = ranked([*alpha(), *late])
-    first = result.rows[0]
-    assert (first.package_id, first.severity, first.slack_days) == ("SWGR-C", 0, -6)
+    assert [r.package_id for r in result.rows[:3]] == ["GEN-1", "SWGR-C", "SWGR-A"]
+    assert result.rows[1].severity == 0
 
 
 def test_an_overdue_hand_off_is_due_today_and_says_how_late() -> None:
@@ -224,11 +224,36 @@ def test_equal_slack_ranks_critical_then_lower_float_then_costlier() -> None:
 def test_unknown_slack_comes_before_known_slack() -> None:
     envelopes = [
         ready("P-1"),
-        window_envelope("P-1", -3),
+        window_envelope("P-1", 0),
         ready("P-2"),
         window_envelope("P-2", None),
     ]
     assert [r.package_id for r in ranked(envelopes).rows] == ["P-2", "P-1"]
+
+
+def test_overdue_ready_and_partial_releases_share_the_first_group() -> None:
+    envelopes = [
+        readiness(EnvelopeStatus.BLOCKED, ("R5",), package="P-1"),
+        window_envelope("P-1", -30),
+        ready("P-2"),
+        window_envelope("P-2", -4),
+        readiness(EnvelopeStatus.READY_PARTIAL, package="P-3"),
+        window_envelope("P-3", -10),
+        ready("P-4"),
+        window_envelope("P-4", -6),
+        readiness(EnvelopeStatus.READY_PARTIAL, package="P-5"),
+        window_envelope("P-5", 0),
+        ready("P-6"),
+        window_envelope("P-6", None),
+    ]
+    assert [r.package_id for r in ranked(envelopes).rows] == [
+        "P-3",
+        "P-4",
+        "P-2",
+        "P-1",
+        "P-5",
+        "P-6",
+    ]
 
 
 def test_full_ties_break_on_project_then_package_id() -> None:
@@ -259,7 +284,7 @@ def test_the_portfolio_interleaves_projects_by_the_keys() -> None:
     result = ranked(envelopes)
     assert result.projects == ["ALPHA", "BETA"]
     order = [f"{r.project_id}/{r.package_id}" for r in result.rows]
-    assert order[:3] == ["ALPHA/SWGR-A", "BETA/SWGR-1", "ALPHA/SWBD-1"]
+    assert order[:4] == ["ALPHA/GEN-1", "ALPHA/SWGR-A", "BETA/SWGR-1", "ALPHA/SWBD-1"]
 
 
 @settings(max_examples=40, deadline=None)
