@@ -23,11 +23,19 @@ from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal, InvalidOperation
 
-from releasegate_core.catalog import load_catalog
+from releasegate_core.catalog import AttributeCatalog, load_catalog
 from releasegate_core.enums import PackageType
 from releasegate_core.records import ExtractionIssue, Grounded, PoLine, PoRevision, PoStatus
 from releasegate_docai.dates import find_dates
 from releasegate_docai.extract.attributes import choose_catalog, read_attributes
+from releasegate_docai.extract.fallback import (
+    ExtractionFallback,
+    explicit_date,
+    identifier,
+    label_of,
+    labelled_value,
+    missing_fields,
+)
 from releasegate_docai.extract.labels import Located, normalize_label
 from releasegate_docai.extract.reader import FieldReader, Signal, inside_any, located
 from releasegate_docai.grounding import GroundingReport
@@ -182,6 +190,108 @@ def normalize_revision(text: str) -> str:
     """``"00"`` and ``"0"`` are revision 0; letters are kept in upper case."""
     value = text.strip()
     return str(int(value)) if value.isdigit() else value.upper()
+
+
+def written_revision(text: str) -> str | None:
+    return normalize_revision(text) if re.fullmatch(r"[0-9]{1,3}|[A-Za-z]", text) else None
+
+
+_IDENTITY_FIELDS = {
+    "po_number": "Current purchase order number; copy the identifier only",
+    "revision": "Current purchase order revision; copy only the revision letter or number",
+}
+_MODEL_STATUS_LABELS = {*map(normalize_label, STATUS_LABELS), "commercial state", "order state"}
+_MODEL_EXECUTION_LABELS = _MODEL_STATUS_LABELS | {
+    "execution",
+    "signature status",
+    "execution status",
+}
+_MODEL_TOTAL_LABELS = {*map(normalize_label, TOTAL_LABELS), "contract sum", "order amount"}
+
+
+def _fallback_status(text: str) -> PoStatus | None:
+    if label_of(text) not in _MODEL_STATUS_LABELS:
+        return None
+    status = _STATUS_WORDS.get(normalize_label(labelled_value(text)))
+    return status[0] if status is not None else None
+
+
+def _fallback_execution(text: str) -> bool | None:
+    if label_of(text) not in _MODEL_EXECUTION_LABELS:
+        return None
+    wording = normalize_label(labelled_value(text))
+    if wording in {"signed by both parties", "fully executed", "countersigned"}:
+        return True
+    status = _STATUS_WORDS.get(wording)
+    return status[1] if status is not None else None
+
+
+def _fallback_total(text: str) -> tuple[Decimal, str] | None:
+    if label_of(text) not in _MODEL_TOTAL_LABELS:
+        return None
+    match = _AMOUNT.fullmatch(labelled_value(text))
+    if match is None or not (currency := match.group("currency")):
+        return None
+    return Decimal(match.group("number").replace(",", "")), _CURRENCY_SYMBOLS.get(
+        currency, currency
+    )
+
+
+def _recover_fields(
+    fallback: ExtractionFallback,
+    reader: FieldReader,
+    record: PoRevision,
+    catalog: AttributeCatalog | None,
+) -> PoRevision:
+    header = missing_fields(
+        {
+            "revision_date": "Issue date of the current revision; copy only the date",
+            "status": "Current commercial status of this order; copy the full labelled line",
+            "executed": "Explicit execution status of this order; copy the full labelled line",
+            "package_tag": "Equipment package tag for this order; copy the identifier only",
+            "total_value": "Total value of the current order with currency; copy the full line",
+        },
+        dict(record),
+        reader.issues,
+    )
+    contested = {i.field for i in reader.issues}
+    attributes = {
+        a.key: f"{a.label} of the ordered equipment; copy the exact value including units"
+        for a in (catalog.critical() if catalog else [])
+        if a.key not in record.attributes and f"attributes.{a.key}" not in contested
+    }
+    values = fallback.read(
+        reader.source,
+        reader.issues,
+        reader.report,
+        "purchase order",
+        header | attributes,
+        known={"po_number": record.po_number.value, "revision": record.revision.value},
+    )
+    total = record.total_value
+    if total is None and (amount := values.get("total_value", _fallback_total, full_line=True)):
+        total = Grounded[Decimal](
+            value=amount.value[0],
+            unit=amount.value[1],
+            confidence=amount.confidence,
+            evidence=amount.evidence,
+        )
+    return record.model_copy(
+        update={
+            "revision_date": record.revision_date or values.get("revision_date", explicit_date),
+            "status": record.status or values.get("status", _fallback_status, full_line=True),
+            "executed": record.executed
+            or values.get("executed", _fallback_execution, full_line=True),
+            "package_tag": record.package_tag or values.get("package_tag", identifier),
+            "total_value": total,
+            "attributes": record.attributes
+            | {
+                key: value
+                for key in attributes
+                if (value := values.get(key, str, field=f"attributes.{key}")) is not None
+            },
+        }
+    )
 
 
 def _po_numbers(reader: FieldReader) -> list[Signal[str]]:
@@ -414,6 +524,7 @@ def extract_purchase_order(
     sha256: str,
     tables: Sequence[Table] | None = None,
     package_type: PackageType | None = None,
+    fallback: ExtractionFallback | None = None,
 ) -> PoExtraction:
     """Read one PO revision from its pages (native text or OCR words).
 
@@ -425,6 +536,18 @@ def extract_purchase_order(
     reader = FieldReader(pages, found_tables, doc_id, sha256, KNOWN_LABELS)
     po_number = reader.agreed("po_number", _po_numbers(reader))
     revision = reader.agreed("revision", _revisions(reader))
+    if fallback is not None and (po_number is None or revision is None):
+        values = fallback.read(
+            reader.source,
+            reader.issues,
+            reader.report,
+            "purchase order",
+            missing_fields(
+                _IDENTITY_FIELDS, {"po_number": po_number, "revision": revision}, reader.issues
+            ),
+        )
+        po_number = po_number or values.get("po_number", identifier)
+        revision = revision or values.get("revision", written_revision)
     if po_number is None or revision is None:
         return PoExtraction(record=None, issues=reader.issues, report=reader.report)
 
@@ -470,6 +593,8 @@ def extract_purchase_order(
         lines=_lines(reader),
         attributes=read_attributes(reader, catalog) if catalog is not None else {},
     )
+    if fallback is not None:
+        record = _recover_fields(fallback, reader, record, catalog)
     return PoExtraction(
         record=record,
         issues=reader.issues,
@@ -483,7 +608,12 @@ def _tables_of(pages: Sequence[Page]) -> list[Table]:
 
 
 def read_purchase_order(
-    data: bytes, *, doc_id: str, sha256: str, package_type: PackageType | None = None
+    data: bytes,
+    *,
+    doc_id: str,
+    sha256: str,
+    package_type: PackageType | None = None,
+    fallback: ExtractionFallback | None = None,
 ) -> PoExtraction:
     """Read a PO from PDF bytes with a text layer."""
     pages = read_pdf(data)
@@ -493,6 +623,7 @@ def read_purchase_order(
         sha256=sha256,
         tables=extract_tables(data, pages),
         package_type=package_type,
+        fallback=fallback,
     )
 
 

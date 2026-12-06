@@ -8,8 +8,16 @@ from dataclasses import dataclass, field
 
 from releasegate_core.enums import Disposition
 from releasegate_core.records import ExtractionIssue, Grounded, Transmittal
+from releasegate_docai.extract.fallback import (
+    ExtractionFallback,
+    explicit_date,
+    identifier,
+    label_of,
+    labelled_value,
+    missing_fields,
+)
 from releasegate_docai.extract.labels import Located, normalize_label
-from releasegate_docai.extract.po import normalize_revision
+from releasegate_docai.extract.po import normalize_revision, written_revision
 from releasegate_docai.extract.reader import FieldReader, Signal, date_field, line_signals, located
 from releasegate_docai.grounding import GroundingReport
 from releasegate_docai.pages import Page, read_pdf
@@ -100,6 +108,7 @@ def extract_transmittal(
     doc_id: str,
     sha256: str,
     tables: Sequence[Table] = (),
+    fallback: ExtractionFallback | None = None,
 ) -> TransmittalExtraction:
     reader = FieldReader(
         pages,
@@ -165,16 +174,72 @@ def extract_transmittal(
         sender=sender,
         recipient=recipient,
     )
+    if fallback is not None:
+        record = _recover_transmittal(record, reader, fallback)
     return TransmittalExtraction(record=record, issues=reader.issues, report=reader.report)
 
 
-def read_transmittal(data: bytes, *, doc_id: str, sha256: str) -> TransmittalExtraction:
+_FIELDS = {
+    "transmittal_number": "Transmittal identifier; copy only the identifier",
+    "transmittal_date": "Date the transmittal was sent; copy only the date",
+    "submittal_number": "Submittal being forwarded; copy the identifier only",
+    "revision": "Revision being forwarded; copy only the letter or number",
+    "disposition": "Disposition stated by the transmittal itself; copy the full labelled line",
+    "sender": "Sender of the transmittal; copy the name only",
+    "recipient": "Recipient of the transmittal; copy the name only",
+}
+
+
+def _transmittal_disposition(text: str) -> Disposition | None:
+    label = label_of(text)
+    if label not in {"action", "action taken", "disposition", "transmittal disposition"}:
+        return None
+    return Disposition.parse(labelled_value(text))
+
+
+def _recover_transmittal(
+    record: Transmittal, reader: FieldReader, fallback: ExtractionFallback
+) -> Transmittal:
+    values = fallback.read(
+        reader.source,
+        reader.issues,
+        reader.report,
+        "transmittal",
+        missing_fields(_FIELDS, dict(record), reader.issues),
+    )
+    return record.model_copy(
+        update={
+            "transmittal_number": record.transmittal_number
+            or values.get("transmittal_number", identifier),
+            "transmittal_date": record.transmittal_date
+            or values.get("transmittal_date", explicit_date, field="transmittal.transmittal_date"),
+            "submittal_number": record.submittal_number
+            or values.get("submittal_number", identifier, field="transmittal.submittal_number"),
+            "revision": record.revision
+            or values.get("revision", written_revision, field="transmittal.revision"),
+            "disposition": record.disposition
+            or values.get(
+                "disposition",
+                _transmittal_disposition,
+                field="transmittal.disposition",
+                full_line=True,
+            ),
+            "sender": record.sender or values.get("sender", str),
+            "recipient": record.recipient or values.get("recipient", str),
+        }
+    )
+
+
+def read_transmittal(
+    data: bytes, *, doc_id: str, sha256: str, fallback: ExtractionFallback | None = None
+) -> TransmittalExtraction:
     pages = read_pdf(data)
     return extract_transmittal(
         pages,
         doc_id=doc_id,
         sha256=sha256,
         tables=extract_tables(data, pages),
+        fallback=fallback,
     )
 
 

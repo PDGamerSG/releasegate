@@ -49,11 +49,12 @@ from releasegate_docai.extract.commercial import commercial_from_po
 from releasegate_docai.extract.delegation import read_delegation
 from releasegate_docai.extract.deposit import DepositConfirmation, read_deposit
 from releasegate_docai.extract.early_release import read_early_release
+from releasegate_docai.extract.fallback import ExtractionFallback
 from releasegate_docai.extract.po import read_purchase_order
 from releasegate_docai.extract.quote import read_quote
 from releasegate_docai.extract.review_notes import read_review_comments
 from releasegate_docai.extract.schedule import read_schedule
-from releasegate_docai.extract.stamp import extract_stamp, has_stamp
+from releasegate_docai.extract.stamp import extract_stamp, has_stamp, recover_stamp
 from releasegate_docai.extract.submittal import read_submittal
 from releasegate_docai.extract.transmittal import read_transmittal
 from releasegate_docai.extract.written_approval import read_written_approval
@@ -71,6 +72,7 @@ class ReadContext:
     package_type: PackageType | None = None
     """The package type when the caller or the package tag gave it; ``None`` lets a
     reader choose the attribute catalog from the document."""
+    fallback: ExtractionFallback | None = None
 
 
 @dataclass(slots=True)
@@ -132,7 +134,11 @@ ReaderRegistry = Mapping[DocType, tuple[Reader, ...]]
 
 def _purchase_order(data: bytes, context: ReadContext) -> Extracted:
     result = read_purchase_order(
-        data, doc_id=context.doc_id, sha256=context.sha256, package_type=context.package_type
+        data,
+        doc_id=context.doc_id,
+        sha256=context.sha256,
+        package_type=context.package_type,
+        fallback=context.fallback,
     )
     record = result.record
     commercial = commercial_from_po(record) if record is not None else None
@@ -148,7 +154,11 @@ def _purchase_order(data: bytes, context: ReadContext) -> Extracted:
 
 def _submittal(data: bytes, context: ReadContext) -> Extracted:
     result = read_submittal(
-        data, doc_id=context.doc_id, sha256=context.sha256, package_type=context.package_type
+        data,
+        doc_id=context.doc_id,
+        sha256=context.sha256,
+        package_type=context.package_type,
+        fallback=context.fallback,
     )
     return Extracted(
         submittal_revisions=[result.record] if result.record is not None else [],
@@ -161,14 +171,22 @@ def _submittal(data: bytes, context: ReadContext) -> Extracted:
 
 def _stamp(data: bytes, context: ReadContext) -> Extracted:
     pages = read_pdf(data)
-    if not has_stamp(pages):
-        return Extracted()
-    result = extract_stamp(pages, doc_id=context.doc_id, sha256=context.sha256)
-    return Extracted(stamps=[result.record], issues=result.issues)
+    result = (
+        extract_stamp(pages, doc_id=context.doc_id, sha256=context.sha256)
+        if has_stamp(pages)
+        else None
+    )
+    if context.fallback is not None:
+        result = recover_stamp(
+            result, pages, doc_id=context.doc_id, sha256=context.sha256, fallback=context.fallback
+        )
+    return Extracted(stamps=[result.record], issues=result.issues) if result else Extracted()
 
 
 def _transmittal(data: bytes, context: ReadContext) -> Extracted:
-    result = read_transmittal(data, doc_id=context.doc_id, sha256=context.sha256)
+    result = read_transmittal(
+        data, doc_id=context.doc_id, sha256=context.sha256, fallback=context.fallback
+    )
     return Extracted(
         transmittals=[result.record] if result.record is not None else [], issues=result.issues
     )
@@ -195,7 +213,11 @@ def _note_closures(data: bytes, context: ReadContext) -> Extracted:
 
 def _quote(data: bytes, context: ReadContext) -> Extracted:
     result = read_quote(
-        data, doc_id=context.doc_id, sha256=context.sha256, file_name=context.file_name
+        data,
+        doc_id=context.doc_id,
+        sha256=context.sha256,
+        file_name=context.file_name,
+        fallback=context.fallback,
     )
     return Extracted(
         quotes=[result.quote] if result.quote is not None else [], issues=result.issues

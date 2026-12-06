@@ -29,6 +29,12 @@ from decimal import Decimal
 from releasegate_core.enums import ClockBasis, WeekType
 from releasegate_core.records import ExtractionIssue, Grounded, Quote
 from releasegate_docai.dates import find_dates
+from releasegate_docai.extract.fallback import (
+    ExtractionFallback,
+    label_of,
+    labelled_value,
+    missing_fields,
+)
 from releasegate_docai.extract.labels import Located, normalize_label
 from releasegate_docai.extract.prose import Passage, Prose, pdf_pages
 from releasegate_docai.extract.reader import FieldReader
@@ -379,14 +385,16 @@ def _lead_times(r: _Reading) -> list[_LeadTime]:
     return found
 
 
-def _week_type(r: _Reading, lead: _LeadTime, ambiguities: list[str]) -> Grounded[WeekType] | None:
+def _week_type(
+    r: _Reading, lead: _LeadTime, ambiguities: list[str]
+) -> tuple[Grounded[WeekType] | None, bool]:
     words = [w.lower() for w in (lead.match.group("kind"), lead.match.group("post")) if w]
     kinds = {_WEEK_WORDS[w] for w in words if w in _WEEK_WORDS}
     other = [w for w in words if w not in _WEEK_WORDS]
     if len(kinds) == 1 and not other:
         return r.prose.keep(
             kinds.pop(), lead.printed, lead.passage, "week_type", span=lead.match.span("range")
-        )
+        ), False
     if kinds or other:
         ambiguities.append(
             f"The lead time is given as {lead.printed!r}, which does not say plainly whether "
@@ -397,12 +405,12 @@ def _week_type(r: _Reading, lead: _LeadTime, ambiguities: list[str]) -> Grounded
             f"The lead time is given as {lead.printed!r} without saying whether these are "
             "calendar weeks or working weeks."
         )
-    return None
+    return None, bool(kinds or other)
 
 
 def _clock_basis(
     r: _Reading, lead: _LeadTime, ambiguities: list[str]
-) -> Grounded[ClockBasis] | None:
+) -> tuple[Grounded[ClockBasis] | None, bool]:
     text = lead.passage.text
     start, end = lead.sentence
     named = [
@@ -429,9 +437,11 @@ def _clock_basis(
             "starts the clock."
         )
     if len(bases) != 1 or vague:
-        return None
+        return None, bool(vague or len(bases) > 1)
     basis, match = named[0]
-    return r.prose.keep(basis, match.group(0), lead.passage, "clock_basis", span=match.span())
+    return r.prose.keep(
+        basis, match.group(0), lead.passage, "clock_basis", span=match.span()
+    ), False
 
 
 def _transit(r: _Reading) -> Grounded[int] | None:
@@ -503,32 +513,105 @@ def supplier_question(
     return f"For {ref}, please confirm in writing: {numbered}."
 
 
+_TERMS = {
+    "lead_time": "Duration of the quoted lead time, in weeks; copy the full labelled line",
+    "week_type": "Calendar or working weeks for this lead time; copy the full labelled line",
+    "clock_basis": "The event explicitly starting lead time; copy the full labelled line",
+}
+_WEEK_LABEL = re.compile(r"(?i)\b(?:weeks?|wks?)\s*\)\s*[:|=]")
+_CLOCK_LABELS = {"clock start", "lead time basis", "start event", "lead time starts"}
+_DURATION_LABEL = re.compile(
+    r"(?i)^(?:(?:factory|fabrication|manufacturing|production|delivery)\s+)?"
+    r"(?:lead time|duration|allowance)(?:\s*\((?:weeks?|wks?)\))?$"
+)
+_WEEK_TYPE_LABELS = {"week type", "week basis", "factory calendar", "time basis"}
+
+
+def _label(text: str) -> str:
+    return re.split(r"[:|=]", text, maxsplit=1)[0].strip()
+
+
+def _written_range(text: str) -> tuple[Decimal, Decimal] | None:
+    if not _DURATION_LABEL.fullmatch(_label(text)):
+        return None
+    value = labelled_value(text)
+    if _WEEK_LABEL.search(text):
+        value += " weeks"
+    match = _WEEKS.fullmatch(value)
+    if match is None:
+        return None
+    low = Decimal(match.group("min"))
+    high = Decimal(match.group("max") or match.group("min"))
+    return (low, high) if high >= low else None
+
+
+def _written_week_type(text: str) -> WeekType | None:
+    label = _label(text)
+    if normalize_label(label) not in _WEEK_TYPE_LABELS and not _DURATION_LABEL.fullmatch(label):
+        return None
+    value = labelled_value(text)
+    if match := _WEEKS.fullmatch(value):
+        kinds = {w.lower() for w in (match.group("kind"), match.group("post")) if w}
+        return _WEEK_WORDS.get(kinds.pop()) if len(kinds) == 1 else None
+    match = re.fullmatch(r"(?i)(calendar|working|work|business)\s+weeks?", value)
+    return _WEEK_WORDS[match.group(1).lower()] if match else None
+
+
+def _written_basis(text: str) -> ClockBasis | None:
+    if label_of(text) not in _CLOCK_LABELS:
+        return None
+    value = labelled_value(text).rstrip(".")
+    found = {
+        basis
+        for basis, pattern in _BASES
+        if pattern.fullmatch(value) or pattern.fullmatch(f"after {value}")
+    }
+    return found.pop() if len(found) == 1 else None
+
+
+def _agrees[T](read: Callable[[str], T | None], pages: Sequence[Page]) -> Callable[[str], T | None]:
+    """A proposed term cannot select one of several explicitly printed alternatives."""
+    terms = {
+        value
+        for page in pages
+        for line in page.text().splitlines()
+        if (value := read(line)) is not None
+    }
+    return read if len(terms) <= 1 else lambda _: None
+
+
 def extract_quote(
     pages: Sequence[Page],
     *,
     doc_id: str,
     sha256: str,
     tables: Sequence[Table] = (),
+    fallback: ExtractionFallback | None = None,
 ) -> QuoteExtraction:
     """Read one supplier quote from its pages (native text or OCR words)."""
     r = _Reading(pages, tables, doc_id, sha256)
     number = _quote_number(r)
     leads = _lead_times(r)
-    if number is None and not leads:
+    no_quote = number is None and not leads
+    if no_quote and fallback is None:
         r.issue("quote", "not_a_quote", "no quote number and no lead time in weeks")
         return QuoteExtraction(quote=None, issues=r.issues, report=r.report)
 
     ambiguities: list[str] = []
+    week_ambiguities: list[str] = []
+    basis_ambiguities: list[str] = []
     lead: _LeadTime | None = None
     minimum = maximum = None
     week_type = None
     clock_basis = None
+    contested: set[str] = set()
     if not leads:
         r.issue("lead_time", "missing")
     elif len({(x.minimum, x.maximum) for x in leads}) > 1:
         printed = ", ".join(sorted({x.printed for x in leads}))
         r.issue("lead_time", "conflicting", f"printed as {printed}")
         ambiguities.append(f"The quote prints more than one lead time: {printed}.")
+        contested.update(_TERMS)
     else:
         lead = leads[0]
         span = lead.match.span("range")
@@ -538,14 +621,67 @@ def extract_quote(
         maximum = r.prose.keep(
             lead.maximum, lead.printed, lead.passage, "lead_time_max_weeks", span=span, unit="wk"
         )
-        week_type = _week_type(r, lead, ambiguities)
-        clock_basis = _clock_basis(r, lead, ambiguities)
+        week_type, week_conflict = _week_type(r, lead, week_ambiguities)
+        clock_basis, basis_conflict = _clock_basis(r, lead, basis_ambiguities)
+        if week_conflict:
+            contested.add("week_type")
+        if basis_conflict:
+            contested.add("clock_basis")
         if hedge := _HEDGE.search(lead.text):
             r.issue(
                 "lead_time",
                 "qualified",
                 f"the lead time is qualified by {hedge.group(0)!r}: {lead.text!r}",
             )
+            contested.update(_TERMS)
+    weeks = lead.printed if lead else None
+    if fallback is not None:
+        values = fallback.read(
+            r.cells.source,
+            r.prose.issues,
+            r.prose.report,
+            "supplier quote",
+            missing_fields(
+                {name: desc for name, desc in _TERMS.items() if name not in contested},
+                {
+                    "lead_time": minimum if maximum is not None else None,
+                    "week_type": week_type,
+                    "clock_basis": clock_basis,
+                },
+                r.issues,
+            ),
+            known={"quote_number": number.value if number else None, "lead_time": weeks},
+        )
+        if no_quote and not values.proposed:
+            r.prose.issues[:] = [
+                i for i in r.prose.issues if not (i.field == "lead_time" and i.reason == "missing")
+            ]
+            r.issue("quote", "not_a_quote", "no quote number and no lead time in weeks")
+            return QuoteExtraction(quote=None, issues=r.issues, report=r.report)
+        if span := values.get(
+            "lead_time", _agrees(_written_range, pages), full_line=True, unit="wk"
+        ):
+            low, high = span.value
+            if (minimum is None or minimum.value == low) and (
+                maximum is None or maximum.value == high
+            ):
+                minimum = minimum or Grounded[Decimal](
+                    value=low, evidence=span.evidence, confidence=span.confidence, unit=span.unit
+                )
+                maximum = maximum or Grounded[Decimal](
+                    value=high, evidence=span.evidence, confidence=span.confidence, unit=span.unit
+                )
+                weeks = span.evidence.quote
+        if week_type is None:
+            week_type = values.get("week_type", _agrees(_written_week_type, pages), full_line=True)
+            if week_type is not None:
+                week_ambiguities.clear()
+        if clock_basis is None:
+            clock_basis = values.get("clock_basis", _agrees(_written_basis, pages), full_line=True)
+            if clock_basis is not None:
+                basis_ambiguities.clear()
+    ambiguities.extend(week_ambiguities)
+    ambiguities.extend(basis_ambiguities)
     tag = _package_tag(r, number.value if number else None)
     quote = Quote(
         doc_id=doc_id,
@@ -564,7 +700,7 @@ def extract_quote(
         supplier_question=supplier_question(
             number.value if number else None,
             tag.value if tag else None,
-            lead.printed if lead else None,
+            weeks,
             basis_missing=clock_basis is None,
             week_type_missing=week_type is None,
         ),
@@ -573,7 +709,12 @@ def extract_quote(
 
 
 def read_quote(
-    data: bytes, *, doc_id: str, sha256: str, file_name: str | None = None
+    data: bytes,
+    *,
+    doc_id: str,
+    sha256: str,
+    file_name: str | None = None,
+    fallback: ExtractionFallback | None = None,
 ) -> QuoteExtraction:
     """Read a supplier quote from PDF bytes with a text layer.
 
@@ -583,7 +724,9 @@ def read_quote(
     pages = pdf_pages(data, doc_id=doc_id, file_name=file_name)
     if isinstance(pages, ExtractionIssue):
         return QuoteExtraction(quote=None, issues=[pages])
-    return extract_quote(pages, doc_id=doc_id, sha256=sha256, tables=extract_tables(data, pages))
+    return extract_quote(
+        pages, doc_id=doc_id, sha256=sha256, tables=extract_tables(data, pages), fallback=fallback
+    )
 
 
 __all__ = [
