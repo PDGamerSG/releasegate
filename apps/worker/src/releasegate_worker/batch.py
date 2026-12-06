@@ -29,6 +29,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from releasegate_core.envelope import Envelope
 from releasegate_core.ids import IdPrefix, new_id
 from releasegate_core.policy import Policy, load_policy
+from releasegate_core.records import PackageRecords
 from releasegate_docai.ingest import ingest_folder
 from releasegate_docai.ingest.pipeline import FileReport
 from releasegate_rules.configuration import configuration_envelope, match_configuration
@@ -58,6 +59,9 @@ class PackageRun(_Model):
     window_error: str | None = None
     """Why no window could be computed, when ``window`` is ``None``."""
     seconds: float
+    records: PackageRecords | None = Field(default=None, exclude=True)
+    """The records the envelopes were decided from; kept out of every dump, since a
+    verdict store keeps them as its input snapshot (:mod:`releasegate_rules.verdicts`)."""
 
 
 class ProjectRun(_Model):
@@ -104,6 +108,7 @@ def run_package(folder: Path, project_id: str, as_of: datetime, policy: Policy) 
         window=window,
         window_error=window_error,
         seconds=round(time.perf_counter() - started, 2),
+        records=records,
     )
 
 
