@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { ManualEntries, type EditableEntry } from "@/components/try/ManualEntries";
 import { ButtonArrow } from "@/components/ui/ButtonArrow";
 import { API_URL } from "@/lib/api";
+import { manualDocument } from "@/lib/manualEntry";
 import { DECISION, ROLE_LABEL, RULE_STATUS } from "@/lib/status";
 import { cn } from "@/lib/format";
 import type { Decision, Role } from "@/lib/releasegate/view";
@@ -52,6 +54,7 @@ interface FileReport {
   doc_id: string;
   doc_type: string;
   duplicate_of?: string | null;
+  parent_doc_id?: string | null;
 }
 interface Assessment {
   synthetic_data: boolean;
@@ -61,7 +64,7 @@ interface Assessment {
   decision: Decision;
   summary: string;
   files: FileReport[];
-  unknown: { file_name: string; reason: string }[];
+  unknown: { doc_id: string; file_name: string; reason: string }[];
   issues: { doc_id?: string | null; field?: string | null; reason?: string | null }[];
   readiness: Envelope;
   window: Envelope | null;
@@ -75,16 +78,28 @@ interface Draft {
   to_role: Role;
   subject: string;
 }
+interface AssessmentRun {
+  result: Assessment;
+  manualNames: Set<string>;
+}
 
 function today(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-function where(e: Evidence, names: Map<string, string>): string {
-  const doc = (e.doc_id && names.get(e.doc_id)) || e.doc_id || "source";
+function where(e: Evidence, file: FileReport | undefined): string {
+  const doc = file?.file_name ?? e.doc_id ?? "source";
   if (e.page) return `${doc}, page ${e.page}`;
   if (e.row) return `${doc}, ${e.sheet ? `${e.sheet} ` : ""}row ${e.row}`;
   return doc;
+}
+
+function ManualTag() {
+  return (
+    <span className="whitespace-nowrap rounded-full border border-line bg-bg px-2 py-0.5 text-[12px] font-medium text-text-2">
+      Entered by hand
+    </span>
+  );
 }
 
 export function TryPackage() {
@@ -92,14 +107,15 @@ export function TryPackage() {
   const [pkg, setPkg] = useState("");
   const [asOf, setAsOf] = useState("");
   const [files, setFiles] = useState<File[]>([]);
+  const [entries, setEntries] = useState<EditableEntry[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<Assessment | null>(null);
+  const [run, setRun] = useState<AssessmentRun | null>(null);
 
   if (!API_URL) {
     return (
       <p className="rounded-xl border border-line bg-surface p-5 text-[14.5px] text-text-2">
-        This build has no API address, so uploads are off. Set <code className="font-mono">NEXT_PUBLIC_RG_API_URL</code>, or run the whole stack with{" "}
+        This build has no API address, so package assessments are off. Set <code className="font-mono">NEXT_PUBLIC_RG_API_URL</code>, or run the whole stack with{" "}
         <code className="font-mono">docker compose -f deploy/docker-compose.yml up</code>, or call the MCP tool <code className="font-mono">assess_package</code>.
       </p>
     );
@@ -108,9 +124,10 @@ export function TryPackage() {
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     setError(null);
-    setResult(null);
-    if (!pkg.trim() || files.length === 0) {
-      setError("Give the package tag and at least one file.");
+    setRun(null);
+    const inputError = "Give the package tag and add at least one file or non-empty manual entry.";
+    if (!pkg.trim()) {
+      setError(inputError);
       return;
     }
     const form = new FormData();
@@ -118,6 +135,28 @@ export function TryPackage() {
     form.set("package_id", pkg.trim());
     form.set("as_of", asOf || today());
     for (const f of files) form.append("files", f, f.name);
+
+    const uploadedNames = new Set(files.map((file) => file.name));
+    const manualNames = new Set<string>();
+    let number = 1;
+    for (const [index, entry] of entries.entries()) {
+      try {
+        const document = manualDocument(entry);
+        if (!document) continue;
+        let name = `manual-${number++}.${document.extension}`;
+        while (uploadedNames.has(name)) name = `manual-${number++}.${document.extension}`;
+        form.append("files", new File([document.text], name, { type: document.mediaType }));
+        manualNames.add(name);
+      } catch (error) {
+        setError(`Entry ${index + 1}. ${error instanceof Error ? error.message : "This entry could not be read."}`);
+        return;
+      }
+    }
+    if (!form.has("files")) {
+      setError(inputError);
+      return;
+    }
+
     setBusy(true);
     try {
       const response = await fetch(`${API_URL}/v1/assess`, { method: "POST", body: form });
@@ -127,7 +166,7 @@ export function TryPackage() {
         setError(`The API answered ${response.status}: ${detail}`);
         return;
       }
-      setResult(body as Assessment);
+      setRun({ result: body as Assessment, manualNames });
     } catch {
       setError("The API did not answer. The hosted API may be starting up; try again in a minute.");
     } finally {
@@ -157,7 +196,7 @@ export function TryPackage() {
           <input type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} className="h-10 rounded-lg border border-line bg-bg px-3 text-[14px] text-text" />
         </label>
         <label className="grid gap-1.5 text-[13px] text-text-2 md:col-span-3">
-          Files: PDF, .eml or .msg, .xlsx or .csv, .xer or .xml. Up to 100 files, 60 MB together.
+          Files: PDF, .eml or .msg, .xlsx or .csv, .xer or .xml.
           <input
             type="file"
             multiple
@@ -166,13 +205,14 @@ export function TryPackage() {
             className="rounded-lg border border-dashed border-line bg-bg p-4 text-[14px] text-text file:mr-4 file:rounded-full file:border-0 file:bg-surface file:px-4 file:py-1.5 file:text-text"
           />
         </label>
+        <ManualEntries entries={entries} onChange={setEntries} />
         <div className="flex flex-wrap items-center gap-4 md:col-span-3">
           <button type="submit" disabled={busy} className="btn btn-primary btn-lg disabled:opacity-60">
             {busy ? "Reading and deciding…" : "Decide release"}
             <ButtonArrow />
           </button>
           <p className="text-[12.5px] text-text-3">
-            {files.length > 0 ? `${files.length} file${files.length === 1 ? "" : "s"} selected. ` : ""}The project&apos;s policy decides; a project without one is refused. Scans are read by OCR and can take longer.
+            {files.length > 0 ? `${files.length} file${files.length === 1 ? "" : "s"} selected. ` : ""}Uploads and manual entries share a 100-file, 60 MB limit. Scans are read by OCR and can take longer.
           </p>
         </div>
       </form>
@@ -183,14 +223,15 @@ export function TryPackage() {
         </p>
       )}
 
-      {result && <AssessmentView result={result} />}
+      {run && <AssessmentView {...run} />}
     </div>
   );
 }
 
-function AssessmentView({ result }: { result: Assessment }) {
+function AssessmentView({ result, manualNames }: AssessmentRun) {
   const style = DECISION[result.decision];
-  const names = new Map(result.files.map((f) => [f.doc_id, f.file_name]));
+  const sources = new Map(result.files.filter((file) => !file.duplicate_of).map((file) => [file.doc_id, file]));
+  const isManual = (file: FileReport | undefined) => file && !file.parent_doc_id && manualNames.has(file.file_name);
   const open = result.readiness.findings.filter((f) => f.status !== "pass");
   const passed = result.readiness.findings.filter((f) => f.status === "pass");
   const window = result.window?.result as { latest_release?: string; optimistic_release?: string; slack_days?: number } | undefined;
@@ -214,7 +255,7 @@ function AssessmentView({ result }: { result: Assessment }) {
 
       {open.length > 0 && (
         <div>
-          <h2 className="type-title mb-3 text-[20px] font-semibold">What holds it, with the pages that prove it</h2>
+          <h2 className="type-title mb-3 text-[20px] font-semibold">What holds it, with cited evidence</h2>
           <ul className="space-y-3">
             {open.map((f, i) => (
               <li key={`${f.rule}-${i}`} className="rounded-xl border border-line bg-surface p-4">
@@ -226,11 +267,16 @@ function AssessmentView({ result }: { result: Assessment }) {
                 </p>
                 {f.evidence.length > 0 && (
                   <ul className="mt-2 space-y-1">
-                    {f.evidence.map((e, j) => (
-                      <li key={j} className="text-[13px] text-text-2">
-                        <span className="text-text-3">{where(e, names)}:</span> <q className="font-mono text-text">{e.quote}</q>
-                      </li>
-                    ))}
+                    {f.evidence.map((e, j) => {
+                      const source = e.doc_id ? sources.get(e.doc_id) : undefined;
+                      return (
+                        <li key={j} className="text-[13px] text-text-2">
+                          <span className="text-text-3">{where(e, source)}</span>{" "}
+                          {isManual(source) && <><ManualTag />{" "}</>}
+                          <q className="font-mono text-text">{e.quote}</q>
+                        </li>
+                      );
+                    })}
                   </ul>
                 )}
               </li>
@@ -292,16 +338,21 @@ function AssessmentView({ result }: { result: Assessment }) {
         <ul className="mt-3 space-y-1">
           {result.files.map((f) => (
             <li key={f.doc_id + f.file_name} className={cn("flex justify-between gap-4", f.duplicate_of && "text-text-3")}>
-              <span className="truncate font-mono">{f.file_name}</span>
-              <span className="text-text-2">{f.duplicate_of ? "duplicate" : f.doc_type.replace(/_/g, " ")}</span>
+              <span className="flex min-w-0 flex-wrap items-center gap-2">
+                <span className="truncate font-mono">{f.file_name}</span>
+                {isManual(f) && <ManualTag />}
+              </span>
+              <span className="shrink-0 text-text-2">{f.duplicate_of ? "duplicate" : f.doc_type.replace(/_/g, " ")}</span>
             </li>
           ))}
         </ul>
         {result.unknown.length > 0 && (
           <ul className="mt-3 space-y-1 text-text-2">
             {result.unknown.map((u) => (
-              <li key={u.file_name}>
-                <span className="font-mono">{u.file_name}</span>: {u.reason}
+              <li key={u.doc_id}>
+                <span className="font-mono">{u.file_name}</span>{" "}
+                {manualNames.has(u.file_name) && <><ManualTag />{" "}</>}
+                <span>{u.reason}</span>
               </li>
             ))}
           </ul>

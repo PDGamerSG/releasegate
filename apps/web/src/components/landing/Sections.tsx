@@ -366,7 +366,7 @@ export function Footer() {
         <div className="max-w-[62ch] space-y-3 text-[14px] leading-relaxed">
           <Brand tone="light" />
           <p>
-            Synthetic data. Project Alpha and every company, person and document on this site are fictional, generated for evaluation. The verdicts shown are preview envelopes written to design the interface; they are not output of the rules engine.
+            Synthetic data. Project Alpha and its companies, people and documents are fictional, generated for evaluation.
           </p>
           <p>Built for Track 03 of the Kaya AI Grand Challenge, Edition 2.</p>
         </div>
