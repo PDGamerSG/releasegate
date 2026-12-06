@@ -128,6 +128,9 @@ The scope is exact when the extractor read section numbers, or when the text nam
 | `R10.po_configuration_missing`, `R10.submittal_configuration_missing` | unresolved | The controlling PO, or the reviewed submittal revision, states no release-critical attribute. |
 | `R10.disposition_unread`, `R10.review_date_unread`, `R10.reviewer_unread` | unresolved | A stamp on the reviewed revision has no readable disposition, date or reviewer. Asks for a rescan (adversarial case 10). |
 | `R10.extraction_issue` | unresolved | A decisive field was printed but not kept. Subject is `doc_id:field`. |
+| `R10.document_unread` | unresolved | A file of the package could not be read at all: a scan with no text layer and no OCR, a corrupt or encrypted file, or a document classified `unknown`. What it says is not known and may change the decision, so the document controller is asked for a legible copy. A duplicate, or a scan set aside for its text-layer original, is not reported. |
+| `R10.lead_time_basis_unstated` | unresolved | A quote on file does not state its lead-time basis or week type, so the latest release date cannot be computed. The quote's own ambiguities and the supplier question are repeated in the detail. |
+| `R10.no_sources` | unresolved | No prerequisite of the release rules could be cited at all. |
 
 ## Controlling records (tool 2, `resolve_controlling_records`)
 
@@ -331,6 +334,8 @@ The MCP tool `check_release_readiness` and `POST /v1/readiness` take a `PackageR
 | `needs_human` | No rule fails, and a rule is unresolved, or a ready decision was held for low confidence. |
 | `ready_partial` | Every rule passes and R9 passes with `R9.partial_release`. `released_scope` repeats the authorization's `scope` and `sections` inputs and cites it. |
 | `ready` | Every result of every rule R1 to R10 passes and cites evidence. |
+
+**Partial release coverage** (`partial.py`). A partial release exists so a supplier can work ahead of an incomplete review, so when R9 passes through `R9.partial_release`, `apply_partial_release` passes the failures that only say the review is not complete, within the released scope: `R2.superseded_without_review`, `R3.revise_and_resubmit`, `R3.for_record_only`, and `R4.note_open` in two cases only. A note that names sections is covered when none of them is released. A note that names no section is covered only on a revision that came back revise and resubmit (or for record only), and only when it shares no word with the released scope. Nothing else is covered: a rejected submittal, R5 to R8, R10 and every unresolved result still hold or block the package. A covered result keeps its evidence, adds the authorization's and records the code it replaced (`covered_by_partial_release`), and the decision is `ready_partial` at best.
 
 `Decision` validates these invariants when it is built, so no code path can produce a ready decision the trace does not support. Two `hypothesis` properties check them over 10,000 generated examples each: one over rule outcomes, one over registries with missing, raising, empty and foreign rules.
 
