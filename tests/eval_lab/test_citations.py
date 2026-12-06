@@ -54,6 +54,14 @@ def test_an_email_quote_is_found_in_its_body(index: dict[str, Path]) -> None:
     assert citation_found(found, index)
 
 
+def test_an_email_date_is_found_in_its_header(index: dict[str, Path]) -> None:
+    name = "gen-1-comment-1-2.eml"
+    found = _cite(index, name, "Wed, 08 Jul 2026 16:45:00 +0530", locator="header:date")
+    assert citation_found(found, index)
+    wrong = _cite(index, name, "Thu, 09 Jul 2026 16:45:00 +0530", locator="header:date")
+    assert citation_found(wrong, index) is False
+
+
 def test_policy_citations_and_unknown_files_are_not_checked(index: dict[str, Path]) -> None:
     policy = Evidence(kind=EvidenceKind.POLICY, source="policies/alpha.yaml", quote="x")
     assert citation_found(policy, index) is None

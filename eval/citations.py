@@ -8,7 +8,7 @@ manifests and looks for the quote:
   with the box one point larger on every side, as the extractors ground it, so a box
   rounded to whole points still holds the words on its edge);
 * a spreadsheet row, in any cell of that row on the cited sheet;
-* an email, in its subject or body.
+* an email, in one of its headers, its subject or its body.
 
 Anything else, or a file the manifests do not list, is not checked (``None``), so it
 neither helps nor hurts the score.
@@ -66,7 +66,8 @@ def _in_mail(evidence: Evidence, path: Path, data: bytes) -> bool:
         message = parse_mail(data, file_name=path.name)
     except MailError:
         return False
-    text = f"{message.subject or ''}\n{message.body.text}"
+    # A date or sender is cited from its header, verbatim, so the headers count too.
+    text = "\n".join([*message.headers.values(), message.subject or "", message.body.text])
     return _normal(evidence.quote) in _normal(text)
 
 
