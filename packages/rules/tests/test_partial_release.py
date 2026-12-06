@@ -78,7 +78,12 @@ def test_a_note_on_an_approved_revision_naming_no_section_still_blocks() -> None
     ("scope", "note", "covered"),
     [
         ("core and coil assembly", "Controls interface does not match. Revise.", True),
-        ("power modules and battery cabinets", "The bypass cabinet arrangement differs.", False),
+        ("power modules and battery cabinets", "The bypass cabinet arrangement differs.", True),
+        ("power modules and battery cabinets", "Battery cabinet arrangement differs.", False),
+        ("battery cabinets", "Cabinet ventilation is inadequate.", False),
+        ("battery cabinets", "The cabinet arrangement differs.", False),
+        ("battery cabinets", "Provide a cabinet heater.", False),
+        ("battery cabinets", "Replace cabinet doors with louvred doors.", False),
         ("power modules", "The power module ratings are wrong.", False),
         ("power modules and battery cabinets", "Revise sections 3 to 5.", False),
     ],

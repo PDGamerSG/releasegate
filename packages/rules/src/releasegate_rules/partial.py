@@ -70,20 +70,121 @@ def note_sections(result: RuleResult) -> set[int]:
     return found
 
 
+_GENERIC_PARTS: Final = frozenset(
+    {
+        "cabinet",
+        "assembly",
+        "unit",
+        "module",
+        "panel",
+        "enclosure",
+        "equipment",
+        "compartment",
+        "cubicle",
+        "rack",
+        "lineup",
+        "frame",
+    }
+)
+"""Words that name a kind of part, not a part: ``bypass cabinet`` and ``battery cabinet``
+are different parts that share only ``cabinet``."""
+
+_NOT_QUALIFIERS: Final = frozenset(
+    {
+        "a",
+        "an",
+        "the",
+        "each",
+        "every",
+        "all",
+        "any",
+        "this",
+        "that",
+        "these",
+        "those",
+        "its",
+        "their",
+        "our",
+        "your",
+        "per",
+        "of",
+        "in",
+        "on",
+        "for",
+        "to",
+        "with",
+        "at",
+        "by",
+        "from",
+        "and",
+        "or",
+        "new",
+        "existing",
+        "other",
+        "same",
+        "one",
+        "two",
+        "both",
+        "is",
+        "are",
+        "provide",
+        "add",
+        "replace",
+        "remove",
+        "revise",
+        "relocate",
+        "check",
+        "confirm",
+        "show",
+        "verify",
+        "modify",
+        "move",
+        "resize",
+        "update",
+        "correct",
+        "fix",
+        "rework",
+    }
+)
+"""Words before a part word that do not say which part it is."""
+
+
+def _word_list(text: str) -> list[str]:
+    """Lower-case words in order, a plural ``s`` dropped, so ``cabinets`` meets ``cabinet``."""
+    found = [w.lower() for w in re.findall(r"[A-Za-z]{3,}", text)]
+    return [w[:-1] if w.endswith("s") and len(w) > 3 else w for w in found]
+
+
 def _words(text: str) -> set[str]:
-    """Lower-case words with a plural ``s`` dropped, so ``cabinets`` meets ``cabinet``."""
-    found = {w.lower() for w in re.findall(r"[A-Za-z]{3,}", text)}
-    return {w[:-1] if w.endswith("s") and len(w) > 3 else w for w in found}
+    return set(_word_list(text))
 
 
 def _touches(note: RuleResult, scope: str) -> bool:
-    """Whether the note's own text shares a word with the released scope."""
-    wanted = _words(scope) - {w.rstrip("s") for w in _SCOPE_FILLER} - _SCOPE_FILLER
-    said = set[str]()
+    """Whether the note's own text may concern the released scope.
+
+    A shared word counts, except a generic part word (``cabinet``) that the note qualifies
+    every time with a word of its own (``bypass cabinet``): that names another part. A
+    generic word the note leaves bare (``the cabinet``) could be the released one, so it
+    counts.
+    """
+    filler = {w.rstrip("s") for w in _SCOPE_FILLER} | _SCOPE_FILLER
+    wanted = _words(scope) - filler
     for evidence in note.evidence:
-        if evidence.kind is EvidenceKind.DOCUMENT:
-            said |= _words(evidence.quote)
-    return bool(wanted & said)
+        if evidence.kind is not EvidenceKind.DOCUMENT:
+            continue
+        said = [w.lower() for w in re.findall(r"[A-Za-z0-9]+", evidence.quote)]
+        said = [w[:-1] if w.endswith("s") and len(w) > 3 else w for w in said]
+        for i, word in enumerate(said):
+            if word not in wanted:
+                continue
+            if word not in _GENERIC_PARTS:
+                return True
+            before = said[i - 1] if i > 0 else None
+            if before is None or before in filler or before in wanted:
+                return True
+            if before in _NOT_QUALIFIERS or before.isdigit():
+                return True
+    return False
 
 
 def _review_key(result: RuleResult) -> tuple[str, str]:
