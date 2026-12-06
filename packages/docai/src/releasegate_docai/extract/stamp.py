@@ -122,6 +122,16 @@ def _disposition(reader: FieldReader, lines: Sequence[Located]) -> Grounded[Disp
     return reader.keep(disposition, line.text, line, "stamp.disposition")
 
 
+def _whole_word(text: str, match: re.Match[str], group: str) -> str:
+    """The printed word that holds ``group``: ``RevA`` when a scan prints the revision
+    against its label. The grounding guard only matches whole words, so the citation
+    quotes the word as printed while the value stays ``A``."""
+    start = match.start(group)
+    while start > 0 and text[start - 1].isalpha():
+        start -= 1
+    return text[start : match.end(group)]
+
+
 def _field[T](
     reader: FieldReader,
     lines: Sequence[Located],
@@ -140,7 +150,7 @@ def _field[T](
         if value is None:
             reader.issue(name, "unrecognized", printed)
             return None
-        signals.append(Signal(value, printed, line))
+        signals.append(Signal(value, _whole_word(line.text, match, group), line))
     return reader.agreed(name, signals)
 
 
