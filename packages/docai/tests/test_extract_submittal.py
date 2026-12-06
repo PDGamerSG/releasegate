@@ -12,7 +12,7 @@ import pytest
 from releasegate_core.enums import Disposition
 from releasegate_core.records import Grounded, Stamp, SubmittalRevision, Transmittal
 from releasegate_docai.extract.stamp import extract_stamp, read_stamp
-from releasegate_docai.extract.submittal import read_submittal
+from releasegate_docai.extract.submittal import inline_po, read_submittal
 from releasegate_docai.extract.transmittal import read_transmittal
 from releasegate_docai.grounding import is_grounded_in
 from releasegate_docai.pages import read_pdf
@@ -243,3 +243,47 @@ def test_native_stamp_can_read_checked_rejected() -> None:
     assert result.record.disposition is not None
     assert result.record.disposition.value is Disposition.REJECTED
     assert is_grounded_in(result.record.disposition.evidence, pages)
+
+
+def test_stamp_revision_printed_against_its_label_is_grounded() -> None:
+    """A fax or scan often prints ``RevA`` with no space; the revision is still ``A``."""
+    path = DATA / "ALPHA/SWGR-A/262300-003_RevA_reviewed.pdf"
+    data = path.read_bytes()
+    pages = read_pdf(data)
+    first = pages[0]
+    words = list(first.words)
+    for index, word in enumerate(words[:-1]):
+        after = words[index + 1]
+        if (
+            word.text == "Rev"
+            and after.text == "A"
+            and (word.block, word.source_line) == (after.block, after.source_line)
+            and any(w.text == "Submittal" and w.source_line == word.source_line for w in words)
+        ):
+            box = (word.bbox[0], word.bbox[1], after.bbox[2], after.bbox[3])
+            words[index] = word.model_copy(update={"text": "RevA", "bbox": box})
+            del words[index + 1]
+            break
+    else:
+        pytest.fail("no stamp reference line with 'Rev A'")
+    pages[0] = first.model_copy(update={"words": words})
+    result = extract_stamp(pages, doc_id="doc_x", sha256=hashlib.sha256(data).hexdigest())
+    revision = result.record.applies_to_revision
+    assert revision is not None
+    assert revision.value == "A"
+    assert revision.evidence.quote == "RevA"
+    assert is_grounded_in(revision.evidence, pages)
+    assert not [i for i in result.issues if i.field == "stamp.applies_to_revision"]
+
+
+@pytest.mark.parametrize(
+    ("line", "expected"),
+    [
+        ("Corriebank Critical Power 26 32 13-106 / Revision A", None),
+        ("Reference PO | EPO-2319", "EPO-2319"),
+        ("Reference PO: EPO-2319", "EPO-2319"),
+        ("Purchase order PO-ALPHA-1001", "PO-ALPHA-1001"),
+    ],
+)
+def test_inline_po_reference_is_a_whole_word_with_a_digit(line: str, expected: str | None) -> None:
+    assert inline_po(line) == expected

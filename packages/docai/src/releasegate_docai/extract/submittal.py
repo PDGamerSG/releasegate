@@ -46,13 +46,23 @@ _INLINE_REVISION = re.compile(
 "Revision" is a heading ("Revision log") or OCR noise, not a revision."""
 _INLINE_EQUIPMENT = re.compile(r"(?i)\b(?:equipment|package)\s*:\s*(?P<value>.+)")
 _INLINE_PO = re.compile(
-    r"(?i)\b(?:purchase\s+order|reference\s+po|po)\s*[:#]?\s*(?P<value>[A-Z0-9-]+)"
+    r"(?i)\b(?:purchase\s+order|reference\s+po|po)\b\s*[:#|]?\s*(?P<value>[A-Z0-9-]+)"
 )
 _INLINE_SPEC = re.compile(r"(?i)\b(?:specification|spec)\s+section\s*:\s*(?P<value>[0-9 -]+)")
 _DATA_SHEET = re.compile(r"(?i)\bdata\s+sheet\s+(?P<number>[A-Z]{1,3}-?\d{1,4}[A-Z]?)\s*:")
 _EQUIPMENT = re.compile(r"^(?P<tag>[A-Z0-9][A-Z0-9-]*)\s*(?:-|:)\s*(?P<title>.+)$")
 _PO = re.compile(r"^[A-Z0-9][A-Z0-9/-]*\d[A-Z0-9/-]*$")
 _SUBMITTAL_NUMBER = re.compile(r"^[0-9A-Z][0-9A-Z .-]*\d[0-9A-Z .-]*$")
+
+
+def inline_po(text: str) -> str | None:
+    """The purchase order a line names inline (``Reference PO | EPO-2319``), if any. The
+    label must be a whole word and the number must hold a digit, so ``Critical Power``
+    names no order."""
+    for match in _INLINE_PO.finditer(text):
+        if _PO.match(match.group("value")):
+            return match.group("value")
+    return None
 
 
 @dataclass(slots=True)
@@ -162,6 +172,7 @@ def extract_submittal(
         po_values += [
             Located(match.group("value"), line.page, line.located.bbox)
             for match, line in reader.text.line_matches(_INLINE_PO)
+            if _PO.match(match.group("value"))
         ]
     po_number = (
         reader.keep(po_values[0].text.strip(), po_values[0].text.strip(), po_values[0], "po_number")
