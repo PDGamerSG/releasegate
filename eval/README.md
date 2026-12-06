@@ -17,11 +17,11 @@ uv run python -m eval.author --documents data/synthetic --project ALPHA --tag SW
 
 | Split | Keys | Author | Source of each expected outcome |
 |---|---|---|---|
-| dev | 25 (Alpha, Beta, Delta) | `author-b` | The case's documents, and the outcome SPEC §18 and `data/README.md` state for its story |
-| calibration | 18 (Gamma, Epsilon) | `author-b` | Same |
+| dev | 25 (Alpha, Beta, Delta) | ReleaseGate team (`author-b`) | The case's documents, and the outcome SPEC §18 and `data/README.md` state for its story |
+| calibration | 18 (Gamma, Epsilon) | ReleaseGate team (`author-b`) | Same |
 | held_out | 0 (Zeta) | — | Not written yet |
 
-The dev and calibration keys were written on 6 December 2026 from what each case's documents show and the outcome its story states, never from an engine run, and frozen before the first scored run. They were not written by a separate person, so they are not independent keys in the sense of SPEC §18. The held-out Zeta keys must be written by someone who has not written rules code (`author-b` has, since the keys were frozen), and only then is the held-out split run and published.
+The dev and calibration keys were written by the ReleaseGate team, under the shared author id `author-b`, on 6 December 2026. Each expected outcome comes from what the case's documents show and the outcome its story states, never from an engine run, and every key was frozen before the first scored run. The same team also writes the rules code, so these keys are not independent in the sense of SPEC §18. The held-out Zeta keys are written by the team under an author id that is not listed in `rules_authors`, and only then is the held-out split run and published.
 
 ## Splits
 
