@@ -35,7 +35,7 @@ Three ways to ask *"What changed, can I release it, and which pages prove it?"*,
      decision: READY  (expected ready)  model cost: $0.0000
      release window: latest 2026-12-16, slack 9 days
    [changed] PO Rev 3 raises the rating to 4000 A after approval
-     decision: BLOCKED  (expected blocked)  time: 1802 ms  model cost: $0.0000
+     decision: BLOCKED  (expected blocked)  time: 749 ms  model cost: $0.0000
      R5 fail: Main bus ampacity changed from 3200 A to 4000 A by PO Rev 3 after the 2026-08-14 approval; ...
          cites PO-ALPHA-1001_rev2.pdf p.1: "3200 A"
          cites PO-ALPHA-1001_rev3.pdf p.1: "4000 A"
@@ -43,13 +43,13 @@ Three ways to ask *"What changed, can I release it, and which pages prove it?"*,
      hand-off to engineer_of_record: An approved resubmittal showing main bus ampacity 4000 A as PO Rev 3 requires, ...
      drafted (not sent): resubmittal_request to supplier, approval_request to engineer_of_record, ...
    [unreviewed] The reviewed submittals and review transmittals are removed
-     decision: NEEDS_HUMAN  (expected needs_human)  time: 439 ms  model cost: $0.0000
+     decision: NEEDS_HUMAN  (expected needs_human)  time: 453 ms  model cost: $0.0000
      R2 unresolved: No submittal for the package is on file as of 2026-12-07.
      hand-off to document_controller: Every revision of the submittal, with its review stamp and transmittal.
    SYNTHETIC DATA. 3/3 decisions as expected
    ```
 
-   The script sends the files unchanged and exits 1 if any decision differs. A test runs it in CI.
+   The script sends the files unchanged, except that it leaves out the scanned duplicate of submittal Rev B (the native copy is sent), and exits 1 if any decision differs. A test runs it in CI.
 3. **From your own agent.** Call the MCP tool `assess_package` (or `POST /v1/assess`) with `project_id`, `package_id`, `as_of` and the files. It returns the decision and the `releasegate/1.0` envelopes for ingestion, readiness, configuration match, release window and drafts. To use the hosted MCP endpoint, ask the team for a bearer token; or run `docker compose -f deploy/docker-compose.yml up` and use `http://localhost:8001/mcp` with the local development token (see [Quick start](#quick-start)).
 
 A package is decided under its project's policy in [`policies/`](policies). Uploads for a project with no policy are refused rather than judged under a default.
@@ -236,7 +236,7 @@ The document model router defaults to `claude-haiku-5-5` for classification, `cl
 
 No model ran in the published runs or the demo: classification, extraction and every decision are deterministic code over the text layer and OCR, so the measured model cost is $0.0000. The model client meters every call into `model_usage` when live extraction is switched on with `RG_LLM_MODE=live`.
 
-Measured on the demo path (`just demo` on a developer Mac): SWGR-A with 18 files decided in 1.8 s; the first call of a run is slower (about 16 s) because it OCRs the scanned submittal once. The whole demo, including the MCP server start, takes about 23 s.
+Measured on the demo path (`just demo` on a developer Mac): each SWGR-A variant is decided in under 2 s, and the whole demo, including the MCP server start, takes about 6 s. With the scanned copy of submittal Rev B included, OCR adds about 15 s the first time that page is read; on a heavily loaded machine Tesseract can hit its 60 s page limit, and the engine then answers `needs_human` for the unread page rather than guessing.
 
 Per-case latency in the dev run was 445 ms at p50 and 6,516 ms at p95; scanned and faxed calibration cases took 3,050 ms at p50 and 8,566 ms at p95. See [Accuracy](#accuracy) for the scores.
 

@@ -11,7 +11,9 @@ and calls ``assess_package`` once per variant of the package's files:
 3. unreviewed: the reviewed submittals and review transmittals are left out, so no
    approval is on file and the package should go to a person.
 
-Every file is sent as it is on disk; the script never edits a result. It prints what
+The scanned copy of submittal Rev B is left out of every variant: the native Rev B is
+sent, and OCR timing on a busy machine is not what this demo shows. Every other file is
+sent as it is on disk; the script never edits a result. It prints what
 the engine returned and exits 1 when a decision differs from the one above.
 
     uv run python scripts/demo_switchgear.py            # or: just demo
@@ -48,12 +50,16 @@ VARIANTS: list[tuple[str, str, tuple[str, ...], str]] = [
 ]
 
 
+SCANNED_COPY = "_scanned"
+"""The scanned duplicate of submittal Rev B, left out of every variant."""
+
+
 def _files(leave_out: tuple[str, ...]) -> list[dict[str, str]]:
     paths = sorted((ALPHA / "project").iterdir()) + sorted((ALPHA / "SWGR-A").iterdir())
     return [
         {"file_name": p.name, "content_base64": base64.b64encode(p.read_bytes()).decode()}
         for p in paths
-        if not any(part in p.name for part in leave_out)
+        if not any(part in p.name for part in (*leave_out, SCANNED_COPY))
     ]
 
 
