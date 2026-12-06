@@ -8,7 +8,7 @@
       "drafts": {
         "schema": "releasegate/1.0",
         "tool": "draft_actions",
-        "run_id": "run_01M949NFJATFJPF29GSZ1G72J7",
+        "run_id": "run_01M957ZY9S9M7Y78F52SJ7RBNS",
         "as_of": "2026-12-07T09:00:00+05:30",
         "project_id": "ALPHA",
         "package_id": "GEN-1",
@@ -42,7 +42,7 @@
         "result": {
           "drafts": [
             {
-              "draft_id": "drf_01M949NFJATFJPF29GSZ1G72J6",
+              "draft_id": "drf_01M957ZY9S9M7Y78F52SJ7RBNR",
               "kind": "rfi",
               "status": "draft",
               "project_id": "ALPHA",
@@ -55,7 +55,7 @@
                   "text": "The conservative window closed: the latest safe release was 1 December 2026, 6 days before 7 December 2026; the shortest quoted lead time still works if the latest safe release is 12 January 2027 or earlier. Needed: Written confirmation from the supplier that GEN-1 can leave the factory by 2027-12-28, or a revised required-on-site date. Question: Can GEN-1 still leave your factory by 2027-12-28 if we act today (quote Q-GN-5502)?",
                   "sources": [
                     {
-                      "run_id": "run_01M949MWMAWQDB3B36RNBJV66D",
+                      "run_id": "run_01M957Z8P2NY94KE50HARKXTC1",
                       "tool": "compute_release_window",
                       "rule": "handoff",
                       "status": null
@@ -67,7 +67,7 @@
                   "text": "Quote Q-GN-5502 was valid until 30 June 2026, so its lead time is no longer confirmed. Needed: A written reconfirmation or revision of the quoted lead time. Question: Is the 50-56 week lead time in quote Q-GN-5502 still valid?",
                   "sources": [
                     {
-                      "run_id": "run_01M949MWMAWQDB3B36RNBJV66D",
+                      "run_id": "run_01M957Z8P2NY94KE50HARKXTC1",
                       "tool": "compute_release_window",
                       "rule": "handoff",
                       "status": null
@@ -96,7 +96,7 @@
       "drafts": {
         "schema": "releasegate/1.0",
         "tool": "draft_actions",
-        "run_id": "run_01M949NFJATFJPF29GSZ1G72JB",
+        "run_id": "run_01M957ZY9S9M7Y78F52SJ7RBNX",
         "as_of": "2026-12-07T09:00:00+05:30",
         "project_id": "ALPHA",
         "package_id": "SWBD-1",
@@ -237,7 +237,7 @@
         "result": {
           "drafts": [
             {
-              "draft_id": "drf_01M949NFJATFJPF29GSZ1G72J8",
+              "draft_id": "drf_01M957ZY9S9M7Y78F52SJ7RBNT",
               "kind": "rfi",
               "status": "draft",
               "project_id": "ALPHA",
@@ -250,13 +250,13 @@
                   "text": "Release-blocking note 1 on revision A of 26 24 13-001 is open. Needed: Written confirmation from the engineer of record that note 1 on revision A is fully resolved, or a revised submittal. Question: Is note 1 on revision A ('Main breaker trip is shown as 2500AT. The panel schedule requires 3000AT. Revise.') resolved?",
                   "sources": [
                     {
-                      "run_id": "run_01M949MX0DWP118MDASXD0FFAR",
+                      "run_id": "run_01M957Z96V53C67E33GCWBKZXR",
                       "tool": "check_release_readiness",
                       "rule": "R4",
                       "status": null
                     },
                     {
-                      "run_id": "run_01M949MX0DWP118MDASXD0FFAR",
+                      "run_id": "run_01M957Z96V53C67E33GCWBKZXR",
                       "tool": "check_release_readiness",
                       "rule": "R4",
                       "status": "fail"
@@ -352,7 +352,7 @@
               "synthetic_data": true
             },
             {
-              "draft_id": "drf_01M949NFJATFJPF29GSZ1G72J9",
+              "draft_id": "drf_01M957ZY9S9M7Y78F52SJ7RBNV",
               "kind": "rfi",
               "status": "draft",
               "project_id": "ALPHA",
@@ -365,13 +365,13 @@
                   "text": "262413-001_RevA_reviewed_photo.jpg could not be read. Needed: A native PDF or a legible rescan of 262413-001_RevA_reviewed_photo.jpg, or a note saying what the document is. Question: Evidence completeness: Which documents support each prerequisite of SWBD-1?",
                   "sources": [
                     {
-                      "run_id": "run_01M949MX0DWP118MDASXD0FFAR",
+                      "run_id": "run_01M957Z96V53C67E33GCWBKZXR",
                       "tool": "check_release_readiness",
                       "rule": "R10",
                       "status": null
                     },
                     {
-                      "run_id": "run_01M949MX0DWP118MDASXD0FFAR",
+                      "run_id": "run_01M957Z96V53C67E33GCWBKZXR",
                       "tool": "check_release_readiness",
                       "rule": "R10",
                       "status": "unresolved"
@@ -385,7 +385,7 @@
               "synthetic_data": true
             },
             {
-              "draft_id": "drf_01M949NFJATFJPF29GSZ1G72JA",
+              "draft_id": "drf_01M957ZY9S9M7Y78F52SJ7RBNW",
               "kind": "rfi",
               "status": "draft",
               "project_id": "ALPHA",
@@ -398,7 +398,7 @@
                   "text": "Quote Q-SB-1190 was valid until 2 August 2026, so its lead time is no longer confirmed. Needed: A written reconfirmation or revision of the quoted lead time. Question: Is the 26-30 week lead time in quote Q-SB-1190 still valid?",
                   "sources": [
                     {
-                      "run_id": "run_01M949MX0KJKTP50CGGE5S4299",
+                      "run_id": "run_01M957Z97254GPZCAKHQPP13GE",
                       "tool": "compute_release_window",
                       "rule": "handoff",
                       "status": null
@@ -425,7 +425,7 @@
       "drafts": {
         "schema": "releasegate/1.0",
         "tool": "draft_actions",
-        "run_id": "run_01M949NFJBJQQ9TRQ68VWDDZ86",
+        "run_id": "run_01M957ZY9TWSC8K30EHHVMVPA3",
         "as_of": "2026-12-07T09:00:00+05:30",
         "project_id": "ALPHA",
         "package_id": "SWGR-A",
@@ -728,7 +728,7 @@
         "result": {
           "drafts": [
             {
-              "draft_id": "drf_01M949NFJBJQQ9TRQ68VWDDZ83",
+              "draft_id": "drf_01M957ZY9S9M7Y78F52SJ7RBNY",
               "kind": "resubmittal_request",
               "status": "draft",
               "project_id": "ALPHA",
@@ -741,7 +741,7 @@
                   "text": "Main bus ampacity changed from 3200 A to 4000 A by PO Rev 3 after the 2026-08-14 approval; approved submittal Rev B shows 3200 A, so the change is not covered and needs a new approval.",
                   "sources": [
                     {
-                      "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+                      "run_id": "run_01M957ZV91FQQ0A7486TK266N1",
                       "tool": "check_release_readiness",
                       "rule": "R5",
                       "status": "fail"
@@ -758,7 +758,7 @@
                   "text": "Main breaker frame changed from 3200 A to 4000 A by PO Rev 3 after the 2026-08-14 approval; approved submittal Rev B shows 3200 A, so the change is not covered and needs a new approval.",
                   "sources": [
                     {
-                      "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+                      "run_id": "run_01M957ZV91FQQ0A7486TK266N1",
                       "tool": "check_release_readiness",
                       "rule": "R5",
                       "status": "fail"
@@ -775,7 +775,7 @@
                   "text": "Main breaker trip changed from 3200 A to 4000 A by PO Rev 3 after the 2026-08-14 approval; approved submittal Rev B shows 3200 A, so the change is not covered and needs a new approval.",
                   "sources": [
                     {
-                      "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+                      "run_id": "run_01M957ZV91FQQ0A7486TK266N1",
                       "tool": "check_release_readiness",
                       "rule": "R5",
                       "status": "fail"
@@ -985,7 +985,7 @@
               "synthetic_data": true
             },
             {
-              "draft_id": "drf_01M949NFJBJQQ9TRQ68VWDDZ84",
+              "draft_id": "drf_01M957ZY9TWSC8K30EHHVMVPA1",
               "kind": "rfi",
               "status": "draft",
               "project_id": "ALPHA",
@@ -998,25 +998,25 @@
                   "text": "The main bus ampacity changed in PO Rev 3 after the submittal was approved. Needed: An approved resubmittal showing main bus ampacity 4000 A as PO Rev 3 requires, or a PO revision that matches approved submittal Rev B. Question: Configuration match: Do the controlling purchase order and the approved submittal for SWGR-A agree on every release-critical attribute?",
                   "sources": [
                     {
-                      "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+                      "run_id": "run_01M957ZV91FQQ0A7486TK266N1",
                       "tool": "check_release_readiness",
                       "rule": "R5",
                       "status": null
                     },
                     {
-                      "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+                      "run_id": "run_01M957ZV91FQQ0A7486TK266N1",
                       "tool": "check_release_readiness",
                       "rule": "R5",
                       "status": "fail"
                     },
                     {
-                      "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+                      "run_id": "run_01M957ZV91FQQ0A7486TK266N1",
                       "tool": "check_release_readiness",
                       "rule": "R5",
                       "status": "fail"
                     },
                     {
-                      "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+                      "run_id": "run_01M957ZV91FQQ0A7486TK266N1",
                       "tool": "check_release_readiness",
                       "rule": "R5",
                       "status": "fail"
@@ -1041,25 +1041,25 @@
                   "text": "The main breaker frame changed in PO Rev 3 after the submittal was approved. Needed: An approved resubmittal showing main breaker frame 4000 A as PO Rev 3 requires, or a PO revision that matches approved submittal Rev B. Question: Configuration match: Do the controlling purchase order and the approved submittal for SWGR-A agree on every release-critical attribute?",
                   "sources": [
                     {
-                      "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+                      "run_id": "run_01M957ZV91FQQ0A7486TK266N1",
                       "tool": "check_release_readiness",
                       "rule": "R5",
                       "status": null
                     },
                     {
-                      "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+                      "run_id": "run_01M957ZV91FQQ0A7486TK266N1",
                       "tool": "check_release_readiness",
                       "rule": "R5",
                       "status": "fail"
                     },
                     {
-                      "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+                      "run_id": "run_01M957ZV91FQQ0A7486TK266N1",
                       "tool": "check_release_readiness",
                       "rule": "R5",
                       "status": "fail"
                     },
                     {
-                      "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+                      "run_id": "run_01M957ZV91FQQ0A7486TK266N1",
                       "tool": "check_release_readiness",
                       "rule": "R5",
                       "status": "fail"
@@ -1084,25 +1084,25 @@
                   "text": "The main breaker trip changed in PO Rev 3 after the submittal was approved. Needed: An approved resubmittal showing main breaker trip 4000 A as PO Rev 3 requires, or a PO revision that matches approved submittal Rev B. Question: Configuration match: Do the controlling purchase order and the approved submittal for SWGR-A agree on every release-critical attribute?",
                   "sources": [
                     {
-                      "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+                      "run_id": "run_01M957ZV91FQQ0A7486TK266N1",
                       "tool": "check_release_readiness",
                       "rule": "R5",
                       "status": null
                     },
                     {
-                      "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+                      "run_id": "run_01M957ZV91FQQ0A7486TK266N1",
                       "tool": "check_release_readiness",
                       "rule": "R5",
                       "status": "fail"
                     },
                     {
-                      "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+                      "run_id": "run_01M957ZV91FQQ0A7486TK266N1",
                       "tool": "check_release_readiness",
                       "rule": "R5",
                       "status": "fail"
                     },
                     {
-                      "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+                      "run_id": "run_01M957ZV91FQQ0A7486TK266N1",
                       "tool": "check_release_readiness",
                       "rule": "R5",
                       "status": "fail"
@@ -1320,7 +1320,7 @@
               "synthetic_data": true
             },
             {
-              "draft_id": "drf_01M949NFJBJQQ9TRQ68VWDDZ85",
+              "draft_id": "drf_01M957ZY9TWSC8K30EHHVMVPA2",
               "kind": "rfi",
               "status": "draft",
               "project_id": "ALPHA",
@@ -1333,7 +1333,7 @@
                   "text": "Quote Q-SG-2231 was valid until 10 July 2026, so its lead time is no longer confirmed. Needed: A written reconfirmation or revision of the quoted lead time. Question: Is the 38-44 week lead time in quote Q-SG-2231 still valid?",
                   "sources": [
                     {
-                      "run_id": "run_01M949NCDSBJXRH6BF40SW99T1",
+                      "run_id": "run_01M957ZV9C7TX1H7H3Z89V4758",
                       "tool": "compute_release_window",
                       "rule": "handoff",
                       "status": null
@@ -1360,7 +1360,7 @@
       "drafts": {
         "schema": "releasegate/1.0",
         "tool": "draft_actions",
-        "run_id": "run_01M949NFJBJQQ9TRQ68VWDDZ88",
+        "run_id": "run_01M957ZY9TWSC8K30EHHVMVPA5",
         "as_of": "2026-12-07T09:00:00+05:30",
         "project_id": "ALPHA",
         "package_id": "SWGR-B",
@@ -1394,7 +1394,7 @@
         "result": {
           "drafts": [
             {
-              "draft_id": "drf_01M949NFJBJQQ9TRQ68VWDDZ87",
+              "draft_id": "drf_01M957ZY9TWSC8K30EHHVMVPA4",
               "kind": "rfi",
               "status": "draft",
               "project_id": "ALPHA",
@@ -1407,7 +1407,7 @@
                   "text": "Quote Q-SG-2240 was valid until 24 July 2026, so its lead time is no longer confirmed. Needed: A written reconfirmation or revision of the quoted lead time. Question: Is the 46-52 week lead time in quote Q-SG-2240 still valid?",
                   "sources": [
                     {
-                      "run_id": "run_01M949NCXF4Z6D5H5ZZG6VMRR6",
+                      "run_id": "run_01M957ZVVN39Z8HWKR7BZ1XTAN",
                       "tool": "compute_release_window",
                       "rule": "handoff",
                       "status": null
@@ -1436,7 +1436,7 @@
       "drafts": {
         "schema": "releasegate/1.0",
         "tool": "draft_actions",
-        "run_id": "run_01M949NFJBJQQ9TRQ68VWDDZ8A",
+        "run_id": "run_01M957ZY9TWSC8K30EHHVMVPA7",
         "as_of": "2026-12-07T09:00:00+05:30",
         "project_id": "ALPHA",
         "package_id": "UPS-1",
@@ -1470,7 +1470,7 @@
         "result": {
           "drafts": [
             {
-              "draft_id": "drf_01M949NFJBJQQ9TRQ68VWDDZ89",
+              "draft_id": "drf_01M957ZY9TWSC8K30EHHVMVPA6",
               "kind": "rfi",
               "status": "draft",
               "project_id": "ALPHA",
@@ -1483,7 +1483,7 @@
                   "text": "Quote Q-UPS-0418 was valid until 12 August 2026, so its lead time is no longer confirmed. Needed: A written reconfirmation or revision of the quoted lead time. Question: Is the 24-28 week lead time in quote Q-UPS-0418 still valid?",
                   "sources": [
                     {
-                      "run_id": "run_01M949NDARCEQ7R6VQAMFWZM2J",
+                      "run_id": "run_01M957ZW89903R5Q6SNEW4NJY7",
                       "tool": "compute_release_window",
                       "rule": "handoff",
                       "status": null
@@ -1512,7 +1512,7 @@
       "drafts": {
         "schema": "releasegate/1.0",
         "tool": "draft_actions",
-        "run_id": "run_01M949NFJBJQQ9TRQ68VWDDZ8C",
+        "run_id": "run_01M957ZY9VMB7ZCWNE6E45C93W",
         "as_of": "2026-12-07T09:00:00+05:30",
         "project_id": "ALPHA",
         "package_id": "XFMR-2",
@@ -1593,7 +1593,7 @@
         "result": {
           "drafts": [
             {
-              "draft_id": "drf_01M949NFJBJQQ9TRQ68VWDDZ8B",
+              "draft_id": "drf_01M957ZY9VMB7ZCWNE6E45C93V",
               "kind": "rfi",
               "status": "draft",
               "project_id": "ALPHA",
@@ -1606,13 +1606,13 @@
                   "text": "Quote Q-7731 does not state what event starts the lead-time clock or whether the weeks are calendar or working weeks. Needed: A written quote revision from Rowanbrae Energy Apparatus that states what event starts the lead-time clock or whether the weeks are calendar or working weeks. Question: For quote Q-7731 (XFMR-2), please confirm in writing: (1) which event starts the lead time of 30–36 weeks: receipt of the purchase order (ARO), approval of the shop drawings, or release to manufacture; (2) whether the lead time of 30–36 weeks is in calendar weeks or working weeks.",
                   "sources": [
                     {
-                      "run_id": "run_01M949NDNF3A7ZSB1QBS0DSATW",
+                      "run_id": "run_01M957ZWKMXQ8M1MERBAJQKASF",
                       "tool": "check_release_readiness",
                       "rule": "R10",
                       "status": null
                     },
                     {
-                      "run_id": "run_01M949NDNF3A7ZSB1QBS0DSATW",
+                      "run_id": "run_01M957ZWKMXQ8M1MERBAJQKASF",
                       "tool": "check_release_readiness",
                       "rule": "R10",
                       "status": "unresolved"
@@ -1627,7 +1627,7 @@
                   "text": "The quote's lead-time wording is ambiguous: The lead time is given as '30–36 weeks' without saying whether these are calendar weeks or working weeks.; The quote gives a lead time of '30–36 weeks' but does not say what event starts the clock.; The quote does not say whether the lead time is in calendar or working weeks. Needed: A written quote revision or confirmation that states what starts the lead-time clock and whether the lead time is in calendar weeks or working weeks. Question: For quote Q-7731 (XFMR-2), please confirm in writing: (1) which event starts the lead time of 30–36 weeks: receipt of the purchase order (ARO), approval of the shop drawings, or release to manufacture; (2) whether the lead time of 30–36 weeks is in calendar weeks or working weeks.",
                   "sources": [
                     {
-                      "run_id": "run_01M949NDNYY3HJHD0FREKXWB56",
+                      "run_id": "run_01M957ZWKVKTS2KEANX5Z6M6G4",
                       "tool": "compute_release_window",
                       "rule": "handoff",
                       "status": null

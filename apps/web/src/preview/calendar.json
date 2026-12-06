@@ -9,11 +9,11 @@
       "project_id": "ALPHA",
       "package_id": "GEN-1",
       "title": "GEN-1: latest safe release",
-      "description": "SYNTHETIC DATA.\nLatest safe release date for ALPHA/GEN-1: 2026-12-01.\nClosed: this date passed 6 days before 2026-12-07.\n\nSources:\n- run run_01M949MWMAWQDB3B36RNBJV66D, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 59: \"2028-01-25 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_69b4b20913f01df2921bd363, page 1: \"50-56 calendar weeks\" (sha256 69b4b20913f0)\n[4] doc_69b4b20913f01df2921bd363, page 1: \"after release to manufacture\" (sha256 69b4b20913f0)\n[5] doc_69b4b20913f01df2921bd363, page 1: \"14 calendar days\" (sha256 69b4b20913f0)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_69b4b20913f01df2921bd363, page 1: \"2026-06-30\" (sha256 69b4b20913f0)",
+      "description": "SYNTHETIC DATA.\nLatest safe release date for ALPHA/GEN-1: 2026-12-01.\nClosed: this date passed 6 days before 2026-12-07.\n\nSources:\n- run run_01M957Z8P2NY94KE50HARKXTC1, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 59: \"2028-01-25 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_69b4b20913f01df2921bd363, page 1: \"50-56 calendar weeks\" (sha256 69b4b20913f0)\n[4] doc_69b4b20913f01df2921bd363, page 1: \"after release to manufacture\" (sha256 69b4b20913f0)\n[5] doc_69b4b20913f01df2921bd363, page 1: \"14 calendar days\" (sha256 69b4b20913f0)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_69b4b20913f01df2921bd363, page 1: \"2026-06-30\" (sha256 69b4b20913f0)",
       "role": null,
       "sources": [
         {
-          "run_id": "run_01M949MWMAWQDB3B36RNBJV66D",
+          "run_id": "run_01M957Z8P2NY94KE50HARKXTC1",
           "tool": "compute_release_window",
           "rule": null
         }
@@ -161,11 +161,11 @@
       "project_id": "ALPHA",
       "package_id": "GEN-1",
       "title": "GEN-1: buyer to act",
-      "description": "SYNTHETIC DATA.\nDue 2026-12-07 for the buyer on ALPHA/GEN-1.\nReason: The conservative window closed: the latest safe release was 1 December 2026, 6 days before 7 December 2026; the shortest quoted lead time still works if the latest safe release is 12 January 2027 or earlier.\nEvidence needed: Written confirmation from the supplier that GEN-1 can leave the factory by 2027-12-28, or a revised required-on-site date.\nQuestion: Can GEN-1 still leave your factory by 2027-12-28 if we act today (quote Q-GN-5502)?\n\nSources:\n- run run_01M949MWMAWQDB3B36RNBJV66D, tool compute_release_window\n\nEvidence:\n[1] doc_69b4b20913f01df2921bd363, page 1: \"2026-06-30\" (sha256 69b4b20913f0)",
+      "description": "SYNTHETIC DATA.\nDue 2026-12-07 for the buyer on ALPHA/GEN-1.\nReason: The conservative window closed: the latest safe release was 1 December 2026, 6 days before 7 December 2026; the shortest quoted lead time still works if the latest safe release is 12 January 2027 or earlier.\nEvidence needed: Written confirmation from the supplier that GEN-1 can leave the factory by 2027-12-28, or a revised required-on-site date.\nQuestion: Can GEN-1 still leave your factory by 2027-12-28 if we act today (quote Q-GN-5502)?\n\nSources:\n- run run_01M957Z8P2NY94KE50HARKXTC1, tool compute_release_window\n\nEvidence:\n[1] doc_69b4b20913f01df2921bd363, page 1: \"2026-06-30\" (sha256 69b4b20913f0)",
       "role": "buyer",
       "sources": [
         {
-          "run_id": "run_01M949MWMAWQDB3B36RNBJV66D",
+          "run_id": "run_01M957Z8P2NY94KE50HARKXTC1",
           "tool": "compute_release_window",
           "rule": null
         }
@@ -200,11 +200,11 @@
       "project_id": "ALPHA",
       "package_id": "GEN-1",
       "title": "GEN-1: buyer to act",
-      "description": "SYNTHETIC DATA.\nDue 2026-12-07 for the buyer on ALPHA/GEN-1.\nReason: Quote Q-GN-5502 was valid until 30 June 2026, so its lead time is no longer confirmed.\nEvidence needed: A written reconfirmation or revision of the quoted lead time.\nQuestion: Is the 50-56 week lead time in quote Q-GN-5502 still valid?\n\nSources:\n- run run_01M949MWMAWQDB3B36RNBJV66D, tool compute_release_window\n\nEvidence:\n[1] doc_69b4b20913f01df2921bd363, page 1: \"2026-06-30\" (sha256 69b4b20913f0)",
+      "description": "SYNTHETIC DATA.\nDue 2026-12-07 for the buyer on ALPHA/GEN-1.\nReason: Quote Q-GN-5502 was valid until 30 June 2026, so its lead time is no longer confirmed.\nEvidence needed: A written reconfirmation or revision of the quoted lead time.\nQuestion: Is the 50-56 week lead time in quote Q-GN-5502 still valid?\n\nSources:\n- run run_01M957Z8P2NY94KE50HARKXTC1, tool compute_release_window\n\nEvidence:\n[1] doc_69b4b20913f01df2921bd363, page 1: \"2026-06-30\" (sha256 69b4b20913f0)",
       "role": "buyer",
       "sources": [
         {
-          "run_id": "run_01M949MWMAWQDB3B36RNBJV66D",
+          "run_id": "run_01M957Z8P2NY94KE50HARKXTC1",
           "tool": "compute_release_window",
           "rule": null
         }
@@ -239,11 +239,11 @@
       "project_id": "ALPHA",
       "package_id": "SWGR-B",
       "title": "SWGR-B: buyer to act",
-      "description": "SYNTHETIC DATA.\nDue 2026-12-08 for the buyer on ALPHA/SWGR-B.\nReason: Quote Q-SG-2240 was valid until 24 July 2026, so its lead time is no longer confirmed.\nEvidence needed: A written reconfirmation or revision of the quoted lead time.\nQuestion: Is the 46-52 week lead time in quote Q-SG-2240 still valid?\n\nSources:\n- run run_01M949NCXF4Z6D5H5ZZG6VMRR6, tool compute_release_window\n\nEvidence:\n[1] doc_f2b09138750036f808c7b3b7, page 1: \"2026-07-24\" (sha256 f2b091387500)",
+      "description": "SYNTHETIC DATA.\nDue 2026-12-08 for the buyer on ALPHA/SWGR-B.\nReason: Quote Q-SG-2240 was valid until 24 July 2026, so its lead time is no longer confirmed.\nEvidence needed: A written reconfirmation or revision of the quoted lead time.\nQuestion: Is the 46-52 week lead time in quote Q-SG-2240 still valid?\n\nSources:\n- run run_01M957ZVVN39Z8HWKR7BZ1XTAN, tool compute_release_window\n\nEvidence:\n[1] doc_f2b09138750036f808c7b3b7, page 1: \"2026-07-24\" (sha256 f2b091387500)",
       "role": "buyer",
       "sources": [
         {
-          "run_id": "run_01M949NCXF4Z6D5H5ZZG6VMRR6",
+          "run_id": "run_01M957ZVVN39Z8HWKR7BZ1XTAN",
           "tool": "compute_release_window",
           "rule": null
         }
@@ -278,11 +278,11 @@
       "project_id": "ALPHA",
       "package_id": "SWGR-B",
       "title": "SWGR-B: latest safe release",
-      "description": "SYNTHETIC DATA.\nLatest safe release date for ALPHA/SWGR-B: 2026-12-10.\nOpen: 3 days left as of 2026-12-07.\n\nSources:\n- run run_01M949NCXF4Z6D5H5ZZG6VMRR6, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 45: \"2028-01-03 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_f2b09138750036f808c7b3b7, page 1: \"46-52 calendar weeks\" (sha256 f2b091387500)\n[4] doc_f2b09138750036f808c7b3b7, page 1: \"after release to manufacture\" (sha256 f2b091387500)\n[5] doc_f2b09138750036f808c7b3b7, page 1: \"11 calendar days\" (sha256 f2b091387500)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_f2b09138750036f808c7b3b7, page 1: \"2026-07-24\" (sha256 f2b091387500)",
+      "description": "SYNTHETIC DATA.\nLatest safe release date for ALPHA/SWGR-B: 2026-12-10.\nOpen: 3 days left as of 2026-12-07.\n\nSources:\n- run run_01M957ZVVN39Z8HWKR7BZ1XTAN, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 45: \"2028-01-03 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_f2b09138750036f808c7b3b7, page 1: \"46-52 calendar weeks\" (sha256 f2b091387500)\n[4] doc_f2b09138750036f808c7b3b7, page 1: \"after release to manufacture\" (sha256 f2b091387500)\n[5] doc_f2b09138750036f808c7b3b7, page 1: \"11 calendar days\" (sha256 f2b091387500)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_f2b09138750036f808c7b3b7, page 1: \"2026-07-24\" (sha256 f2b091387500)",
       "role": null,
       "sources": [
         {
-          "run_id": "run_01M949NCXF4Z6D5H5ZZG6VMRR6",
+          "run_id": "run_01M957ZVVN39Z8HWKR7BZ1XTAN",
           "tool": "compute_release_window",
           "rule": null
         }
@@ -430,11 +430,11 @@
       "project_id": "ALPHA",
       "package_id": "SWGR-A",
       "title": "SWGR-A: buyer to act",
-      "description": "SYNTHETIC DATA.\nDue 2026-12-14 for the buyer on ALPHA/SWGR-A.\nReason: Quote Q-SG-2231 was valid until 10 July 2026, so its lead time is no longer confirmed.\nEvidence needed: A written reconfirmation or revision of the quoted lead time.\nQuestion: Is the 38-44 week lead time in quote Q-SG-2231 still valid?\n\nSources:\n- run run_01M949NCDSBJXRH6BF40SW99T1, tool compute_release_window\n\nEvidence:\n[1] doc_0aaeca246e42998d5fed2bfd, page 1: \"2026-07-10\" (sha256 0aaeca246e42)",
+      "description": "SYNTHETIC DATA.\nDue 2026-12-14 for the buyer on ALPHA/SWGR-A.\nReason: Quote Q-SG-2231 was valid until 10 July 2026, so its lead time is no longer confirmed.\nEvidence needed: A written reconfirmation or revision of the quoted lead time.\nQuestion: Is the 38-44 week lead time in quote Q-SG-2231 still valid?\n\nSources:\n- run run_01M957ZV9C7TX1H7H3Z89V4758, tool compute_release_window\n\nEvidence:\n[1] doc_0aaeca246e42998d5fed2bfd, page 1: \"2026-07-10\" (sha256 0aaeca246e42)",
       "role": "buyer",
       "sources": [
         {
-          "run_id": "run_01M949NCDSBJXRH6BF40SW99T1",
+          "run_id": "run_01M957ZV9C7TX1H7H3Z89V4758",
           "tool": "compute_release_window",
           "rule": null
         }
@@ -469,11 +469,11 @@
       "project_id": "ALPHA",
       "package_id": "SWGR-A",
       "title": "SWGR-A: latest safe release",
-      "description": "SYNTHETIC DATA.\nLatest safe release date for ALPHA/SWGR-A: 2026-12-16.\nOpen: 9 days left as of 2026-12-07.\n\nSources:\n- run run_01M949NCDSBJXRH6BF40SW99T1, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 24: \"2027-11-15 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_0aaeca246e42998d5fed2bfd, page 1: \"38-44 calendar weeks\" (sha256 0aaeca246e42)\n[4] doc_0aaeca246e42998d5fed2bfd, page 1: \"after release to manufacture\" (sha256 0aaeca246e42)\n[5] doc_0aaeca246e42998d5fed2bfd, page 1: \"12 calendar days\" (sha256 0aaeca246e42)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_0aaeca246e42998d5fed2bfd, page 1: \"2026-07-10\" (sha256 0aaeca246e42)",
+      "description": "SYNTHETIC DATA.\nLatest safe release date for ALPHA/SWGR-A: 2026-12-16.\nOpen: 9 days left as of 2026-12-07.\n\nSources:\n- run run_01M957ZV9C7TX1H7H3Z89V4758, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 24: \"2027-11-15 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_0aaeca246e42998d5fed2bfd, page 1: \"38-44 calendar weeks\" (sha256 0aaeca246e42)\n[4] doc_0aaeca246e42998d5fed2bfd, page 1: \"after release to manufacture\" (sha256 0aaeca246e42)\n[5] doc_0aaeca246e42998d5fed2bfd, page 1: \"12 calendar days\" (sha256 0aaeca246e42)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_0aaeca246e42998d5fed2bfd, page 1: \"2026-07-10\" (sha256 0aaeca246e42)",
       "role": null,
       "sources": [
         {
-          "run_id": "run_01M949NCDSBJXRH6BF40SW99T1",
+          "run_id": "run_01M957ZV9C7TX1H7H3Z89V4758",
           "tool": "compute_release_window",
           "rule": null
         }
@@ -621,11 +621,11 @@
       "project_id": "ALPHA",
       "package_id": "SWBD-1",
       "title": "SWBD-1: buyer to act",
-      "description": "SYNTHETIC DATA.\nDue 2026-12-19 for the buyer on ALPHA/SWBD-1.\nReason: Quote Q-SB-1190 was valid until 2 August 2026, so its lead time is no longer confirmed.\nEvidence needed: A written reconfirmation or revision of the quoted lead time.\nQuestion: Is the 26-30 week lead time in quote Q-SB-1190 still valid?\n\nSources:\n- run run_01M949MX0KJKTP50CGGE5S4299, tool compute_release_window\n\nEvidence:\n[1] doc_e7cd888f8b864c6de1ffd6db, page 1: \"2026-08-02\" (sha256 e7cd888f8b86)",
+      "description": "SYNTHETIC DATA.\nDue 2026-12-19 for the buyer on ALPHA/SWBD-1.\nReason: Quote Q-SB-1190 was valid until 2 August 2026, so its lead time is no longer confirmed.\nEvidence needed: A written reconfirmation or revision of the quoted lead time.\nQuestion: Is the 26-30 week lead time in quote Q-SB-1190 still valid?\n\nSources:\n- run run_01M957Z97254GPZCAKHQPP13GE, tool compute_release_window\n\nEvidence:\n[1] doc_e7cd888f8b864c6de1ffd6db, page 1: \"2026-08-02\" (sha256 e7cd888f8b86)",
       "role": "buyer",
       "sources": [
         {
-          "run_id": "run_01M949MX0KJKTP50CGGE5S4299",
+          "run_id": "run_01M957Z97254GPZCAKHQPP13GE",
           "tool": "compute_release_window",
           "rule": null
         }
@@ -660,11 +660,11 @@
       "project_id": "ALPHA",
       "package_id": "SWBD-1",
       "title": "SWBD-1: latest safe release",
-      "description": "SYNTHETIC DATA.\nLatest safe release date for ALPHA/SWBD-1: 2026-12-22.\nOpen: 15 days left as of 2026-12-07.\n\nSources:\n- run run_01M949MX0KJKTP50CGGE5S4299, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 52: \"2027-08-10 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_e7cd888f8b864c6de1ffd6db, page 1: \"26-30 calendar weeks\" (sha256 e7cd888f8b86)\n[4] doc_e7cd888f8b864c6de1ffd6db, page 1: \"after release to manufacture\" (sha256 e7cd888f8b86)\n[5] doc_e7cd888f8b864c6de1ffd6db, page 1: \"7 calendar days\" (sha256 e7cd888f8b86)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_e7cd888f8b864c6de1ffd6db, page 1: \"2026-08-02\" (sha256 e7cd888f8b86)",
+      "description": "SYNTHETIC DATA.\nLatest safe release date for ALPHA/SWBD-1: 2026-12-22.\nOpen: 15 days left as of 2026-12-07.\n\nSources:\n- run run_01M957Z97254GPZCAKHQPP13GE, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 52: \"2027-08-10 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_e7cd888f8b864c6de1ffd6db, page 1: \"26-30 calendar weeks\" (sha256 e7cd888f8b86)\n[4] doc_e7cd888f8b864c6de1ffd6db, page 1: \"after release to manufacture\" (sha256 e7cd888f8b86)\n[5] doc_e7cd888f8b864c6de1ffd6db, page 1: \"7 calendar days\" (sha256 e7cd888f8b86)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_e7cd888f8b864c6de1ffd6db, page 1: \"2026-08-02\" (sha256 e7cd888f8b86)",
       "role": null,
       "sources": [
         {
-          "run_id": "run_01M949MX0KJKTP50CGGE5S4299",
+          "run_id": "run_01M957Z97254GPZCAKHQPP13GE",
           "tool": "compute_release_window",
           "rule": null
         }
@@ -812,11 +812,11 @@
       "project_id": "ALPHA",
       "package_id": "UPS-1",
       "title": "UPS-1: buyer to act",
-      "description": "SYNTHETIC DATA.\nDue 2027-01-04 for the buyer on ALPHA/UPS-1.\nReason: Quote Q-UPS-0418 was valid until 12 August 2026, so its lead time is no longer confirmed.\nEvidence needed: A written reconfirmation or revision of the quoted lead time.\nQuestion: Is the 24-28 week lead time in quote Q-UPS-0418 still valid?\n\nSources:\n- run run_01M949NDARCEQ7R6VQAMFWZM2J, tool compute_release_window\n\nEvidence:\n[1] doc_e076955d454a14151bbd99ce, page 1: \"2026-08-12\" (sha256 e076955d454a)",
+      "description": "SYNTHETIC DATA.\nDue 2027-01-04 for the buyer on ALPHA/UPS-1.\nReason: Quote Q-UPS-0418 was valid until 12 August 2026, so its lead time is no longer confirmed.\nEvidence needed: A written reconfirmation or revision of the quoted lead time.\nQuestion: Is the 24-28 week lead time in quote Q-UPS-0418 still valid?\n\nSources:\n- run run_01M957ZW89903R5Q6SNEW4NJY7, tool compute_release_window\n\nEvidence:\n[1] doc_e076955d454a14151bbd99ce, page 1: \"2026-08-12\" (sha256 e076955d454a)",
       "role": "buyer",
       "sources": [
         {
-          "run_id": "run_01M949NDARCEQ7R6VQAMFWZM2J",
+          "run_id": "run_01M957ZW89903R5Q6SNEW4NJY7",
           "tool": "compute_release_window",
           "rule": null
         }
@@ -851,11 +851,11 @@
       "project_id": "ALPHA",
       "package_id": "UPS-1",
       "title": "UPS-1: latest safe release",
-      "description": "SYNTHETIC DATA.\nLatest safe release date for ALPHA/UPS-1: 2027-01-06.\nOpen: 30 days left as of 2026-12-07.\n\nSources:\n- run run_01M949NDARCEQ7R6VQAMFWZM2J, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 38: \"2027-08-11 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_e076955d454a14151bbd99ce, page 1: \"24 to 28 calendar weeks\" (sha256 e076955d454a)\n[4] doc_e076955d454a14151bbd99ce, page 1: \"from written release for fabrication\" (sha256 e076955d454a)\n[5] doc_e076955d454a14151bbd99ce, page 1: \"7 calendar days\" (sha256 e076955d454a)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_e076955d454a14151bbd99ce, page 1: \"2026-08-12\" (sha256 e076955d454a)",
+      "description": "SYNTHETIC DATA.\nLatest safe release date for ALPHA/UPS-1: 2027-01-06.\nOpen: 30 days left as of 2026-12-07.\n\nSources:\n- run run_01M957ZW89903R5Q6SNEW4NJY7, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 38: \"2027-08-11 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_e076955d454a14151bbd99ce, page 1: \"24 to 28 calendar weeks\" (sha256 e076955d454a)\n[4] doc_e076955d454a14151bbd99ce, page 1: \"from written release for fabrication\" (sha256 e076955d454a)\n[5] doc_e076955d454a14151bbd99ce, page 1: \"7 calendar days\" (sha256 e076955d454a)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_e076955d454a14151bbd99ce, page 1: \"2026-08-12\" (sha256 e076955d454a)",
       "role": null,
       "sources": [
         {
-          "run_id": "run_01M949NDARCEQ7R6VQAMFWZM2J",
+          "run_id": "run_01M957ZW89903R5Q6SNEW4NJY7",
           "tool": "compute_release_window",
           "rule": null
         }
@@ -1003,11 +1003,11 @@
       "project_id": "ALPHA",
       "package_id": "GEN-1",
       "title": "GEN-1: optimistic release",
-      "description": "SYNTHETIC DATA.\nOptimistic release date for ALPHA/GEN-1: 2027-01-12.\nOpen: 36 days left as of 2026-12-07.\n\nSources:\n- run run_01M949MWMAWQDB3B36RNBJV66D, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 59: \"2028-01-25 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_69b4b20913f01df2921bd363, page 1: \"50-56 calendar weeks\" (sha256 69b4b20913f0)\n[4] doc_69b4b20913f01df2921bd363, page 1: \"after release to manufacture\" (sha256 69b4b20913f0)\n[5] doc_69b4b20913f01df2921bd363, page 1: \"14 calendar days\" (sha256 69b4b20913f0)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_69b4b20913f01df2921bd363, page 1: \"2026-06-30\" (sha256 69b4b20913f0)",
+      "description": "SYNTHETIC DATA.\nOptimistic release date for ALPHA/GEN-1: 2027-01-12.\nOpen: 36 days left as of 2026-12-07.\n\nSources:\n- run run_01M957Z8P2NY94KE50HARKXTC1, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 59: \"2028-01-25 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_69b4b20913f01df2921bd363, page 1: \"50-56 calendar weeks\" (sha256 69b4b20913f0)\n[4] doc_69b4b20913f01df2921bd363, page 1: \"after release to manufacture\" (sha256 69b4b20913f0)\n[5] doc_69b4b20913f01df2921bd363, page 1: \"14 calendar days\" (sha256 69b4b20913f0)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_69b4b20913f01df2921bd363, page 1: \"2026-06-30\" (sha256 69b4b20913f0)",
       "role": null,
       "sources": [
         {
-          "run_id": "run_01M949MWMAWQDB3B36RNBJV66D",
+          "run_id": "run_01M957Z8P2NY94KE50HARKXTC1",
           "tool": "compute_release_window",
           "rule": null
         }
@@ -1155,11 +1155,11 @@
       "project_id": "ALPHA",
       "package_id": "SWBD-1",
       "title": "SWBD-1: optimistic release",
-      "description": "SYNTHETIC DATA.\nOptimistic release date for ALPHA/SWBD-1: 2027-01-19.\nOpen: 43 days left as of 2026-12-07.\n\nSources:\n- run run_01M949MX0KJKTP50CGGE5S4299, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 52: \"2027-08-10 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_e7cd888f8b864c6de1ffd6db, page 1: \"26-30 calendar weeks\" (sha256 e7cd888f8b86)\n[4] doc_e7cd888f8b864c6de1ffd6db, page 1: \"after release to manufacture\" (sha256 e7cd888f8b86)\n[5] doc_e7cd888f8b864c6de1ffd6db, page 1: \"7 calendar days\" (sha256 e7cd888f8b86)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_e7cd888f8b864c6de1ffd6db, page 1: \"2026-08-02\" (sha256 e7cd888f8b86)",
+      "description": "SYNTHETIC DATA.\nOptimistic release date for ALPHA/SWBD-1: 2027-01-19.\nOpen: 43 days left as of 2026-12-07.\n\nSources:\n- run run_01M957Z97254GPZCAKHQPP13GE, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 52: \"2027-08-10 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_e7cd888f8b864c6de1ffd6db, page 1: \"26-30 calendar weeks\" (sha256 e7cd888f8b86)\n[4] doc_e7cd888f8b864c6de1ffd6db, page 1: \"after release to manufacture\" (sha256 e7cd888f8b86)\n[5] doc_e7cd888f8b864c6de1ffd6db, page 1: \"7 calendar days\" (sha256 e7cd888f8b86)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_e7cd888f8b864c6de1ffd6db, page 1: \"2026-08-02\" (sha256 e7cd888f8b86)",
       "role": null,
       "sources": [
         {
-          "run_id": "run_01M949MX0KJKTP50CGGE5S4299",
+          "run_id": "run_01M957Z97254GPZCAKHQPP13GE",
           "tool": "compute_release_window",
           "rule": null
         }
@@ -1307,11 +1307,11 @@
       "project_id": "ALPHA",
       "package_id": "SWGR-B",
       "title": "SWGR-B: optimistic release",
-      "description": "SYNTHETIC DATA.\nOptimistic release date for ALPHA/SWGR-B: 2027-01-21.\nOpen: 45 days left as of 2026-12-07.\n\nSources:\n- run run_01M949NCXF4Z6D5H5ZZG6VMRR6, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 45: \"2028-01-03 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_f2b09138750036f808c7b3b7, page 1: \"46-52 calendar weeks\" (sha256 f2b091387500)\n[4] doc_f2b09138750036f808c7b3b7, page 1: \"after release to manufacture\" (sha256 f2b091387500)\n[5] doc_f2b09138750036f808c7b3b7, page 1: \"11 calendar days\" (sha256 f2b091387500)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_f2b09138750036f808c7b3b7, page 1: \"2026-07-24\" (sha256 f2b091387500)",
+      "description": "SYNTHETIC DATA.\nOptimistic release date for ALPHA/SWGR-B: 2027-01-21.\nOpen: 45 days left as of 2026-12-07.\n\nSources:\n- run run_01M957ZVVN39Z8HWKR7BZ1XTAN, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 45: \"2028-01-03 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_f2b09138750036f808c7b3b7, page 1: \"46-52 calendar weeks\" (sha256 f2b091387500)\n[4] doc_f2b09138750036f808c7b3b7, page 1: \"after release to manufacture\" (sha256 f2b091387500)\n[5] doc_f2b09138750036f808c7b3b7, page 1: \"11 calendar days\" (sha256 f2b091387500)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_f2b09138750036f808c7b3b7, page 1: \"2026-07-24\" (sha256 f2b091387500)",
       "role": null,
       "sources": [
         {
-          "run_id": "run_01M949NCXF4Z6D5H5ZZG6VMRR6",
+          "run_id": "run_01M957ZVVN39Z8HWKR7BZ1XTAN",
           "tool": "compute_release_window",
           "rule": null
         }
@@ -1459,11 +1459,11 @@
       "project_id": "ALPHA",
       "package_id": "SWGR-A",
       "title": "SWGR-A: optimistic release",
-      "description": "SYNTHETIC DATA.\nOptimistic release date for ALPHA/SWGR-A: 2027-01-27.\nOpen: 51 days left as of 2026-12-07.\n\nSources:\n- run run_01M949NCDSBJXRH6BF40SW99T1, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 24: \"2027-11-15 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_0aaeca246e42998d5fed2bfd, page 1: \"38-44 calendar weeks\" (sha256 0aaeca246e42)\n[4] doc_0aaeca246e42998d5fed2bfd, page 1: \"after release to manufacture\" (sha256 0aaeca246e42)\n[5] doc_0aaeca246e42998d5fed2bfd, page 1: \"12 calendar days\" (sha256 0aaeca246e42)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_0aaeca246e42998d5fed2bfd, page 1: \"2026-07-10\" (sha256 0aaeca246e42)",
+      "description": "SYNTHETIC DATA.\nOptimistic release date for ALPHA/SWGR-A: 2027-01-27.\nOpen: 51 days left as of 2026-12-07.\n\nSources:\n- run run_01M957ZV9C7TX1H7H3Z89V4758, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 24: \"2027-11-15 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_0aaeca246e42998d5fed2bfd, page 1: \"38-44 calendar weeks\" (sha256 0aaeca246e42)\n[4] doc_0aaeca246e42998d5fed2bfd, page 1: \"after release to manufacture\" (sha256 0aaeca246e42)\n[5] doc_0aaeca246e42998d5fed2bfd, page 1: \"12 calendar days\" (sha256 0aaeca246e42)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_0aaeca246e42998d5fed2bfd, page 1: \"2026-07-10\" (sha256 0aaeca246e42)",
       "role": null,
       "sources": [
         {
-          "run_id": "run_01M949NCDSBJXRH6BF40SW99T1",
+          "run_id": "run_01M957ZV9C7TX1H7H3Z89V4758",
           "tool": "compute_release_window",
           "rule": null
         }
@@ -1611,11 +1611,11 @@
       "project_id": "ALPHA",
       "package_id": "UPS-1",
       "title": "UPS-1: optimistic release",
-      "description": "SYNTHETIC DATA.\nOptimistic release date for ALPHA/UPS-1: 2027-02-03.\nOpen: 58 days left as of 2026-12-07.\n\nSources:\n- run run_01M949NDARCEQ7R6VQAMFWZM2J, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 38: \"2027-08-11 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_e076955d454a14151bbd99ce, page 1: \"24 to 28 calendar weeks\" (sha256 e076955d454a)\n[4] doc_e076955d454a14151bbd99ce, page 1: \"from written release for fabrication\" (sha256 e076955d454a)\n[5] doc_e076955d454a14151bbd99ce, page 1: \"7 calendar days\" (sha256 e076955d454a)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_e076955d454a14151bbd99ce, page 1: \"2026-08-12\" (sha256 e076955d454a)",
+      "description": "SYNTHETIC DATA.\nOptimistic release date for ALPHA/UPS-1: 2027-02-03.\nOpen: 58 days left as of 2026-12-07.\n\nSources:\n- run run_01M957ZW89903R5Q6SNEW4NJY7, tool compute_release_window\n\nEvidence:\n[1] doc_e2ad12b7944bde7f7abbfd76, TASK row 38: \"2027-08-11 17:00\" (sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: \"site_buffer_days: 14\"\n[3] doc_e076955d454a14151bbd99ce, page 1: \"24 to 28 calendar weeks\" (sha256 e076955d454a)\n[4] doc_e076955d454a14151bbd99ce, page 1: \"from written release for fabrication\" (sha256 e076955d454a)\n[5] doc_e076955d454a14151bbd99ce, page 1: \"7 calendar days\" (sha256 e076955d454a)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: \"name: Alpha factory (synthetic)\"\n[7] policy policies/alpha.yaml:44 window.site_calendar: \"name: Alpha site (synthetic)\"\n[8] doc_e076955d454a14151bbd99ce, page 1: \"2026-08-12\" (sha256 e076955d454a)",
       "role": null,
       "sources": [
         {
-          "run_id": "run_01M949NDARCEQ7R6VQAMFWZM2J",
+          "run_id": "run_01M957ZW89903R5Q6SNEW4NJY7",
           "tool": "compute_release_window",
           "rule": null
         }

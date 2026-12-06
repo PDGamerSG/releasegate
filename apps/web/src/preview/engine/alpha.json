@@ -10,7 +10,7 @@
    "readiness": {
     "schema": "releasegate/1.0",
     "tool": "check_release_readiness",
-    "run_id": "run_01M949MWM6B1QYG2W4QDG9PK66",
+    "run_id": "run_01M957Z8NV835YNZWV3ZE4P5FZ",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "GEN-1",
@@ -1430,17 +1430,17 @@
       "released_scope": null,
       "hold": null
      },
-     "input_hash": "b47dba59c8d512f7e197447fe534793a8f048539c30d982f65bbfc9033168c7d",
+     "input_hash": "51701a6972b4875a2255e8a4f14fa46bfa9aed017db285b252194498015c5639",
      "policy_source": "policies/alpha.yaml"
     },
     "model_usage": [],
-    "timing_ms": 5,
+    "timing_ms": 8,
     "warnings": []
    },
    "configuration": {
     "schema": "releasegate/1.0",
     "tool": "match_configuration",
-    "run_id": "run_01M949MWM95M7X3NE3RAJRJGVS",
+    "run_id": "run_01M957Z8P16396Y7Y77MQFZ4KY",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "GEN-1",
@@ -3220,7 +3220,7 @@
    "window": {
     "schema": "releasegate/1.0",
     "tool": "compute_release_window",
-    "run_id": "run_01M949MWMAWQDB3B36RNBJV66D",
+    "run_id": "run_01M957Z8P2NY94KE50HARKXTC1",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "GEN-1",
@@ -3736,7 +3736,7 @@
    "readiness": {
     "schema": "releasegate/1.0",
     "tool": "check_release_readiness",
-    "run_id": "run_01M949MX0DWP118MDASXD0FFAR",
+    "run_id": "run_01M957Z96V53C67E33GCWBKZXR",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWBD-1",
@@ -5174,17 +5174,17 @@
       "released_scope": null,
       "hold": null
      },
-     "input_hash": "782619987b0d8993e3a02e3c633f7cac414f5bd217b23ec7d9ebf5601e17bd92",
+     "input_hash": "91d47913f5a949f0c9cd635dcabae7c4475190b3b3fd357bc5af7e255a10f256",
      "policy_source": "policies/alpha.yaml"
     },
     "model_usage": [],
-    "timing_ms": 13,
+    "timing_ms": 8,
     "warnings": []
    },
    "configuration": {
     "schema": "releasegate/1.0",
     "tool": "match_configuration",
-    "run_id": "run_01M949MX0KJKTP50CGGE5S4298",
+    "run_id": "run_01M957Z97254GPZCAKHQPP13GD",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWBD-1",
@@ -7454,7 +7454,7 @@
    "window": {
     "schema": "releasegate/1.0",
     "tool": "compute_release_window",
-    "run_id": "run_01M949MX0KJKTP50CGGE5S4299",
+    "run_id": "run_01M957Z97254GPZCAKHQPP13GE",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWBD-1",
@@ -7962,7 +7962,7 @@
    "readiness": {
     "schema": "releasegate/1.0",
     "tool": "check_release_readiness",
-    "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+    "run_id": "run_01M957ZV91FQQ0A7486TK266N1",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWGR-A",
@@ -9665,17 +9665,17 @@
       "released_scope": null,
       "hold": null
      },
-     "input_hash": "e62b96f09a681138c89e3d74d0ed7e958b60543439a18b2066754df1fad0dfde",
+     "input_hash": "c2ed61c7c5dd8656f902df75cdcc880675ca8d4f1580e190f6d798e72625b6af",
      "policy_source": "policies/alpha.yaml"
     },
     "model_usage": [],
-    "timing_ms": 6,
+    "timing_ms": 12,
     "warnings": []
    },
    "configuration": {
     "schema": "releasegate/1.0",
     "tool": "match_configuration",
-    "run_id": "run_01M949NCDSBJXRH6BF40SW99T0",
+    "run_id": "run_01M957ZV9BN4MPBCG6C99ESN04",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWGR-A",
@@ -12361,7 +12361,7 @@
    "window": {
     "schema": "releasegate/1.0",
     "tool": "compute_release_window",
-    "run_id": "run_01M949NCDSBJXRH6BF40SW99T1",
+    "run_id": "run_01M957ZV9C7TX1H7H3Z89V4758",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWGR-A",
@@ -12869,7 +12869,7 @@
    "readiness": {
     "schema": "releasegate/1.0",
     "tool": "check_release_readiness",
-    "run_id": "run_01M949NCXCJA9BNDEMKQ2JNWF6",
+    "run_id": "run_01M957ZVVE2E2D4QQXG3YF5RJM",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWGR-B",
@@ -14755,17 +14755,17 @@
       },
       "hold": null
      },
-     "input_hash": "eee302fe28b8229078eb252f7e41513b22e83885bc4baa5706baf92c5c18a5e3",
+     "input_hash": "6359cf7c73e9649224b31096bca8f08d6fc99c50e4d76da3b71b65de9b03fe9b",
      "policy_source": "policies/alpha.yaml"
     },
     "model_usage": [],
-    "timing_ms": 5,
+    "timing_ms": 9,
     "warnings": []
    },
    "configuration": {
     "schema": "releasegate/1.0",
     "tool": "match_configuration",
-    "run_id": "run_01M949NCXF4Z6D5H5ZZG6VMRR5",
+    "run_id": "run_01M957ZVVN39Z8HWKR7BZ1XTAM",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWGR-B",
@@ -17107,7 +17107,7 @@
    "window": {
     "schema": "releasegate/1.0",
     "tool": "compute_release_window",
-    "run_id": "run_01M949NCXF4Z6D5H5ZZG6VMRR6",
+    "run_id": "run_01M957ZVVN39Z8HWKR7BZ1XTAN",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWGR-B",
@@ -17615,7 +17615,7 @@
    "readiness": {
     "schema": "releasegate/1.0",
     "tool": "check_release_readiness",
-    "run_id": "run_01M949NDAM8B643V25MSZ72DB6",
+    "run_id": "run_01M957ZW804N8KPVWV5NTZCVHG",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "UPS-1",
@@ -18959,17 +18959,17 @@
       "released_scope": null,
       "hold": null
      },
-     "input_hash": "615a27915d09a1f74e0eb75244439b5710e9f4a7e7c62539958c9afca0db5306",
+     "input_hash": "081cefe22437e29cab83d681c8b746998ccc5ea458b87c0663eb87419ce58d9b",
      "policy_source": "policies/alpha.yaml"
     },
     "model_usage": [],
-    "timing_ms": 4,
+    "timing_ms": 10,
     "warnings": []
    },
    "configuration": {
     "schema": "releasegate/1.0",
     "tool": "match_configuration",
-    "run_id": "run_01M949NDARCEQ7R6VQAMFWZM2H",
+    "run_id": "run_01M957ZW89903R5Q6SNEW4NJY6",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "UPS-1",
@@ -20641,7 +20641,7 @@
    "window": {
     "schema": "releasegate/1.0",
     "tool": "compute_release_window",
-    "run_id": "run_01M949NDARCEQ7R6VQAMFWZM2J",
+    "run_id": "run_01M957ZW89903R5Q6SNEW4NJY7",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "UPS-1",
@@ -21149,7 +21149,7 @@
    "readiness": {
     "schema": "releasegate/1.0",
     "tool": "check_release_readiness",
-    "run_id": "run_01M949NDNF3A7ZSB1QBS0DSATW",
+    "run_id": "run_01M957ZWKMXQ8M1MERBAJQKASF",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "XFMR-2",
@@ -22419,17 +22419,17 @@
       "released_scope": null,
       "hold": null
      },
-     "input_hash": "563bc5d93d587641961464a190ca319b6221c7fb49c5972a2acd12bbba466fc0",
+     "input_hash": "fb9aa40191e90a5c29cb289e9d48e59a272156ed540bea09e34bd04678fa9cd7",
      "policy_source": "policies/alpha.yaml"
     },
     "model_usage": [],
-    "timing_ms": 21,
+    "timing_ms": 7,
     "warnings": []
    },
    "configuration": {
     "schema": "releasegate/1.0",
     "tool": "match_configuration",
-    "run_id": "run_01M949NDNX2VWX9MN4K8WBMPDB",
+    "run_id": "run_01M957ZWKVKTS2KEANX5Z6M6G3",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "XFMR-2",
@@ -24381,7 +24381,7 @@
    "window": {
     "schema": "releasegate/1.0",
     "tool": "compute_release_window",
-    "run_id": "run_01M949NDNYY3HJHD0FREKXWB56",
+    "run_id": "run_01M957ZWKVKTS2KEANX5Z6M6G4",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "XFMR-2",
@@ -24993,7 +24993,7 @@
      ]
     },
     "model_usage": [],
-    "timing_ms": 1,
+    "timing_ms": 0,
     "warnings": [
      "Transit assumed from policy (10 days); the quote does not state it."
     ]
@@ -25004,7 +25004,7 @@
  "priority": {
   "schema": "releasegate/1.0",
   "tool": "rank_release_priority",
-  "run_id": "run_01M949NDP0146D8PEW0CFJMZ91",
+  "run_id": "run_01M957ZWKWAYHARZNS89DS0G5S",
   "as_of": "2026-12-07T09:00:00+05:30",
   "project_id": "ALPHA",
   "package_id": null,
@@ -25305,11 +25305,11 @@
      ],
      "sources": [
       {
-       "run_id": "run_01M949NCDMSJG1A1N71P8N8ZGM",
+       "run_id": "run_01M957ZV91FQQ0A7486TK266N1",
        "tool": "check_release_readiness"
       },
       {
-       "run_id": "run_01M949NCDSBJXRH6BF40SW99T1",
+       "run_id": "run_01M957ZV9C7TX1H7H3Z89V4758",
        "tool": "compute_release_window"
       }
      ]
@@ -25472,11 +25472,11 @@
      ],
      "sources": [
       {
-       "run_id": "run_01M949MX0DWP118MDASXD0FFAR",
+       "run_id": "run_01M957Z96V53C67E33GCWBKZXR",
        "tool": "check_release_readiness"
       },
       {
-       "run_id": "run_01M949MX0KJKTP50CGGE5S4299",
+       "run_id": "run_01M957Z97254GPZCAKHQPP13GE",
        "tool": "compute_release_window"
       }
      ]
@@ -25583,11 +25583,11 @@
      ],
      "sources": [
       {
-       "run_id": "run_01M949NDNF3A7ZSB1QBS0DSATW",
+       "run_id": "run_01M957ZWKMXQ8M1MERBAJQKASF",
        "tool": "check_release_readiness"
       },
       {
-       "run_id": "run_01M949NDNYY3HJHD0FREKXWB56",
+       "run_id": "run_01M957ZWKVKTS2KEANX5Z6M6G4",
        "tool": "compute_release_window"
       }
      ]
@@ -25675,11 +25675,11 @@
      ],
      "sources": [
       {
-       "run_id": "run_01M949NCXCJA9BNDEMKQ2JNWF6",
+       "run_id": "run_01M957ZVVE2E2D4QQXG3YF5RJM",
        "tool": "check_release_readiness"
       },
       {
-       "run_id": "run_01M949NCXF4Z6D5H5ZZG6VMRR6",
+       "run_id": "run_01M957ZVVN39Z8HWKR7BZ1XTAN",
        "tool": "compute_release_window"
       }
      ]
@@ -25767,11 +25767,11 @@
      ],
      "sources": [
       {
-       "run_id": "run_01M949MWM6B1QYG2W4QDG9PK66",
+       "run_id": "run_01M957Z8NV835YNZWV3ZE4P5FZ",
        "tool": "check_release_readiness"
       },
       {
-       "run_id": "run_01M949MWMAWQDB3B36RNBJV66D",
+       "run_id": "run_01M957Z8P2NY94KE50HARKXTC1",
        "tool": "compute_release_window"
       }
      ]
@@ -25859,11 +25859,11 @@
      ],
      "sources": [
       {
-       "run_id": "run_01M949NDAM8B643V25MSZ72DB6",
+       "run_id": "run_01M957ZW804N8KPVWV5NTZCVHG",
        "tool": "check_release_readiness"
       },
       {
-       "run_id": "run_01M949NDARCEQ7R6VQAMFWZM2J",
+       "run_id": "run_01M957ZW89903R5Q6SNEW4NJY7",
        "tool": "compute_release_window"
       }
      ]
@@ -25871,7 +25871,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 1,
+  "timing_ms": 0,
   "warnings": []
  }
 }
