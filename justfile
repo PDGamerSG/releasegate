@@ -59,6 +59,11 @@ graph-export:
 demo:
     uv run python scripts/demo_switchgear.py
 
+# Assess a package folder without starting the server
+[positional-arguments]
+check *args:
+    uv run releasegate check "$@"
+
 # Run the engine over Project Alpha and rebuild the web app's snapshot and page renders
 engine-export:
     rm -f apps/web/public/evidence/*.png
