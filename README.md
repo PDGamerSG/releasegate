@@ -14,7 +14,7 @@ For each package, it checks purchase orders, reviewed submittals, approval recor
 
 The repository contains a release board, a deterministic rules engine, a REST API and MCP tools that Kaya AI's procurement agent, Amber, can call. In the synthetic demo, a switchgear order is blocked after a revised purchase order raises the main breaker rating from the approved 3,200 A to 4,000 A.
 
-[Try your own package](https://releasegate.pallabdas.me/try) · [Open the release board](https://releasegate.pallabdas.me/board) · [Judge guide](#for-judges-test-it-on-your-own-package) · [Quick start](#quick-start) · [MCP setup](apps/mcp/README.md) · [Evaluation report](eval/reports/dev.md)
+[Try your own package](https://releasegate.pallabdas.me/try) · [Open the release board](https://releasegate.pallabdas.me/board) · [Judge guide](#for-judges-test-it-on-your-own-package) · [Quick start](#quick-start) · [MCP setup](apps/mcp/README.md) · [Accuracy](#accuracy)
 
 [![ci](https://github.com/PDGamerSG/releasegate/actions/workflows/ci.yml/badge.svg)](https://github.com/PDGamerSG/releasegate/actions/workflows/ci.yml)
 [![attribution](https://github.com/PDGamerSG/releasegate/actions/workflows/attribution.yml/badge.svg)](https://github.com/PDGamerSG/releasegate/actions/workflows/attribution.yml)
@@ -213,6 +213,23 @@ just infra-down
 
 Render hosts the [public demo](https://releasegate.pallabdas.me/), the [REST API](https://releasegate-api.onrender.com/docs), the token-protected MCP endpoint at `https://releasegate-mcp.onrender.com/mcp` and a private Postgres 16 database. The API and MCP server read a shared Neo4j AuraDB instance over TLS. [`render.yaml`](render.yaml) defines the deployment. Render deploys from `main` after CI passes when a service's files or its Blueprint change. The API runs migrations and syncs the evidence graph before deployment.
 
+## Accuracy
+
+The engine's decisions are scored against 43 frozen answer keys: every case of the dev split (25 packages of Projects Alpha, Beta and Delta, native PDFs) and of the calibration split (18 packages of Projects Gamma and Epsilon, mostly scans and faxes). Each key states the expected decision, the rules that fail or stay unresolved and the role that must act.
+
+| Split | Cases | Decision accuracy | False `ready` | Sent to a person | Hand-off to the right role | Citations found where they point |
+|---|---:|---:|---:|---:|---:|---:|
+| [dev](eval/reports/dev.md) | 25 | **100.0%** (25/25) | **0** | 3 (12%) | 100% | 2,334 / 2,334 |
+| [calibration](eval/reports/calibration.md) | 18 | **72.2%** (13/18) | **0** | 7 (39%) | 100% | 1,501 / 1,501 |
+
+What the numbers do and do not show:
+- **Every miss is a safe abstention.** The five calibration misses are `needs_human` where the key says `ready` or `blocked`: faxed pages whose OCR confidence is below the policy's 0.85 threshold (GEN-E105, GEN-E106, SWGR-E101, UPS-E111, XFMR-E109) or a stamp OCR cannot read. No case in either split was wrongly released.
+- **Dev was used to fix the engine.** The first keyed dev run scored 92.0% and calibration 66.7%. Two false blocks on Beta (an uncategorised review note, and a partial release that covers a differently named part) and three reading faults were fixed, each with tests. The calibration cases were not tuned one by one.
+- **The keys are not independent.** They were written from each case's documents and the outcome its story states in [SPEC §18](docs/SPEC.md) and [`data/README.md`](data/README.md), and frozen before the first scored run, by a team member who also writes rules code. See [`eval/CHANGELOG.md`](eval/CHANGELOG.md).
+- **The held-out split is still sealed.** Project Zeta has no keys yet. They must be written by someone who has not written rules code, and its first run will be published as it is, misses included.
+
+Rerun any split with `uv run python -m eval.run --split dev` (or `calibration`). CI runs the dev split on every pull request and fails on a false `ready`.
+
 ## Models, cost and latency
 
 The document model router defaults to `claude-haiku-5-5` for classification, `claude-sonnet-5-5` for extraction and `claude-opus-5-5` for conflict adjudication. The local Docker setup uses replay mode.
@@ -221,7 +238,7 @@ No model ran in the published runs or the demo: classification, extraction and e
 
 Measured on the demo path (`just demo` on a developer Mac): SWGR-A with 18 files decided in 1.8 s; the first call of a run is slower (about 16 s) because it OCRs the scanned submittal once. The whole demo, including the MCP server start, takes about 23 s.
 
-The [published dev run](eval/reports/dev.md) covered 25 synthetic packages and matched 2,333 checked citations. Per-case latency was 364 ms at p50 and 5,570 ms at p95, with $0 in model charges for that run. Decision accuracy and false-ready scoring require independently frozen answer keys.
+Per-case latency in the dev run was 445 ms at p50 and 6,516 ms at p95; scanned and faxed calibration cases took 3,050 ms at p50 and 8,566 ms at p95. See [Accuracy](#accuracy) for the scores.
 
 ## Data
 
