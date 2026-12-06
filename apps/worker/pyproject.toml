@@ -8,6 +8,7 @@ dependencies = [
     "openpyxl>=3.1",
     "pydantic>=2.9",
     "pymupdf>=2.2",
+    "releasegate-actions",
     "releasegate-core",
     "releasegate-docai",
     "releasegate-rules",

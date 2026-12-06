@@ -27,16 +27,12 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict, Field
 
 from releasegate_core.envelope import Envelope
-from releasegate_core.ids import IdPrefix, new_id
 from releasegate_core.policy import Policy, load_policy
 from releasegate_core.records import PackageRecords
 from releasegate_docai.ingest import ingest_folder
 from releasegate_docai.ingest.pipeline import FileReport
-from releasegate_rules.configuration import configuration_envelope, match_configuration
-from releasegate_rules.controlling import resolve_controlling_records
-from releasegate_rules.readiness import check_release_readiness
 from releasegate_schedule.priority import PriorityInputError, rank_release_priority
-from releasegate_schedule.window import WindowInputError, compute_release_window
+from releasegate_worker.assess import decide_records
 
 PROJECT_FOLDER = "project"
 """The folder of documents shared by every package of a project."""
@@ -86,27 +82,15 @@ def run_package(folder: Path, project_id: str, as_of: datetime, policy: Policy) 
     started = time.perf_counter()
     ingested = ingest_folder(folder, project_id, folder.name, as_of)
     records = ingested.records
-    readiness = check_release_readiness(records, policy)
-    controlling = resolve_controlling_records(records, policy)
-    configuration = configuration_envelope(
-        match_configuration(records, controlling, policy),
-        run_id=new_id(IdPrefix.RUN),
-        synthetic_data=records.synthetic_data or policy.synthetic,
-    )
-    window: Envelope | None = None
-    window_error: str | None = None
-    try:
-        window = compute_release_window(records, policy, readiness=readiness)
-    except WindowInputError as error:
-        window_error = str(error)
+    verdicts = decide_records(records, policy)
     return PackageRun(
         package_id=records.package_id,
         package_type=records.package_type.value,
         files=list(ingested.files),
-        readiness=readiness,
-        configuration=configuration,
-        window=window,
-        window_error=window_error,
+        readiness=verdicts.readiness,
+        configuration=verdicts.configuration,
+        window=verdicts.window,
+        window_error=verdicts.window_error,
         seconds=round(time.perf_counter() - started, 2),
         records=records,
     )
