@@ -67,9 +67,68 @@ def test_unknown_or_missing_category_blocks() -> None:
         True,
         "notes.unknown_category_blocks (category 'aesthetics')",
     )
-    assert classify(note("1", None), policy) == (
+    assert classify(note("1", None, "Please confirm."), policy) == (
         True,
         "notes.unknown_category_blocks (no category)",
+    )
+
+
+def test_an_uncategorized_note_takes_its_category_from_its_wording() -> None:
+    beta = make_policy(
+        notes={
+            "categories": {
+                "blocking": ["rating", "configuration"],
+                "non_blocking": ["dimensional", "editorial"],
+            }
+        }
+    )
+    lineup = "Sheet E-102: Overall lineup length differs from the room drawing by 150 mm."
+    assert classify(note("1", None, lineup), beta) == (
+        False,
+        "notes.categories.non_blocking: dimensional (no category printed; inferred from 'length')",
+    )
+    assert classify(note("2", None, "Revision cloud missing on sheet E-101."), beta) == (
+        False,
+        "notes.categories.non_blocking: editorial (no category printed; inferred from "
+        "'revision cloud')",
+    )
+
+
+def test_any_blocking_cue_in_an_uncategorized_note_blocks() -> None:
+    beta = make_policy(
+        notes={
+            "categories": {
+                "blocking": ["rating", "configuration"],
+                "non_blocking": ["dimensional", "nameplate"],
+            }
+        }
+    )
+    blocking, basis = classify(note("1", None, "Nameplate shows the breaker at 2500AT."), beta)
+    assert blocking
+    assert basis.startswith("notes.categories.blocking: rating")
+    blocking, basis = classify(
+        note("2", None, "The bypass cabinet arrangement does not match the one-line."), beta
+    )
+    assert blocking
+    assert basis.startswith("notes.categories.blocking: configuration")
+
+
+def test_an_inferred_category_the_policy_does_not_list_blocks() -> None:
+    policy = make_policy(
+        notes={"categories": {"blocking": ["rating"], "non_blocking": ["editorial"]}}
+    )
+    blocking, basis = classify(note("1", None, "Overall height differs by 40 mm."), policy)
+    assert blocking
+    assert basis.startswith("notes.unknown_category_blocks (category 'dimensional'")
+
+
+def test_a_printed_category_is_never_replaced_by_one_inferred() -> None:
+    policy = make_policy(
+        notes={"categories": {"blocking": ["rating"], "non_blocking": ["editorial"]}}
+    )
+    assert classify(note("1", "aesthetics", "Revision cloud missing."), policy) == (
+        True,
+        "notes.unknown_category_blocks (category 'aesthetics')",
     )
 
 
