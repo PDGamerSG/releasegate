@@ -12,6 +12,7 @@ What #71 contains, all verified on this machine:
 - **Schedule.** Release window, critical path and float (matching every synthetic XER), and priority ranking.
 - **Platform.** REST routes for readiness, release window and priority; MCP tools 1 to 8; API and MCP images with Tesseract; `docker compose -f deploy/docker-compose.yml up --build` (or `just up`) runs the web app, API, MCP server, Postgres and Neo4j, migrates and seeds the graph.
 - **Web.** Every view reads the engine's own run over Project Alpha (`just engine-export`), with the cited pages rendered for the evidence viewer.
+- **Judge path (from the 6 December review).** `assess_package` decides a package from its files in one call: ingestion, readiness, configuration match, release window and drafts. It is served as an MCP tool, as `POST /v1/assess` and on the web page `/try`, which the landing page, sidebar and command menu link to. `just demo` runs SWGR-A through the MCP server over stdio three ways (matching PO: ready; PO Rev 3 at 4000 A: blocked on R5 citing both pages; reviewed submittals removed: needs_human) and a test runs it. The README opens with a judge guide and a live, preview or planned table.
 - **Evaluation.** `uv run python -m eval.run --split dev` runs the whole engine on each dev case and scores it. The first run is in [`eval/reports/dev.md`](../eval/reports/dev.md): 25 cases, all 2,333 checked citations found where they point. No dev case has a frozen key yet, so decision accuracy is not scored. CI runs the dev split on every pull request.
 
 Engine outcome on Alpha as of 7 December: SWGR-A blocked (R5), SWBD-1 blocked (R4), XFMR-2 needs_human, SWGR-B ready_partial, GEN-1 ready (window closed 6 days ago), UPS-1 ready. Every Alpha quote's validity has lapsed by then, so `draft_actions` withholds the release letters and says why.
@@ -20,9 +21,11 @@ Two fixes in #71 matter beyond their files: `snapshot_hash` now sorts a model's 
 
 ## Next
 
-1. Merge #71 once its checks pass. Then redeploy and rerun `just web-snapshots`, since the committed snapshot's input hashes predate the hashing fix.
-2. **Answer keys.** Someone who did not write the rules writes and freezes the dev keys, so the evaluation scores accuracy and the CI gate can catch a false ready, and the held-out Zeta keys for RG-086 (`eval/README.md`).
-3. Open items, in cut order (SPEC §20): RG-064 verdict and replay endpoints over stored verdicts; RG-065 Claude Desktop check; RG-062 and RG-063 (stored records, worker queue); RG-038 classifier on scans; RG-039 vision stamp reader; RG-042 P&D log import; RG-066 to RG-069; RG-085 nightly live run; RG-091 to RG-098 submission.
+1. Merge #71 once its checks pass. Then redeploy and rerun `just web-snapshots`, since the committed snapshot's input hashes predate the hashing fix. After the deploy, check `https://releasegate.pallabdas.me/try` with the SWGR-A files and `POST https://releasegate-api.onrender.com/v1/assess`.
+2. **Submission (owner).** Video of at most five minutes, an 8 to 10 slide deck, track, division and team affiliations on Devpost by 20:00 IST. Lead the pitch with the SWGR-A 3200 A to 4000 A change. Decide how judges get the hosted MCP bearer token.
+3. **Buyer check (owner).** Ask one procurement or submittal reviewer to run the SWGR-A case: would they hold the release, who must act, what evidence would change their mind, and how long the same review takes by hand.
+4. **Answer keys.** Someone who did not write the rules writes and freezes the dev keys, so the evaluation scores accuracy and the CI gate can catch a false ready, and the held-out Zeta keys for RG-086 (`eval/README.md`).
+5. Open items, in cut order (SPEC §20): RG-064 verdict and replay endpoints over stored verdicts; RG-065 Claude Desktop check; RG-062 and RG-063 (stored records, worker queue); RG-038 classifier on scans; RG-039 vision stamp reader; RG-042 P&D log import; RG-066 to RG-069; RG-085 nightly live run; RG-091 to RG-098 submission.
 
 **Carry-overs.**
 - The database tables `authority_entries` and `delegations` do not have the fields added in RG-047. Those are the actions and their evidence, the row end date, the delegation reference, and the release `signed_at`. The note-closure table also lacks the RG-048 fields `revision`, `closes` and `closed_at`. Add them with an Alembic migration in RG-062.
