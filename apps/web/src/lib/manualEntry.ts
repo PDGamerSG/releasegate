@@ -51,9 +51,11 @@ export function toEml(note: ManualNote): string {
   if (from) headers.push("From: " + from);
   if (to) headers.push("To: " + to);
   if (note.date) {
-    // A date input supplies neither a send time nor a time zone.
-    const date = new Date(note.date + "T00:00:00Z");
-    headers.push("Date: " + date.toUTCString().replace("GMT", "-0000"));
+    // A date input gives only the day. Like the engine's bare as_of date, it means noon
+    // UTC, which falls on that day in every time zone from UTC-11 to UTC+11. A "-0000"
+    // zone would mark the time as unknown, and the engine then drops the signing date.
+    const date = new Date(note.date + "T12:00:00Z");
+    headers.push("Date: " + date.toUTCString().replace("GMT", "+0000"));
   }
 
   const body = encoder.encode(note.body.replace(/\r\n|\r|\n/g, CRLF));
