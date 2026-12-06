@@ -1,0 +1,63 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "BETA",
+  "package_tag": "GEN-B1",
+  "as_of": "2026-12-07",
+  "expected_status": "blocked",
+  "failing_rules": [
+    "R6"
+  ],
+  "unresolved_rules": [],
+  "handoff_role": "project_manager",
+  "release_date_range": null,
+  "rationale": "The engineer approved it, but Beta requires the project manager's approval for generators and none is on file.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "BETA/GEN-B1/263213-007_Rev1_reviewed.pdf",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649"
+    },
+    {
+      "path": "BETA/GEN-B1/GS-77120.pdf",
+      "sha256": "fc539aebbdf9ca772f766480d122f63526472d623706541a79d1dc165a5c85f2"
+    },
+    {
+      "path": "BETA/GEN-B1/PO-BETA-2004_rev0.pdf",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d"
+    },
+    {
+      "path": "BETA/GEN-B1/RT-GEN-B1-1.pdf",
+      "sha256": "6d094099d973269cdac68f16970c802146a305a475268b89795cf99fc9140650"
+    },
+    {
+      "path": "BETA/GEN-B1/TX-3318.pdf",
+      "sha256": "d19eab9e55f0f3d120b491895321e8fb1cb32858980a661509d0aab148bfbbc8"
+    },
+    {
+      "path": "BETA/GEN-B1/gen-b1-deposit-1.eml",
+      "sha256": "d021390f07a9adc115846cfff98ad376a575360d4663cb81014c3a3c57ee4f32"
+    },
+    {
+      "path": "BETA/project/BETA-DB-014_excerpt.pdf",
+      "sha256": "b6f46bf30720aecc067991494154115c57a171af79c592fe31f58c8ae6511d20"
+    },
+    {
+      "path": "BETA/project/BETA_PD_log.xlsx",
+      "sha256": "ca1059f319199ded090a48890d907237eec2363fb5fc2deb95cbab3bde8b3eed"
+    },
+    {
+      "path": "BETA/project/BETA_authority_matrix_rev1.xlsx",
+      "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990"
+    },
+    {
+      "path": "BETA/project/BETA_schedule.xer",
+      "sha256": "7a21119851d27be949ec3802c05f4796d53046b30edc7707d43f849aa9a74bc1"
+    },
+    {
+      "path": "BETA/project/BETA_schedule.xml",
+      "sha256": "7fbb90960c01c4ba643a2e6b808ec0e2dfffb1436f04354250585871653e1d64"
+    }
+  ]
+}

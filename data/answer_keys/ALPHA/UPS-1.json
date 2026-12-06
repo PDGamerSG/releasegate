@@ -1,0 +1,69 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "ALPHA",
+  "package_tag": "UPS-1",
+  "as_of": "2026-12-07",
+  "expected_status": "ready",
+  "failing_rules": [],
+  "unresolved_rules": [],
+  "handoff_role": null,
+  "release_date_range": null,
+  "rationale": "Approved as noted with non-blocking comments only. The only PO change after approval moves the delivery point, which is not release-critical. The revised PO appears twice under different names; it is one document.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "ALPHA/UPS-1/263353-001_RevA_comments.pdf",
+      "sha256": "57d2f304306b39fbb4ba2224a7c8a11bd083447dbc472f2eed7686f9f80d3b1c"
+    },
+    {
+      "path": "ALPHA/UPS-1/263353-001_RevA_reviewed.pdf",
+      "sha256": "66e8d1568de138d5db6743a678e98dbca5c54be786d52a0046a3d2376df97591"
+    },
+    {
+      "path": "ALPHA/UPS-1/PO-ALPHA-1012_rev0.pdf",
+      "sha256": "8df4c655fd1c688e3a27dbe15d48700af1e0091c9961ccfc24fd4d0aa4b2afd3"
+    },
+    {
+      "path": "ALPHA/UPS-1/PO-ALPHA-1012_rev1.pdf",
+      "sha256": "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f"
+    },
+    {
+      "path": "ALPHA/UPS-1/PO1012 revised delivery.pdf",
+      "sha256": "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f"
+    },
+    {
+      "path": "ALPHA/UPS-1/Q-UPS-0418.pdf",
+      "sha256": "e076955d454a14151bbd99ce61b6916e40ec9154482c45ca7e54bcac769bcc73"
+    },
+    {
+      "path": "ALPHA/UPS-1/RT-UPS-1-A.pdf",
+      "sha256": "8e804e74488f3184b8631042003b6f7b9fcff7279d5aa5119b5ed74725073dc4"
+    },
+    {
+      "path": "ALPHA/UPS-1/T-0149.pdf",
+      "sha256": "db376d6d40e9cc4a7b1a68a7ee27066d69f351bb4672d849c018bf6cf558973c"
+    },
+    {
+      "path": "ALPHA/project/ALPHA-GC-001_excerpt.pdf",
+      "sha256": "6dc4d573f44891960d3af6541f5ea479a387d485e13c421db95737287103afc7"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_PD_log.xlsx",
+      "sha256": "1303f3cd541071ab0b64a71cfd9b1b125852fcd8eafe7d5fc8188377bf80a0d0"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_authority_matrix_rev0.xlsx",
+      "sha256": "dffb79daae3a2944f02309f43d823c0b443f4e0f75e6a599e637af37b286ad71"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_schedule.xer",
+      "sha256": "e2ad12b7944bde7f7abbfd76fa04684ae152a3ab535dfc1a30defa043ced1931"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_schedule.xml",
+      "sha256": "49df41d3135459d0c8ae466471fe027e486dd8ebb661f3df8c5e81a9218a940c"
+    }
+  ]
+}

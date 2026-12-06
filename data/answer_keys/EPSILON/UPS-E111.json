@@ -1,0 +1,63 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "EPSILON",
+  "package_tag": "UPS-E111",
+  "as_of": "2026-12-07",
+  "expected_status": "blocked",
+  "failing_rules": [
+    "R6"
+  ],
+  "unresolved_rules": [],
+  "handoff_role": "engineer_of_record",
+  "release_date_range": null,
+  "rationale": "The project engineer stamped Rev A under a delegation from the engineer of record that ended the day before.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "EPSILON/UPS-E111/263353-111_RevA_reviewed_scanned.pdf",
+      "sha256": "fafaee57a3ff4559da82d71ed9944fc128feac75e543752c8a6e45d1371c4ef9"
+    },
+    {
+      "path": "EPSILON/UPS-E111/DEL-E111.eml",
+      "sha256": "14779774f9568872df368dff9d88de60320d65f66778607dcc9434ab5bb48e39"
+    },
+    {
+      "path": "EPSILON/UPS-E111/EPO-2334_rev0.pdf",
+      "sha256": "2e691bdac4387d38fdcf7426a16e7a4c2b17aabe273504599e274580616219ad"
+    },
+    {
+      "path": "EPSILON/UPS-E111/ET-522.pdf",
+      "sha256": "875c0001277ed358a37b50b9e1c01ca8e0f236b1b2d7e5ed85e430bdf0b02bfe"
+    },
+    {
+      "path": "EPSILON/UPS-E111/QTN-4878.pdf",
+      "sha256": "26d3d670cec09c6237463851ed52edf0c0e22220c7c85387cf8e60442efea931"
+    },
+    {
+      "path": "EPSILON/UPS-E111/RT-UPS-E111-A.pdf",
+      "sha256": "5ffe297fb5488edf16a1fa740dbb1efa7acfa3e3ff9847dda91a9e0dbb10f307"
+    },
+    {
+      "path": "EPSILON/project/EPSILON-EPC-005_excerpt.pdf",
+      "sha256": "f28410ceeb7eaeccacbccf511b81ee9356b42f6435702e18329c2eca48ea48c7"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_PD_log.xlsx",
+      "sha256": "0c91f61b4d478b4e2c4b61ede55a56648f2c00b9c547ffc51f6e960e083f94c4"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_authority_matrix_rev0.xlsx",
+      "sha256": "e5134cbb386e15b607d6e3f45d5ea133b6a798fc43dbb08db26b2de4a6256dce"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_schedule.xer",
+      "sha256": "f2754f92a088a1b10e0ce8e9aa96b322ffc3f8300a62f51c2b0c5e5671962a1e"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_schedule.xml",
+      "sha256": "d1f2a3102f220e80b9ebd29df99bf42f7bfbe6bc7df9d3338b61a0428916eb35"
+    }
+  ]
+}

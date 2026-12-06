@@ -1,0 +1,75 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "ALPHA",
+  "package_tag": "SWBD-1",
+  "as_of": "2026-12-07",
+  "expected_status": "blocked",
+  "failing_rules": [
+    "R4"
+  ],
+  "unresolved_rules": [],
+  "handoff_role": "engineer_of_record",
+  "release_date_range": null,
+  "rationale": "Approved as noted with a release-blocking rating comment (main breaker trip 2500AT vs 3000AT) that the engineer has not closed in writing.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "ALPHA/SWBD-1/262413-001_RevA_comments.pdf",
+      "sha256": "8719f17414b165433db855974f13807c5711ef4b084e12408e3d2193d056f1ef"
+    },
+    {
+      "path": "ALPHA/SWBD-1/262413-001_RevA_reviewed.pdf",
+      "sha256": "42480c9175f28bbe635719bbfaca222321c7dbedcec946d8751271de6828d990"
+    },
+    {
+      "path": "ALPHA/SWBD-1/262413-001_RevA_reviewed_photo.jpg",
+      "sha256": "dfb40d093511cdd9d471c783fa97cc08a815ec49cb00b21b1a859cbf6f678447"
+    },
+    {
+      "path": "ALPHA/SWBD-1/PO-ALPHA-1009_rev0.pdf",
+      "sha256": "90f1c818f7d4cee57d8b815d099a843822e2bd5e88f52f483ed5f5cb5606c2ac"
+    },
+    {
+      "path": "ALPHA/SWBD-1/Q-SB-1190.pdf",
+      "sha256": "e7cd888f8b864c6de1ffd6db89b61fd7ac5e6846885fb4681d55e1c547416548"
+    },
+    {
+      "path": "ALPHA/SWBD-1/RT-SWBD-1-A.pdf",
+      "sha256": "c069dd5fdfbb829eca7fd139ecd16202148f3147373720d1950b434ed410b061"
+    },
+    {
+      "path": "ALPHA/SWBD-1/T-0152.pdf",
+      "sha256": "57955d3de1a767d9d0a414596216f20a18548af1bfd994acfadcae2c3818a8bc"
+    },
+    {
+      "path": "ALPHA/SWBD-1/swbd-1-comment-1-1.eml",
+      "sha256": "7ed36bc0bad55d7f58510fdb04935b1d8784b7c062175a04da68cb512486c8aa"
+    },
+    {
+      "path": "ALPHA/SWBD-1/swbd-1-comment-1-2.eml",
+      "sha256": "4c36621eeb8981982b843be653a8513c8a2102c0a19f6c326d62b3c4c8a01c12"
+    },
+    {
+      "path": "ALPHA/project/ALPHA-GC-001_excerpt.pdf",
+      "sha256": "6dc4d573f44891960d3af6541f5ea479a387d485e13c421db95737287103afc7"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_PD_log.xlsx",
+      "sha256": "1303f3cd541071ab0b64a71cfd9b1b125852fcd8eafe7d5fc8188377bf80a0d0"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_authority_matrix_rev0.xlsx",
+      "sha256": "dffb79daae3a2944f02309f43d823c0b443f4e0f75e6a599e637af37b286ad71"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_schedule.xer",
+      "sha256": "e2ad12b7944bde7f7abbfd76fa04684ae152a3ab535dfc1a30defa043ced1931"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_schedule.xml",
+      "sha256": "49df41d3135459d0c8ae466471fe027e486dd8ebb661f3df8c5e81a9218a940c"
+    }
+  ]
+}

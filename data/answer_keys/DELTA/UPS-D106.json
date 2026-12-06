@@ -1,0 +1,69 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "DELTA",
+  "package_tag": "UPS-D106",
+  "as_of": "2026-12-07",
+  "expected_status": "ready",
+  "failing_rules": [],
+  "unresolved_rules": [],
+  "handoff_role": null,
+  "release_date_range": null,
+  "rationale": "Approved as noted with one release-blocking comment, which the engineer of record later closed in writing by email.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "DELTA/UPS-D106/263353-106_RevA_comments.pdf",
+      "sha256": "08f01c718918bbb98e9b3a364a46da6480be5d562af1e4d7bb0f4cbb77694bc9"
+    },
+    {
+      "path": "DELTA/UPS-D106/263353-106_RevA_reviewed.pdf",
+      "sha256": "c16fe2018e4f27fa88e88efb4fe59fc9ea88e9c2cc31852be5d5128475116caa"
+    },
+    {
+      "path": "DELTA/UPS-D106/DT-512.pdf",
+      "sha256": "dac660f8163ab084687e044034974bac942c159788985992ae4f60d2a5ef7eff"
+    },
+    {
+      "path": "DELTA/UPS-D106/PO-DEL-2318_rev0.pdf",
+      "sha256": "043ed8334d8e0380b1a3b1268af37165aa352ae40ef8fe242b128e441c415ecc"
+    },
+    {
+      "path": "DELTA/UPS-D106/RT-UPS-D106-A.pdf",
+      "sha256": "a71affb76109e75464ddbd1a666eea8dabb8d8ba712754dc1eb7c706992fce08"
+    },
+    {
+      "path": "DELTA/UPS-D106/SQ-4842.pdf",
+      "sha256": "f883ef9edf5f88b734baaec7b9aefb95ae783582df9ef3d64fe4a2801d44eff0"
+    },
+    {
+      "path": "DELTA/UPS-D106/ups-d106-note-1-1.eml",
+      "sha256": "58f61c83db83f7bf3c49708a50a2fbca8084e340744ad523b7b222e623a34853"
+    },
+    {
+      "path": "DELTA/UPS-D106/ups-d106-note-1-2.eml",
+      "sha256": "f9abf8c25632ffc978c03115acffa6c3fa2bfb4a41b531a65bbab9ad16756196"
+    },
+    {
+      "path": "DELTA/project/DELTA-GC-004_excerpt.pdf",
+      "sha256": "f2a73b1517f5d8219429a883ea648547425f511d6525e9bbb92a10fc5de587db"
+    },
+    {
+      "path": "DELTA/project/DELTA_PD_log.xlsx",
+      "sha256": "d8b748c57e7089837cb2c636c820503bc30e63d3e90e02741e8081f5a0d77375"
+    },
+    {
+      "path": "DELTA/project/DELTA_authority_matrix_rev0.xlsx",
+      "sha256": "21b49c6f28cf0ebb19b2d63e3119b04655a0cbd837d20e098361769705915c62"
+    },
+    {
+      "path": "DELTA/project/DELTA_schedule.xer",
+      "sha256": "6fc3f63931090109245d1fde49455abc56d94797043342624a44f1c07b37ca63"
+    },
+    {
+      "path": "DELTA/project/DELTA_schedule.xml",
+      "sha256": "a74915e20369c6468f97e5e04e4c4724391787c3868e3d2c483a511a1980bf00"
+    }
+  ]
+}

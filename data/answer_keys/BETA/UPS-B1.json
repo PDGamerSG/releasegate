@@ -1,0 +1,77 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "BETA",
+  "package_tag": "UPS-B1",
+  "as_of": "2026-12-07",
+  "expected_status": "ready_partial",
+  "failing_rules": [],
+  "unresolved_rules": [],
+  "handoff_role": null,
+  "release_date_range": null,
+  "rationale": "Rev 0 came back revise and resubmit; Rev 1 answers it and is under review. Beta lets the owner's project manager authorize early release, and the project manager released the power modules and battery cabinets in writing. Only that scope may be released.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "BETA/UPS-B1/263353-009_Rev0_comments.pdf",
+      "sha256": "19a009e414839476238cbed1a55ec7a757d9e0a653d661465fda649f7f1bae55"
+    },
+    {
+      "path": "BETA/UPS-B1/263353-009_Rev0_reviewed.pdf",
+      "sha256": "336c90457787ed7b420981543fd2321e0691245dde1763c23ba08b48593cd13c"
+    },
+    {
+      "path": "BETA/UPS-B1/263353-009_Rev1.pdf",
+      "sha256": "ba1ac41a6617fc87314a43ae674b1ee44f42f699c765b8763b6adcc13c457953"
+    },
+    {
+      "path": "BETA/UPS-B1/PO-BETA-2008_rev0.pdf",
+      "sha256": "813cd1214b1b500ba050f03b8de17370b15b36afe1092e19b71be3c9ee14c3b0"
+    },
+    {
+      "path": "BETA/UPS-B1/RT-UPS-B1-0.pdf",
+      "sha256": "ddf02355c30553f6590a873c3a9937fabcd9e0e6fe25aabe1a596e4a1535d821"
+    },
+    {
+      "path": "BETA/UPS-B1/TX-3327.pdf",
+      "sha256": "7ed5f10af5a3d8d85ae92c31aae3d6745308f970a7f71b520464fcf103ea6a17"
+    },
+    {
+      "path": "BETA/UPS-B1/TX-3349.pdf",
+      "sha256": "ade905e51f5d19fc2f395749ab9bc8e25c71f58d59316e9199d9b5cb0bdc38cb"
+    },
+    {
+      "path": "BETA/UPS-B1/UQ-3390.pdf",
+      "sha256": "2255e6a76183117bfddacc9d3dbbbb57c4b69c4eeed14769ad711d16791c33b8"
+    },
+    {
+      "path": "BETA/UPS-B1/ups-b1-deposit-1.eml",
+      "sha256": "2d1399684b1f51daf2c40e135dfb32dea1b3fdb5f2db767bbb69a4c58b5a8c3c"
+    },
+    {
+      "path": "BETA/UPS-B1/ups-b1-early-release-1.eml",
+      "sha256": "3192a5e42a6ebec4189d88becddc6d29a4bcfcac55a9ef044faf5c7185cbfa92"
+    },
+    {
+      "path": "BETA/project/BETA-DB-014_excerpt.pdf",
+      "sha256": "b6f46bf30720aecc067991494154115c57a171af79c592fe31f58c8ae6511d20"
+    },
+    {
+      "path": "BETA/project/BETA_PD_log.xlsx",
+      "sha256": "ca1059f319199ded090a48890d907237eec2363fb5fc2deb95cbab3bde8b3eed"
+    },
+    {
+      "path": "BETA/project/BETA_authority_matrix_rev1.xlsx",
+      "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990"
+    },
+    {
+      "path": "BETA/project/BETA_schedule.xer",
+      "sha256": "7a21119851d27be949ec3802c05f4796d53046b30edc7707d43f849aa9a74bc1"
+    },
+    {
+      "path": "BETA/project/BETA_schedule.xml",
+      "sha256": "7fbb90960c01c4ba643a2e6b808ec0e2dfffb1436f04354250585871653e1d64"
+    }
+  ]
+}

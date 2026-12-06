@@ -1,0 +1,67 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "BETA",
+  "package_tag": "XFMR-B1",
+  "as_of": "2026-12-07",
+  "expected_status": "blocked",
+  "failing_rules": [
+    "R7"
+  ],
+  "unresolved_rules": [],
+  "handoff_role": "engineer_of_record",
+  "release_date_range": null,
+  "rationale": "Approved at 5.75 % impedance before Addendum 3 required 6.5 %. The addendum post-dates the approval, so the engineer must re-review against it.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "BETA/XFMR-B1/261219-011_Rev0_reviewed.pdf",
+      "sha256": "c5e7c140e2e7e1cded3aeb3fd1b59ab7dedafac4a0a12868302a686c78987570"
+    },
+    {
+      "path": "BETA/XFMR-B1/Addendum_03_XFMR-B1.pdf",
+      "sha256": "1914b1b684ff612c8cf5274872c10f10d94b4949fd38b224579fc18136649af7"
+    },
+    {
+      "path": "BETA/XFMR-B1/PO-BETA-2006_rev0.pdf",
+      "sha256": "7de6f76e61c42d6d1c5900e47e52cc84e2fb9caf8246e35bb42506f0973dbe2a"
+    },
+    {
+      "path": "BETA/XFMR-B1/RT-XFMR-B1-0.pdf",
+      "sha256": "be46d78593b8aa44eadf1da38c040c8f92f88ea1db5fd4877595daff1674e19e"
+    },
+    {
+      "path": "BETA/XFMR-B1/TQ-5521.pdf",
+      "sha256": "10b0b1ce1cbb5b958b44828475294cc2651773d75292ae8d0cf49f84ccb64e91"
+    },
+    {
+      "path": "BETA/XFMR-B1/TX-3309.pdf",
+      "sha256": "14c83b9ee77f3641052a7a09f9c4e592788492d2a8d3dff1c65222adbfd9b853"
+    },
+    {
+      "path": "BETA/XFMR-B1/xfmr-b1-deposit-1.eml",
+      "sha256": "7edc93d0c4d23b89f065ca3eee436f0533ec160fa002725564333b0eba5abfb1"
+    },
+    {
+      "path": "BETA/project/BETA-DB-014_excerpt.pdf",
+      "sha256": "b6f46bf30720aecc067991494154115c57a171af79c592fe31f58c8ae6511d20"
+    },
+    {
+      "path": "BETA/project/BETA_PD_log.xlsx",
+      "sha256": "ca1059f319199ded090a48890d907237eec2363fb5fc2deb95cbab3bde8b3eed"
+    },
+    {
+      "path": "BETA/project/BETA_authority_matrix_rev1.xlsx",
+      "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990"
+    },
+    {
+      "path": "BETA/project/BETA_schedule.xer",
+      "sha256": "7a21119851d27be949ec3802c05f4796d53046b30edc7707d43f849aa9a74bc1"
+    },
+    {
+      "path": "BETA/project/BETA_schedule.xml",
+      "sha256": "7fbb90960c01c4ba643a2e6b808ec0e2dfffb1436f04354250585871653e1d64"
+    }
+  ]
+}

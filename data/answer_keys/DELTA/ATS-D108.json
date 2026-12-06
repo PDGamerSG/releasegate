@@ -1,0 +1,83 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "DELTA",
+  "package_tag": "ATS-D108",
+  "as_of": "2026-12-07",
+  "expected_status": "blocked",
+  "failing_rules": [
+    "R9"
+  ],
+  "unresolved_rules": [],
+  "handoff_role": "owner_representative",
+  "release_date_range": null,
+  "rationale": "Rev B is under review. The early release came from a second owner's representative under a delegation that excludes this package type, so the exception is invalid and nothing may be released.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "DELTA/ATS-D108/263623-108_RevA_comments.pdf",
+      "sha256": "61408f8b36413b705aa1956107c11295cf492c965cb4a214672644c0b125c670"
+    },
+    {
+      "path": "DELTA/ATS-D108/263623-108_RevA_reviewed.pdf",
+      "sha256": "17a7708f426c20cf5b8a7922db4f517e65a92b9f8cd1d6b682d1a5c565c550cb"
+    },
+    {
+      "path": "DELTA/ATS-D108/263623-108_RevB.pdf",
+      "sha256": "59661b665d24c7cf314b57db1b9b63467b2a02bb97d2c944392794df6640a877"
+    },
+    {
+      "path": "DELTA/ATS-D108/DT-516.pdf",
+      "sha256": "c53d3114fd4089b9916f8431f4404102fd2e4421fa40ecb93871bd11677ab519"
+    },
+    {
+      "path": "DELTA/ATS-D108/DT-517.pdf",
+      "sha256": "1e60d8d77c4fa89e813ec2c8dc5acb816cc6a44539f49c758951a4ed7001c0c4"
+    },
+    {
+      "path": "DELTA/ATS-D108/OWN-DEL-D108.pdf",
+      "sha256": "7a33cf86a2e39403af20feeb0a62856fb299132387ec01d137f5e0a2d4a05d97"
+    },
+    {
+      "path": "DELTA/ATS-D108/PO-DEL-2324_rev0.pdf",
+      "sha256": "e02bf9589b55ea834b2f543d0b9173bb1b126cf4e874053b66717b123d34fc19"
+    },
+    {
+      "path": "DELTA/ATS-D108/Q-4856.pdf",
+      "sha256": "c4dec396fb17f3a9f514b3c81759aba6964d7f558a2ad05fe3204f2ca03d2671"
+    },
+    {
+      "path": "DELTA/ATS-D108/RT-ATS-D108-A.pdf",
+      "sha256": "cee849c70470038c63f5ba7f2d90d8df6911a1cb6fa9a3f6143f55ea0b833e27"
+    },
+    {
+      "path": "DELTA/ATS-D108/ats-d108-early-release-1.eml",
+      "sha256": "b72ddaf23ecfbb0907226d980aa2170c3e8dec35e969fad50fa96a2cbab8fb7d"
+    },
+    {
+      "path": "DELTA/ATS-D108/ats-d108-early-release-2.eml",
+      "sha256": "684e5ba445a6a37d18d1443d796b36a3c4f71b84e931ad04c2db03558a6f7f36"
+    },
+    {
+      "path": "DELTA/project/DELTA-GC-004_excerpt.pdf",
+      "sha256": "f2a73b1517f5d8219429a883ea648547425f511d6525e9bbb92a10fc5de587db"
+    },
+    {
+      "path": "DELTA/project/DELTA_PD_log.xlsx",
+      "sha256": "d8b748c57e7089837cb2c636c820503bc30e63d3e90e02741e8081f5a0d77375"
+    },
+    {
+      "path": "DELTA/project/DELTA_authority_matrix_rev0.xlsx",
+      "sha256": "21b49c6f28cf0ebb19b2d63e3119b04655a0cbd837d20e098361769705915c62"
+    },
+    {
+      "path": "DELTA/project/DELTA_schedule.xer",
+      "sha256": "6fc3f63931090109245d1fde49455abc56d94797043342624a44f1c07b37ca63"
+    },
+    {
+      "path": "DELTA/project/DELTA_schedule.xml",
+      "sha256": "a74915e20369c6468f97e5e04e4c4724391787c3868e3d2c483a511a1980bf00"
+    }
+  ]
+}

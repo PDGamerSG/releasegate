@@ -1,0 +1,77 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "EPSILON",
+  "package_tag": "XFMR-E104",
+  "as_of": "2026-12-07",
+  "expected_status": "ready_partial",
+  "failing_rules": [],
+  "unresolved_rules": [],
+  "handoff_role": null,
+  "release_date_range": null,
+  "rationale": "Rev B is under review; the owner's representative, who holds early-release authority, released the core and coil assembly in writing. Only that scope may be released.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "EPSILON/XFMR-E104/261219-104_RevA_comments.pdf",
+      "sha256": "0d71083cf57d7888527aaff44c178026ab8596c3bd57f715226b95f549944fa4"
+    },
+    {
+      "path": "EPSILON/XFMR-E104/261219-104_RevA_reviewed.pdf",
+      "sha256": "7602b1d8241e2741a77d52ebbbbac77feaf2de4f12dc51b86b5eb2ea26134b86"
+    },
+    {
+      "path": "EPSILON/XFMR-E104/261219-104_RevB.pdf",
+      "sha256": "f452861703b9ae87fc16321aa7b3387483205dcee0bc3919408f8b3b917ba22d"
+    },
+    {
+      "path": "EPSILON/XFMR-E104/EPO-2313_rev0.pdf",
+      "sha256": "921af6acd6958272547435e607ef3ea39e510ea80e065b5e302b0acb002a2a46"
+    },
+    {
+      "path": "EPSILON/XFMR-E104/ET-508.pdf",
+      "sha256": "4b3588c3f3aa40c7e24294cd3cddfa9d2ac76e10efee273f04d2b1d542dea29e"
+    },
+    {
+      "path": "EPSILON/XFMR-E104/ET-509.pdf",
+      "sha256": "92053d363dd51ed5de14dfb85cba92b5fb7ec4e3e6b357811145cf29e094d29c"
+    },
+    {
+      "path": "EPSILON/XFMR-E104/PQ-4829.pdf",
+      "sha256": "1391a73aa28b7f63e8a03edde7d17387d5d49a5ac6ca113a912dfe53d6233064"
+    },
+    {
+      "path": "EPSILON/XFMR-E104/RT-XFMR-E104-A.pdf",
+      "sha256": "63e21467b7619b3d065808a2281a1a9bfda2622d2e1e34eae01e5deaf01347df"
+    },
+    {
+      "path": "EPSILON/XFMR-E104/xfmr-e104-early-release-1.eml",
+      "sha256": "36da772abd692bca93ef9e3b72ab8125a7a3cf3a003efcf9f9b5b71ac2608574"
+    },
+    {
+      "path": "EPSILON/XFMR-E104/xfmr-e104-early-release-2.eml",
+      "sha256": "2b4142e725cb9b1bb4138f75dc18c7523739ca75e9fc7db28283319229a66891"
+    },
+    {
+      "path": "EPSILON/project/EPSILON-EPC-005_excerpt.pdf",
+      "sha256": "f28410ceeb7eaeccacbccf511b81ee9356b42f6435702e18329c2eca48ea48c7"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_PD_log.xlsx",
+      "sha256": "0c91f61b4d478b4e2c4b61ede55a56648f2c00b9c547ffc51f6e960e083f94c4"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_authority_matrix_rev0.xlsx",
+      "sha256": "e5134cbb386e15b607d6e3f45d5ea133b6a798fc43dbb08db26b2de4a6256dce"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_schedule.xer",
+      "sha256": "f2754f92a088a1b10e0ce8e9aa96b322ffc3f8300a62f51c2b0c5e5671962a1e"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_schedule.xml",
+      "sha256": "d1f2a3102f220e80b9ebd29df99bf42f7bfbe6bc7df9d3338b61a0428916eb35"
+    }
+  ]
+}

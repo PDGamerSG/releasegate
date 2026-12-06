@@ -1,0 +1,71 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "GAMMA",
+  "package_tag": "ATS-G1",
+  "as_of": "2026-12-07",
+  "expected_status": "blocked",
+  "failing_rules": [
+    "R6"
+  ],
+  "unresolved_rules": [],
+  "handoff_role": "owner_representative",
+  "release_date_range": null,
+  "rationale": "The owner approval was signed under a delegation that ended the day before, so the required owner approval is not valid.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "GAMMA/ATS-G1/263623-030_RevA_reviewed.pdf",
+      "sha256": "1917c410316bb71af90d1b3e8245c251d92fd301bfda2e75ea8aa8159963d499"
+    },
+    {
+      "path": "GAMMA/ATS-G1/AQ-1187.pdf",
+      "sha256": "b888f5a693ac38ce4f67b546403ea4c69be716511652743ccc517dde1ceea773"
+    },
+    {
+      "path": "GAMMA/ATS-G1/GT-0224.pdf",
+      "sha256": "96a1cb73c96807bee530c7bc62bbc5705a43805d3839a6f71e62434c44497cb0"
+    },
+    {
+      "path": "GAMMA/ATS-G1/OPO-G-0427_rev0.pdf",
+      "sha256": "64d83a68e2c25414fec9df7511b9c6bb66eadef6186ef6c546272d10d133b72d"
+    },
+    {
+      "path": "GAMMA/ATS-G1/OWN-DEL-07.eml",
+      "sha256": "136d8c176f7b01853248ff82bd165980b04a2d51682cb2862e29387b3296781b"
+    },
+    {
+      "path": "GAMMA/ATS-G1/OWN-DEL-07.pdf",
+      "sha256": "2d4007232b26e2be1f11e65d584f9983d7be1f7430333734747c2791453ebe44"
+    },
+    {
+      "path": "GAMMA/ATS-G1/RT-ATS-G1-A.pdf",
+      "sha256": "5ac8df67182a17ccf10afc5a47498170ff35d19e24c454928d64168600ce58f3"
+    },
+    {
+      "path": "GAMMA/ATS-G1/ats-g1-owner-approval-1.eml",
+      "sha256": "3e75309571b8911176e2c392d9258e4acd2b5188a38f37633c9f9f3b4cdf95cf"
+    },
+    {
+      "path": "GAMMA/project/GAMMA-OFCI-003_excerpt.pdf",
+      "sha256": "60937997bc0eb10369a744e55318beccf8c5a93128532c97a2cf214cf8c232d8"
+    },
+    {
+      "path": "GAMMA/project/GAMMA_PD_log.xlsx",
+      "sha256": "07b71d5ff02bf02d26c64d4d45d4cb1b2984db15b02ce64a5562746dec7ad888"
+    },
+    {
+      "path": "GAMMA/project/GAMMA_authority_matrix_rev0.xlsx",
+      "sha256": "7270703b4ffce53a41af86e5b1475c8cc8fbb24efa69cc8335c0a0ae05c84c76"
+    },
+    {
+      "path": "GAMMA/project/GAMMA_schedule.xer",
+      "sha256": "b6881a293299879f56fb45eedacfea8e4663533b2f3d05386ff54b92661fe872"
+    },
+    {
+      "path": "GAMMA/project/GAMMA_schedule.xml",
+      "sha256": "a7ff6a5186a858cb13803a024f6d62126347c826722b2a39c3910ac9cabcb4a9"
+    }
+  ]
+}

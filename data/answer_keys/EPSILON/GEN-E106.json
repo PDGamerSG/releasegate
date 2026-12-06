@@ -1,0 +1,61 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "EPSILON",
+  "package_tag": "GEN-E106",
+  "as_of": "2026-12-07",
+  "expected_status": "ready",
+  "failing_rules": [],
+  "unresolved_rules": [],
+  "handoff_role": null,
+  "release_date_range": null,
+  "rationale": "The return transmittal (2026-07-26) and an engineer's email (2026-07-22) disagree on the return date, but both say Rev A was approved, there is one PO revision and no addendum, so no rule outcome depends on which date is right.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "EPSILON/GEN-E106/263213-106_RevA_reviewed_fax.pdf",
+      "sha256": "c8c159e0d02487a5fd34135317e8bb3df60c966190a3f16f4efb994609655d89"
+    },
+    {
+      "path": "EPSILON/GEN-E106/EPO-2319_rev0.pdf",
+      "sha256": "427b082a7d7fedb5e5c30001240f20c843570a2afdbf251074d6b739ee9f5ae3"
+    },
+    {
+      "path": "EPSILON/GEN-E106/ET-512.pdf",
+      "sha256": "eaf9689abcaf3c1acc66358f2d6da0a3b16bdae45f9ff8dbee2c286ba6e24661"
+    },
+    {
+      "path": "EPSILON/GEN-E106/OFFER-4843.pdf",
+      "sha256": "479d0388e3b4840c4ff97d9389ce64e10ad04817041f2d9ce03c2d89d46a30ba"
+    },
+    {
+      "path": "EPSILON/GEN-E106/RT-GEN-E106-A.pdf",
+      "sha256": "ce4e1aa5241b32df258769d3d848044c8eadb15ad10c3ff496bc76d055698fe0"
+    },
+    {
+      "path": "EPSILON/GEN-E106/gen-e106-return-date-1.eml",
+      "sha256": "7ba14d74d1077e1843f9858d523252828170d288bd7bf5872bd51f1134853f58"
+    },
+    {
+      "path": "EPSILON/project/EPSILON-EPC-005_excerpt.pdf",
+      "sha256": "f28410ceeb7eaeccacbccf511b81ee9356b42f6435702e18329c2eca48ea48c7"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_PD_log.xlsx",
+      "sha256": "0c91f61b4d478b4e2c4b61ede55a56648f2c00b9c547ffc51f6e960e083f94c4"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_authority_matrix_rev0.xlsx",
+      "sha256": "e5134cbb386e15b607d6e3f45d5ea133b6a798fc43dbb08db26b2de4a6256dce"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_schedule.xer",
+      "sha256": "f2754f92a088a1b10e0ce8e9aa96b322ffc3f8300a62f51c2b0c5e5671962a1e"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_schedule.xml",
+      "sha256": "d1f2a3102f220e80b9ebd29df99bf42f7bfbe6bc7df9d3338b61a0428916eb35"
+    }
+  ]
+}

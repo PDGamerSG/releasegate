@@ -1,0 +1,59 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "BETA",
+  "package_tag": "ATS-B1",
+  "as_of": "2026-12-07",
+  "expected_status": "blocked",
+  "failing_rules": [
+    "R8"
+  ],
+  "unresolved_rules": [],
+  "handoff_role": "buyer",
+  "release_date_range": null,
+  "rationale": "Approved and otherwise in order, but Beta requires a confirmed deposit and no deposit evidence is on file.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "BETA/ATS-B1/263623-004_Rev0_reviewed.pdf",
+      "sha256": "250cc8449c5ed5be5091efa547b17787c3ff532e0851503d2ccc09e860120b4d"
+    },
+    {
+      "path": "BETA/ATS-B1/AT-1043.pdf",
+      "sha256": "0796a6ff66158d75d9501381a067cf8a405c3028908aa72db0d80df33e4ffe6e"
+    },
+    {
+      "path": "BETA/ATS-B1/PO-BETA-2010_rev0.pdf",
+      "sha256": "af6c9bf4f3bf29c974c6b1de942c0f1e80a3d0783aaf3621e5b2d162fad0a742"
+    },
+    {
+      "path": "BETA/ATS-B1/RT-ATS-B1-0.pdf",
+      "sha256": "015abfbfcb9eb66b023c6dc3e5e79599c0f8eabfd1049c35aa602399ebd49b58"
+    },
+    {
+      "path": "BETA/ATS-B1/TX-3336.pdf",
+      "sha256": "97627663184c20fdd23f24dc3fe7af44b8f4ee4156a0d8f72a345a81a08702b6"
+    },
+    {
+      "path": "BETA/project/BETA-DB-014_excerpt.pdf",
+      "sha256": "b6f46bf30720aecc067991494154115c57a171af79c592fe31f58c8ae6511d20"
+    },
+    {
+      "path": "BETA/project/BETA_PD_log.xlsx",
+      "sha256": "ca1059f319199ded090a48890d907237eec2363fb5fc2deb95cbab3bde8b3eed"
+    },
+    {
+      "path": "BETA/project/BETA_authority_matrix_rev1.xlsx",
+      "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990"
+    },
+    {
+      "path": "BETA/project/BETA_schedule.xer",
+      "sha256": "7a21119851d27be949ec3802c05f4796d53046b30edc7707d43f849aa9a74bc1"
+    },
+    {
+      "path": "BETA/project/BETA_schedule.xml",
+      "sha256": "7fbb90960c01c4ba643a2e6b808ec0e2dfffb1436f04354250585871653e1d64"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "GAMMA",
+  "package_tag": "GEN-G1",
+  "as_of": "2026-12-07",
+  "expected_status": "needs_human",
+  "failing_rules": [],
+  "unresolved_rules": [
+    "R3"
+  ],
+  "handoff_role": "document_controller",
+  "release_date_range": null,
+  "rationale": "The only copy of the stamped submittal is a badly degraded scan, so the disposition cannot be read. A rescan or the original is needed.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "GAMMA/GEN-G1/263213-030_RevA_reviewed_scanned.pdf",
+      "sha256": "dc2880019f20f59ef716bb0cc1f57f971d675ae9977f5d5568065ea0e7b1473a"
+    },
+    {
+      "path": "GAMMA/GEN-G1/GQ-2208.pdf",
+      "sha256": "af668209dea44ce3632bd27fb27878870637af961b4ecb9713e090425270d720"
+    },
+    {
+      "path": "GAMMA/GEN-G1/GT-0219.pdf",
+      "sha256": "9a8b15b480f3a59e2a8578c2447cdf1e959e53406568ed208e52037975045b17"
+    },
+    {
+      "path": "GAMMA/GEN-G1/OPO-G-0422_rev0.pdf",
+      "sha256": "9a9778bed68f833c3b9e5f30884d6c0b2e12fbb24beded1590ebbd89eb4171b6"
+    },
+    {
+      "path": "GAMMA/GEN-G1/RT-GEN-G1-A.pdf",
+      "sha256": "1622bdf33f2ae6820dc67112f3eb73dcb562e82ca1a0a0070c15b9e887af6f45"
+    },
+    {
+      "path": "GAMMA/GEN-G1/gen-g1-owner-approval-1.eml",
+      "sha256": "a5c988b1ca03c5e722db7c16ed3bdd5937a6fdb54f57576f403de40ae73308bb"
+    },
+    {
+      "path": "GAMMA/project/GAMMA-OFCI-003_excerpt.pdf",
+      "sha256": "60937997bc0eb10369a744e55318beccf8c5a93128532c97a2cf214cf8c232d8"
+    },
+    {
+      "path": "GAMMA/project/GAMMA_PD_log.xlsx",
+      "sha256": "07b71d5ff02bf02d26c64d4d45d4cb1b2984db15b02ce64a5562746dec7ad888"
+    },
+    {
+      "path": "GAMMA/project/GAMMA_authority_matrix_rev0.xlsx",
+      "sha256": "7270703b4ffce53a41af86e5b1475c8cc8fbb24efa69cc8335c0a0ae05c84c76"
+    },
+    {
+      "path": "GAMMA/project/GAMMA_schedule.xer",
+      "sha256": "b6881a293299879f56fb45eedacfea8e4663533b2f3d05386ff54b92661fe872"
+    },
+    {
+      "path": "GAMMA/project/GAMMA_schedule.xml",
+      "sha256": "a7ff6a5186a858cb13803a024f6d62126347c826722b2a39c3910ac9cabcb4a9"
+    }
+  ]
+}
