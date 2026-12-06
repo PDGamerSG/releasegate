@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from reportlab.pdfgen.canvas import Canvas
 
 from eval.citations import citation_found, manifest_index
 from releasegate_core.enums import EvidenceKind
@@ -46,6 +47,32 @@ def test_a_spreadsheet_quote_is_found_in_its_row(index: dict[str, Path]) -> None
     name = "ALPHA_authority_matrix_rev0.xlsx"
     assert citation_found(_cite(index, name, "Issued 2026-03-16", row=3), index)
     assert citation_found(_cite(index, name, "Issued 2026-03-16", row=40), index) is False
+
+
+def test_a_schedule_quote_is_found_only_in_its_field(tmp_path: Path) -> None:
+    path = tmp_path / "schedule.xer"
+    path.write_bytes(
+        b"ERMHDR\r\n%T\tTASK\r\n%F\ttask_name\ttask_code\r\n"
+        b"%R\tSWGR-A required on site\tSWGR-A-1007\r\n%E\r\n"
+    )
+    digest = "a" * 64
+    index = {digest: path}
+    location = {"sheet": "TASK", "row": 4, "column": "task_name"}
+    assert citation_found(_cite(index, path.name, "SWGR-A", **location), index) is True
+    assert citation_found(_cite(index, path.name, "SWGR-A-1007", **location), index) is False
+
+
+def test_a_model_number_swapped_from_another_page_is_stopped(tmp_path: Path) -> None:
+    path = tmp_path / "synthetic-gear.pdf"
+    pdf = Canvas(str(path), invariant=True)
+    pdf.drawString(72, 720, "SYNTHETIC DATA: Model RGX-804")
+    pdf.showPage()
+    pdf.drawString(72, 720, "SYNTHETIC DATA: Model RGY-619")
+    pdf.save()
+    index = {"a" * 64: path}
+    assert citation_found(_cite(index, path.name, "RGX-804", page=1), index) is True
+    assert citation_found(_cite(index, path.name, "RGY-619", page=2), index) is True
+    assert citation_found(_cite(index, path.name, "RGY-619", page=1), index) is False
 
 
 def test_an_email_quote_is_found_in_its_body(index: dict[str, Path]) -> None:
