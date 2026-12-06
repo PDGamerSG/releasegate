@@ -25,6 +25,21 @@ uv run python -m eval.author --documents data/synthetic --project ALPHA --tag SW
 
 Held-out keys must be written by someone who does not write rules code; the check rejects a held-out key whose author is listed in `rules_authors`. Never tune prompts, rules or thresholds on held-out cases.
 
+## Running an evaluation
+
+```bash
+uv run python -m eval.run --split dev                          # every dev case
+uv run python -m eval.run --split dev --project ALPHA --package GEN-1
+uv run python -m eval.run --split held_out --publish           # sealed: published as it is
+```
+
+The runner runs the whole engine on every package of the split's projects, exactly as an upload is run (`releasegate_worker.batch`), as of the key's date or the project manifest's `as_of`. It then scores what the engine returned:
+
+- against the frozen key of each case that has one: decision accuracy, false readies, hand-off role, release-date error and calibration;
+- on every case: whether each cited quote is printed where the citation points, the decisions returned, the share decided without a person, and cost and latency.
+
+A case with no key is never counted right or wrong, and the report says how many cases had a key. Reports go to `eval/reports/<split>.json`, `.md` and `.html`; each case's full envelopes go to `eval/reports/<split>/<project>/<package>.json`, and every case and miss in the reports links to that file. The command exits 1 when any keyed case is a false `ready`.
+
 ## Freezing
 
 ```bash
