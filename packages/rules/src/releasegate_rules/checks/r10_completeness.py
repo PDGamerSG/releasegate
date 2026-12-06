@@ -53,7 +53,7 @@ import re
 from dataclasses import dataclass
 
 from releasegate_core.catalog import CatalogError, load_catalog
-from releasegate_core.enums import ClockBasis, DocType, Role, RuleId, WeekType
+from releasegate_core.enums import ClockBasis, DocType, ExtractionMethod, Role, RuleId, WeekType
 from releasegate_core.evidence import Evidence
 from releasegate_core.records import (
     ExtractionIssue,
@@ -87,6 +87,10 @@ _DECISIVE = frozenset(
         "stamp.reviewer_name",
         "stamp.reviewer_role",
         "stamp.stamp_date",
+        "transmittal.disposition",
+        "transmittal.revision",
+        "transmittal.submittal_number",
+        "transmittal.transmittal_date",
         # authority matrix and delegations
         "person_name",
         "role",
@@ -519,10 +523,20 @@ class EvidenceComplete(Rule):
         if not latest:
             return
         stated: list[Evidence] = []
+        recovered_terms: list[Evidence] = []
         for quote in latest:
             missing = _unstated_basis(quote)
             if not missing and quote.clock_basis is not None:
                 stated.append(quote.clock_basis.evidence)
+                recovered_terms.extend(
+                    part.evidence
+                    for part in (
+                        quote.lead_time_min_weeks,
+                        quote.lead_time_max_weeks,
+                        quote.week_type,
+                    )
+                    if part is not None and part.evidence.method is ExtractionMethod.MODEL_EXTRACTED
+                )
                 continue
             name = quote.quote_number.value if quote.quote_number else quote.doc_id
             supplier = quote.supplier_name.value if quote.supplier_name else "the supplier"
@@ -549,7 +563,7 @@ class EvidenceComplete(Rule):
                 )
             )
         if stated and len(stated) == len(latest):
-            present["lead_time_basis"] = stated
+            present["lead_time_basis"] = [*stated, *recovered_terms]
 
     def _issues(
         self,
