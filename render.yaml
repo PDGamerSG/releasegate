@@ -72,6 +72,7 @@ services:
     buildFilter:
       paths:
         - apps/api/**
+        - apps/worker/**
         - packages/**
         - policies/**
         - data/synthetic/**
@@ -141,6 +142,7 @@ services:
     buildFilter:
       paths:
         - apps/mcp/**
+        - apps/worker/**
         - packages/**
         - policies/**
         - data/synthetic/**

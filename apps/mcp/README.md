@@ -4,6 +4,8 @@ The MCP server. It exposes the ReleaseGate specialists as tools so that Amber, C
 
 It is built on the official MCP Python SDK 2.x (`MCPServer`, formerly FastMCP).
 
+Ask `assess_package` first: it takes a package's files and returns the release decision, both sides of any cited mismatch, who must act, the release window and the drafted requests. The other tools run one step each.
+
 Every tool is read-only:
 - No tool writes, sends or contacts anyone.
 - No model is called. The classifier and the document readers run deterministic rules over the text layer.
@@ -14,6 +16,7 @@ Every tool is read-only:
 |---|---|---|
 | `classify_document` | `file_name`, `content_base64` | Document type, confidence, the words that decided it, sha256 and `doc_id`. `needs_human` when the type is unknown or the confidence is below 0.6. |
 | `extract_purchase_order` | `file_name`, `content_base64`, optional `package_type` | A `PoRevision` record. Every value cites page, box and quote, and values not printed in the document are dropped and listed as issues. `needs_human` when the number or revision cannot be read. |
+| `assess_package` | `project_id`, `package_id`, `as_of` (with a zone), `files` (as for `ingest_documents`), optional `package_type` and `synthetic_data` | **Start here.** One call from the files to the answer: `decision` (`ready`, `ready_partial`, `blocked` or `needs_human`), the `ingest`, `readiness`, `configuration`, `window` and `drafts` envelopes, the files it could not read, `timing_ms` and `model_cost_usd`. It chains tools 1, 6, 3, 7 and 9 exactly as below. |
 | `ingest_documents` (tool 1) | `project_id`, `package_id`, `as_of` (with a zone), `files` (1 to 100, each `file_name` and `content_base64`, 60 MB together), optional `package_type` and `synthetic_data` | `envelope` (a `releasegate/1.0` envelope, `needs_human` with a hand-off to the document controller when a file cannot be classified) and `result`: the `PackageRecords` snapshot, one report per file (type, the words that decided it, readers run, record counts, `duplicate_of`), every extraction issue and the unknown files. See [`packages/docai`](../../packages/docai/README.md#ingestion-releasegate_docaiingest). |
 | `resolve_controlling_records` (tool 2) | `records`: a `PackageRecords` snapshot | A `releasegate/1.0` envelope |
 | `match_configuration` (tool 3) | `records` | A `releasegate/1.0` envelope |

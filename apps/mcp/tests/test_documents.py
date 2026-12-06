@@ -34,6 +34,7 @@ def test_every_tool_is_listed_read_only(server: MCPServer) -> None:
         "classify_document",
         "extract_purchase_order",
         "ingest_documents",
+        "assess_package",
         "resolve_controlling_records",
         "match_configuration",
         "check_authority",

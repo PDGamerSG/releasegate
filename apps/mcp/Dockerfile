@@ -39,6 +39,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # document AI package reads its prompts relative to its source folder.
 COPY packages ./packages
 COPY apps/mcp ./apps/mcp
+COPY apps/worker ./apps/worker
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev --package releasegate-mcp \
  && python -m compileall -q -j 0 packages apps

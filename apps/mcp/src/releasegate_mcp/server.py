@@ -77,6 +77,7 @@ from releasegate_rules.notes import notes_envelope, track_review_notes
 from releasegate_rules.readiness import check_release_readiness
 from releasegate_schedule.priority import PriorityInputError, rank_release_priority
 from releasegate_schedule.window import WindowInputError, compute_release_window
+from releasegate_worker.assess import PackageAssessment, assess_package
 
 log = logging.getLogger(__name__)
 
@@ -91,6 +92,12 @@ MAX_INGEST_BYTES = 60 * 1024 * 1024
 INSTRUCTIONS = """\
 ReleaseGate decides whether a long-lead electrical equipment package (switchgear,
 transformers, generators, UPS and similar) may be released to manufacture.
+
+To answer "can I release this package?" from its files, call assess_package once with
+the package's documents and its project's documents. It reads and cites every file,
+decides readiness under rules R1 to R10, compares the purchase order with the approved
+submittal, computes the release window and drafts the requests the result calls for.
+The other tools run one step each, for a caller that wants to chain them itself.
 
 Document tools read one file: classify_document says what it is, and
 extract_purchase_order reads a purchase order and keeps only values printed on it.
@@ -409,6 +416,76 @@ def build_server(
             )
         except PackageTypeError as error:
             raise ToolError(str(error)) from error
+
+    @mcp.tool(
+        name="assess_package",
+        title="Assess a package from its files",
+        annotations=_READ_ONLY,
+    )
+    def assess_package_tool(
+        project_id: Annotated[str, Field(min_length=1, max_length=64, description="e.g. ALPHA")],
+        package_id: Annotated[
+            str, Field(min_length=1, max_length=64, description="The package tag, e.g. SWGR-A")
+        ],
+        as_of: Annotated[
+            datetime,
+            Field(description="The moment to decide for, with a time zone."),
+        ],
+        files: Annotated[
+            list[UploadedFile],
+            Field(
+                min_length=1,
+                max_length=MAX_INGEST_FILES,
+                description="The package's files and its project's files (contract, "
+                "authority matrix, schedule): PDF, .eml/.msg, .xlsx/.csv, .xer/.xml.",
+            ),
+        ],
+        package_type: Annotated[
+            PackageType | None,
+            Field(
+                description="The equipment type. Optional when the tag names it (SWGR, "
+                "SWBD, XFMR, GEN, UPS, PDU, ATS) or the documents' attribute tables do."
+            ),
+        ] = None,
+        synthetic_data: Annotated[
+            bool, Field(description="True when the files are synthetic test documents.")
+        ] = False,
+    ) -> PackageAssessment:
+        """Can this package be released to manufacture? One call from the files to the
+        answer: reads and cites every file (tool 1), decides readiness under rules R1 to
+        R10 (tool 6: ready, ready_partial, blocked or needs_human, with every failing or
+        unresolved rule, its verbatim citations and the role that must act), compares the
+        controlling purchase order with the approved submittal (tool 3), computes the
+        latest safe release date (tool 7) and drafts the requests the result calls for
+        (tool 9; nothing is sent). Returns each step's releasegate/1.0 envelope, the
+        files it could not read, the total time and the model cost. Answers ready only
+        when every rule passes with cited evidence."""
+        if as_of.tzinfo is None:
+            raise ToolError("as_of needs a time zone, e.g. 2026-12-07T12:00:00Z.")
+        policy = tools.policy(project_id)
+        uploads: list[InputFile] = []
+        total = 0
+        for upload in files:
+            data = _decode(upload.content_base64)
+            total += len(data)
+            if total > MAX_INGEST_BYTES:
+                raise ToolError("The files are larger than 60 MB together.")
+            uploads.append(InputFile(name=upload.file_name, data=data))
+        try:
+            return assess_package(
+                uploads,
+                project_id=project_id,
+                package_id=package_id,
+                as_of=as_of,
+                policy=policy,
+                package_type=package_type,
+                classifier=tools.classifier,
+                synthetic_data=synthetic_data,
+            )
+        except PackageTypeError as error:
+            raise ToolError(str(error)) from error
+        except ValueError as error:
+            raise ToolError(f"The package cannot be decided: {error}") from error
 
     # Package tools --------------------------------------------------------------------
 

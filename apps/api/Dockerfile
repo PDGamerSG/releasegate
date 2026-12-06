@@ -42,6 +42,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # document AI package reads its prompts relative to its source folder.
 COPY packages ./packages
 COPY apps/api ./apps/api
+COPY apps/worker ./apps/worker
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev --package releasegate-api \
  && python -m compileall -q -j 0 packages apps
