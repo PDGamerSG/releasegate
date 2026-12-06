@@ -3,7 +3,7 @@
 # not write rules code. Tune prompts, rules and thresholds on dev and calibration only.
 schema: releasegate-splits/1
 synthetic: true
-rules_authors: [author-a]
+rules_authors: [author-a, author-b]
 splits:
   - name: dev
     purpose: Build and debug against these cases; regression cases for fixes go here.
