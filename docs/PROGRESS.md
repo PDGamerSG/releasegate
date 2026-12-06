@@ -34,7 +34,7 @@ Two fixes in #71 matter beyond their files: `snapshot_hash` now sorts a model's 
 ## Open questions for the owner
 
 - Division: Students or Professionals?
-- Names and affiliations of all team members, for the Devpost submission.
+- The team members and their Devpost profiles are listed in the [README](../README.md). Confirm their college or company affiliations for submission.
 - License for the code. Note: `xerparser`, which SPEC §12 and RG-042 plan to use for P6 import, is GPL-3.0 (today it is only a test dependency), and PyMuPDF is AGPL-3.0. If the chosen license is not GPL-compatible, RG-042 will need its own XER reader.
 - Who writes the held-out answer keys for Project Zeta (RG-025)? It must not be whoever writes the rules code. They run `uv run python -m eval.author` for each Zeta package (see `eval/README.md`), and a check rejects held-out keys from a rules author.
 - Cloud hosts: on 2026-12-04 the owner chose Render, on the owner's account, with paid plans only (never the free plan, about $450 of credit). The web app, the API and Render Postgres 16 run there (PR #45). Still open for RG-091: object storage (R2 or S3), and who owns that account.
