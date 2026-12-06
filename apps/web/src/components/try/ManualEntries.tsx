@@ -94,7 +94,7 @@ export function ManualEntries({
                     />
                   </label>
                   <p id={helpId} className="text-[13px] text-text-3">
-                    Type comma-separated rows or paste cells from a spreadsheet. Put column names on the first row.
+                    Type comma-separated rows or paste cells from a spreadsheet. Start with the document’s title, such as Approval authority matrix, on a line of its own, then the column names, then the data rows.
                   </p>
                 </div>
               )}
