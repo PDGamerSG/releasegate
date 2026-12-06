@@ -1,0 +1,57 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "EPSILON",
+  "package_tag": "XFMR-E109",
+  "as_of": "2026-12-07",
+  "expected_status": "ready",
+  "failing_rules": [],
+  "unresolved_rules": [],
+  "handoff_role": null,
+  "release_date_range": null,
+  "rationale": "Everything is in order; the latest release date has already passed, which makes it late but does not change readiness.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "EPSILON/XFMR-E109/261219-109_RevA_reviewed_fax.pdf",
+      "sha256": "54ac076565723805f248e7f4b5856fbd948212f225cc5421b7defacafea93e99"
+    },
+    {
+      "path": "EPSILON/XFMR-E109/EPO-2328_rev0.pdf",
+      "sha256": "5e5f8c09395acf174c07af98dba2cd3fb70d588bbab3286a36039ddef807fbbe"
+    },
+    {
+      "path": "EPSILON/XFMR-E109/ET-518.pdf",
+      "sha256": "6c3ba472da4478454edecd7ee6d4a41c5755b984c3950215fe00ad0500e1abbe"
+    },
+    {
+      "path": "EPSILON/XFMR-E109/PQ-4864.pdf",
+      "sha256": "6f5006fd7f04751cae8b6c288c7038dc4fb050b7aaedc36e0e639d20d3ddc9e2"
+    },
+    {
+      "path": "EPSILON/XFMR-E109/RT-XFMR-E109-A.pdf",
+      "sha256": "ef2cf9db63c7681a129f7edf5bd7473a4ad6881a4d4fd47f0aeb4e6da70ce930"
+    },
+    {
+      "path": "EPSILON/project/EPSILON-EPC-005_excerpt.pdf",
+      "sha256": "f28410ceeb7eaeccacbccf511b81ee9356b42f6435702e18329c2eca48ea48c7"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_PD_log.xlsx",
+      "sha256": "0c91f61b4d478b4e2c4b61ede55a56648f2c00b9c547ffc51f6e960e083f94c4"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_authority_matrix_rev0.xlsx",
+      "sha256": "e5134cbb386e15b607d6e3f45d5ea133b6a798fc43dbb08db26b2de4a6256dce"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_schedule.xer",
+      "sha256": "f2754f92a088a1b10e0ce8e9aa96b322ffc3f8300a62f51c2b0c5e5671962a1e"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_schedule.xml",
+      "sha256": "d1f2a3102f220e80b9ebd29df99bf42f7bfbe6bc7df9d3338b61a0428916eb35"
+    }
+  ]
+}

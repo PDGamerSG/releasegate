@@ -1,0 +1,5539 @@
+{
+ "synthetic_data": true,
+ "case_id": "BETA/GEN-B1",
+ "as_of": "2026-12-07",
+ "readiness": {
+  "schema": "releasegate/1.0",
+  "tool": "check_release_readiness",
+  "run_id": "run_01M958V22THAHC2WV1XMDDX8QA",
+  "as_of": "2026-12-07T12:00:00Z",
+  "project_id": "BETA",
+  "package_id": "GEN-B1",
+  "synthetic_data": true,
+  "status": "blocked",
+  "confidence": 1.0,
+  "confidence_basis": [
+   "no_document_evidence",
+   "policy_settings",
+   "deterministic_rules",
+   "decisive_failures",
+   "all_rules_decided"
+  ],
+  "summary": "GEN-B1 is blocked by 1 failing rule: R6 (Approver authority): The policy requires an approval by the project manager, and none on file was made with that authority.",
+  "findings": [
+   {
+    "rule": "R1",
+    "status": "pass",
+    "detail": "Revision 0 of PO-BETA-2004 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "code": "R1.latest_executed",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       343.4677734375,
+       112.75286865234375,
+       353.4677734375,
+       126.60287475585938
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "00",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       454.8424987792969,
+       703.5211181640625,
+       492.052490234375,
+       716.8611450195312
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R2",
+    "status": "pass",
+    "detail": "Revision 1 of 26 32 13-007 is the latest on file, and the review stamp names it.",
+    "code": "R2.latest_reviewed",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       121.40315246582031,
+       104.61442565917969,
+       126.40715026855469,
+       116.98043060302734
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "1",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       423.5265197753906,
+       177.29393005371094,
+       427.41851806640625,
+       186.91192626953125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "1",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R3",
+    "status": "pass",
+    "detail": "The stamp in doc_22540a37642e8dd4da005024 marks revision 1 of 26 32 13-007 Approved, which permits fabrication.",
+    "code": "R3.permits",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       370.54901123046875,
+       122.02531433105469,
+       501.9549865722656,
+       137.1723175048828
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "NO EXCEPTIONS TAKEN",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       423.5265197753906,
+       177.29393005371094,
+       427.41851806640625,
+       186.91192626953125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "1",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R4",
+    "status": "pass",
+    "detail": "No review notes are on file for revision 1 of 26 32 13-007, and its review does not call for any.",
+    "code": "R4.no_notes",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       338.7075500488281,
+       167.65614318847656,
+       381.12054443359375,
+       177.27413940429688
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "05 AUG 2026",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       423.5265197753906,
+       177.29393005371094,
+       427.41851806640625,
+       186.91192626953125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "1",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       370.54901123046875,
+       122.02531433105469,
+       501.9549865722656,
+       137.1723175048828
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "NO EXCEPTIONS TAKEN",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "KW rating match: PO Rev 0 = 2000 kW; approved submittal Rev 1 = 2000 kW.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       292.6747741699219,
+       265.2943115234375,
+       306.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2000 kW",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       307.28759765625,
+       302.81072998046875,
+       319.6535949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2000 kW",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "KVA rating match: PO Rev 0 = 2500 kVA; approved submittal Rev 1 = 2500 kVA.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       311.1747741699219,
+       270.2943115234375,
+       324.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2500 kVA",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       324.53759765625,
+       306.3207092285156,
+       336.9035949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2500 kVA",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Rating type match: PO Rev 0 = mission_critical; approved submittal Rev 1 = mission_critical.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       329.6747741699219,
+       320.5543212890625,
+       343.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Data center continuous",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       341.78759765625,
+       359.8437194824219,
+       354.1535949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Data center continuous",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Output voltage match: PO Rev 0 = 480 V/277 V wye; approved submittal Rev 1 = 480 V/277 V wye.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       348.1747741699219,
+       275.5743103027344,
+       361.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "480Y/277V",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       359.03759765625,
+       311.8287353515625,
+       371.4035949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "480Y/277V",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Phases and wires match: PO Rev 0 = 3-phase 4-wire; approved submittal Rev 1 = 3-phase 4-wire.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       366.6747741699219,
+       290.5543212890625,
+       380.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "3-phase, 4-wire",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       376.28759765625,
+       329.31573486328125,
+       388.6535949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "3-phase, 4-wire",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Frequency match: PO Rev 0 = 60 Hz; approved submittal Rev 1 = 60 Hz.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       385.1747741699219,
+       252.51431274414062,
+       398.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "60 Hz",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       393.53759765625,
+       290.8047180175781,
+       405.9035949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "60 Hz",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Fuel match: PO Rev 0 = diesel; approved submittal Rev 1 = diesel.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       403.6747741699219,
+       271.9543151855469,
+       417.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Diesel fuel",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       410.78759765625,
+       309.3087158203125,
+       423.1535949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Diesel fuel",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Emissions tier match: PO Rev 0 = EPA Tier 2; approved submittal Rev 1 = EPA Tier 2.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       422.1747741699219,
+       273.904296875,
+       435.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "EPA Tier 2",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       428.03759765625,
+       310.8117370605469,
+       440.4035949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "EPA Tier 2",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Enclosure match: PO Rev 0 = Level 2 sound attenuated walk-in enclosure; approved submittal Rev 1 = Level 2 sound attenuated walk-in enclosure.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       440.6747741699219,
+       402.48431396484375,
+       454.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Level 2 sound attenuated walk-in enclosure",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       476.2108154296875,
+       440.38470458984375,
+       488.5768127441406
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Level 2 sound attenuated walk-in enclosure",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Fuel tank match: PO Rev 0 = 24 hour sub-base tank, double wall; approved submittal Rev 1 = 24 hour sub-base tank, double wall.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       459.1747741699219,
+       368.3343200683594,
+       472.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "24 hour sub-base tank, double wall",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       493.4608154296875,
+       406.86871337890625,
+       505.8268127441406
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "24 hour sub-base tank, double wall",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Generator breaker frame match: PO Rev 0 = 3200 A; approved submittal Rev 1 = 3200 A.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       477.6747741699219,
+       261.1343078613281,
+       491.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "3200AF",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       510.7108154296875,
+       298.8147277832031,
+       523.0767822265625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "3200AF",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Generator breaker trip match: PO Rev 0 = 3000 A; approved submittal Rev 1 = 3000 A.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       268.914306640625,
+       477.6747741699219,
+       302.2442932128906,
+       491.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "3000AT",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       527.9608154296875,
+       298.8147277832031,
+       540.3267822265625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "3000AT",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "UL listing match: PO Rev 0 = UL 2200; approved submittal Rev 1 = UL 2200.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       496.1747741699219,
+       264.184326171875,
+       509.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "UL 2200",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       545.2108154296875,
+       301.3167419433594,
+       557.5767822265625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "UL 2200",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Finish match: PO Rev 0 = Manufacturer standard beige; approved submittal Rev 1 = Manufacturer standard beige.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       514.6747436523438,
+       343.3143310546875,
+       528.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Manufacturer standard beige",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       562.4608154296875,
+       382.35272216796875,
+       574.8267822265625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Manufacturer standard beige",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R6",
+    "status": "pass",
+    "detail": "Farah Pemberton was authorized to approve submittals on 2026-08-05 as engineer of record through the matrix row for Farah Pemberton.",
+    "code": "R6.signer_authorized",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       363.9915466308594,
+       148.38052368164062,
+       418.4585266113281,
+       157.99851989746094
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Farah Pemberton",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       338.7075500488281,
+       167.65614318847656,
+       381.12054443359375,
+       177.27413940429688
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "05 AUG 2026",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_f178c06bf455d6e7a188c269",
+      "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990",
+      "page": null,
+      "bbox": null,
+      "sheet": "Authority matrix",
+      "row": 7,
+      "column": "A",
+      "locator": null,
+      "quote": "Farah Pemberton",
+      "source": null,
+      "method": "spreadsheet"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_f178c06bf455d6e7a188c269",
+      "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990",
+      "page": null,
+      "bbox": null,
+      "sheet": "Authority matrix",
+      "row": 7,
+      "column": "B",
+      "locator": null,
+      "quote": "engineer of record",
+      "source": null,
+      "method": "spreadsheet"
+     }
+    ]
+   },
+   {
+    "rule": "R6",
+    "status": "pass",
+    "detail": "The policy requires an approval by the engineer of record, and Farah Pemberton approved with that authority.",
+    "code": "R6.role_approved",
+    "evidence": [
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "approvals.required_roles_by_type.generator: [engineer_of_record, project_manager]",
+      "source": "policies/beta.yaml:21 approvals.required_roles_by_type.generator",
+      "method": null
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       363.9915466308594,
+       148.38052368164062,
+       418.4585266113281,
+       157.99851989746094
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Farah Pemberton",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       338.7075500488281,
+       167.65614318847656,
+       381.12054443359375,
+       177.27413940429688
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "05 AUG 2026",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_f178c06bf455d6e7a188c269",
+      "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990",
+      "page": null,
+      "bbox": null,
+      "sheet": "Authority matrix",
+      "row": 7,
+      "column": "A",
+      "locator": null,
+      "quote": "Farah Pemberton",
+      "source": null,
+      "method": "spreadsheet"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_f178c06bf455d6e7a188c269",
+      "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990",
+      "page": null,
+      "bbox": null,
+      "sheet": "Authority matrix",
+      "row": 7,
+      "column": "B",
+      "locator": null,
+      "quote": "engineer of record",
+      "source": null,
+      "method": "spreadsheet"
+     }
+    ]
+   },
+   {
+    "rule": "R6",
+    "status": "fail",
+    "detail": "The policy requires an approval by the project manager, and none on file was made with that authority.",
+    "code": "R6.role_missing",
+    "evidence": [
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "approvals.required_roles_by_type.generator: [engineer_of_record, project_manager]",
+      "source": "policies/beta.yaml:21 approvals.required_roles_by_type.generator",
+      "method": null
+     }
+    ]
+   },
+   {
+    "rule": "R7",
+    "status": "pass",
+    "detail": "No addendum is on file as of 2026-12-07; checked against the approval of revision 1 of 26 32 13-007 on 2026-08-05.",
+    "code": "R7.no_addenda",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       338.7075500488281,
+       167.65614318847656,
+       381.12054443359375,
+       177.27413940429688
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "05 AUG 2026",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R8",
+    "status": "pass",
+    "detail": "The project policy requires a confirmed price, and the commercial record shows it is confirmed.",
+    "code": "R8.price_confirmed",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       421.1101989746094,
+       655.3479614257812,
+       488.6101989746094,
+       668.68798828125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "USD 923,500.00",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "commercial.require_confirmed_price: true",
+      "source": "policies/beta.yaml:26 commercial.require_confirmed_price",
+      "method": null
+     }
+    ]
+   },
+   {
+    "rule": "R8",
+    "status": "pass",
+    "detail": "The project policy requires a paid deposit, and the commercial record shows it is paid.",
+    "code": "R8.deposit_paid",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_d021390f07a9adc115846cff",
+      "sha256": "d021390f07a9adc115846cfff98ad376a575360d4663cb81014c3a3c57ee4f32",
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": "body",
+      "quote": "Thank you, the 15 percent deposit for PO-BETA-2004 (USD 135,750.00) has been received",
+      "source": null,
+      "method": "email"
+     },
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "commercial.require_deposit: true",
+      "source": "policies/beta.yaml:27 commercial.require_deposit",
+      "method": null
+     }
+    ]
+   },
+   {
+    "rule": "R9",
+    "status": "pass",
+    "detail": "No written early or partial release of GEN-B1 is on file as of 2026-12-07, so no exception applies.",
+    "code": "R9.not_requested",
+    "evidence": [
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "early_release.allowed: true",
+      "source": "policies/beta.yaml:30 early_release.allowed",
+      "method": null
+     }
+    ]
+   },
+   {
+    "rule": "R10",
+    "status": "pass",
+    "detail": "Every prerequisite the release rules depend on has a source: purchase order, po signature, po configuration, submittal, submittal configuration, review, disposition, review date, reviewer, authority matrix, lead time basis.",
+    "code": "R10.complete",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       343.4677734375,
+       112.75286865234375,
+       353.4677734375,
+       126.60287475585938
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "00",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       454.8424987792969,
+       703.5211181640625,
+       492.052490234375,
+       716.8611450195312
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       292.6747741699219,
+       265.2943115234375,
+       306.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2000 kW",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       121.40315246582031,
+       104.61442565917969,
+       126.40715026855469,
+       116.98043060302734
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "1",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       307.28759765625,
+       302.81072998046875,
+       319.6535949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2000 kW",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       423.5265197753906,
+       177.29393005371094,
+       427.41851806640625,
+       186.91192626953125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "1",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       370.54901123046875,
+       122.02531433105469,
+       501.9549865722656,
+       137.1723175048828
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "NO EXCEPTIONS TAKEN",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       338.7075500488281,
+       167.65614318847656,
+       381.12054443359375,
+       177.27413940429688
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "05 AUG 2026",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       363.9915466308594,
+       148.38052368164062,
+       418.4585266113281,
+       157.99851989746094
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Farah Pemberton",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_f178c06bf455d6e7a188c269",
+      "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990",
+      "page": null,
+      "bbox": null,
+      "sheet": "Authority matrix",
+      "row": 7,
+      "column": "A",
+      "locator": null,
+      "quote": "Farah Pemberton",
+      "source": null,
+      "method": "spreadsheet"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_fc539aebbdf9ca772f766480",
+      "sha256": "fc539aebbdf9ca772f766480d122f63526472d623706541a79d1dc165a5c85f2",
+      "page": 1,
+      "bbox": [
+       198.25320434570312,
+       245.9346466064453,
+       317.7853088378906,
+       259.941650390625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "after release to manufacture",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   }
+  ],
+  "handoff": {
+   "role": "project_manager",
+   "reason": "The submittal has no authorized approval by the project manager.",
+   "evidence_needed": "An approval of the submittal by the project manager, made with authority from the matrix or a valid delegation.",
+   "question": "Approver authority: Was the approver of GEN-B1 authorized for this role, scope and value on the signature date?",
+   "rule": "R6",
+   "due_date": null
+  },
+  "handoffs": [
+   {
+    "role": "project_manager",
+    "reason": "The submittal has no authorized approval by the project manager.",
+    "evidence_needed": "An approval of the submittal by the project manager, made with authority from the matrix or a valid delegation.",
+    "question": "Approver authority: Was the approver of GEN-B1 authorized for this role, scope and value on the signature date?",
+    "rule": "R6",
+    "due_date": null
+   }
+  ],
+  "result": {
+   "decision": {
+    "status": "blocked",
+    "failing": [
+     "R6"
+    ],
+    "unresolved": [],
+    "passing": [
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "R5",
+     "R7",
+     "R8",
+     "R9",
+     "R10"
+    ],
+    "released_scope": null,
+    "hold": null
+   },
+   "proof_trace": [
+    {
+     "rule": "R1",
+     "title": "Controlling PO revision identified and executed",
+     "results": [
+      {
+       "rule": "R1",
+       "status": "pass",
+       "code": "R1.latest_executed",
+       "detail": "Revision 0 of PO-BETA-2004 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          343.4677734375,
+          112.75286865234375,
+          353.4677734375,
+          126.60287475585938
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "00",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          454.8424987792969,
+          703.5211181640625,
+          492.052490234375,
+          716.8611450195312
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": null,
+       "inputs": {
+        "po_number": "PO-BETA-2004",
+        "latest_revision": "0",
+        "controlling_revision": "0"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R2",
+     "title": "Controlling submittal revision identified",
+     "results": [
+      {
+       "rule": "R2",
+       "status": "pass",
+       "code": "R2.latest_reviewed",
+       "detail": "Revision 1 of 26 32 13-007 is the latest on file, and the review stamp names it.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          121.40315246582031,
+          104.61442565917969,
+          126.40715026855469,
+          116.98043060302734
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "1",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          423.5265197753906,
+          177.29393005371094,
+          427.41851806640625,
+          186.91192626953125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "1",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": null,
+       "inputs": {
+        "submittal_number": "26 32 13-007",
+        "latest_revision": "1",
+        "reviewed_revision": "1"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R3",
+     "title": "Disposition permits fabrication",
+     "results": [
+      {
+       "rule": "R3",
+       "status": "pass",
+       "code": "R3.permits",
+       "detail": "The stamp in doc_22540a37642e8dd4da005024 marks revision 1 of 26 32 13-007 Approved, which permits fabrication.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          370.54901123046875,
+          122.02531433105469,
+          501.9549865722656,
+          137.1723175048828
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "NO EXCEPTIONS TAKEN",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          423.5265197753906,
+          177.29393005371094,
+          427.41851806640625,
+          186.91192626953125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "1",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "doc_22540a37642e8dd4da005024",
+       "inputs": {
+        "submittal_number": "26 32 13-007",
+        "reviewed_revision": "1",
+        "disposition": "approved"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R4",
+     "title": "Approved-as-noted notes closed",
+     "results": [
+      {
+       "rule": "R4",
+       "status": "pass",
+       "code": "R4.no_notes",
+       "detail": "No review notes are on file for revision 1 of 26 32 13-007, and its review does not call for any.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          338.7075500488281,
+          167.65614318847656,
+          381.12054443359375,
+          177.27413940429688
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "05 AUG 2026",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          423.5265197753906,
+          177.29393005371094,
+          427.41851806640625,
+          186.91192626953125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "1",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          370.54901123046875,
+          122.02531433105469,
+          501.9549865722656,
+          137.1723175048828
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "NO EXCEPTIONS TAKEN",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": null,
+       "inputs": {
+        "submittal_number": "26 32 13-007",
+        "reviewed_revision": "1",
+        "reviewed_on": "2026-08-05"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R5",
+     "title": "Configuration match",
+     "results": [
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "KW rating match: PO Rev 0 = 2000 kW; approved submittal Rev 1 = 2000 kW.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          292.6747741699219,
+          265.2943115234375,
+          306.0147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2000 kW",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          307.28759765625,
+          302.81072998046875,
+          319.6535949707031
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2000 kW",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "kw_rating",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "1",
+        "approval_date": "2026-08-05",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "kw_rating",
+        "comparison": "exact",
+        "po_value": "2000 kW",
+        "submittal_value": "2000 kW"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "KVA rating match: PO Rev 0 = 2500 kVA; approved submittal Rev 1 = 2500 kVA.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          311.1747741699219,
+          270.2943115234375,
+          324.5147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2500 kVA",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          324.53759765625,
+          306.3207092285156,
+          336.9035949707031
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2500 kVA",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "kva_rating",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "1",
+        "approval_date": "2026-08-05",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "kva_rating",
+        "comparison": "exact",
+        "po_value": "2500 kVA",
+        "submittal_value": "2500 kVA"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Rating type match: PO Rev 0 = mission_critical; approved submittal Rev 1 = mission_critical.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          329.6747741699219,
+          320.5543212890625,
+          343.0147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Data center continuous",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          341.78759765625,
+          359.8437194824219,
+          354.1535949707031
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Data center continuous",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "rating_type",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "1",
+        "approval_date": "2026-08-05",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "rating_type",
+        "comparison": "exact",
+        "po_value": "mission_critical",
+        "submittal_value": "mission_critical"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Output voltage match: PO Rev 0 = 480 V/277 V wye; approved submittal Rev 1 = 480 V/277 V wye.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          348.1747741699219,
+          275.5743103027344,
+          361.5147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "480Y/277V",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          359.03759765625,
+          311.8287353515625,
+          371.4035949707031
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "480Y/277V",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "system_voltage",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "1",
+        "approval_date": "2026-08-05",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "system_voltage",
+        "comparison": "exact",
+        "po_value": "480 V/277 V wye",
+        "submittal_value": "480 V/277 V wye"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Phases and wires match: PO Rev 0 = 3-phase 4-wire; approved submittal Rev 1 = 3-phase 4-wire.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          366.6747741699219,
+          290.5543212890625,
+          380.0147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "3-phase, 4-wire",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          376.28759765625,
+          329.31573486328125,
+          388.6535949707031
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "3-phase, 4-wire",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "phase_wire",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "1",
+        "approval_date": "2026-08-05",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "phase_wire",
+        "comparison": "exact",
+        "po_value": "3-phase 4-wire",
+        "submittal_value": "3-phase 4-wire"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Frequency match: PO Rev 0 = 60 Hz; approved submittal Rev 1 = 60 Hz.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          385.1747741699219,
+          252.51431274414062,
+          398.5147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "60 Hz",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          393.53759765625,
+          290.8047180175781,
+          405.9035949707031
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "60 Hz",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "frequency",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "1",
+        "approval_date": "2026-08-05",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "frequency",
+        "comparison": "exact",
+        "po_value": "60 Hz",
+        "submittal_value": "60 Hz"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Fuel match: PO Rev 0 = diesel; approved submittal Rev 1 = diesel.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          403.6747741699219,
+          271.9543151855469,
+          417.0147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Diesel fuel",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          410.78759765625,
+          309.3087158203125,
+          423.1535949707031
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Diesel fuel",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "fuel",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "1",
+        "approval_date": "2026-08-05",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "fuel",
+        "comparison": "exact",
+        "po_value": "diesel",
+        "submittal_value": "diesel"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Emissions tier match: PO Rev 0 = EPA Tier 2; approved submittal Rev 1 = EPA Tier 2.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          422.1747741699219,
+          273.904296875,
+          435.5147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "EPA Tier 2",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          428.03759765625,
+          310.8117370605469,
+          440.4035949707031
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "EPA Tier 2",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "emissions_tier",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "1",
+        "approval_date": "2026-08-05",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "emissions_tier",
+        "comparison": "exact",
+        "po_value": "EPA Tier 2",
+        "submittal_value": "EPA Tier 2"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Enclosure match: PO Rev 0 = Level 2 sound attenuated walk-in enclosure; approved submittal Rev 1 = Level 2 sound attenuated walk-in enclosure.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          440.6747741699219,
+          402.48431396484375,
+          454.0147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Level 2 sound attenuated walk-in enclosure",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          476.2108154296875,
+          440.38470458984375,
+          488.5768127441406
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Level 2 sound attenuated walk-in enclosure",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "enclosure",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "1",
+        "approval_date": "2026-08-05",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "enclosure",
+        "comparison": "exact",
+        "po_value": "Level 2 sound attenuated walk-in enclosure",
+        "submittal_value": "Level 2 sound attenuated walk-in enclosure"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Fuel tank match: PO Rev 0 = 24 hour sub-base tank, double wall; approved submittal Rev 1 = 24 hour sub-base tank, double wall.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          459.1747741699219,
+          368.3343200683594,
+          472.5147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "24 hour sub-base tank, double wall",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          493.4608154296875,
+          406.86871337890625,
+          505.8268127441406
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "24 hour sub-base tank, double wall",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "fuel_tank",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "1",
+        "approval_date": "2026-08-05",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "fuel_tank",
+        "comparison": "exact",
+        "po_value": "24 hour sub-base tank, double wall",
+        "submittal_value": "24 hour sub-base tank, double wall"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Generator breaker frame match: PO Rev 0 = 3200 A; approved submittal Rev 1 = 3200 A.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          477.6747741699219,
+          261.1343078613281,
+          491.0147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "3200AF",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          510.7108154296875,
+          298.8147277832031,
+          523.0767822265625
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "3200AF",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "main_breaker_frame",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "1",
+        "approval_date": "2026-08-05",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "main_breaker_frame",
+        "comparison": "exact",
+        "po_value": "3200 A",
+        "submittal_value": "3200 A"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Generator breaker trip match: PO Rev 0 = 3000 A; approved submittal Rev 1 = 3000 A.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          268.914306640625,
+          477.6747741699219,
+          302.2442932128906,
+          491.0147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "3000AT",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          527.9608154296875,
+          298.8147277832031,
+          540.3267822265625
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "3000AT",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "main_breaker_trip",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "1",
+        "approval_date": "2026-08-05",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "main_breaker_trip",
+        "comparison": "exact",
+        "po_value": "3000 A",
+        "submittal_value": "3000 A"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "UL listing match: PO Rev 0 = UL 2200; approved submittal Rev 1 = UL 2200.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          496.1747741699219,
+          264.184326171875,
+          509.5147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "UL 2200",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          545.2108154296875,
+          301.3167419433594,
+          557.5767822265625
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "UL 2200",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "ul_standard",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "1",
+        "approval_date": "2026-08-05",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "ul_standard",
+        "comparison": "set_equal",
+        "po_value": "UL 2200",
+        "submittal_value": "UL 2200"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Finish match: PO Rev 0 = Manufacturer standard beige; approved submittal Rev 1 = Manufacturer standard beige.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          514.6747436523438,
+          343.3143310546875,
+          528.0147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Manufacturer standard beige",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          562.4608154296875,
+          382.35272216796875,
+          574.8267822265625
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Manufacturer standard beige",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "finish",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "1",
+        "approval_date": "2026-08-05",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "finish",
+        "comparison": "exact",
+        "po_value": "Manufacturer standard beige",
+        "submittal_value": "Manufacturer standard beige"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R6",
+     "title": "Approver authority",
+     "results": [
+      {
+       "rule": "R6",
+       "status": "pass",
+       "code": "R6.signer_authorized",
+       "detail": "Farah Pemberton was authorized to approve submittals on 2026-08-05 as engineer of record through the matrix row for Farah Pemberton.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          363.9915466308594,
+          148.38052368164062,
+          418.4585266113281,
+          157.99851989746094
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Farah Pemberton",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          338.7075500488281,
+          167.65614318847656,
+          381.12054443359375,
+          177.27413940429688
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "05 AUG 2026",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_f178c06bf455d6e7a188c269",
+         "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990",
+         "page": null,
+         "bbox": null,
+         "sheet": "Authority matrix",
+         "row": 7,
+         "column": "A",
+         "locator": null,
+         "quote": "Farah Pemberton",
+         "source": null,
+         "method": "spreadsheet"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_f178c06bf455d6e7a188c269",
+         "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990",
+         "page": null,
+         "bbox": null,
+         "sheet": "Authority matrix",
+         "row": 7,
+         "column": "B",
+         "locator": null,
+         "quote": "engineer of record",
+         "source": null,
+         "method": "spreadsheet"
+        }
+       ],
+       "subject": "doc_22540a37642e8dd4da005024",
+       "inputs": {
+        "package_type": "generator",
+        "owner_furnished": "no",
+        "required_roles": "engineer_of_record, project_manager",
+        "authority_matrix": "on file",
+        "signer": "Farah Pemberton",
+        "signed_on": "2026-08-05",
+        "order_value": "923,500",
+        "verdict": "authorized",
+        "authority_role": "engineer_of_record",
+        "authority_basis": "matrix"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R6",
+       "status": "pass",
+       "code": "R6.role_approved",
+       "detail": "The policy requires an approval by the engineer of record, and Farah Pemberton approved with that authority.",
+       "evidence": [
+        {
+         "kind": "policy",
+         "doc_id": null,
+         "sha256": null,
+         "page": null,
+         "bbox": null,
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "approvals.required_roles_by_type.generator: [engineer_of_record, project_manager]",
+         "source": "policies/beta.yaml:21 approvals.required_roles_by_type.generator",
+         "method": null
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          363.9915466308594,
+          148.38052368164062,
+          418.4585266113281,
+          157.99851989746094
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Farah Pemberton",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          338.7075500488281,
+          167.65614318847656,
+          381.12054443359375,
+          177.27413940429688
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "05 AUG 2026",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_f178c06bf455d6e7a188c269",
+         "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990",
+         "page": null,
+         "bbox": null,
+         "sheet": "Authority matrix",
+         "row": 7,
+         "column": "A",
+         "locator": null,
+         "quote": "Farah Pemberton",
+         "source": null,
+         "method": "spreadsheet"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_f178c06bf455d6e7a188c269",
+         "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990",
+         "page": null,
+         "bbox": null,
+         "sheet": "Authority matrix",
+         "row": 7,
+         "column": "B",
+         "locator": null,
+         "quote": "engineer of record",
+         "source": null,
+         "method": "spreadsheet"
+        }
+       ],
+       "subject": "role.engineer_of_record",
+       "inputs": {
+        "package_type": "generator",
+        "owner_furnished": "no",
+        "required_roles": "engineer_of_record, project_manager",
+        "authority_matrix": "on file",
+        "role": "engineer_of_record"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R6",
+       "status": "fail",
+       "code": "R6.role_missing",
+       "detail": "The policy requires an approval by the project manager, and none on file was made with that authority.",
+       "evidence": [
+        {
+         "kind": "policy",
+         "doc_id": null,
+         "sha256": null,
+         "page": null,
+         "bbox": null,
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "approvals.required_roles_by_type.generator: [engineer_of_record, project_manager]",
+         "source": "policies/beta.yaml:21 approvals.required_roles_by_type.generator",
+         "method": null
+        }
+       ],
+       "subject": "role.project_manager",
+       "inputs": {
+        "package_type": "generator",
+        "owner_furnished": "no",
+        "required_roles": "engineer_of_record, project_manager",
+        "authority_matrix": "on file",
+        "role": "project_manager"
+       },
+       "handoff": {
+        "role": "project_manager",
+        "reason": "The submittal has no authorized approval by the project manager.",
+        "evidence_needed": "An approval of the submittal by the project manager, made with authority from the matrix or a valid delegation.",
+        "question": null
+       }
+      }
+     ],
+     "status": "fail"
+    },
+    {
+     "rule": "R7",
+     "title": "No later addenda or spec changes affecting the package",
+     "results": [
+      {
+       "rule": "R7",
+       "status": "pass",
+       "code": "R7.no_addenda",
+       "detail": "No addendum is on file as of 2026-12-07; checked against the approval of revision 1 of 26 32 13-007 on 2026-08-05.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          338.7075500488281,
+          167.65614318847656,
+          381.12054443359375,
+          177.27413940429688
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "05 AUG 2026",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": null,
+       "inputs": {
+        "reviewed_revision": "1",
+        "approval_date": "2026-08-05",
+        "addenda_checked": "0"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R8",
+     "title": "Commercial prerequisites",
+     "results": [
+      {
+       "rule": "R8",
+       "status": "pass",
+       "code": "R8.price_confirmed",
+       "detail": "The project policy requires a confirmed price, and the commercial record shows it is confirmed.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          421.1101989746094,
+          655.3479614257812,
+          488.6101989746094,
+          668.68798828125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "USD 923,500.00",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "policy",
+         "doc_id": null,
+         "sha256": null,
+         "page": null,
+         "bbox": null,
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "commercial.require_confirmed_price: true",
+         "source": "policies/beta.yaml:26 commercial.require_confirmed_price",
+         "method": null
+        }
+       ],
+       "subject": "price",
+       "inputs": {
+        "required": "true",
+        "read": "true"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R8",
+       "status": "pass",
+       "code": "R8.deposit_paid",
+       "detail": "The project policy requires a paid deposit, and the commercial record shows it is paid.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_d021390f07a9adc115846cff",
+         "sha256": "d021390f07a9adc115846cfff98ad376a575360d4663cb81014c3a3c57ee4f32",
+         "page": null,
+         "bbox": null,
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": "body",
+         "quote": "Thank you, the 15 percent deposit for PO-BETA-2004 (USD 135,750.00) has been received",
+         "source": null,
+         "method": "email"
+        },
+        {
+         "kind": "policy",
+         "doc_id": null,
+         "sha256": null,
+         "page": null,
+         "bbox": null,
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "commercial.require_deposit: true",
+         "source": "policies/beta.yaml:27 commercial.require_deposit",
+         "method": null
+        }
+       ],
+       "subject": "deposit",
+       "inputs": {
+        "required": "true",
+        "read": "true"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R9",
+     "title": "Early or partial release exception",
+     "results": [
+      {
+       "rule": "R9",
+       "status": "pass",
+       "code": "R9.not_requested",
+       "detail": "No written early or partial release of GEN-B1 is on file as of 2026-12-07, so no exception applies.",
+       "evidence": [
+        {
+         "kind": "policy",
+         "doc_id": null,
+         "sha256": null,
+         "page": null,
+         "bbox": null,
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "early_release.allowed: true",
+         "source": "policies/beta.yaml:30 early_release.allowed",
+         "method": null
+        }
+       ],
+       "subject": null,
+       "inputs": {},
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R10",
+     "title": "Evidence completeness",
+     "results": [
+      {
+       "rule": "R10",
+       "status": "pass",
+       "code": "R10.complete",
+       "detail": "Every prerequisite the release rules depend on has a source: purchase order, po signature, po configuration, submittal, submittal configuration, review, disposition, review date, reviewer, authority matrix, lead time basis.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          343.4677734375,
+          112.75286865234375,
+          353.4677734375,
+          126.60287475585938
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "00",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          454.8424987792969,
+          703.5211181640625,
+          492.052490234375,
+          716.8611450195312
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          292.6747741699219,
+          265.2943115234375,
+          306.0147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2000 kW",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          121.40315246582031,
+          104.61442565917969,
+          126.40715026855469,
+          116.98043060302734
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "1",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          307.28759765625,
+          302.81072998046875,
+          319.6535949707031
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2000 kW",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          423.5265197753906,
+          177.29393005371094,
+          427.41851806640625,
+          186.91192626953125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "1",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          370.54901123046875,
+          122.02531433105469,
+          501.9549865722656,
+          137.1723175048828
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "NO EXCEPTIONS TAKEN",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          338.7075500488281,
+          167.65614318847656,
+          381.12054443359375,
+          177.27413940429688
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "05 AUG 2026",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_22540a37642e8dd4da005024",
+         "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+         "page": 1,
+         "bbox": [
+          363.9915466308594,
+          148.38052368164062,
+          418.4585266113281,
+          157.99851989746094
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Farah Pemberton",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_f178c06bf455d6e7a188c269",
+         "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990",
+         "page": null,
+         "bbox": null,
+         "sheet": "Authority matrix",
+         "row": 7,
+         "column": "A",
+         "locator": null,
+         "quote": "Farah Pemberton",
+         "source": null,
+         "method": "spreadsheet"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_fc539aebbdf9ca772f766480",
+         "sha256": "fc539aebbdf9ca772f766480d122f63526472d623706541a79d1dc165a5c85f2",
+         "page": 1,
+         "bbox": [
+          198.25320434570312,
+          245.9346466064453,
+          317.7853088378906,
+          259.941650390625
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "after release to manufacture",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": null,
+       "inputs": {
+        "present": "purchase_order,po_signature,po_configuration,submittal,submittal_configuration,review,disposition,review_date,reviewer,authority_matrix,lead_time_basis"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    }
+   ],
+   "specialists": {
+    "resolve_controlling_records": {
+     "status": "ok",
+     "confidence": 1.0,
+     "confidence_basis": [
+      "deterministic_revision_order",
+      "grounding_floor"
+     ],
+     "summary": "PO revision 0 and submittal revision 1 identified for GEN-B1.",
+     "findings": {
+      "pass": 2,
+      "fail": 0,
+      "unresolved": 0
+     },
+     "handoffs": 0
+    },
+    "match_configuration": {
+     "status": "ok",
+     "confidence": 1.0,
+     "confidence_basis": [
+      "deterministic_comparison",
+      "normalized_units",
+      "grounding_floor"
+     ],
+     "summary": "All 14 release-critical attributes stated in PO Rev 0 match approved submittal Rev 1.",
+     "findings": {
+      "pass": 14,
+      "fail": 0,
+      "unresolved": 0
+     },
+     "handoffs": 0
+    },
+    "check_authority": {
+     "status": "ok",
+     "confidence": 1.0,
+     "confidence_basis": [
+      "deterministic_rules",
+      "grounding_floor"
+     ],
+     "summary": "Not authorized: an approval by the project manager is required, and none on file was made with that authority",
+     "findings": {
+      "pass": 2,
+      "fail": 1,
+      "unresolved": 0
+     },
+     "handoffs": 1
+    },
+    "track_review_notes": {
+     "status": "ok",
+     "confidence": 1.0,
+     "confidence_basis": [
+      "deterministic_rules",
+      "policy_classification"
+     ],
+     "summary": "No release-blocking notes on revision 1.",
+     "findings": {
+      "pass": 1,
+      "fail": 0,
+      "unresolved": 0
+     },
+     "handoffs": 0
+    }
+   },
+   "rules_registered": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10"
+   ],
+   "confidence_signals": {
+    "reading": 1.0,
+    "methods": [],
+    "unknown_methods": 0,
+    "document_citations": 0,
+    "ungrounded": 0,
+    "dropped": 0,
+    "assumptions": 0,
+    "policy_citations": 1,
+    "input_citations": 0,
+    "decided": 10,
+    "total": 10,
+    "count_completeness": false,
+    "rule_errors": 0,
+    "not_registered": 0,
+    "below_ocr_threshold": false
+   },
+   "input_hash": "29aaf15483580e248bea458bd7e310405aa75a54041bd726dba84536b1c05d7f",
+   "policy_source": "policies/beta.yaml"
+  },
+  "model_usage": [],
+  "timing_ms": 8,
+  "warnings": []
+ },
+ "configuration": {
+  "schema": "releasegate/1.0",
+  "tool": "match_configuration",
+  "run_id": "run_01M958V2315N5JGH1XXDE7HMMN",
+  "as_of": "2026-12-07T12:00:00Z",
+  "project_id": "BETA",
+  "package_id": "GEN-B1",
+  "synthetic_data": true,
+  "status": "ok",
+  "confidence": 1.0,
+  "confidence_basis": [
+   "deterministic_comparison",
+   "normalized_units",
+   "grounding_floor"
+  ],
+  "summary": "All 14 release-critical attributes stated in PO Rev 0 match approved submittal Rev 1.",
+  "findings": [
+   {
+    "rule": "configuration.kw_rating",
+    "status": "pass",
+    "detail": "kW rating match: PO Rev 0 = 2000 kW; approved submittal Rev 1 = 2000 kW",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       292.6747741699219,
+       265.2943115234375,
+       306.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2000 kW",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       307.28759765625,
+       302.81072998046875,
+       319.6535949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2000 kW",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.kva_rating",
+    "status": "pass",
+    "detail": "kVA rating match: PO Rev 0 = 2500 kVA; approved submittal Rev 1 = 2500 kVA",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       311.1747741699219,
+       270.2943115234375,
+       324.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2500 kVA",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       324.53759765625,
+       306.3207092285156,
+       336.9035949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2500 kVA",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.rating_type",
+    "status": "pass",
+    "detail": "Rating type match: PO Rev 0 = mission_critical; approved submittal Rev 1 = mission_critical",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       329.6747741699219,
+       320.5543212890625,
+       343.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Data center continuous",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       341.78759765625,
+       359.8437194824219,
+       354.1535949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Data center continuous",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.system_voltage",
+    "status": "pass",
+    "detail": "Output voltage match: PO Rev 0 = 480 V/277 V wye; approved submittal Rev 1 = 480 V/277 V wye",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       348.1747741699219,
+       275.5743103027344,
+       361.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "480Y/277V",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       359.03759765625,
+       311.8287353515625,
+       371.4035949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "480Y/277V",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.phase_wire",
+    "status": "pass",
+    "detail": "Phases and wires match: PO Rev 0 = 3-phase 4-wire; approved submittal Rev 1 = 3-phase 4-wire",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       366.6747741699219,
+       290.5543212890625,
+       380.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "3-phase, 4-wire",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       376.28759765625,
+       329.31573486328125,
+       388.6535949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "3-phase, 4-wire",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.frequency",
+    "status": "pass",
+    "detail": "Frequency match: PO Rev 0 = 60 Hz; approved submittal Rev 1 = 60 Hz",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       385.1747741699219,
+       252.51431274414062,
+       398.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "60 Hz",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       393.53759765625,
+       290.8047180175781,
+       405.9035949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "60 Hz",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.fuel",
+    "status": "pass",
+    "detail": "Fuel match: PO Rev 0 = diesel; approved submittal Rev 1 = diesel",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       403.6747741699219,
+       271.9543151855469,
+       417.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Diesel fuel",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       410.78759765625,
+       309.3087158203125,
+       423.1535949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Diesel fuel",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.emissions_tier",
+    "status": "pass",
+    "detail": "Emissions tier match: PO Rev 0 = EPA Tier 2; approved submittal Rev 1 = EPA Tier 2",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       422.1747741699219,
+       273.904296875,
+       435.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "EPA Tier 2",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       428.03759765625,
+       310.8117370605469,
+       440.4035949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "EPA Tier 2",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.enclosure",
+    "status": "pass",
+    "detail": "Enclosure match: PO Rev 0 = Level 2 sound attenuated walk-in enclosure; approved submittal Rev 1 = Level 2 sound attenuated walk-in enclosure",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       440.6747741699219,
+       402.48431396484375,
+       454.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Level 2 sound attenuated walk-in enclosure",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       476.2108154296875,
+       440.38470458984375,
+       488.5768127441406
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Level 2 sound attenuated walk-in enclosure",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.fuel_tank",
+    "status": "pass",
+    "detail": "Fuel tank match: PO Rev 0 = 24 hour sub-base tank, double wall; approved submittal Rev 1 = 24 hour sub-base tank, double wall",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       459.1747741699219,
+       368.3343200683594,
+       472.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "24 hour sub-base tank, double wall",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       493.4608154296875,
+       406.86871337890625,
+       505.8268127441406
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "24 hour sub-base tank, double wall",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.main_breaker_frame",
+    "status": "pass",
+    "detail": "Generator breaker frame match: PO Rev 0 = 3200 A; approved submittal Rev 1 = 3200 A",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       477.6747741699219,
+       261.1343078613281,
+       491.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "3200AF",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       510.7108154296875,
+       298.8147277832031,
+       523.0767822265625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "3200AF",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.main_breaker_trip",
+    "status": "pass",
+    "detail": "Generator breaker trip match: PO Rev 0 = 3000 A; approved submittal Rev 1 = 3000 A",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       268.914306640625,
+       477.6747741699219,
+       302.2442932128906,
+       491.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "3000AT",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       527.9608154296875,
+       298.8147277832031,
+       540.3267822265625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "3000AT",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.ul_standard",
+    "status": "pass",
+    "detail": "UL listing match: PO Rev 0 = UL 2200; approved submittal Rev 1 = UL 2200",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       496.1747741699219,
+       264.184326171875,
+       509.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "UL 2200",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       545.2108154296875,
+       301.3167419433594,
+       557.5767822265625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "UL 2200",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.finish",
+    "status": "pass",
+    "detail": "Finish match: PO Rev 0 = Manufacturer standard beige; approved submittal Rev 1 = Manufacturer standard beige",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       514.6747436523438,
+       343.3143310546875,
+       528.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Manufacturer standard beige",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       562.4608154296875,
+       382.35272216796875,
+       574.8267822265625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Manufacturer standard beige",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   }
+  ],
+  "handoff": null,
+  "handoffs": [],
+  "result": {
+   "project_id": "BETA",
+   "package_id": "GEN-B1",
+   "package_type": "generator",
+   "as_of": "2026-12-07T12:00:00Z",
+   "catalog_version": 1,
+   "po": {
+    "doc_id": "doc_a3138c697e4107de76a61c4f",
+    "revision": "0",
+    "revision_date": "2026-05-11",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_a3138c697e4107de76a61c4f",
+     "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+     "page": 1,
+     "bbox": [
+      343.4677734375,
+      112.75286865234375,
+      353.4677734375,
+      126.60287475585938
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "00",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "submittal": {
+    "doc_id": "doc_22540a37642e8dd4da005024",
+    "revision": "1",
+    "revision_date": "2026-07-20",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_22540a37642e8dd4da005024",
+     "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+     "page": 1,
+     "bbox": [
+      121.40315246582031,
+      104.61442565917969,
+      126.40715026855469,
+      116.98043060302734
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "1",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "approval_date": "2026-08-05",
+   "approval_evidence": {
+    "kind": "document",
+    "doc_id": "doc_22540a37642e8dd4da005024",
+    "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+    "page": 1,
+    "bbox": [
+     338.7075500488281,
+     167.65614318847656,
+     381.12054443359375,
+     177.27413940429688
+    ],
+    "sheet": null,
+    "row": null,
+    "column": null,
+    "locator": null,
+    "quote": "05 AUG 2026",
+    "source": null,
+    "method": "native_text"
+   },
+   "po_at_approval": {
+    "doc_id": "doc_a3138c697e4107de76a61c4f",
+    "revision": "0",
+    "revision_date": "2026-05-11",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_a3138c697e4107de76a61c4f",
+     "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+     "page": 1,
+     "bbox": [
+      343.4677734375,
+      112.75286865234375,
+      353.4677734375,
+      126.60287475585938
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "00",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "changes_checked": true,
+   "comparisons": [
+    {
+     "key": "kw_rating",
+     "label": "kW rating",
+     "kind": "real_power",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "revision": "0",
+      "text": "2000 kW",
+      "value": "2000 kW",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_a3138c697e4107de76a61c4f",
+       "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        292.6747741699219,
+        265.2943115234375,
+        306.0147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "2000 kW",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "revision": "1",
+      "text": "2000 kW",
+      "value": "2000 kW",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_22540a37642e8dd4da005024",
+       "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        307.28759765625,
+        302.81072998046875,
+        319.6535949707031
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "2000 kW",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "kW rating match: PO Rev 0 = 2000 kW; approved submittal Rev 1 = 2000 kW"
+    },
+    {
+     "key": "kva_rating",
+     "label": "kVA rating",
+     "kind": "apparent_power",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "revision": "0",
+      "text": "2500 kVA",
+      "value": "2500 kVA",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_a3138c697e4107de76a61c4f",
+       "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        311.1747741699219,
+        270.2943115234375,
+        324.5147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "2500 kVA",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "revision": "1",
+      "text": "2500 kVA",
+      "value": "2500 kVA",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_22540a37642e8dd4da005024",
+       "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        324.53759765625,
+        306.3207092285156,
+        336.9035949707031
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "2500 kVA",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "kVA rating match: PO Rev 0 = 2500 kVA; approved submittal Rev 1 = 2500 kVA"
+    },
+    {
+     "key": "rating_type",
+     "label": "Rating type",
+     "kind": "enum",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "revision": "0",
+      "text": "Data center continuous",
+      "value": "mission_critical",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_a3138c697e4107de76a61c4f",
+       "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        329.6747741699219,
+        320.5543212890625,
+        343.0147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Data center continuous",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "revision": "1",
+      "text": "Data center continuous",
+      "value": "mission_critical",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_22540a37642e8dd4da005024",
+       "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        341.78759765625,
+        359.8437194824219,
+        354.1535949707031
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Data center continuous",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Rating type match: PO Rev 0 = mission_critical; approved submittal Rev 1 = mission_critical"
+    },
+    {
+     "key": "system_voltage",
+     "label": "Output voltage",
+     "kind": "voltage_system",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "revision": "0",
+      "text": "480Y/277V",
+      "value": "480 V/277 V wye",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_a3138c697e4107de76a61c4f",
+       "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        348.1747741699219,
+        275.5743103027344,
+        361.5147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "480Y/277V",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "revision": "1",
+      "text": "480Y/277V",
+      "value": "480 V/277 V wye",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_22540a37642e8dd4da005024",
+       "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        359.03759765625,
+        311.8287353515625,
+        371.4035949707031
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "480Y/277V",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Output voltage match: PO Rev 0 = 480 V/277 V wye; approved submittal Rev 1 = 480 V/277 V wye"
+    },
+    {
+     "key": "phase_wire",
+     "label": "Phases and wires",
+     "kind": "phase_wire",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "revision": "0",
+      "text": "3-phase, 4-wire",
+      "value": "3-phase 4-wire",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_a3138c697e4107de76a61c4f",
+       "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        366.6747741699219,
+        290.5543212890625,
+        380.0147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "3-phase, 4-wire",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "revision": "1",
+      "text": "3-phase, 4-wire",
+      "value": "3-phase 4-wire",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_22540a37642e8dd4da005024",
+       "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        376.28759765625,
+        329.31573486328125,
+        388.6535949707031
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "3-phase, 4-wire",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Phases and wires match: PO Rev 0 = 3-phase 4-wire; approved submittal Rev 1 = 3-phase 4-wire"
+    },
+    {
+     "key": "frequency",
+     "label": "Frequency",
+     "kind": "frequency",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "revision": "0",
+      "text": "60 Hz",
+      "value": "60 Hz",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_a3138c697e4107de76a61c4f",
+       "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        385.1747741699219,
+        252.51431274414062,
+        398.5147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "60 Hz",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "revision": "1",
+      "text": "60 Hz",
+      "value": "60 Hz",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_22540a37642e8dd4da005024",
+       "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        393.53759765625,
+        290.8047180175781,
+        405.9035949707031
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "60 Hz",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Frequency match: PO Rev 0 = 60 Hz; approved submittal Rev 1 = 60 Hz"
+    },
+    {
+     "key": "fuel",
+     "label": "Fuel",
+     "kind": "enum",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "revision": "0",
+      "text": "Diesel fuel",
+      "value": "diesel",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_a3138c697e4107de76a61c4f",
+       "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        403.6747741699219,
+        271.9543151855469,
+        417.0147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Diesel fuel",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "revision": "1",
+      "text": "Diesel fuel",
+      "value": "diesel",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_22540a37642e8dd4da005024",
+       "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        410.78759765625,
+        309.3087158203125,
+        423.1535949707031
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Diesel fuel",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Fuel match: PO Rev 0 = diesel; approved submittal Rev 1 = diesel"
+    },
+    {
+     "key": "emissions_tier",
+     "label": "Emissions tier",
+     "kind": "text",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "revision": "0",
+      "text": "EPA Tier 2",
+      "value": "EPA Tier 2",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_a3138c697e4107de76a61c4f",
+       "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        422.1747741699219,
+        273.904296875,
+        435.5147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "EPA Tier 2",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "revision": "1",
+      "text": "EPA Tier 2",
+      "value": "EPA Tier 2",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_22540a37642e8dd4da005024",
+       "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        428.03759765625,
+        310.8117370605469,
+        440.4035949707031
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "EPA Tier 2",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Emissions tier match: PO Rev 0 = EPA Tier 2; approved submittal Rev 1 = EPA Tier 2"
+    },
+    {
+     "key": "enclosure",
+     "label": "Enclosure",
+     "kind": "text",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "revision": "0",
+      "text": "Level 2 sound attenuated walk-in enclosure",
+      "value": "Level 2 sound attenuated walk-in enclosure",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_a3138c697e4107de76a61c4f",
+       "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        440.6747741699219,
+        402.48431396484375,
+        454.0147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Level 2 sound attenuated walk-in enclosure",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "revision": "1",
+      "text": "Level 2 sound attenuated walk-in enclosure",
+      "value": "Level 2 sound attenuated walk-in enclosure",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_22540a37642e8dd4da005024",
+       "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        476.2108154296875,
+        440.38470458984375,
+        488.5768127441406
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Level 2 sound attenuated walk-in enclosure",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Enclosure match: PO Rev 0 = Level 2 sound attenuated walk-in enclosure; approved submittal Rev 1 = Level 2 sound attenuated walk-in enclosure"
+    },
+    {
+     "key": "fuel_tank",
+     "label": "Fuel tank",
+     "kind": "text",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "revision": "0",
+      "text": "24 hour sub-base tank, double wall",
+      "value": "24 hour sub-base tank, double wall",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_a3138c697e4107de76a61c4f",
+       "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        459.1747741699219,
+        368.3343200683594,
+        472.5147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "24 hour sub-base tank, double wall",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "revision": "1",
+      "text": "24 hour sub-base tank, double wall",
+      "value": "24 hour sub-base tank, double wall",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_22540a37642e8dd4da005024",
+       "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        493.4608154296875,
+        406.86871337890625,
+        505.8268127441406
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "24 hour sub-base tank, double wall",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Fuel tank match: PO Rev 0 = 24 hour sub-base tank, double wall; approved submittal Rev 1 = 24 hour sub-base tank, double wall"
+    },
+    {
+     "key": "main_breaker_frame",
+     "label": "Generator breaker frame",
+     "kind": "breaker_frame",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "revision": "0",
+      "text": "3200AF",
+      "value": "3200 A",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_a3138c697e4107de76a61c4f",
+       "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        477.6747741699219,
+        261.1343078613281,
+        491.0147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "3200AF",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "revision": "1",
+      "text": "3200AF",
+      "value": "3200 A",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_22540a37642e8dd4da005024",
+       "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        510.7108154296875,
+        298.8147277832031,
+        523.0767822265625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "3200AF",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Generator breaker frame match: PO Rev 0 = 3200 A; approved submittal Rev 1 = 3200 A"
+    },
+    {
+     "key": "main_breaker_trip",
+     "label": "Generator breaker trip",
+     "kind": "breaker_trip",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "revision": "0",
+      "text": "3000AT",
+      "value": "3000 A",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_a3138c697e4107de76a61c4f",
+       "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+       "page": 1,
+       "bbox": [
+        268.914306640625,
+        477.6747741699219,
+        302.2442932128906,
+        491.0147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "3000AT",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "revision": "1",
+      "text": "3000AT",
+      "value": "3000 A",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_22540a37642e8dd4da005024",
+       "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        527.9608154296875,
+        298.8147277832031,
+        540.3267822265625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "3000AT",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Generator breaker trip match: PO Rev 0 = 3000 A; approved submittal Rev 1 = 3000 A"
+    },
+    {
+     "key": "ul_standard",
+     "label": "UL listing",
+     "kind": "standards",
+     "mode": "set_equal",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "revision": "0",
+      "text": "UL 2200",
+      "value": "UL 2200",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_a3138c697e4107de76a61c4f",
+       "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        496.1747741699219,
+        264.184326171875,
+        509.5147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "UL 2200",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "revision": "1",
+      "text": "UL 2200",
+      "value": "UL 2200",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_22540a37642e8dd4da005024",
+       "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        545.2108154296875,
+        301.3167419433594,
+        557.5767822265625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "UL 2200",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "UL listing match: PO Rev 0 = UL 2200; approved submittal Rev 1 = UL 2200"
+    },
+    {
+     "key": "finish",
+     "label": "Finish",
+     "kind": "text",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "revision": "0",
+      "text": "Manufacturer standard beige",
+      "value": "Manufacturer standard beige",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_a3138c697e4107de76a61c4f",
+       "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        514.6747436523438,
+        343.3143310546875,
+        528.0147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Manufacturer standard beige",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "revision": "1",
+      "text": "Manufacturer standard beige",
+      "value": "Manufacturer standard beige",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_22540a37642e8dd4da005024",
+       "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        562.4608154296875,
+        382.35272216796875,
+        574.8267822265625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Manufacturer standard beige",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Finish match: PO Rev 0 = Manufacturer standard beige; approved submittal Rev 1 = Manufacturer standard beige"
+    },
+    {
+     "key": "nameplate",
+     "label": "Nameplate",
+     "kind": "text",
+     "mode": "exact",
+     "release_critical": false,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "revision": "0",
+      "text": "Engraved phenolic",
+      "value": "Engraved phenolic",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_a3138c697e4107de76a61c4f",
+       "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        533.1747436523438,
+        303.61431884765625,
+        546.5147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Engraved phenolic",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "revision": "1",
+      "text": "Engraved phenolic",
+      "value": "Engraved phenolic",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_22540a37642e8dd4da005024",
+       "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        579.7108154296875,
+        341.834716796875,
+        592.0767822265625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Engraved phenolic",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Nameplate match: PO Rev 0 = Engraved phenolic; approved submittal Rev 1 = Engraved phenolic"
+    },
+    {
+     "key": "ship_to",
+     "label": "Ship to",
+     "kind": "text",
+     "mode": "exact",
+     "release_critical": false,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "revision": "0",
+      "text": "Generator yard, pad G4",
+      "value": "Generator yard, pad G4",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_a3138c697e4107de76a61c4f",
+       "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        551.6747436523438,
+        322.7643127441406,
+        565.0147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Generator yard, pad G4",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_22540a37642e8dd4da005024",
+      "revision": "1",
+      "text": "Generator yard, pad G4",
+      "value": "Generator yard, pad G4",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_22540a37642e8dd4da005024",
+       "sha256": "22540a37642e8dd4da0050240c284b20a80b846a2302ee5022ef8b358b18e649",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        596.9608154296875,
+        362.3457336425781,
+        609.3267822265625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Generator yard, pad G4",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Ship to match: PO Rev 0 = Generator yard, pad G4; approved submittal Rev 1 = Generator yard, pad G4"
+    }
+   ],
+   "changes_after_approval": [],
+   "problems": []
+  },
+  "model_usage": [],
+  "timing_ms": 0,
+  "warnings": []
+ },
+ "window": {
+  "schema": "releasegate/1.0",
+  "tool": "compute_release_window",
+  "run_id": "run_01M958V2315N5JGH1XXDE7HMMP",
+  "as_of": "2026-12-07T12:00:00Z",
+  "project_id": "BETA",
+  "package_id": "GEN-B1",
+  "synthetic_data": true,
+  "status": "ok",
+  "confidence": 1.0,
+  "confidence_basis": [
+   "deterministic_date_arithmetic",
+   "grounding_floor",
+   "document_completeness"
+  ],
+  "summary": "The conservative window for GEN-B1 closed on 13 November 2026, 24 days before 7 December 2026. The optimistic latest safe release, 11 December 2026, is still open.",
+  "findings": [
+   {
+    "rule": "ros",
+    "status": "pass",
+    "detail": "Required on site 6 December 2027 (activity GEN-B1-ROS).",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_7a21119851d27be949ec3802",
+      "sha256": "7a21119851d27be949ec3802c05f4796d53046b30edc7707d43f849aa9a74bc1",
+      "page": null,
+      "bbox": null,
+      "sheet": "TASK",
+      "row": 31,
+      "column": "cstr_date",
+      "locator": null,
+      "quote": "2027-12-06 17:00",
+      "source": null,
+      "method": "schedule"
+     }
+    ]
+   },
+   {
+    "rule": "site_buffer",
+    "status": "pass",
+    "detail": "10 days for receiving and inspection before ROS, from policy.",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "site_buffer_days: 10",
+      "source": "policies/beta.yaml:39 window.site_buffer_days",
+      "method": null
+     }
+    ]
+   },
+   {
+    "rule": "lead_time",
+    "status": "pass",
+    "detail": "Lead time 48-52 weeks, from quote GS-77120.",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_fc539aebbdf9ca772f766480",
+      "sha256": "fc539aebbdf9ca772f766480d122f63526472d623706541a79d1dc165a5c85f2",
+      "page": 1,
+      "bbox": [
+       104.64570617675781,
+       245.9346466064453,
+       195.62820434570312,
+       259.941650390625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "48-52 working weeks",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "clock_basis",
+    "status": "pass",
+    "detail": "The lead-time clock runs from release to manufacture.",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_fc539aebbdf9ca772f766480",
+      "sha256": "fc539aebbdf9ca772f766480d122f63526472d623706541a79d1dc165a5c85f2",
+      "page": 1,
+      "bbox": [
+       198.25320434570312,
+       245.9346466064453,
+       317.7853088378906,
+       259.941650390625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "after release to manufacture",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "week_type",
+    "status": "pass",
+    "detail": "Lead time counted in working weeks, as the quote states.",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_fc539aebbdf9ca772f766480",
+      "sha256": "fc539aebbdf9ca772f766480d122f63526472d623706541a79d1dc165a5c85f2",
+      "page": 1,
+      "bbox": [
+       104.64570617675781,
+       245.9346466064453,
+       195.62820434570312,
+       259.941650390625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "48-52 working weeks",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "transit",
+    "status": "pass",
+    "detail": "9 calendar days of transit, from the quote.",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_fc539aebbdf9ca772f766480",
+      "sha256": "fc539aebbdf9ca772f766480d122f63526472d623706541a79d1dc165a5c85f2",
+      "page": 1,
+      "bbox": [
+       416.36981201171875,
+       245.9346466064453,
+       446.1163024902344,
+       259.941650390625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "9 days",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "calendars",
+    "status": "pass",
+    "detail": "Factory dates on the Beta factory (synthetic) calendar, site dates on the Beta site (synthetic) calendar.",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "name: Beta factory (synthetic)",
+      "source": "policies/beta.yaml:44 window.factory_calendar",
+      "method": null
+     },
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "name: Beta site (synthetic)",
+      "source": "policies/beta.yaml:48 window.site_calendar",
+      "method": null
+     }
+    ]
+   },
+   {
+    "rule": "quote_validity",
+    "status": "unresolved",
+    "detail": "Quote GS-77120 was valid until 14 July 2026, so its lead time is no longer confirmed.",
+    "code": "quote_expired",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_fc539aebbdf9ca772f766480",
+      "sha256": "fc539aebbdf9ca772f766480d122f63526472d623706541a79d1dc165a5c85f2",
+      "page": 1,
+      "bbox": [
+       161.8181915283203,
+       263.0596618652344,
+       218.6967010498047,
+       277.066650390625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "14 July 2026",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   }
+  ],
+  "handoff": {
+   "role": "buyer",
+   "reason": "The conservative window closed: the latest safe release was 13 November 2026, 24 days before 7 December 2026; the shortest quoted lead time still works if the latest safe release is 11 December 2026 or earlier",
+   "evidence_needed": "Written confirmation from the supplier that GEN-B1 can leave the factory by 2027-11-17, or a revised required-on-site date",
+   "question": "Can GEN-B1 still leave your factory by 2027-11-17 if we act today (quote GS-77120)?",
+   "rule": null,
+   "due_date": "2026-12-07"
+  },
+  "handoffs": [
+   {
+    "role": "buyer",
+    "reason": "The conservative window closed: the latest safe release was 13 November 2026, 24 days before 7 December 2026; the shortest quoted lead time still works if the latest safe release is 11 December 2026 or earlier",
+    "evidence_needed": "Written confirmation from the supplier that GEN-B1 can leave the factory by 2027-11-17, or a revised required-on-site date",
+    "question": "Can GEN-B1 still leave your factory by 2027-11-17 if we act today (quote GS-77120)?",
+    "rule": null,
+    "due_date": "2026-12-07"
+   },
+   {
+    "role": "buyer",
+    "reason": "Quote GS-77120 was valid until 14 July 2026, so its lead time is no longer confirmed",
+    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "question": "Is the 48-52 week lead time in quote GS-77120 still valid?",
+    "rule": null,
+    "due_date": "2026-12-07"
+   }
+  ],
+  "result": {
+   "clock_basis": "from_release",
+   "week_type": "working",
+   "lead_time_weeks": [
+    48,
+    52
+   ],
+   "ros_date": "2027-12-06",
+   "transit_days": 9,
+   "transit_source": "quote",
+   "site_buffer_days": 10,
+   "review_cycle_days": null,
+   "approval_status": null,
+   "binding_event": "release_to_manufacture",
+   "clock_start": null,
+   "latest_arrival": "2027-11-26",
+   "latest_ship": "2027-11-17",
+   "latest_approval": null,
+   "latest_resubmittal": null,
+   "latest_release": "2026-11-13",
+   "optimistic_release": "2026-12-11",
+   "expected_ship": null,
+   "optimistic_ship": null,
+   "slack_days": -24,
+   "optimistic_slack_days": 4,
+   "window_closed": true,
+   "days_closed": 24,
+   "gated_by_drawings": null,
+   "action_due_date": "2026-12-07",
+   "schedule_activity": {
+    "activity_code": "GEN-B1-MFG",
+    "total_float_days": -21,
+    "float_source": "printed",
+    "critical": true,
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_7a21119851d27be949ec3802",
+      "sha256": "7a21119851d27be949ec3802c05f4796d53046b30edc7707d43f849aa9a74bc1",
+      "page": null,
+      "bbox": null,
+      "sheet": "TASK",
+      "row": 29,
+      "column": "total_float_hr_cnt",
+      "locator": null,
+      "quote": "-168",
+      "source": null,
+      "method": "schedule"
+     }
+    ]
+   },
+   "cost_of_delay_per_day_usd": "25000",
+   "as_of_date": "2026-12-07",
+   "factory_calendar": "Beta factory (synthetic)",
+   "site_calendar": "Beta site (synthetic)",
+   "inputs": [
+    {
+     "name": "ros_date",
+     "value": "2027-12-06",
+     "source": "schedule",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_7a21119851d27be949ec3802",
+       "sha256": "7a21119851d27be949ec3802c05f4796d53046b30edc7707d43f849aa9a74bc1",
+       "page": null,
+       "bbox": null,
+       "sheet": "TASK",
+       "row": 31,
+       "column": "cstr_date",
+       "locator": null,
+       "quote": "2027-12-06 17:00",
+       "source": null,
+       "method": "schedule"
+      }
+     ]
+    },
+    {
+     "name": "site_buffer_days",
+     "value": "10 days",
+     "source": "policy",
+     "evidence": [
+      {
+       "kind": "policy",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "site_buffer_days: 10",
+       "source": "policies/beta.yaml:39 window.site_buffer_days",
+       "method": null
+      }
+     ]
+    },
+    {
+     "name": "lead_time",
+     "value": "48-52 weeks",
+     "source": "quote",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_fc539aebbdf9ca772f766480",
+       "sha256": "fc539aebbdf9ca772f766480d122f63526472d623706541a79d1dc165a5c85f2",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        195.62820434570312,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "48-52 working weeks",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "name": "clock_basis",
+     "value": "from_release",
+     "source": "quote",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_fc539aebbdf9ca772f766480",
+       "sha256": "fc539aebbdf9ca772f766480d122f63526472d623706541a79d1dc165a5c85f2",
+       "page": 1,
+       "bbox": [
+        198.25320434570312,
+        245.9346466064453,
+        317.7853088378906,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "name": "week_type",
+     "value": "working",
+     "source": "quote",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_fc539aebbdf9ca772f766480",
+       "sha256": "fc539aebbdf9ca772f766480d122f63526472d623706541a79d1dc165a5c85f2",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        195.62820434570312,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "48-52 working weeks",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "name": "transit",
+     "value": "9 days",
+     "source": "quote",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_fc539aebbdf9ca772f766480",
+       "sha256": "fc539aebbdf9ca772f766480d122f63526472d623706541a79d1dc165a5c85f2",
+       "page": 1,
+       "bbox": [
+        416.36981201171875,
+        245.9346466064453,
+        446.1163024902344,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "9 days",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "name": "total_float",
+     "value": "-21 days",
+     "source": "schedule",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_7a21119851d27be949ec3802",
+       "sha256": "7a21119851d27be949ec3802c05f4796d53046b30edc7707d43f849aa9a74bc1",
+       "page": null,
+       "bbox": null,
+       "sheet": "TASK",
+       "row": 29,
+       "column": "total_float_hr_cnt",
+       "locator": null,
+       "quote": "-168",
+       "source": null,
+       "method": "schedule"
+      }
+     ]
+    },
+    {
+     "name": "cost_of_delay_per_day_usd",
+     "value": "25000",
+     "source": "policy",
+     "evidence": [
+      {
+       "kind": "policy",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "cost_of_delay_per_day_usd: 25000",
+       "source": "policies/beta.yaml:54 priority.cost_of_delay_per_day_usd",
+       "method": null
+      }
+     ]
+    }
+   ]
+  },
+  "model_usage": [],
+  "timing_ms": 0,
+  "warnings": [
+   "Quote GS-77120 was valid until 14 July 2026, so its lead time is no longer confirmed."
+  ]
+ },
+ "window_error": null
+}

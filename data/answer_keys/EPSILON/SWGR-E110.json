@@ -1,0 +1,63 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "EPSILON",
+  "package_tag": "SWGR-E110",
+  "as_of": "2026-12-07",
+  "expected_status": "blocked",
+  "failing_rules": [
+    "R7"
+  ],
+  "unresolved_rules": [],
+  "handoff_role": "engineer_of_record",
+  "release_date_range": null,
+  "rationale": "Rev A was approved at 50 kA; a later addendum raises the required interrupting rating to 65 kA.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "EPSILON/SWGR-E110/262300-110_RevA_reviewed.pdf",
+      "sha256": "5fec3bdf805aefe92d513e9f654dfa39a2a8ddd4bdd6fb354716d849a4bb82ee"
+    },
+    {
+      "path": "EPSILON/SWGR-E110/Addendum_03_SWGR-E110_fax.pdf",
+      "sha256": "01c82fefc07faf99e6e366e3254be0fce0179082a658cde18ac52ccbf52a3460"
+    },
+    {
+      "path": "EPSILON/SWGR-E110/EPO-2331_rev0.pdf",
+      "sha256": "8c385cc8afe6b676f0d906650d70358746c8b16b473d7f7610a83d4a874d2852"
+    },
+    {
+      "path": "EPSILON/SWGR-E110/ET-520.pdf",
+      "sha256": "a4c0d36743ede7fbf6f1b928563d61b91ded977b75065db874a0d3b0202c01b1"
+    },
+    {
+      "path": "EPSILON/SWGR-E110/QTN-4871.pdf",
+      "sha256": "cedd048eacbc34ab598d46e8e449c29fece7731c37b8fd9e3d82e50560008543"
+    },
+    {
+      "path": "EPSILON/SWGR-E110/RT-SWGR-E110-A.pdf",
+      "sha256": "d60d5a9552f1e250c2a5f89f7041a071d371b414467bb62fc0acf8aaf3433633"
+    },
+    {
+      "path": "EPSILON/project/EPSILON-EPC-005_excerpt.pdf",
+      "sha256": "f28410ceeb7eaeccacbccf511b81ee9356b42f6435702e18329c2eca48ea48c7"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_PD_log.xlsx",
+      "sha256": "0c91f61b4d478b4e2c4b61ede55a56648f2c00b9c547ffc51f6e960e083f94c4"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_authority_matrix_rev0.xlsx",
+      "sha256": "e5134cbb386e15b607d6e3f45d5ea133b6a798fc43dbb08db26b2de4a6256dce"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_schedule.xer",
+      "sha256": "f2754f92a088a1b10e0ce8e9aa96b322ffc3f8300a62f51c2b0c5e5671962a1e"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_schedule.xml",
+      "sha256": "d1f2a3102f220e80b9ebd29df99bf42f7bfbe6bc7df9d3338b61a0428916eb35"
+    }
+  ]
+}

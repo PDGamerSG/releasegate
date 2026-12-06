@@ -1,0 +1,63 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "DELTA",
+  "package_tag": "SWGR-D107",
+  "as_of": "2026-12-07",
+  "expected_status": "blocked",
+  "failing_rules": [
+    "R5"
+  ],
+  "unresolved_rules": [],
+  "handoff_role": "engineer_of_record",
+  "release_date_range": null,
+  "rationale": "PO Rev 1, issued after Rev A was approved, raises the main bus and main breaker to 4000 A. The approved submittal no longer matches the order.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "DELTA/SWGR-D107/262300-107_RevA_reviewed.pdf",
+      "sha256": "b2710714e7b770359a05434e78df61b0836971d355b3931ccf851dd2aa6ae63d"
+    },
+    {
+      "path": "DELTA/SWGR-D107/DT-514.pdf",
+      "sha256": "8a498d202f6cf2766e0a339ce442bea514e9d5c2375664092d49d5777fccff6f"
+    },
+    {
+      "path": "DELTA/SWGR-D107/PO-DEL-2321_rev0.pdf",
+      "sha256": "66a0b501d96d0db6d3f4b211f3f2704b5413299629fdc6d0f702feb26267b9d7"
+    },
+    {
+      "path": "DELTA/SWGR-D107/PO-DEL-2321_rev1.pdf",
+      "sha256": "042e975e0dec94e66b258e496ffd7c7dee735d045b9579caabca982c18b0f55b"
+    },
+    {
+      "path": "DELTA/SWGR-D107/Q-4849.pdf",
+      "sha256": "2193e840fe2aaa7e33ae6f0154e82c8b946c40eeb80a91aa6a8b6d8cab276dca"
+    },
+    {
+      "path": "DELTA/SWGR-D107/RT-SWGR-D107-A.pdf",
+      "sha256": "b9783eadde1ae4fc52e523fb25fe2d2c48cb6d6491e7acca47240a3289f200cf"
+    },
+    {
+      "path": "DELTA/project/DELTA-GC-004_excerpt.pdf",
+      "sha256": "f2a73b1517f5d8219429a883ea648547425f511d6525e9bbb92a10fc5de587db"
+    },
+    {
+      "path": "DELTA/project/DELTA_PD_log.xlsx",
+      "sha256": "d8b748c57e7089837cb2c636c820503bc30e63d3e90e02741e8081f5a0d77375"
+    },
+    {
+      "path": "DELTA/project/DELTA_authority_matrix_rev0.xlsx",
+      "sha256": "21b49c6f28cf0ebb19b2d63e3119b04655a0cbd837d20e098361769705915c62"
+    },
+    {
+      "path": "DELTA/project/DELTA_schedule.xer",
+      "sha256": "6fc3f63931090109245d1fde49455abc56d94797043342624a44f1c07b37ca63"
+    },
+    {
+      "path": "DELTA/project/DELTA_schedule.xml",
+      "sha256": "a74915e20369c6468f97e5e04e4c4724391787c3868e3d2c483a511a1980bf00"
+    }
+  ]
+}

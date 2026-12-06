@@ -1,35 +1,131 @@
 # ReleaseGate
 
+**Team members**
+
+- Pallab Das ([@pallab4586das](https://devpost.com/pallab4586das))
+- Hydra Of Malice ([@mr-aditya30112003](https://devpost.com/mr-aditya30112003))
+- Sriram X Gen-Z IITian . ([@pay-sriram](https://devpost.com/pay-sriram))
+
+Live link: [releasegate.pallabdas.me](https://releasegate.pallabdas.me/)
+
+**ReleaseGate helps data center procurement teams decide when to release long-lead electrical equipment to manufacturing.**
+
+For each package, it checks purchase orders, reviewed submittals, approval records, supplier quotes and schedules. It shows what can go to the factory, what is blocked, who needs to act and when the release window closes. Findings cite the source document, page or row, and hand-offs identify the missing evidence.
+
+The repository contains a release board, a deterministic rules engine, a REST API and MCP tools that Kaya AI's procurement agent, Amber, can call. In the synthetic demo, a switchgear order is blocked after a revised purchase order raises the main breaker rating from the approved 3,200 A to 4,000 A.
+
+[Try your own package](https://releasegate.pallabdas.me/try) · [Open the release board](https://releasegate.pallabdas.me/board) · [Judge guide](#for-judges-test-it-on-your-own-package) · [Quick start](#quick-start) · [MCP setup](apps/mcp/README.md) · [Accuracy](#accuracy)
+
 [![ci](https://github.com/PDGamerSG/releasegate/actions/workflows/ci.yml/badge.svg)](https://github.com/PDGamerSG/releasegate/actions/workflows/ci.yml)
 [![attribution](https://github.com/PDGamerSG/releasegate/actions/workflows/attribution.yml/badge.svg)](https://github.com/PDGamerSG/releasegate/actions/workflows/attribution.yml)
 
-**A release-to-manufacture control tower for long-lead electrical equipment.** It is built as a suite of MCP specialists for Kaya AI's procurement agent, Amber.
+<p align="center">
+  <img src="docs/images/hero.png" width="760" alt="ReleaseGate overview with the SWGR-A switchgear lineup and the purchase order change that blocks release">
+</p>
 
-> **Status: specification complete, code not started.** Building starts 3 December 2026. Round 1 closes on **6 December 2026 at 23:45 IST**.
-> If you are picking this repository up, read [Start here](#start-here) first.
+## For judges: test it on your own package
 
----
+Three ways to ask *"What changed, can I release it, and which pages prove it?"*, from quickest to most complete:
 
-## The question it answers
+1. **In the browser.** Open [Try your own package](https://releasegate.pallabdas.me/try), pick a project policy, give the package tag and upload the package's files with its project's files (contract, authority matrix, schedule). The page shows the decision, every failing or unresolved rule with the quoted text and page that prove it, who must act, the release window and the drafted requests. Nothing is stored or sent. The hosted API sleeps when idle, so the first upload can take about a minute.
+2. **Through MCP, with one command.** `just demo` (or `uv run python scripts/demo_switchgear.py`) starts the MCP server over stdio and calls `assess_package` three times on switchgear SWGR-A. Expected output, abridged:
 
-Data center projects depend on long-lead gear such as switchgear, transformers, generators and UPS. For each package of that equipment, the buyer has to answer one question every day:
+   ```text
+   [approved] PO Rev 0 to Rev 2 match the approved 3200 A submittal
+     decision: READY  (expected ready)  model cost: $0.0000
+     release window: latest 2026-12-16, slack 9 days
+   [changed] PO Rev 3 raises the rating to 4000 A after approval
+     decision: BLOCKED  (expected blocked)  time: 749 ms  model cost: $0.0000
+     R5 fail: Main bus ampacity changed from 3200 A to 4000 A by PO Rev 3 after the 2026-08-14 approval; ...
+         cites PO-ALPHA-1001_rev2.pdf p.1: "3200 A"
+         cites PO-ALPHA-1001_rev3.pdf p.1: "4000 A"
+         cites 262300-003_RevB_reviewed.pdf p.2: "3200 A"
+     hand-off to engineer_of_record: An approved resubmittal showing main bus ampacity 4000 A as PO Rev 3 requires, ...
+     drafted (not sent): resubmittal_request to supplier, approval_request to engineer_of_record, ...
+   [unreviewed] The reviewed submittals and review transmittals are removed
+     decision: NEEDS_HUMAN  (expected needs_human)  time: 453 ms  model cost: $0.0000
+     R2 unresolved: No submittal for the package is on file as of 2026-12-07.
+     hand-off to document_controller: Every revision of the submittal, with its review stamp and transmittal.
+   SYNTHETIC DATA. 3/3 decisions as expected
+   ```
 
-> **Can I release this package to the factory today? If not, what exactly blocks it, who has to clear it, and how many days do I have left?**
+   The script sends the files unchanged, except that it leaves out the scanned duplicate of submittal Rev B (the native copy is sent), and exits 1 if any decision differs. A test runs it in CI.
+3. **From your own agent.** Call the MCP tool `assess_package` (or `POST /v1/assess`) with `project_id`, `package_id`, `as_of` and the files. It returns the decision and the `releasegate/1.0` envelopes for ingestion, readiness, configuration match, release window and drafts. To use the hosted MCP endpoint, ask the team for a bearer token; or run `docker compose -f deploy/docker-compose.yml up` and use `http://localhost:8001/mcp` with the local development token (see [Quick start](#quick-start)).
 
-Getting this wrong is expensive:
-- **Releasing too early or wrongly** builds the wrong configuration. One example is a PO revised after the drawings were approved.
-- **Releasing too late** loses the factory slot and pushes energization back by months.
+A package is decided under its project's policy in [`policies/`](policies). Uploads for a project with no policy are refused rather than judged under a default.
 
-ReleaseGate reads the project's own records:
-- PO revisions
-- submittals and stamped transmittals
-- review notes
-- the authority matrix and delegations
-- contract clauses
-- supplier quotes
-- the schedule
+### What is live, preview or planned
 
-From them it returns one of four decisions: **ready**, **ready_partial**, **blocked** or **needs_human**. Every reason is cited to a page, region or row. It also calculates the latest safe release date and ranks every package by urgency.
+| Capability | Status | Where |
+|---|---|---|
+| Read PDFs (text layer and Tesseract OCR), emails, spreadsheets, P6 and MS Project schedules, with cited values | Live | `assess_package`, `ingest_documents`, `/try` |
+| Release decision from files: controlling revisions, configuration match, signer authority, review notes, rules R1 to R10 | Live | `assess_package`, `check_release_readiness`, `POST /v1/assess` |
+| Release window and priority ranking | Live | `compute_release_window`, `rank_release_priority`, `POST /v1/assess` |
+| Cited drafts (resubmittal, approval request, RFI, release letter) for a person to send | Live | `draft_actions`, `/drafts` |
+| Release board, package review, evidence viewer, calendar, analytics | Live, on the engine's own output for synthetic Project Alpha | `/board`, `/packages/swgr-a` |
+| Evidence graph and vendor scorecard | Live | `/graph`, `/vendors`, graph MCP tools |
+| Revision comparison, weekly brief, evidence packet | Preview, off unless enabled | `RG_*_ENABLED` flags |
+| Stored decisions per project and automatic re-run when a revision arrives | Planned | RG-064, Round 2 |
+| Procore and Autodesk ACC connectors | Planned | Round 2 |
+
+## Features
+
+| Feature | What it does |
+|---|---|
+| Document ingestion | Reads native and scanned PDFs, emails, spreadsheets and schedule files. Extracted values carry a citation to the source. |
+| Revision and configuration checks | Finds the controlling purchase order and reviewed submittal. Compares release-critical attributes and flags changes made after approval. |
+| Approval and review checks | Verifies a signer's authority on the date of approval and finds open review notes that block release. |
+| Release decisions | Runs rules R1–R10 and returns `ready`, `ready_partial`, `blocked` or `needs_human` with a proof trace. For a block or unresolved check, it identifies who must act and the evidence they need. |
+| Release dates and priority | Calculates the latest safe and optimistic release dates from supplier lead times and site requirements. Ranks packages by readiness, days left and schedule impact. |
+| Evidence viewer and graph | Opens highlighted source passages from the release board and traces document revisions, vendors and correspondence across the synthetic projects. |
+| Drafts and calendar | Prepares cited release letters, approval requests, resubmittal requests and RFIs for human review. Publishes release and follow-up dates as an iCalendar feed. |
+
+## How it works
+
+Document readers extract facts with citations. Python rules check readiness, and schedule calculations produce the release window and priority.
+
+```mermaid
+flowchart TB
+  files["Project files<br/>PDF, email, spreadsheet, schedule"]
+  subgraph engine["Release engine"]
+    ingest["Read and cite records<br/>packages/docai"]
+    rules["Check release readiness<br/>packages/rules"]
+    window["Calculate dates and rank packages<br/>packages/schedule"]
+    ingest --> rules --> window
+  end
+  files --> ingest
+  window -.-> snapshot["Engine exports<br/>Project Alpha"]
+  snapshot --> web["Release board and evidence viewer<br/>apps/web"]
+  browser["Browser"] --> web
+  web --> api["REST API<br/>apps/api"]
+  amber["Amber or another MCP client"] --> mcp["MCP server<br/>apps/mcp"]
+  mcp --> ingest
+  mcp --> rules
+  mcp --> window
+  api --> evidence_db[("Evidence graph<br/>Neo4j")]
+  mcp --> evidence_db
+```
+
+The web app in this checkout reads engine exports for Project Alpha. The graph view queries Neo4j through the REST API and falls back to a bundled snapshot. MCP clients can decide a package from its files in one call with `assess_package`, or call the document, readiness and scheduling tools one at a time. See the [architecture specification](docs/SPEC.md#10-architecture) and [MCP tool reference](apps/mcp/README.md#tools).
+
+## Screenshots
+
+The overview above and these 1440 × 900 browser views show synthetic Project Alpha.
+
+| Release board | Package review |
+|---|---|
+| [![Release board with package priorities, decisions and release windows](docs/images/release-board.png)](https://releasegate.pallabdas.me/board) | [![SWGR-A review with the configuration mismatch and evidence the engineer must provide](docs/images/package-review.png)](https://releasegate.pallabdas.me/packages/swgr-a) |
+
+## Tech stack
+
+| Component | Purpose | License |
+|---|---|---|
+| Next.js, React and Tailwind CSS | Release board and evidence viewer | MIT |
+| FastAPI and the MCP Python SDK | REST endpoints and tools for Amber | MIT |
+| Pydantic | Document records, tool inputs and release envelopes | MIT |
+| Postgres and Neo4j Community Edition | Relational storage and evidence graph | PostgreSQL License and GPL-3.0 |
+
+See [Third-party software](#third-party-software) for the full dependency credits.
 
 ## Challenge entry
 
@@ -41,50 +137,9 @@ From them it returns one of four decisions: **ready**, **ready_partial**, **bloc
 | Judging (Round 1) | Accuracy 40%, Customer value 30%, Trustworthiness 20%, Build quality 10%. Judges test with their own realistic inputs. |
 | Full brief | [`research/challenge_brief.md`](research/challenge_brief.md) |
 
-## What it includes
+## Web app
 
-| # | Specialist (MCP tool) | What it does |
-|---|---|---|
-| 1 | `ingest_documents` | Turns PDFs (native or scanned), emails, spreadsheets and P6 schedules into typed records, each field grounded to a page and region |
-| 2 | `resolve_controlling_records` | Works out which PO revision and which submittal revision control the package |
-| 3 | `match_configuration` | Compares the PO and the approved submittal on release-critical attributes |
-| 4 | `check_authority` | Checks that each approver had valid authority on the date they signed |
-| 5 | `track_review_notes` | Tracks open and closed "approved as noted" items, and which of them block release |
-| 6 | `check_release_readiness` | Gives the decision (ready / ready_partial / blocked / needs_human), with a rule-by-rule proof |
-| 7 | `compute_release_window` | Calculates the latest safe release date from the required-on-site date, lead time and its clock basis, transit and buffers |
-| 8 | `rank_release_priority` | Ranks every package by status, slack, float and cost of delay |
-| 9 | `draft_actions` | Drafts release letters, resubmittal requests, approval requests and RFIs, each point cited. It never sends them. |
-| 10 | `watch_changes` (Round 2) | Re-runs affected decisions when a new document arrives |
-
-Around the specialists:
-- a FastAPI and MCP gateway
-- background workers
-- Postgres with an append-only event log
-- a Next.js web app with a release board and click-to-evidence PDF highlights
-- connectors for Procore, ACC, email and P6
-- one-command Docker setup, a cloud demo URL and a private, air-gapped mode
-- an evaluation lab with independently written answer keys
-
-The full design is in **[`docs/SPEC.md`](docs/SPEC.md)**.
-
-## Start here
-
-Whoever continues this work, person or coding agent, should first read **[`HANDOFF.md`](HANDOFF.md)**. It covers the state of the repository, the first actions, the rules, and a kickoff prompt for a new Claude Code session. Then read in this order:
-
-1. **[`docs/SPEC.md`](docs/SPEC.md):** what the product is, everything it must understand, the rules, the algorithms, the architecture and the day-by-day build plan. It is the source of truth.
-2. **[`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md):** how to build it. It covers first-session setup, the one-item-one-pull-request loop, commit rules, the quality bar, and the rule against AI attribution.
-3. **[`docs/BACKLOG.md`](docs/BACKLOG.md):** every feature as a numbered pull request, in build order: 98 items and about 250 commits for Round 1, then 22 more for Round 2.
-4. **[`docs/PROGRESS.md`](docs/PROGRESS.md):** where the last session stopped. Read it at the start of every session.
-5. **[`AGENTS.md`](AGENTS.md):** product principles and what never to do.
-6. **[`docs/EXPANSION.md`](docs/EXPANSION.md):** how to grow the product after the core is built, with 20 ranked ideas.
-7. **[`research/challenge_brief.md`](research/challenge_brief.md):** the official rules. Breaking a mandatory rule costs the entry.
-8. **[`IDEATION.md`](IDEATION.md)** and **[`research/`](research/):** why this idea was chosen, the competitors, and the independent reviews.
-
-**The next action** is the first-session setup in [BUILD_GUIDE §4](docs/BUILD_GUIDE.md#4-first-session-setup), followed by backlog item **RG-001 · Workspace scaffold**.
-
-## Web app preview (runs today)
-
-The web app runs on its own while the API is being built. Its views read hand-written `releasegate/1.0` envelopes for synthetic Project Alpha, cited to the committed Alpha documents and labeled as preview, not engine output.
+The web app runs on its own, with no API or key. Its views in this checkout read a committed snapshot of the engine's output for synthetic Project Alpha. `just engine-export` runs ingestion, rules R1 to R10, the configuration match, the release window and the priority ranking over every Alpha package folder, writes the envelopes to `apps/web/src/preview/engine/`, and renders each cited page for the evidence viewer. `just web-snapshots` also rebuilds the drafts, the calendar, the weekly brief and the evidence packets from that run.
 
 ```bash
 pnpm --dir apps/web install
@@ -98,29 +153,36 @@ pnpm --dir apps/web dev          # http://localhost:3000
 - `/vendors` is the vendor scorecard: for each vendor, the purchase orders reissued, held, cancelled or unsigned, and the review comments and submittals on its packages, each count listing the documents behind it. It has no score.
 - `/calendar` is the release calendar: every hand-off due date and every package's latest and optimistic release dates, each cited. "Download .ics" saves it, and "Subscribe" adds the site's `/calendar/alpha.ics` feed to any calendar application, so later runs move the same entries.
 
-The same preview is deployed at **<https://releasegate.pallabdas.me>** (Render's own address, <https://releasegate-web.onrender.com>, serves the same service). [`render.yaml`](render.yaml) is the Blueprint. Every service runs on a paid plan, so nothing sleeps between visits: the web app on 1 CPU and 2 GB, the API (<https://releasegate-api.onrender.com>, probes at `/healthz` and `/readyz`, documentation at `/docs`) on 2 CPU and 4 GB with a 10 GB disk for uploads, and Postgres 16 on 0.5 CPU and 1 GB, reachable only from Render's private network. The evidence graph lives in a Neo4j AuraDB instance, reached over TLS. Migrations and the evidence graph sync run before each API deploy, and a failed graph sync leaves the graph routes answering 503 without blocking the deploy. Render redeploys a service for each commit on `main` once its CI checks pass, and only when that service's files or the Blueprint changed. The MCP server (<https://releasegate-mcp.onrender.com/mcp>, streamable HTTP with a bearer token that the owner hands out) runs on 1 CPU and 2 GB and reads the same Neo4j AuraDB instance. The worker joins the Blueprint under RG-063.
+## Quick start
 
-## Running it (planned)
-
-These commands describe the target. They will work once the scaffold from the build plan exists.
+You need Docker with Compose v2. Nothing else: no Python, Node or API key. From the repository root:
 
 ```bash
-cp .env.example .env              # add ANTHROPIC_API_KEY
-docker compose -f deploy/docker-compose.yml up
+docker compose -f deploy/docker-compose.yml up --build    # or: just up
 ```
 
+The first build takes a few minutes. When the API logs `Uvicorn running`, open:
+
 - Web app: <http://localhost:3000>
-- REST API and docs: <http://localhost:8000/docs>
-- MCP over streamable HTTP: `http://localhost:8001/mcp`
-- MCP over stdio, for Claude Desktop or Amber: `uv run releasegate-mcp` (the tools and a Claude Desktop config are in [`apps/mcp`](apps/mcp/README.md))
+- REST API and docs: <http://localhost:8000/docs> (probes at `/healthz` and `/readyz`)
+- MCP over streamable HTTP: `http://localhost:8001/mcp`, with the header `Authorization: Bearer releasegate-dev-only`
+- Neo4j Browser: <http://localhost:57474> (user `neo4j`, password `releasegate-dev-only`)
+
+On every start the API applies the database migrations, then loads the six synthetic projects in `data/synthetic` into the evidence graph, then serves. Model calls replay recorded responses, so no key is needed. Every password and token in [`deploy/docker-compose.yml`](deploy/docker-compose.yml) is a local development default, and every port listens on `127.0.0.1` only. To turn on live extraction or hand-off translation, set `RG_LLM_MODE=live` with `ANTHROPIC_API_KEY`, or `RG_SARVAM_API_KEY`, in your shell before `up`.
+
+`just down` stops the stack and keeps its data. `docker compose -f deploy/docker-compose.yml down -v` also deletes the database, graph and uploads, so the next start seeds from scratch.
+
+Each service also builds on its own, from the repository root: `docker build -f apps/api/Dockerfile .`, and the same for `apps/mcp` and `apps/web`. The images run as unprivileged users. CI builds all three and fails on any critical vulnerability with a fix ([`.github/workflows/images.yml`](.github/workflows/images.yml)).
+
+MCP over stdio, for Claude Desktop or Amber, runs from source: `uv run releasegate-mcp` (the tools and a Claude Desktop config are in [`apps/mcp`](apps/mcp/README.md)).
 
 ```bash
 uv sync
 uv run pytest
-uv run python -m eval.run --split heldout
+uv run python -m eval.run --split dev
 ```
 
-## Checks
+### Checks
 
 Every pull request runs these checks in CI, and each one is required before merging:
 
@@ -147,23 +209,42 @@ just test-infra    # every test, including database and object-storage tests
 just infra-down
 ```
 
+### Deploy
+
+Render hosts the [public demo](https://releasegate.pallabdas.me/), the [REST API](https://releasegate-api.onrender.com/docs), the token-protected MCP endpoint at `https://releasegate-mcp.onrender.com/mcp` and a private Postgres 16 database. The API and MCP server read a shared Neo4j AuraDB instance over TLS. [`render.yaml`](render.yaml) defines the deployment. Render deploys from `main` after CI passes when a service's files or its Blueprint change. The API runs migrations and syncs the evidence graph before deployment.
+
+## Accuracy
+
+The engine's decisions are scored against 43 frozen answer keys: every case of the dev split (25 packages of Projects Alpha, Beta and Delta, native PDFs) and of the calibration split (18 packages of Projects Gamma and Epsilon, mostly scans and faxes). Each key states the expected decision, the rules that fail or stay unresolved and the role that must act.
+
+| Split | Cases | Decision accuracy | False `ready` | Sent to a person | Hand-off to the right role | Citations found where they point |
+|---|---:|---:|---:|---:|---:|---:|
+| [dev](eval/reports/dev.md) | 25 | **100.0%** (25/25) | **0** | 3 (12%) | 100% | 2,334 / 2,334 |
+| [calibration](eval/reports/calibration.md) | 18 | **72.2%** (13/18) | **0** | 7 (39%) | 100% | 1,501 / 1,501 |
+
+What the numbers do and do not show:
+- **Every miss is a safe abstention.** The five calibration misses are `needs_human` where the key says `ready` or `blocked`: faxed pages whose OCR confidence is below the policy's 0.85 threshold (GEN-E105, GEN-E106, SWGR-E101, UPS-E111, XFMR-E109) or a stamp OCR cannot read. No case in either split was wrongly released.
+- **Dev was used to fix the engine.** The first keyed dev run scored 92.0% and calibration 66.7%. Two false blocks on Beta (an uncategorised review note, and a partial release that covers a differently named part) and three reading faults were fixed, each with tests. The calibration cases were not tuned one by one.
+- **The keys are not independent.** They were written from each case's documents and the outcome its story states in [SPEC §18](docs/SPEC.md) and [`data/README.md`](data/README.md), and frozen before the first scored run, by a team member who also writes rules code. See [`eval/CHANGELOG.md`](eval/CHANGELOG.md).
+- **The held-out split is still sealed.** Project Zeta has no keys yet. They must be written by someone who has not written rules code, and its first run will be published as it is, misses included.
+
+Rerun any split with `uv run python -m eval.run --split dev` (or `calibration`). CI runs the dev split on every pull request and fails on a false `ready`.
+
 ## Models, cost and latency
 
-The brief requires measured numbers. This table is filled in from the first frozen evaluation run.
+The document model router defaults to `claude-haiku-5-5` for classification, `claude-sonnet-5-5` for extraction and `claude-opus-5-5` for conflict adjudication. The local Docker setup uses replay mode.
 
-| Step | Model | Cost per run | Latency p50 / p95 |
-|---|---|---|---|
-| Document classification | `claude-haiku-5-5` | measured on 5 Dec | measured on 5 Dec |
-| Field extraction | `claude-sonnet-5-5` | measured on 5 Dec | measured on 5 Dec |
-| Conflict adjudication (rare) | `claude-opus-5-5` | measured on 5 Dec | measured on 5 Dec |
-| Private mode | open-weight via Ollama or vLLM | measured in Round 2 | measured in Round 2 |
+No model ran in the published runs or the demo: classification, extraction and every decision are deterministic code over the text layer and OCR, so the measured model cost is $0.0000. The model client meters every call into `model_usage` when live extraction is switched on with `RG_LLM_MODE=live`.
+
+Measured on the demo path (`just demo` on a developer Mac): each SWGR-A variant is decided in under 2 s, and the whole demo, including the MCP server start, takes about 6 s. With the scanned copy of submittal Rev B included, OCR adds about 15 s the first time that page is read; on a heavily loaded machine Tesseract can hit its 60 s page limit, and the engine then answers `needs_human` for the unread page rather than guessing.
+
+Per-case latency in the dev run was 445 ms at p50 and 6,516 ms at p95; scanned and faxed calibration cases took 3,050 ms at p50 and 8,566 ms at p95. See [Accuracy](#accuracy) for the scores.
 
 ## Data
 
 - All project data in this repository is **synthetic**, created by the team, and labeled `synthetic_data: true`.
-- No confidential client data is used.
-- Public references, such as contract clauses, are cited where they are used.
-- How the data is generated, and how the answer keys are kept independent, is documented in `docs/DATA.md`, which is written during the build.
+- The team cites public references, such as contract clauses, where it uses them.
+- [Data and provenance](docs/DATA.md) describes how the team generates documents and keeps answer keys independent.
 - Synthetic documents are generated by `packages/synth`. Every organization, person and project in them is fictional, checked against a deny-list of real company names, and every page carries a synthetic-document footer.
 - Rendered sets, their scenario files and their generator labels live under `data/`; see [`data/README.md`](data/README.md).
 
@@ -201,7 +282,7 @@ Two web components are adapted from community components on [21st.dev](https://2
 
 ## Repository map
 
-```
+```text
 README.md            this file
 HANDOFF.md           start here when taking over: state, first actions, kickoff prompt
 AGENTS.md            working rules for people and coding agents
@@ -214,19 +295,34 @@ docs/PROGRESS.md     where work stopped; updated every pull request
 docs/EXPANSION.md    how to grow the product, with ranked ideas
 docs/decisions/      architecture decision records
 research/            official brief, independent reviews, competitor research
-apps/web/            Next.js web app; reads preview envelopes until the API lands
+apps/web/            Next.js release board, evidence viewer and demo snapshots
 scripts/             repository tooling (attribution check)
 .githooks/           commit-msg hook (enable with git config core.hooksPath .githooks)
 .github/             pull request template and CI workflows
 .claude/settings.json  Claude Code project settings (attribution off)
 ```
 
-The planned code layout (`apps/`, `packages/`, `data/`, `eval/`, `deploy/`) is in [SPEC §12](docs/SPEC.md#12-repository-layout).
+See the [workspace layout](docs/SPEC.md#12-repository-layout) for the service and package breakdown.
 
-## Open decisions for the team
+## Documentation
 
-These must be settled before submission:
-- Division: Students or Professionals.
-- Names and affiliations of all 2–4 members.
-- A license for the code.
-- Who writes the independent answer keys. This must not be the person who writes the rules engine.
+### Start here
+
+- [Product specification](docs/SPEC.md) covers the release rules, architecture, APIs and build plan.
+- [MCP setup and tool reference](apps/mcp/README.md) covers tool inputs, outputs and connection options.
+- [REST API reference](apps/api/README.md) covers endpoints, request limits and settings.
+- [Data and provenance](docs/DATA.md) covers the synthetic corpus and independent answer keys.
+- [Evaluation guide](eval/README.md) explains how to run and interpret an evaluation.
+- [Build guide](docs/BUILD_GUIDE.md), [backlog](docs/BACKLOG.md) and [work log](docs/PROGRESS.md) record repository conventions and development progress.
+- [Contributor handoff](HANDOFF.md) and [repository instructions](AGENTS.md) cover how to resume work.
+- [Roadmap](docs/EXPANSION.md) describes future work, and [challenge notes](IDEATION.md) explain the choice of problem.
+
+## Known limits
+
+- The release board shows bundled engine results for synthetic Project Alpha. Another package is decided from its files on [`/try`](https://releasegate.pallabdas.me/try), with `POST /v1/assess` or with the MCP tool `assess_package`; those results are not stored.
+- A scan with no text layer is read by Tesseract OCR. A badly degraded page or stamp goes to `needs_human` rather than being guessed.
+- Automatic re-evaluation on document changes, live Procore and Autodesk ACC integrations, and air-gapped deployment are on the [Round 2 roadmap](docs/SPEC.md#25-round-2-roadmap-top-10-1217-december).
+
+## License
+
+The project license is pending. See [Third-party software](#third-party-software) for dependency licenses.

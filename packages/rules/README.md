@@ -2,7 +2,7 @@
 
 The decision engine. It resolves controlling records, matches configuration, checks approver authority, tracks review notes, and evaluates rules R1 to R10 against a project policy to produce a `ready`, `ready_partial`, `blocked` or `needs_human` verdict with a proof trace.
 
-All logic here is deterministic and tested. No language model is called.
+All checks in this package run deterministically.
 
 ## Rule framework
 
@@ -15,6 +15,122 @@ All logic here is deterministic and tested. No language model is called.
 | `trace.py` | `ProofTrace`, one `TraceEntry` per rule in order, with helpers for the status of each rule and the envelope findings. |
 
 Rules never load a policy themselves; it is injected through the context, so one run decides under one policy. There is no switch that turns a rule off: a policy-optional check such as R8 passes only with a citation of the policy setting that makes it optional.
+
+## Purchase order and submittal checks (R1 to R3)
+
+| Rule | What it checks |
+|---|---|
+| R1 | The latest PO revision has a readable executed status. An unsigned, held or cancelled revision blocks release. |
+| R2 | The review names the latest submittal revision. A confirmed review of an older revision blocks release after supersession. Ambiguous revision evidence needs clarification. |
+| R3 | The stamp's disposition permits fabrication. Unreadable stamps require a clearer copy. A transmittal dated on or before the decision can surface a discrepancy. |
+
+Register `ControllingPoExecuted`, `ControllingSubmittalIdentified` and `DispositionPermitsFabrication` from `releasegate_rules.checks` to include the checks in a `ProofTrace`. The checks use the controlling-record result supplied in `RuleContext`, or resolve the same package records directly when that result is absent.
+
+## Notes, configuration and authority checks (R4 to R6)
+
+Each rule reads one specialist's output from `RuleContext` when the orchestrator supplies it, and otherwise computes the same output from the records and the policy (`checks/inputs.py`). An output for another project, package or `as_of` raises `StaleOutputError`, and one of the wrong type raises `TypeError`. The registry records either as `Rn.rule_error`, `unresolved`.
+
+| Rule | Class | Reads | Results |
+|---|---|---|---|
+| R4 | `ReviewNotesClosed` | tool 5, `track_review_notes` | One per note on the reviewed revision. |
+| R5 | `ConfigurationMatches` | tool 3, `match_configuration` | One per release-critical attribute stated on either side, and one per PO change after approval. |
+| R6 | `ApproverAuthorized` | tool 4, `check_authority` | One per approval of the reviewed revision, and one per role the policy requires. |
+
+A value read below `confidence.min_ocr_confidence` never decides a pass or a fail: the result is unresolved with a `low_confidence` code, and asks the document controller for a clear copy.
+
+**R4 codes.**
+
+| Status | Codes |
+|---|---|
+| `fail` | `R4.note_open`: a release-blocking note has no valid closure, or the latest reply keeps it open. |
+| `unresolved` | `R4.no_review`, `R4.notes_missing` (Approved as Noted, but no notes on file), `R4.note_unplaced`, `R4.closure_ambiguous`, `R4.closer_authority_unknown`, `R4.note_low_confidence`, `R4.closure_low_confidence` |
+| `pass` | `R4.note_closed`, `R4.note_not_blocking` (cites the policy line), `R4.no_notes` (cites the stamp) |
+
+**R5 codes.**
+
+| Status | Codes |
+|---|---|
+| `fail` | `R5.attribute_mismatch`; `R5.changed_after_approval`, a release-critical PO change after the approval date that the approved submittal does not show. The change is cited on both PO revisions, the submittal and the stamp date, and replaces the plain mismatch for that attribute. |
+| `unresolved` | `R5.no_executed_po`, `R5.no_approved_submittal`, `R5.attribute_missing`, `R5.attribute_unreadable`, `R5.attribute_review`, `R5.low_confidence`, `R5.not_compared` |
+| `pass` | `R5.attribute_match` (both sides cited), `R5.change_covered`, `R5.change_not_critical` |
+
+**R6 codes.**
+
+| Status | Codes |
+|---|---|
+| `fail` | `R6.signer_not_authorized` (for example, a delegation that ended the day before); `R6.role_missing` (cites the policy line) |
+| `unresolved` | `R6.no_approval`, `R6.no_matrix`, `R6.identity_unclear`, `R6.signer_unreadable`, `R6.date_unknown`, `R6.value_unknown`, `R6.actions_unstated`, `R6.window_unstated`, `R6.delegator_unclear`, `R6.low_confidence`, `R6.role_unconfirmed` |
+| `pass` | `R6.signer_authorized` (cites the stamp and the matrix row or delegation), `R6.role_approved` |
+
+Every `fail` and `unresolved` code listed above carries a hand-off hint. A closer or signer whose authority tool 4 could not confirm goes to the role that can supply the missing fact: the project manager for a missing matrix, the document controller for an unclear name or date, and the buyer for the order value.
+
+## Addenda, commercial, early release and completeness checks (R7 to R10)
+
+| Rule | Class | What it checks |
+|---|---|---|
+| R7 | `NoLaterAddenda` | No relevant addendum is dated after the approval (the earliest stamp date on the reviewed revision). |
+| R8 | `CommercialPrerequisitesMet` | A confirmed price and a paid deposit, each only when the policy requires it. |
+| R9 | `EarlyReleaseException` | A written early or partial release is valid, in force and exactly scoped. |
+| R10 | `EvidenceComplete` | Every prerequisite the other rules depend on has a source document. |
+
+**R7 relevance** comes from what the addendum states. An addendum that names package types is relevant to those types, unless every change it makes is to an attribute that is not release-critical (catalog plus `configuration.critical_overrides`). An addendum that names no type is relevant when it changes a release-critical attribute of this package type. Anything else, such as an addendum with neither types nor structured changes, is unclear.
+
+| R7 code | Status | When |
+|---|---|---|
+| `R7.no_addenda` | pass | No addendum is known as of `as_of`. Cites the approval it would be checked against. |
+| `R7.no_later_addenda` | pass | Every addendum predates the approval or is not relevant. Cites each one. |
+| `R7.addendum_after_approval` | fail | A relevant addendum is dated after the approval. The engineer of record must review again. |
+| `R7.addendum_same_day` | unresolved | A relevant addendum is dated the same day as the approval. |
+| `R7.relevance_unclear` | unresolved | An addendum on or after the approval does not say what it affects. |
+| `R7.addendum_date_unknown` | unresolved | A relevant addendum's issue date is missing or below the OCR threshold. |
+| `R7.approval_date_unknown` | unresolved | A stamp date on the reviewed revision cannot be read, and it matters. |
+| `R7.not_reviewed` | unresolved | A relevant addendum exists and no revision has been reviewed yet. |
+
+**R8** gives one result per prerequisite, with subject `price` or `deposit`, read from `commercial.require_confirmed_price` and `commercial.require_deposit`. It is never unresolved, as the SPEC says. A confirmation read below the OCR threshold counts as missing, so it fails safe.
+
+| R8 code (`price_*` or `deposit_*`) | Status | When |
+|---|---|---|
+| `R8.price_not_required` | pass | The policy does not require it. Cites the policy line. |
+| `R8.price_confirmed`, `R8.deposit_paid` | pass | Required and shown. Cites the commercial record and the policy line. |
+| `R8.price_missing` | fail | Required, and no commercial record states it. Hand-off to the buyer. |
+| `R8.price_not_confirmed`, `R8.deposit_not_paid` | fail | Required, and the record says it is not met. |
+| `R8.price_unverified` | fail | Required, and the record was read below the OCR threshold. Hand-off to the document controller. |
+
+**R9** checks every written release authorization on file for the package that was signed by `as_of`. One that names another package is ignored. Each authorization gives its own results, with its `doc_id` as subject. The signer's authority comes from tool 4 (`check_authority`), read from `RuleContext` or computed from the same records. The role the signer held must also be one of `early_release.authorized_roles`.
+
+The scope is exact when the extractor read section numbers, or when the text names a specific component ("power modules and battery cabinets only"). Either way it must contain no hedging word ("as needed", "some", "etc.", "or"). "Partial release", "two sections" and "the items listed below" are not exact.
+
+| R9 code | Status | When |
+|---|---|---|
+| `R9.not_requested` | pass | No authorization is on file. Cites `early_release.allowed`. |
+| `R9.partial_release` | pass | The authorization is valid. `inputs["scope"]` is the scope as printed and `inputs["sections"]` the sections, such as `"1,2"`, or `""` for a component scope. `released_scope(result)` reads them back. The aggregator makes this `ready_partial` at best, never `ready`. |
+| `R9.not_allowed` | fail | The policy sets `early_release.allowed: false`. |
+| `R9.signer_not_authorized` | fail | Tool 4 refuses the signer, for example a delegation that excludes the package type (adversarial case 6). |
+| `R9.role_not_permitted` | fail | The signer's role is not in `early_release.authorized_roles`. |
+| `R9.expired`, `R9.not_yet_valid` | fail | The window ended before `as_of` or starts after it. |
+| `R9.out_of_scope` | fail | It releases a section number beyond the PO's `number_of_sections`. |
+| `R9.scope_ambiguous` | unresolved | The scope wording is not exact. |
+| `R9.package_unclear` | unresolved | It does not name its package. |
+| `R9.signer_authority_unknown`, `R9.signer_role_unknown` | unresolved | Tool 4 cannot confirm the signer, or the role held is not stated. |
+| `R9.window_unstated` | unresolved | No end date. |
+| `R9.low_confidence` | unresolved | The scope, window, tag, signer or date was read below the OCR threshold. |
+| `R9.authority_unchecked` | unresolved | Tool 4 has no result for the authorization. |
+
+**R10** never fails. Each missing source gives its own `unresolved` result, with the prerequisite as subject and a hand-off to whoever holds the document. A prerequisite that depends on a missing one is not reported again. It also reports extraction issues on a field a rule decides on: a value the document prints but the extractor could not keep. Several rules read an absent value permissively (an unread value limit looks like "no limit"), so R10 is what stops a dropped value from passing silently. Issues with reason `missing` or `empty`, and issues on duplicates, superseded stamps, other package types' addenda and other packages' releases, are skipped. Commercial prerequisites are left to R8.
+
+| R10 code | Status | When |
+|---|---|---|
+| `R10.complete` | pass | Every prerequisite has a source. `inputs["present"]` lists them; the evidence cites one source each. |
+| `R10.po_missing`, `R10.submittal_missing` | unresolved | No PO revision or no submittal revision is on file. |
+| `R10.review_missing` | unresolved | No review stamp names a submittal revision on file. |
+| `R10.authority_matrix_missing` | unresolved | No authority matrix is on file. Hand-off to the project manager. |
+| `R10.po_signature_unread` | unresolved | The latest PO revision's signature block was not read. |
+| `R10.po_configuration_missing`, `R10.submittal_configuration_missing` | unresolved | The controlling PO, or the reviewed submittal revision, states no release-critical attribute. |
+| `R10.disposition_unread`, `R10.review_date_unread`, `R10.reviewer_unread` | unresolved | A stamp on the reviewed revision has no readable disposition, date or reviewer. Asks for a rescan (adversarial case 10). |
+| `R10.extraction_issue` | unresolved | A decisive field was printed but not kept. Subject is `doc_id:field`. |
+| `R10.document_unread` | unresolved | A file of the package could not be read at all: a scan with no text layer and no OCR, a corrupt or encrypted file, or a document classified `unknown`. What it says is not known and may change the decision, so the document controller is asked for a legible copy. A duplicate, or a scan set aside for its text-layer original, is not reported. |
+| `R10.lead_time_basis_unstated` | unresolved | A quote on file does not state its lead-time basis or week type, so the latest release date cannot be computed. The quote's own ambiguities and the supplier question are repeated in the detail. |
+| `R10.no_sources` | unresolved | No prerequisite of the release rules could be cited at all. |
 
 ## Controlling records (tool 2, `resolve_controlling_records`)
 
@@ -191,3 +307,90 @@ R4 fails when a release-blocking note is open. It is unresolved when one is uncl
 - A reviewed revision without notes passes and cites the review stamp.
 - The envelope is `ok` when every blocking note is decided, and `needs_human` with confidence 0 when any is unclear.
 - Hand-offs for open or unclear notes go to the first closure role. A package with no review goes to the document controller.
+
+## Release decision (tool 6, `check_release_readiness`)
+
+`check_release_readiness(records, policy)` in `readiness.py` decides whether one package may be released to manufacture as of `records.as_of`:
+1. It runs tools 2 to 5. A tool that raises is left out and named in `warnings`; the rules that need it then resolve it themselves or stay unresolved. Callers that already have the answers pass them as `outputs`.
+2. It evaluates `default_registry()`: one instance of every concrete `Rule` class exported by `releasegate_rules.checks`. A rule exported there takes part with no other change. A rule with no check is `unresolved` (`Rn.not_registered`) and named in `warnings`, so the package cannot be `ready` until all ten rules exist.
+3. It aggregates the proof trace (`decide`), computes confidence (`assess_confidence`), holds a ready decision below the policy floor (`hold_for_confidence`) and builds the hand-offs (`build_handoffs`).
+
+The envelope:
+- `findings` holds one finding per rule result, R1 to R10 in order, with `rule` set to the rule id (`"R5"`) and `code` to the result code (`"R5.attribute_mismatch"`).
+- `handoff` is the action that unblocks the package, and `handoffs` lists every one.
+- `result.decision` holds the status, the failing, unresolved and passing rules, the released scope and any confidence hold.
+- `result.proof_trace` holds each rule's title, status and results with their inputs and citations.
+- `result.specialists` summarizes tools 2 to 5 (status, confidence, summary, finding counts), without run ids.
+- `result.rules_registered`, `result.confidence_signals`, `result.input_hash` (sha256 of the canonical records, policy and supplied outputs) and `result.policy_source` are included too.
+- `synthetic_data` is true when the records or the policy are synthetic. No model is called, so `model_usage` is empty. The same inputs give the same envelope apart from `run_id` and `timing_ms`, which is what `releasegate_core.replay` checks.
+
+The MCP tool `check_release_readiness` and `POST /v1/readiness` take a `PackageRecords` snapshot and load the project's policy from `policies/`.
+
+### Decision (`decision.py`)
+
+| Status | When |
+|---|---|
+| `blocked` | Any rule fails. `failing` lists every failing rule, not only the first. |
+| `needs_human` | No rule fails, and a rule is unresolved, or a ready decision was held for low confidence. |
+| `ready_partial` | Every rule passes and R9 passes with `R9.partial_release`. `released_scope` repeats the authorization's `scope` and `sections` inputs and cites it. |
+| `ready` | Every result of every rule R1 to R10 passes and cites evidence. |
+
+**Partial release coverage** (`partial.py`). A partial release exists so a supplier can work ahead of an incomplete review, so when R9 passes through `R9.partial_release`, `apply_partial_release` passes the failures that only say the review is not complete, within the released scope: `R2.superseded_without_review`, `R3.revise_and_resubmit`, `R3.for_record_only`, and `R4.note_open` in two cases only. A note that names sections is covered when none of them is released. A note that names no section is covered only on a revision that came back revise and resubmit (or for record only), and only when it shares no word with the released scope. Nothing else is covered: a rejected submittal, R5 to R8, R10 and every unresolved result still hold or block the package. A covered result keeps its evidence, adds the authorization's and records the code it replaced (`covered_by_partial_release`), and the decision is `ready_partial` at best.
+
+`Decision` validates these invariants when it is built, so no code path can produce a ready decision the trace does not support. Two `hypothesis` properties check them over 10,000 generated examples each: one over rule outcomes, one over registries with missing, raising, empty and foreign rules.
+
+A `ready` or `ready_partial` decision whose confidence is below `confidence.min_decision_confidence` becomes `needs_human`. It gets a `confidence` finding (`confidence.below_floor`) citing the policy line and the weakest citation, and a hand-off asking the document controller to confirm that citation.
+
+### Confidence (`confidence.py`)
+
+Confidence comes from the evidence the decision rests on: the failing results when `blocked`, the passing results otherwise. It never comes from a model rating itself. It is the product of these factors, rounded down to two decimals:
+
+| Factor | Value |
+|---|---|
+| Reading | The lowest `Grounded.confidence` of a cited record value: 1.0 for a text layer, the OCR or vision confidence otherwise, lower when two extraction paths disagree. |
+| Method | 1.0 for a text layer, spreadsheet, schedule, email or structured input. 0.95 for OCR, vision or an unrecorded method. 0.9 for a hand-entered value. The citation's own method is used first, then its stamp's, then its document's. |
+| Ungrounded | 0.9 for each cited document location that matches no grounded value on file. |
+| Dropped | 0.95 for each value the grounding guard dropped (`records.issues`) from a cited document. |
+| Assumptions | 0.9 for each policy default cited as an `assumption`. |
+| Completeness | Rules that reached pass or fail, divided by ten. Not counted when `blocked`. |
+
+Every factor is monotonic, so better evidence never lowers confidence. A property test checks this.
+
+`confidence_basis` codes, in this order:
+
+| Code | Meaning |
+|---|---|
+| `grounded_all_fields` | Every decisive document citation is a grounded value on file, and no value was dropped from a cited document. |
+| `ungrounded_citations` | A decisive citation matches no grounded value on file. |
+| `dropped_values` | The grounding guard dropped values from a cited document. |
+| `no_document_evidence` | The decision cites no document. |
+| `native_text_layer`, `spreadsheet_cells`, `schedule_file`, `email_body`, `structured_input`, `ocr_text`, `vision_read`, `hand_entered` | How the decisive values were read, one code for each method present. |
+| `extraction_method_unknown` | How a decisive value was read is not recorded. |
+| `below_ocr_threshold` | A decisive value was read below `confidence.min_ocr_confidence`. |
+| `policy_settings` | The decision cites the project policy. |
+| `policy_assumption` | The decision rests on a policy default labeled as an assumption. |
+| `caller_input` | The decision cites a value supplied by the caller. |
+| `deterministic_rules` | Every rule ran as deterministic code. |
+| `rule_error` | A rule raised, returned nothing or returned another rule's results, so it is unresolved. |
+| `decisive_failures` | Blocked: confidence rests on the failing rules alone. |
+| `all_rules_decided`, `incomplete_rules` | Whether every rule R1 to R10 reached pass or fail. |
+| `rules_not_registered` | At least one rule has no registered check. |
+| `below_decision_floor` | Confidence is below `confidence.min_decision_confidence`, so a ready decision was held. |
+
+`BASIS_CODES` in `confidence.py` holds the same list. A test checks that every emitted code is in it.
+
+### Hand-offs (`handoffs.py`)
+
+A failing or unresolved result's own `HandoffHint` becomes its hand-off; a hint without a question gets the rule's question. A result without a hint, such as an unregistered or crashed rule, goes to the rule's default owner:
+
+| Rule | Default role |
+|---|---|
+| R1 | buyer |
+| R2, R10 | document controller |
+| R3, R4, R5 | engineer of record |
+| R6 | project manager |
+| R7 | project engineer |
+| R8 | procurement manager |
+| R9 | owner's representative |
+
+Each default hand-off asks for the rule's evidence. Its question is filled from the result's inputs, such as the PO number, the submittal number or the reviewed revision. Failing results come first, then unresolved ones, each in rule order. Hand-offs asking the same role for the same evidence with the same question are merged. A due date is set only when the caller passes one, for example from the release window.

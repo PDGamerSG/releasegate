@@ -8,6 +8,9 @@ stays ``unclear``.
 **Blocking.** The project policy decides, never a model (SPEC §4.6):
 - a policy keyword in the note text decides first;
 - then the note's category, blocking or non-blocking;
+- a note with no printed category takes one from its wording, through a fixed list of
+  cues (``"revision cloud"`` is editorial, ``"breaker"`` is a rating). Every category
+  the wording names counts, so one blocking or unlisted category blocks the note;
 - a note with no known category blocks.
 
 A note the extractor already marked blocking stays blocking. The basis of every decision
@@ -138,6 +141,150 @@ class NotesResult(_Model):
 
 # --- Blocking ------------------------------------------------------------------------
 
+_CATEGORY_CUES: tuple[tuple[str, tuple[str, ...]], ...] = (
+    (
+        "safety",
+        (
+            "arc flash",
+            "arc-flash",
+            "interlock",
+            "interlocks",
+            "grounding",
+            "earthing",
+            "ground fault",
+            "safety",
+            "barrier",
+            "barriers",
+        ),
+    ),
+    ("code", ("nec", "nfpa", "iec", "ul", "listing", "listed", "code")),
+    (
+        "rating",
+        (
+            "rating",
+            "ratings",
+            "rated",
+            "kaic",
+            "ka",
+            "sccr",
+            "interrupting",
+            "withstand",
+            "ampacity",
+            "trip",
+            "breaker",
+            "breakers",
+            "fuse",
+            "fuses",
+            "voltage",
+            "kv",
+            "kva",
+            "mva",
+            "impedance",
+            "amp",
+            "amps",
+            "ampere",
+            "amperes",
+            "bus",
+            "busbar",
+            "frame",
+            "short circuit",
+        ),
+    ),
+    (
+        "configuration",
+        (
+            "one-line",
+            "one line",
+            "single line",
+            "single-line",
+            "bypass",
+            "arrangement",
+            "configuration",
+            "section",
+            "sections",
+            "feeder",
+            "feeders",
+            "incoming",
+            "outgoing",
+            "transfer",
+            "cable entry",
+            "top entry",
+            "bottom entry",
+            "tie",
+        ),
+    ),
+    (
+        "coordination",
+        ("coordination", "coordinate", "selectivity", "protection settings", "relay settings"),
+    ),
+    (
+        "dimensional",
+        (
+            "length",
+            "width",
+            "depth",
+            "height",
+            "dimension",
+            "dimensions",
+            "dimensional",
+            "footprint",
+            "mm",
+            "lineup",
+        ),
+    ),
+    (
+        "documentation",
+        (
+            "o&m",
+            "manual",
+            "manuals",
+            "data sheet",
+            "datasheet",
+            "documentation",
+            "test report",
+            "certificate",
+            "certificates",
+            "warranty",
+        ),
+    ),
+    (
+        "editorial",
+        (
+            "revision cloud",
+            "typo",
+            "typos",
+            "spelling",
+            "misspelled",
+            "title block",
+            "editorial",
+            "font",
+        ),
+    ),
+    ("nameplate", ("nameplate", "nameplates")),
+)
+"""Wording that names a note's category when the document prints none. Fixed in code, so
+the same words always give the same category; the policy still decides what it means."""
+
+_TOKEN = re.compile(r"[a-z0-9]+(?:[&-][a-z0-9]+)*")
+
+
+def inferred_categories(text: str) -> list[tuple[str, str]]:
+    """Every category whose cue the note's wording uses, with the first cue found."""
+    lowered = " ".join(text.lower().split())
+    tokens = set(_TOKEN.findall(lowered))
+    found: list[tuple[str, str]] = []
+    for category, cues in _CATEGORY_CUES:
+        for cue in cues:
+            hit = (
+                re.search(rf"(?<![a-z0-9]){re.escape(cue)}(?![a-z0-9])", lowered)
+                if " " in cue
+                else cue in tokens
+            )
+            if hit:
+                found.append((category, cue))
+                break
+    return found
+
 
 def classify(note: ReviewNote, policy: Policy) -> tuple[bool, str]:
     """Whether the policy makes ``note`` release-blocking, and the policy rule that did."""
@@ -162,6 +309,24 @@ def classify(note: ReviewNote, policy: Policy) -> tuple[bool, str]:
         return False, f"notes.non_blocking_keywords: {soft[0]}"
     if category in rules.categories.non_blocking:
         return False, f"notes.categories.non_blocking: {category}"
+    if category is None:
+        inferred = inferred_categories(note.text.value)
+        for name, cue in inferred:
+            if name in rules.categories.blocking:
+                return True, (
+                    f"notes.categories.blocking: {name} "
+                    f"(no category printed; inferred from {cue!r})"
+                )
+            if name not in rules.categories.non_blocking:
+                return True, (
+                    f"notes.unknown_category_blocks (category {name!r} inferred from {cue!r})"
+                )
+        if inferred:
+            name, cue = inferred[0]
+            return False, (
+                f"notes.categories.non_blocking: {name} "
+                f"(no category printed; inferred from {cue!r})"
+            )
     shown = f"category {category!r}" if category else "no category"
     return True, f"notes.unknown_category_blocks ({shown})"
 

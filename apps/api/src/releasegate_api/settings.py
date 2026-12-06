@@ -7,6 +7,7 @@ the worker and the MCP server always agree on where data lives.
 from __future__ import annotations
 
 from functools import cache
+from pathlib import Path
 from typing import Annotated, Literal
 
 from pydantic import Field, SecretStr, field_validator
@@ -35,7 +36,13 @@ class ApiSettings(CoreSettings, GraphSettings):
     )
     log_level: LogLevel = "INFO"
     executive_brief_enabled: bool = False
+    release_evidence_enabled: bool = False
     revision_comparison_enabled: bool = False
+    policies_dir: Path = Field(
+        default=Path("policies"),
+        description="Folder of per-project release policies, one <project>.yaml each. "
+        "POST /v1/readiness decides under the policy of the records' project.",
+    )
     readiness_timeout_s: int = Field(
         default=3,
         ge=1,

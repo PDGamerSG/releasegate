@@ -1,8 +1,13 @@
 """The ReleaseGate MCP server: the specialists that exist today, as read-only tools.
 
-Document tools read one file sent as base64. Package tools take a ``PackageRecords``
+Document tools read files sent as base64; ``ingest_documents`` reads a whole package's
+files into a ``PackageRecords`` snapshot. Package tools take a ``PackageRecords``
 snapshot, load the project's release policy, resolve the controlling records and run
 one specialist; each returns the ``releasegate/1.0`` envelope its own tests check.
+``check_release_readiness`` runs tools 2 to 5 and every registered rule R1 to R10 and
+returns the release decision.
+``compute_release_window`` reads the same snapshot, and ``rank_release_priority`` ranks
+readiness verdicts and windows across projects.
 ``draft_actions`` turns those envelopes into drafts for a person to review and send, and
 ``calendar_events`` lists their due dates and release dates.
 Graph tools read the evidence graph from Neo4j when it is configured, otherwise from
@@ -17,6 +22,7 @@ import hashlib
 import logging
 import time
 from collections.abc import Callable
+from datetime import datetime
 from typing import Annotated, Literal
 
 from mcp.server import MCPServer
@@ -28,6 +34,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from releasegate_actions.calendar import calendar_events
 from releasegate_actions.engine import DraftInputError, draft_actions
 from releasegate_actions.executive_brief import BriefInputError, executive_brief
+from releasegate_actions.release_evidence import PacketInputError, release_evidence_packet
 from releasegate_actions.revision_comparison import RevisionComparisonError, compare_revisions
 from releasegate_core.calendar import MAX_CALENDAR_ENVELOPES, CalendarRequest, CalendarResult
 from releasegate_core.drafts import MAX_DRAFT_ENVELOPES, DraftRequest
@@ -40,10 +47,18 @@ from releasegate_core.executive_brief import (
 )
 from releasegate_core.ids import IdPrefix, content_id, new_id
 from releasegate_core.policy import Policy, PolicyError, load_policy
+from releasegate_core.priority import MAX_PRIORITY_ENVELOPES
 from releasegate_core.records import ExtractionIssue, PackageRecords, PoRevision
+from releasegate_core.release_evidence import ReleaseEvidencePacket, ReleaseEvidenceRequest
 from releasegate_core.revision_comparison import RevisionComparison, RevisionComparisonRequest
 from releasegate_docai.classify import ACCEPT, Classification, Classifier
 from releasegate_docai.extract.po import read_purchase_order
+from releasegate_docai.ingest import (
+    IngestedDocuments,
+    InputFile,
+    PackageTypeError,
+    ingest_documents,
+)
 from releasegate_graph.insights import (
     GraphStats,
     PersonActivity,
@@ -59,26 +74,54 @@ from releasegate_rules.authority import authority_envelope, check_authority
 from releasegate_rules.configuration import configuration_envelope, match_configuration
 from releasegate_rules.controlling import controlling_envelope, resolve_controlling_records
 from releasegate_rules.notes import notes_envelope, track_review_notes
+from releasegate_rules.readiness import check_release_readiness
+from releasegate_schedule.priority import PriorityInputError, rank_release_priority
+from releasegate_schedule.window import WindowInputError, compute_release_window
+from releasegate_worker.assess import PackageAssessment, assess_package
 
 log = logging.getLogger(__name__)
 
 MAX_FILE_BYTES = 20 * 1024 * 1024
 """Largest document a tool reads, decoded."""
 _MAX_BASE64 = (MAX_FILE_BYTES + 2) // 3 * 4
+MAX_INGEST_FILES = 100
+"""Most files one ``ingest_documents`` call reads."""
+MAX_INGEST_BYTES = 60 * 1024 * 1024
+"""Most bytes, decoded, one ``ingest_documents`` call reads."""
 
 INSTRUCTIONS = """\
 ReleaseGate decides whether a long-lead electrical equipment package (switchgear,
 transformers, generators, UPS and similar) may be released to manufacture.
 
+To answer "can I release this package?" from its files, call assess_package once with
+the package's documents and its project's documents. It reads and cites every file,
+decides readiness under rules R1 to R10, compares the purchase order with the approved
+submittal, computes the release window and drafts the requests the result calls for.
+The other tools run one step each, for a caller that wants to chain them itself.
+
 Document tools read one file: classify_document says what it is, and
 extract_purchase_order reads a purchase order and keeps only values printed on it.
+ingest_documents reads all of one package's files (and its project's files) into a
+PackageRecords snapshot for the package tools; every value cites the document that
+prints it, and files it cannot classify are listed for a person.
 
 Package tools take a PackageRecords snapshot of one package and return a
 releasegate/1.0 envelope with findings, verbatim citations, a confidence computed from
 evidence, and a hand-off naming who must act when the answer is needs_human or blocked.
 Start with resolve_controlling_records, then match_configuration, check_authority and
 track_review_notes. They never answer ready: the release decision comes from
-check_release_readiness, which is not served yet.
+check_release_readiness, which runs all four and the release rules R1 to R10 and
+answers ready, ready_partial, blocked or needs_human with a rule-by-rule proof trace.
+It answers ready only when every rule passes with cited evidence; a rule that has no
+check yet is unresolved.
+
+compute_release_window takes the same snapshot, and optionally the package's readiness
+verdict, and returns the latest safe release date (conservative and optimistic), the
+slack in days and every input with its source. A quote that does not say what starts
+its lead-time clock, or whether its weeks are calendar or working weeks, comes back as
+needs_human with the exact question for the supplier. rank_release_priority takes the
+readiness verdicts and release windows of any packages, across projects, and ranks them
+with the next action, the role that owns it and the date it is due.
 
 draft_actions takes the envelopes of one package and drafts what they call for: a
 resubmittal request to the supplier, approval requests, RFIs, and a release letter only
@@ -149,6 +192,15 @@ class PurchaseOrderReading(_Out):
     issues: list[ExtractionIssue]
     grounding: GroundingCounts
     package_type: PackageType | None
+
+
+class UploadedFile(BaseModel):
+    """One file for ingest_documents."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    file_name: FileName
+    content_base64: Base64File
 
 
 class GraphOverview(_Out):
@@ -304,6 +356,137 @@ def build_server(
             package_type=read.package_type,
         )
 
+    @mcp.tool(name="ingest_documents", title="Ingest a package's documents", annotations=_READ_ONLY)
+    def ingest_documents_tool(
+        project_id: Annotated[str, Field(min_length=1, max_length=64, description="e.g. ALPHA")],
+        package_id: Annotated[
+            str, Field(min_length=1, max_length=64, description="The package tag, e.g. SWGR-A")
+        ],
+        as_of: Annotated[
+            datetime,
+            Field(description="The moment the records describe, with a time zone."),
+        ],
+        files: Annotated[
+            list[UploadedFile],
+            Field(
+                min_length=1,
+                max_length=MAX_INGEST_FILES,
+                description="The package's files and its project's files (contract, "
+                "authority matrix, schedule): PDF, .eml/.msg, .xlsx/.csv, .xer/.xml.",
+            ),
+        ],
+        package_type: Annotated[
+            PackageType | None,
+            Field(
+                description="The equipment type. Optional when the tag names it (SWGR, "
+                "SWBD, XFMR, GEN, UPS, PDU, ATS) or the documents' attribute tables do."
+            ),
+        ] = None,
+        synthetic_data: Annotated[
+            bool, Field(description="True when the files are synthetic test documents.")
+        ] = False,
+    ) -> IngestedDocuments:
+        """Tool 1. Read one package's documents into a PackageRecords snapshot: purchase
+        order revisions, submittal revisions, review stamps, transmittals, numbered review
+        notes and the emails or letters that close them or keep them open. Each file is
+        hashed (a second copy of the same bytes is listed as a duplicate and read once),
+        classified from its own text, and read by the extractors for its type. A value is
+        kept only when the document prints it, and cites page and box or email part with
+        the quote. Unknown files are listed and not read, with a hand-off. Pass the
+        returned result.records to the package tools."""
+        if as_of.tzinfo is None:
+            raise ToolError("as_of needs a time zone, e.g. 2026-12-07T12:00:00Z.")
+        uploads: list[InputFile] = []
+        total = 0
+        for upload in files:
+            data = _decode(upload.content_base64)
+            total += len(data)
+            if total > MAX_INGEST_BYTES:
+                raise ToolError("The files are larger than 60 MB together.")
+            uploads.append(InputFile(name=upload.file_name, data=data))
+        try:
+            return ingest_documents(
+                uploads,
+                project_id=project_id,
+                package_id=package_id,
+                as_of=as_of,
+                package_type=package_type,
+                classifier=tools.classifier,
+                synthetic_data=synthetic_data,
+            )
+        except PackageTypeError as error:
+            raise ToolError(str(error)) from error
+
+    @mcp.tool(
+        name="assess_package",
+        title="Assess a package from its files",
+        annotations=_READ_ONLY,
+    )
+    def assess_package_tool(
+        project_id: Annotated[str, Field(min_length=1, max_length=64, description="e.g. ALPHA")],
+        package_id: Annotated[
+            str, Field(min_length=1, max_length=64, description="The package tag, e.g. SWGR-A")
+        ],
+        as_of: Annotated[
+            datetime,
+            Field(description="The moment to decide for, with a time zone."),
+        ],
+        files: Annotated[
+            list[UploadedFile],
+            Field(
+                min_length=1,
+                max_length=MAX_INGEST_FILES,
+                description="The package's files and its project's files (contract, "
+                "authority matrix, schedule): PDF, .eml/.msg, .xlsx/.csv, .xer/.xml.",
+            ),
+        ],
+        package_type: Annotated[
+            PackageType | None,
+            Field(
+                description="The equipment type. Optional when the tag names it (SWGR, "
+                "SWBD, XFMR, GEN, UPS, PDU, ATS) or the documents' attribute tables do."
+            ),
+        ] = None,
+        synthetic_data: Annotated[
+            bool, Field(description="True when the files are synthetic test documents.")
+        ] = False,
+    ) -> PackageAssessment:
+        """Can this package be released to manufacture? One call from the files to the
+        answer: reads and cites every file (tool 1), decides readiness under rules R1 to
+        R10 (tool 6: ready, ready_partial, blocked or needs_human, with every failing or
+        unresolved rule, its verbatim citations and the role that must act), compares the
+        controlling purchase order with the approved submittal (tool 3), computes the
+        latest safe release date (tool 7) and drafts the requests the result calls for
+        (tool 9; nothing is sent). Returns each step's releasegate/1.0 envelope, the
+        files it could not read, the total time and the model cost. Answers ready only
+        when every rule passes with cited evidence."""
+        if as_of.tzinfo is None:
+            raise ToolError("as_of needs a time zone, e.g. 2026-12-07T12:00:00Z.")
+        policy = tools.policy(project_id)
+        uploads: list[InputFile] = []
+        total = 0
+        for upload in files:
+            data = _decode(upload.content_base64)
+            total += len(data)
+            if total > MAX_INGEST_BYTES:
+                raise ToolError("The files are larger than 60 MB together.")
+            uploads.append(InputFile(name=upload.file_name, data=data))
+        try:
+            return assess_package(
+                uploads,
+                project_id=project_id,
+                package_id=package_id,
+                as_of=as_of,
+                policy=policy,
+                package_type=package_type,
+                classifier=tools.classifier,
+                synthetic_data=synthetic_data,
+            )
+        except PackageTypeError as error:
+            raise ToolError(str(error)) from error
+        except ValueError as error:
+            raise ToolError(f"The package cannot be decided: {error}") from error
+
     # Package tools --------------------------------------------------------------------
 
     @mcp.tool(
@@ -369,6 +552,87 @@ def build_server(
             result, policy, run_id=new_id(IdPrefix.RUN), synthetic_data=records.synthetic_data
         )
         return _timed(envelope, started)
+
+    @mcp.tool(
+        name="check_release_readiness",
+        title="Decide release readiness",
+        annotations=_READ_ONLY,
+    )
+    def check_release_readiness_tool(records: PackageRecords) -> Envelope:
+        """Tool 6. Decide whether the package may be released to manufacture as of
+        records.as_of: runs tools 2 to 5 and the release rules R1 to R10 under the
+        project's policy. Answers blocked (listing every failing rule), needs_human (with
+        the role, evidence and question for each unresolved rule), ready_partial (stating
+        the released scope exactly) or ready, only when every rule passes with cited
+        evidence. result.proof_trace shows each rule's results and citations."""
+        started = time.perf_counter()
+        policy = tools.policy(records.project_id)
+        try:
+            envelope = check_release_readiness(records, policy)
+        except ValueError as error:
+            raise ToolError(f"The records cannot be decided: {error}") from error
+        return _timed(envelope, started)
+
+    # Schedule tools -------------------------------------------------------------------
+
+    @mcp.tool(
+        name="compute_release_window",
+        title="Compute the release window",
+        annotations=_READ_ONLY,
+    )
+    def compute_release_window_tool(
+        records: PackageRecords,
+        readiness: Annotated[
+            Envelope | None,
+            Field(
+                description="The package's check_release_readiness envelope, when there is "
+                "one. It says whether a resubmittal is still needed (which takes a review "
+                "cycle off an approval-based window) and whether release is still gated by "
+                "drawings.",
+            ),
+        ] = None,
+    ) -> Envelope:
+        """Tool 7. The latest date the package can be released to manufacture and still
+        reach site by its required-on-site date: ROS less the site buffer, transit and the
+        quoted lead time, on the factory and site calendars of the project policy.
+        Returns the conservative (longest lead time) and optimistic (shortest) dates, the
+        slack in days from records.as_of (negative when the window has closed), the
+        schedule float and delay cost of the package, and every input with its source;
+        policy defaults are labeled as assumptions. A quote whose clock basis or week type
+        is missing or ambiguous gives needs_human with the question for the supplier."""
+        policy = tools.policy(records.project_id)
+        try:
+            return compute_release_window(records, policy, readiness=readiness)
+        except WindowInputError as exc:
+            raise ToolError(str(exc)) from exc
+
+    @mcp.tool(
+        name="rank_release_priority",
+        title="Rank packages by release priority",
+        annotations=_READ_ONLY,
+    )
+    def rank_release_priority_tool(
+        envelopes: Annotated[
+            list[Envelope],
+            Field(
+                min_length=1,
+                max_length=MAX_PRIORITY_ENVELOPES,
+                description="check_release_readiness and compute_release_window envelopes "
+                "of any packages and projects, at most one of each per package, exactly as "
+                "they were returned.",
+            ),
+        ],
+    ) -> Envelope:
+        """Tool 8. Rank the portfolio by what to chase first: blocked packages whose
+        window has closed, then blocked, needs_human, ready_partial and ready; within each,
+        the least slack, then critical and low-float schedule activities, then the highest
+        cost of delay, then project and package id. Each row gives the next action, the
+        role that owns it, the date it is due to keep the window, and its evidence. A
+        package with no readiness verdict is never ranked as ready."""
+        try:
+            return rank_release_priority(envelopes)
+        except PriorityInputError as exc:
+            raise ToolError(str(exc)) from exc
 
     # Drafts ---------------------------------------------------------------------------
 
@@ -451,6 +715,35 @@ def build_server(
             except BriefInputError as exc:
                 raise ToolError(str(exc)) from exc
 
+    if tools.settings.release_evidence_enabled:
+
+        @mcp.tool(
+            name="release_evidence_packet",
+            title="Index a verdict's evidence",
+            annotations=_READ_ONLY,
+        )
+        def release_evidence_tool(
+            verdict: Envelope,
+            controlling_records: Envelope | None = None,
+            newer_verdict: Envelope | None = None,
+        ) -> ReleaseEvidencePacket:
+            """Export the supplied readiness verdict and its citations by document and hash.
+
+            Supply optional matching controlling records and a later verdict for the same package.
+            The result records the submitted runs and their evidence without checking freshness
+            against stored verdicts or rerunning the decision.
+            """
+            try:
+                return release_evidence_packet(
+                    ReleaseEvidenceRequest(
+                        verdict=verdict,
+                        controlling_records=controlling_records,
+                        newer_verdict=newer_verdict,
+                    )
+                )
+            except PacketInputError as exc:
+                raise ToolError(str(exc)) from exc
+
     # Graph tools ----------------------------------------------------------------------
 
     @mcp.tool(title="Evidence graph overview", annotations=_READ_ONLY)
@@ -531,6 +824,8 @@ def build_server(
 __all__ = [
     "INSTRUCTIONS",
     "MAX_FILE_BYTES",
+    "MAX_INGEST_BYTES",
+    "MAX_INGEST_FILES",
     "DocumentClassification",
     "GraphOverview",
     "PurchaseOrderReading",

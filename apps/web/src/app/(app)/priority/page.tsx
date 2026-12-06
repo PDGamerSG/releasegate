@@ -39,7 +39,7 @@ export default function PriorityPage() {
           Ranking
         </h2>
         <div className="overflow-x-auto rounded-xl border border-line bg-surface">
-          <table className="w-full min-w-[980px] text-left text-[14px]">
+          <table className="w-full min-w-[1080px] text-left text-[14px]">
             <caption className="sr-only">Packages in priority order with the keys that ranked them</caption>
             <thead>
               <tr className="border-b border-line text-[12px] text-text-3">
@@ -56,6 +56,9 @@ export default function PriorityPage() {
                   2. Slack
                 </th>
                 <th scope="col" className="px-4 py-3 font-medium">
+                  3. Schedule float
+                </th>
+                <th scope="col" className="px-4 py-3 font-medium">
                   4. Cost of delay
                 </th>
                 <th scope="col" className="px-4 py-3 font-medium">
@@ -67,6 +70,7 @@ export default function PriorityPage() {
               {packages.map((p) => {
                 const cod = costOfDelay(p.tag);
                 const slack = p.window.result.slack_days;
+                const link = p.window.result.schedule_activity;
                 const due = dueOf(p);
                 return (
                   <tr key={p.tag} className="align-top">
@@ -82,6 +86,16 @@ export default function PriorityPage() {
                       <span className="mt-1 block text-[12px] text-text-3">{severity(p)}</span>
                     </td>
                     <td className={cn("px-4 py-4 font-medium tabular", slack === null ? "text-st-human" : slack < 0 ? "text-st-blocked" : "")}>{slackLabel(slack)}</td>
+                    <td className={cn("px-4 py-4 tabular", link?.critical ? "font-semibold text-st-blocked" : "font-medium")}>
+                      {link?.total_float_days == null ? (
+                        <span className="text-text-3">Not linked</span>
+                      ) : (
+                        <>
+                          {link.total_float_days} days{link.critical ? ", critical" : ""}
+                          <span className="mt-0.5 block font-mono text-[11px] font-normal text-text-3">{link.activity_code}</span>
+                        </>
+                      )}
+                    </td>
                     <td className="px-4 py-4">
                       <span className="font-medium tabular">USD {cod.usd.toLocaleString("en-US")}/day</span>
                       <span className="mt-0.5 block font-mono text-[11px] text-text-3" title={`${POLICY_PATH}, ${cod.source}`}>
@@ -102,7 +116,7 @@ export default function PriorityPage() {
           </table>
         </div>
         <p className="mt-3 text-[13px] leading-relaxed text-text-3">
-          Key 3, total float of the linked schedule activity, is not shown: the preview does not link Alpha&apos;s schedule activities yet, so it breaks no ties here.
+          Key 3 is the total float of the package&apos;s activity in the project schedule (ALPHA_schedule.xer): a critical activity, with no float, ranks first among packages with the same slack.
         </p>
       </section>
 

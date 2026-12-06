@@ -1,0 +1,61 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "DELTA",
+  "package_tag": "SWGR-D112",
+  "as_of": "2026-12-07",
+  "expected_status": "ready",
+  "failing_rules": [],
+  "unresolved_rules": [],
+  "handoff_role": null,
+  "release_date_range": null,
+  "rationale": "The return transmittal (2026-07-23) and an engineer's email (2026-07-29) disagree on the return date, but both say Rev A was approved, there is one PO revision and no addendum, so no rule outcome depends on which date is right.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "DELTA/SWGR-D112/262300-112_RevA_reviewed.pdf",
+      "sha256": "1c74f5c61f62f5b7a5eb69452f3a0a7775fd356edc735bdebce23897d08da6a0"
+    },
+    {
+      "path": "DELTA/SWGR-D112/DT-524.pdf",
+      "sha256": "85fe4f88562a90af2777fd8e8b7662b25d3a16ddc24c4ba1d3f7ae62ffeab0db"
+    },
+    {
+      "path": "DELTA/SWGR-D112/PO-DEL-2336_rev0.pdf",
+      "sha256": "0bc6836d6d8745acde736568999053b8065fafbc61be714bfef5856b930f9ad5"
+    },
+    {
+      "path": "DELTA/SWGR-D112/Q-4884.pdf",
+      "sha256": "2e594ed0f79a7e12d19a7d58e6405419435f437dae88129d3392b5e743126664"
+    },
+    {
+      "path": "DELTA/SWGR-D112/RT-SWGR-D112-A.pdf",
+      "sha256": "6dbbd74605b0d108a5f273068b5b3c930c331ed684e4386f14f6e056c768d06e"
+    },
+    {
+      "path": "DELTA/SWGR-D112/swgr-d112-return-date-1.eml",
+      "sha256": "9311699c31c377e19bc6f819152f7e4118c870fa324cad41d8c97151d35c0037"
+    },
+    {
+      "path": "DELTA/project/DELTA-GC-004_excerpt.pdf",
+      "sha256": "f2a73b1517f5d8219429a883ea648547425f511d6525e9bbb92a10fc5de587db"
+    },
+    {
+      "path": "DELTA/project/DELTA_PD_log.xlsx",
+      "sha256": "d8b748c57e7089837cb2c636c820503bc30e63d3e90e02741e8081f5a0d77375"
+    },
+    {
+      "path": "DELTA/project/DELTA_authority_matrix_rev0.xlsx",
+      "sha256": "21b49c6f28cf0ebb19b2d63e3119b04655a0cbd837d20e098361769705915c62"
+    },
+    {
+      "path": "DELTA/project/DELTA_schedule.xer",
+      "sha256": "6fc3f63931090109245d1fde49455abc56d94797043342624a44f1c07b37ca63"
+    },
+    {
+      "path": "DELTA/project/DELTA_schedule.xml",
+      "sha256": "a74915e20369c6468f97e5e04e4c4724391787c3868e3d2c483a511a1980bf00"
+    }
+  ]
+}

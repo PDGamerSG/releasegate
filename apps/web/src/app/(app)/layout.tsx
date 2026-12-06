@@ -5,11 +5,13 @@ import { CommandMenu, CommandMenuTrigger } from "@/components/app/CommandMenu";
 import { menuEntries } from "@/lib/commands";
 
 const NAV: NavItem[] = [
+  { href: "/try", label: "Try your package", icon: "try" },
   { href: "/board", label: "Board", icon: "board" },
   { href: "/review", label: "Review queue", icon: "review" },
   { href: "/drafts", label: "Drafts", icon: "drafts" },
   { href: "/priority", label: "Priority", icon: "priority" },
   { href: "/calendar", label: "Calendar", icon: "calendar" },
+  { href: "/brief", label: "Weekly brief", icon: "brief" },
   { href: "/analytics", label: "Analytics", icon: "analytics" },
   { href: "/graph", label: "Evidence graph", icon: "graph" },
   { href: "/vendors", label: "Vendors", icon: "vendors" },
@@ -64,8 +66,8 @@ function PreviewNotice() {
   return (
     <div role="note" className="border-b border-line bg-surface-2/50">
       <p className="mx-auto max-w-[1320px] px-4 py-2 text-[13px] leading-snug text-text-3 md:px-8">
-        <span className="font-medium text-text-2">Preview data.</span> Hand-written <code className="font-mono text-[12px]">releasegate/1.0</code> envelopes for
-        synthetic Project Alpha. Quotes and boxes come from its documents; the rules engine did not produce these verdicts.
+        <span className="font-medium text-text-2">Synthetic data.</span> Every verdict, window and rank is the engine&apos;s own{" "}
+        <code className="font-mono text-[12px]">releasegate/1.0</code> output for fictional Project Alpha, run over its documents as of 7 December 2026.
       </p>
     </div>
   );

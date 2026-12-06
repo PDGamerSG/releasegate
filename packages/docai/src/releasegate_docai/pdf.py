@@ -13,8 +13,8 @@ from dataclasses import dataclass
 
 import pymupdf
 
-RawWord = tuple[float, float, float, float, str, int]
-"""``(x0, y0, x1, y1, text, block)`` in PDF points, origin at the top-left."""
+RawWord = tuple[float, float, float, float, str, int, int]
+"""``(x0, y0, x1, y1, text, block, line)`` in PDF points, origin at the top-left."""
 
 RawRect = tuple[float, float, float, float]
 """``(x0, y0, x1, y1)`` in PDF points, origin at the top-left."""
@@ -58,7 +58,15 @@ def text_pages(data: bytes) -> list[RawPage]:
             page = document[index]
             rect = page.rect
             words: list[RawWord] = [
-                (float(w[0]), float(w[1]), float(w[2]), float(w[3]), str(w[4]), int(w[5]))
+                (
+                    float(w[0]),
+                    float(w[1]),
+                    float(w[2]),
+                    float(w[3]),
+                    str(w[4]),
+                    int(w[5]),
+                    int(w[6]),
+                )
                 for w in page.get_text("words")
                 if str(w[4]).strip()
             ]

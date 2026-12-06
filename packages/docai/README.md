@@ -12,6 +12,12 @@ Models read documents here. They never decide whether a package is ready.
 
 PyMuPDF (AGPL-3.0) does the PDF work, behind the small typed module `releasegate_docai.pdf`.
 
+## OCR (`releasegate_docai.ocr`)
+
+A page with no text layer (a scan, a fax, a photo saved as PDF) is rendered at 300 dpi and read by the Tesseract command-line tool ([ADR 0013](../../docs/decisions/0013-ocr-tesseract.md)). Its words enter the same `Page` model as a text layer, each with its box and Tesseract's confidence (0 to 1), and the extraction method `ocr`, so every extractor, the grounding guard and every citation work on them unchanged. The rules refuse to decide on a value read below the policy's `confidence.min_ocr_confidence`.
+
+Tesseract runs when its binary is on the `PATH` or named by `RG_TESSERACT`; `RG_OCR=off` turns OCR off. When OCR is off, missing or fails, the page keeps no words: the document is classified `unknown` and R10 holds the package (`R10.document_unread`) until a person supplies a legible copy. OCR never makes a page look more certain than it is. Readings of one field that disagree because of OCR noise are set aside, never averaged. The API and MCP images and CI install `tesseract-ocr`.
+
 ## Model client
 
 Every model call goes through `releasegate_docai.llm.client.ModelClient`:
@@ -44,7 +50,7 @@ result.usage  # a ModelUsage record: model, tokens, cost, latency, prompt id, ve
 2. **Cues.** Weighted heading cues in the title zone (the first twelve lines, an email's subject, a workbook's sheet names and first rows) and vocabulary cues in the body. Confidence is the best type's strength (score over 8, capped at 1) times its lead over the runner-up. An email stays an email unless the cues for an early-release authorization or a delegation reach 6; quoted earlier messages are ignored.
 3. **Model.** With a `ModelClient` and the `classify` prompt, weak cues go to Haiku, which must quote the words that show the type. The answer is kept only if the quote is in the text, at 0.85 when the cues agree and 0.65 when they do not.
 
-Anything below 0.6 is `unknown`, never forced into a type. A file with no readable text (a scan or photo before OCR) is `unknown` too. On the dev and calibration sets, every one of the 323 documents with readable text is classified correctly, none is given a wrong type, and the 15 scans and photos are `unknown` until OCR (RG-038) supplies their text.
+Anything below 0.6 is `unknown`, never forced into a type. A file with no readable text (a scan or photo before OCR) is `unknown` too. On the dev and calibration sets, every one of the 323 documents with readable text is classified correctly, none is given a wrong type, and without OCR the 15 scans and photos are `unknown`. With OCR on, their recognized words go through the same classifier.
 
 ## Spreadsheets (`releasegate_docai.sheets`)
 
@@ -107,6 +113,49 @@ Extractors find fields by the labels forms print, never by position on one known
 | `attributes` | catalog attributes, as above |
 
 Rows of earlier revisions in the history never count as signals for this one. On the 53 native POs of the dev and calibration projects, all 255 header fields and 884 attributes match their printed facts with no issue, and revision series with unsigned, held, released and cancelled revisions read correctly in both layouts. Scanned POs need the OCR path (RG-038).
+
+### Submittals and transmittals
+
+- `extract.submittal.read_submittal` reads the submittal and PO references, revision, sheet index, and catalog attributes. It returns a `SubmittalExtraction` with the typed record and any missing or ambiguous fields.
+- `extract.transmittal.read_transmittal` reads the transmittal number, sent date, parties, referenced submittal revision, and any stated disposition. Conflicting actions leave the disposition unresolved.
+- `extract.stamp.read_stamp` reads the reviewer's name, role, date, and the revision printed on the stamp. A checkbox stamp requires exactly one selected disposition. A single-disposition stamp must state one recognized disposition. Native PDF lines keep rotated stamp text together so each citation points to the words that support the field.
+
+The regression suite covers both native PDF layouts, 46 submittals, 101 transmittals, and all five disposition values across the document fixtures and targeted tests. Scanned stamps are read through OCR; visual recognition of ticked boxes and handwritten initials (RG-039) is still open.
+
+### Letters, emails and other documents
+
+Each reader below finds facts by their wording, keeps only what the document prints, cites every value where it is printed, and reports what it could not keep as an `ExtractionIssue`. Letters and emails are read through `extract.prose.Prose`, which searches only the new text of an email, never a quoted reply or a signature.
+
+| Module | Reads | Never |
+|---|---|---|
+| `review_notes` | Numbered notes from comment logs and memoranda, one `ReviewNote` each, with the submittal and revision from the header. | Decides whether a note blocks release: the policy does (`releasegate_rules.notes.classify`), unless the document prints a Blocking or Hold column. |
+| `closures` | Sentences that close a note, keep it open, or close it on a condition, with who wrote them and when. | Treats a request or a question as a closure, or decides whether the closer may close the note. |
+| `quote` | Lead-time range, week type and clock basis, validity, transit and Incoterms. | Assigns a basis when the quote names none, a vague one or two: the wording goes to `ambiguities` and `supplier_question` says what to ask. |
+| `authority` | Authority matrix rows, one `AuthorityEntry` per person, cited by cell; columns found by heading. | Widens a grant: a row with an unreadable package list, limit or date is dropped with an issue. |
+| `delegation` | Delegation letters and out-of-office emails: delegator, delegate, role, actions, package types, value limit and date window. | Keeps a delegation whose package words, delegator or wording (a revocation) is unclear. |
+| `early_release` | Early or partial release authorizations: package, scope, period, signer and role. | Treats a quoted request or a question as an authorization. Whether it is valid is R9's to decide. |
+| `commercial` | A price confirmed by an executed purchase order that prints its total. | Reports `price_confirmed=False` from a missing signature, or a deposit as paid. |
+| `deposit` | Deposit confirmations naming the purchase order, amount and date. | Counts a request, a reminder or a deposit still owed; ingestion drops a confirmation for another package's order. |
+| `addendum` | Addendum number, issue date, the package types it applies to, and its table of changed requirements mapped to catalog attributes. | Guesses the package types: an unknown word leaves them unstated, and R7 decides relevance from the changes. |
+| `written_approval` | An owner's or engineer's written approval of a submittal revision, read as a stamp with `method = email`, so R6 checks the signer's authority on that date. | Counts an approval that is withheld, conditioned or deferred, or a question. |
+| `schedule` | P6 XER and Microsoft Project XML schedules into the same activity records, with every value citing the field it was read from. | Keeps a conversion or a lag that is not whole days: it is dropped with an issue. |
+
+## Ingestion pipeline (`releasegate_docai.ingest`)
+
+`ingest_package(files, ...)` and `ingest_folder(folder, project, package, as_of)` turn a package's files into one `PackageRecords`:
+
+1. **Hash.** The sha256 gives the content id (`doc_` and its first 24 hex digits). A file whose bytes were already seen is listed with `duplicate_of` and read no further.
+2. **Classify.** Rules only, unless a model client is passed. An `unknown` document is listed and reported, never forced into a type.
+3. **Route.** The readers registered for the type run (`readers.py`); an email also runs every email reader, and its attachments are queued as files of their own. A type with no reader gets a `no_reader` issue, so a missing reader is never mistaken for a document that says nothing.
+4. **Extract and ground.** Each reader keeps only values the document prints.
+5. **Assemble.** A purchase order or submittal that names another package is left out with an issue. A scan of a revision that a text-layer document also gives is set aside for the text-layer copy, with an issue naming it, and its stamp is dropped only when it reads the same disposition as the original's; a scan whose stamp differs keeps it, so the rules see both. A deposit confirmation for another order is dropped with an issue.
+
+The package type comes from the caller, else from the package tag, else from the attribute catalogs the orders and submittals matched; when none settles it, `PackageTypeError` is raised rather than a guess. Ingesting the same files twice gives identical records. Nothing here logs document contents.
+
+```bash
+uv run python -m releasegate_docai.ingest data/synthetic/ALPHA/SWGR-A \
+  --project ALPHA --package SWGR-A --as-of 2026-12-07
+```
 
 ## Grounding guard (`releasegate_docai.grounding`)
 

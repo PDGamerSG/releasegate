@@ -31,12 +31,18 @@ _KIND_MARKERS: dict[ValueKind, re.Pattern[str]] = {
 def _split_shared(pair: AttributePair, catalog: AttributeCatalog) -> dict[str, str] | None:
     """Assign the parts of a value printed under a shared label (``Main circuit breaker:
     3000AF / 2500AT``) to the attributes they name, or ``None`` when that is not clear."""
-    parts = [p.strip() for p in pair.pair.value.text.split("/") if p.strip()]
+    return _split_value(pair.keys, pair.pair.value.text, catalog)
+
+
+def _split_value(
+    keys: Sequence[str], text: str, catalog: AttributeCatalog
+) -> dict[str, str] | None:
+    parts = [p.strip() for p in text.split("/") if p.strip()]
     assigned: dict[str, str] = {}
     for part in parts:
         owners = [
             key
-            for key in pair.keys
+            for key in keys
             if (marker := _KIND_MARKERS.get(catalog.get(key).kind)) and marker.search(part)
         ]
         if len(owners) != 1 or owners[0] in assigned:
@@ -98,6 +104,18 @@ def read_attributes(reader: FieldReader, catalog: AttributeCatalog) -> dict[str,
             continue
         for key, part in split.items():
             printed.setdefault(key, []).append((part, where))
+    for keys, label, value, where in _ocr_rows(reader, catalog):
+        if any(key in printed for key in keys):
+            continue
+        if len(keys) == 1:
+            printed[keys[0]] = [(value, where)]
+            continue
+        split = _split_value(keys, value, catalog)
+        if split is None:
+            reader.issue("attributes", "ambiguous_label", f"{label!r} could name {', '.join(keys)}")
+            continue
+        for key, part in split.items():
+            printed[key] = [(part, where)]
     attributes: dict[str, Grounded[str]] = {}
     for key, found in printed.items():
         if len({text for text, _ in found}) > 1:
@@ -108,6 +126,38 @@ def read_attributes(reader: FieldReader, catalog: AttributeCatalog) -> dict[str,
         if kept is not None:
             attributes[key] = kept
     return attributes
+
+
+_MAX_LABEL_WORDS = 6
+
+
+def _ocr_rows(
+    reader: FieldReader, catalog: AttributeCatalog
+) -> list[tuple[tuple[str, ...], str, str, Located]]:
+    """Label and value rows read from recognized lines, for attributes no table gave.
+
+    A scanned or faxed form often comes back from OCR as plain lines, one per table row
+    (``Enclosure type Level 2 sound attenuated walk-in enclosure``), with no table found.
+    A line counts only when it starts with a catalog label, longest label first, and
+    something follows it. Only OCR pages are read this way: a text layer keeps its tables,
+    and its prose is never taken for a row.
+    """
+    ocr = {page.number for page in reader.text.pages if page.source == "ocr"}
+    rows: list[tuple[tuple[str, ...], str, str, Located]] = []
+    for line in reader.text.lines:
+        if line.page not in ocr:
+            continue
+        parts = line.text.split()
+        for cut in range(min(len(parts) - 1, _MAX_LABEL_WORDS), 0, -1):
+            label = " ".join(parts[:cut]).rstrip(":")
+            specs = catalog.match_label(label)
+            if not specs:
+                continue
+            value = " ".join(parts[cut:]).lstrip(":").strip()
+            if value:
+                rows.append((tuple(spec.key for spec in specs), label, value, line.located))
+            break
+    return rows
 
 
 __all__ = ["choose_catalog", "read_attributes"]

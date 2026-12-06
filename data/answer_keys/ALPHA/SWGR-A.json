@@ -1,0 +1,91 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "ALPHA",
+  "package_tag": "SWGR-A",
+  "as_of": "2026-12-07",
+  "expected_status": "blocked",
+  "failing_rules": [
+    "R5"
+  ],
+  "unresolved_rules": [],
+  "handoff_role": "engineer_of_record",
+  "release_date_range": null,
+  "rationale": "PO Rev 3 raises the main bus to 4000 A after submittal Rev B was approved at 3200 A. The approved drawings no longer match the order, so fabrication cannot be released until the engineer reviews a revised submittal.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "ALPHA/SWGR-A/262300-003_RevA_comments.pdf",
+      "sha256": "868a87a718f85c7bbbb05b7919de5ffa180911baaca1d0d2b2d7835436cbbb91"
+    },
+    {
+      "path": "ALPHA/SWGR-A/262300-003_RevA_reviewed.pdf",
+      "sha256": "a78ed5a7f43199aadef9d29c8f3bbc308da5cada5f2e1ec92492d97af87b7979"
+    },
+    {
+      "path": "ALPHA/SWGR-A/262300-003_RevB_reviewed.pdf",
+      "sha256": "57e1507e61fc984da4ba14725c005982f0615fe4eb6a40b54d435b2e8c0e7fda"
+    },
+    {
+      "path": "ALPHA/SWGR-A/262300-003_RevB_reviewed_scanned.pdf",
+      "sha256": "ab958dcda022653a5e30096cc512d24cd2c5ac565a197210052b96a7411cb3d9"
+    },
+    {
+      "path": "ALPHA/SWGR-A/PO-ALPHA-1001_rev0.pdf",
+      "sha256": "1c2669e650681ac804d5f89ba898fee9b83c4783d5e3af99db0dd86ff313e328"
+    },
+    {
+      "path": "ALPHA/SWGR-A/PO-ALPHA-1001_rev1.pdf",
+      "sha256": "47d86a31cf9e252148860b7c2243fe09026674e77bcc29ea10e15452a52e2dd8"
+    },
+    {
+      "path": "ALPHA/SWGR-A/PO-ALPHA-1001_rev2.pdf",
+      "sha256": "9fb4a4372f56ac3b47aaff33ae40dc5c6cdd7401f805c30b272a81991edb7b50"
+    },
+    {
+      "path": "ALPHA/SWGR-A/PO-ALPHA-1001_rev3.pdf",
+      "sha256": "a15bd2d8c1befb3afc548c5daf5a7b38868437537eac1577ba8cac83a02b07d3"
+    },
+    {
+      "path": "ALPHA/SWGR-A/Q-SG-2231.pdf",
+      "sha256": "0aaeca246e42998d5fed2bfd64c1f682eca50a28e4a3b9291ad1ef9c94c9e1fd"
+    },
+    {
+      "path": "ALPHA/SWGR-A/RT-SWGR-A-A.pdf",
+      "sha256": "14f8720180e306af97fe890c369607aac6abd2af88d38060e2549f5b98385ea9"
+    },
+    {
+      "path": "ALPHA/SWGR-A/RT-SWGR-A-B.pdf",
+      "sha256": "ad5da95f7fdb7a8906d6390e24d642c53bc9d0731a68d9c989989d536192c597"
+    },
+    {
+      "path": "ALPHA/SWGR-A/T-0131.pdf",
+      "sha256": "896333ee9068bc08f4f2538386bdf6f667a106ca37b2f0b3714249deb1f93a93"
+    },
+    {
+      "path": "ALPHA/SWGR-A/T-0158.pdf",
+      "sha256": "853ad565c544dc6e5af705cd2297f4c17dc01bee180ef24ab3af302526a435e0"
+    },
+    {
+      "path": "ALPHA/project/ALPHA-GC-001_excerpt.pdf",
+      "sha256": "6dc4d573f44891960d3af6541f5ea479a387d485e13c421db95737287103afc7"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_PD_log.xlsx",
+      "sha256": "1303f3cd541071ab0b64a71cfd9b1b125852fcd8eafe7d5fc8188377bf80a0d0"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_authority_matrix_rev0.xlsx",
+      "sha256": "dffb79daae3a2944f02309f43d823c0b443f4e0f75e6a599e637af37b286ad71"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_schedule.xer",
+      "sha256": "e2ad12b7944bde7f7abbfd76fa04684ae152a3ab535dfc1a30defa043ced1931"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_schedule.xml",
+      "sha256": "49df41d3135459d0c8ae466471fe027e486dd8ebb661f3df8c5e81a9218a940c"
+    }
+  ]
+}

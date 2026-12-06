@@ -189,4 +189,4 @@ def is_grounded_in(evidence: Evidence, pages: Sequence[Page]) -> bool:
     check the evaluation runs on every envelope."""
     if evidence.page is None:
         return False
-    return bool(find_spans(evidence.quote, pages, page=evidence.page))
+    return bool(find_spans(evidence.quote, pages, page=evidence.page, region=evidence.bbox))

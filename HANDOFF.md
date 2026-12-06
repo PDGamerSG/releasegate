@@ -34,12 +34,12 @@ Build it **completely and properly**:
 |---|---|
 | Product specification | Complete: [`docs/SPEC.md`](docs/SPEC.md) |
 | Build process, backlog, expansion, progress log | Complete: [`docs/`](docs/) |
-| Merged backlog items | M0 and M1 are complete. In M2, RG-027 to RG-035 and RG-124 are merged. In M3, RG-044 to RG-048 are merged: the rule framework and tools 2 to 5. RG-056 (calendar engine), RG-060 (API skeleton), RG-123 (interface preview), RG-075, RG-125 and RG-126 are merged too. Taken early from later milestones: RG-118 (evidence graph, partial, #61), RG-065 (MCP server, partial, #63), RG-101 (`draft_actions`, #64), RG-102 (draft review page, #65) and RG-201 (hand-off translation, #62). |
-| Work in progress | Decision-engine and document lane: RG-049 (rules R1 to R3) is open as PR #57, and RG-036 (submittal extraction) is open as PR #56. Feature lane: RG-202 (vendor scorecard) is merged (#66), and RG-203 (release calendar feed) is open as PR #67. See §2.1. |
+| Merged backlog items | M0 and M1 are complete. In M2, RG-027 to RG-035 and RG-124 are merged. In M3, RG-044 to RG-048 are merged. RG-056, RG-060, RG-123, RG-075, RG-125, RG-126, RG-101, RG-102 and RG-201 to RG-206 are merged too, with RG-118 and RG-065 partial. The backlog's ticks also count the items in PR #71 below. |
+| Work in progress | **PR #71** (`feat/round1-completion`) carries the rest of Round 1 in one pull request, as the owner asked: the extractors, OCR, ingestion, rules R1 to R10, the readiness service with stored and replayed verdicts, the release window, float and priority, their REST routes and MCP tools, the one-command stack, the web views on the engine's own output, and the evaluation runner with the first dev-split report. See §2.1. |
 | What to do next | See **Now** and **Next** in [`docs/PROGRESS.md`](docs/PROGRESS.md). Start there. |
-| CI | Lint, type check, tests, hygiene, web and the attribution check run on every pull request. |
+| CI | Lint, type check, tests, hygiene, web, the dev-split evaluation, the container images and the attribution check run on every pull request. |
 | Hosting | Render, on paid plans only, never free plans: the web app, the API, Postgres 16, Neo4j (private, for the evidence graph) and the MCP server ([`render.yaml`](render.yaml)). Each merge to `main` deploys after CI passes. |
-| Secrets | `ANTHROPIC_API_KEY` and `RG_SARVAM_API_KEY` are still awaited from the owner. Nothing secret is committed. |
+| Secrets | `ANTHROPIC_API_KEY` is in the local `.env`; the Render API has the AuraDB password and the Sarvam key. Nothing secret is committed. |
 
 **Why this idea was chosen.** Independent reviews scored about 16 candidate ideas against the official judging weights:
 - Accuracy 40%
@@ -49,30 +49,18 @@ Build it **completely and properly**:
 
 This design was projected at 9.17/10, the only one above 9. Its strength is that decisions come from explicit records and deterministic rules, with honest hand-offs when evidence is missing. Keep that strength. The reasoning is in [`IDEATION.md`](IDEATION.md) and [`research/blind_rescore.md`](research/blind_rescore.md).
 
-## 2.1 Where the last session stopped (5 December, evening IST)
+## 2.1 Where the last session stopped (6 December, afternoon IST)
 
-The last session worked the **feature lane**: features ranked in [`research/feature_research_2026-12-05.md`](research/feature_research_2026-12-05.md) §4 that do not touch `packages/rules`, `packages/docai` or `packages/schedule`. Another session works the decision-engine and document lane (PRs #56 and #57). Do not edit its branches.
+The owner asked for everything left in Round 1 to go into **one pull request, #71**, built in this checkout, one task at a time, with no subagents. Its contents and checks are in **Now** in [`docs/PROGRESS.md`](docs/PROGRESS.md).
 
-**Instructions the owner gave in that session, which still apply:**
-- Merge your own pull requests without waiting for a review. When branch protection blocks the merge, turn on auto-merge with `gh pr merge <n> --merge --auto`. Never use `--admin`, and never squash.
-- Keep building the next ranked feature without stopping between pull requests.
+**Instructions the owner gave, which still apply:**
+- One pull request for the remaining work, in small Conventional Commits, merged with a merge commit. Turn on auto-merge with `gh pr merge 71 --merge --auto`. Never use `--admin`, and never squash.
+- Keep building without stopping between steps.
 - Use paid Render plans only.
 
-### Open pull request: #67, RG-203 release calendar feed
+**If #71 has a failing check,** fix it on `feat/round1-completion`. Do not open a new pull request.
 
-- Branch `feat/calendar-feed`. Auto-merge (merge commit) is on.
-- Locally, 2286 tests passed (Neo4j included), and ruff, pyright, pre-commit and the web build were clean.
-- If a check fails, fix it on that branch. Do not open a new pull request.
-- What it adds is described in [ADR 0009](docs/decisions/0009-release-calendar.md) and in the RG-203 entry of the backlog. RG-202 (#66) is merged.
-
-### After RG-203
-
-- Research ranks 2, 3, 5 and 6 depend on the decision-engine lane: RG-043, RG-055, RG-064 and RG-040.
-- Ideas the feature lane can take without that lane:
-  - E-10, an executive briefing built only from envelopes;
-  - E-18, the mobile review queue;
-  - `.docx` export of drafts, which RG-102 left out.
-- Rank each idea against the research note, add it to EXPANSION and BACKLOG, and write an ADR first.
+**After #71 merges,** follow **Next** in `docs/PROGRESS.md`: answer keys from someone who did not write the rules, then the open items in cut order.
 
 ### Local tools in this checkout
 
@@ -83,9 +71,11 @@ The last session worked the **feature lane**: features ranked in [`research/feat
   ```
   The tests' default password, `releasegate-dev-only`, works. Tests that need Neo4j are skipped without the variable.
 - **Test summary.** To print pytest's summary line, add `-o addopts="--import-mode=importlib"`.
+- **Postgres tests.** Set `RG_TEST_DATABASE_URL` to a Postgres 16 database the tests may reset, for example a throwaway container on port 55433. The verdict replay test over every Alpha package needs it.
+- **Evaluation.** `uv run python -m eval.run --split dev` takes about a minute and writes `eval/reports/`.
 - **Snapshots.** Regenerate the web snapshots whenever their inputs change:
   - `just graph-export` after a change to the graph projection or to `data/synthetic`;
-  - `just drafts-export` after a change to `apps/web/src/preview/alpha.ts`.
+  - `just web-snapshots` after a change to the engine or to `data/synthetic/ALPHA`: it reruns the engine over Alpha and rebuilds the drafts, calendar, brief and packets.
 
 ## 3. Read these before writing code
 
@@ -157,7 +147,7 @@ While you wait for an answer, keep building items that do not depend on it.
 - The first commit on `main` (`31ffe6c`) still carries an AI co-author trailer from before the no-attribution rule. Fixing it needs a history rewrite and force-push, which only the owner can approve. Do not rewrite history unless the owner asks.
 - Squash merging may still be enabled until step 4 of §4 is run.
 - `docs/ARCHITECTURE.md`, `docs/DATA.md`, `docs/EVAL.md` and `docs/SUBMISSION.md` do not exist yet. Backlog items RG-095, RG-026, RG-086 and RG-096 create them.
-- The README's run commands describe the planned setup. They start working as M0 and M8 are merged.
+- The worker has no queue or image yet (RG-063). The engine runs in-process through the API, the MCP server and `python -m releasegate_worker`.
 
 ## 8. How to keep the owner informed
 

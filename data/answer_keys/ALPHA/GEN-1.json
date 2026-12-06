@@ -1,0 +1,69 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "ALPHA",
+  "package_tag": "GEN-1",
+  "as_of": "2026-12-07",
+  "expected_status": "ready",
+  "failing_rules": [],
+  "unresolved_rules": [],
+  "handoff_role": null,
+  "release_date_range": null,
+  "rationale": "Every prerequisite is in order. The release window closed six days before the as-of date, which makes the release late but does not change readiness.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "ALPHA/GEN-1/263213-001_RevA_comments.pdf",
+      "sha256": "37fb56c1885500b426b6a0baf86439de7242726087cc7a45203a4c2afd844aeb"
+    },
+    {
+      "path": "ALPHA/GEN-1/263213-001_RevA_reviewed.pdf",
+      "sha256": "8ddcd6fd9a7e3b770af40e08e905ca46488983baefea518fcc334a0538c97aea"
+    },
+    {
+      "path": "ALPHA/GEN-1/PO-ALPHA-1015_rev0.pdf",
+      "sha256": "fedee818a1a4a1011c9b22732ef680dc694984fd6ddad4e529bbd628e12eadcb"
+    },
+    {
+      "path": "ALPHA/GEN-1/Q-GN-5502.pdf",
+      "sha256": "69b4b20913f01df2921bd363d191299d646825faa751157b15c25b4b44d5fb5c"
+    },
+    {
+      "path": "ALPHA/GEN-1/RT-GEN-1-A.pdf",
+      "sha256": "6bd1b51fce2b03907be170851b8619e86f38718b7c9aeedac53a48004205b96a"
+    },
+    {
+      "path": "ALPHA/GEN-1/T-0127.pdf",
+      "sha256": "d34c979ebd728d329024068bd1a7e3142e7883c9f9ce7e5c394e81da1801e9fe"
+    },
+    {
+      "path": "ALPHA/GEN-1/gen-1-comment-1-1.eml",
+      "sha256": "6d2b33b7f1c24cd4a8b8db7e63a92c8bac4c23d2a6c1fe545ae740c5ff2ffa2f"
+    },
+    {
+      "path": "ALPHA/GEN-1/gen-1-comment-1-2.eml",
+      "sha256": "ffc5543afa1a500c8d126f6fdf977acf20e76ccf5e829f9bcc90ba2dd02c1530"
+    },
+    {
+      "path": "ALPHA/project/ALPHA-GC-001_excerpt.pdf",
+      "sha256": "6dc4d573f44891960d3af6541f5ea479a387d485e13c421db95737287103afc7"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_PD_log.xlsx",
+      "sha256": "1303f3cd541071ab0b64a71cfd9b1b125852fcd8eafe7d5fc8188377bf80a0d0"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_authority_matrix_rev0.xlsx",
+      "sha256": "dffb79daae3a2944f02309f43d823c0b443f4e0f75e6a599e637af37b286ad71"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_schedule.xer",
+      "sha256": "e2ad12b7944bde7f7abbfd76fa04684ae152a3ab535dfc1a30defa043ced1931"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_schedule.xml",
+      "sha256": "49df41d3135459d0c8ae466471fe027e486dd8ebb661f3df8c5e81a9218a940c"
+    }
+  ]
+}

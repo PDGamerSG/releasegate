@@ -8,7 +8,7 @@ from releasegate_core.catalog import load_catalog
 from releasegate_core.enums import PackageType
 from releasegate_docai.extract.attributes import choose_catalog, read_attributes
 from releasegate_docai.extract.reader import FieldReader
-from releasegate_docai.pages import read_pdf
+from releasegate_docai.pages import Page, Word, read_pdf
 from releasegate_docai.tables import extract_tables
 
 from .conftest import DATA, pairs_pdf
@@ -56,3 +56,42 @@ def test_catalogs_sharing_labels_are_told_apart_by_the_package_words() -> None:
     assert chosen is not None
     assert chosen.package_type is PackageType.SWITCHBOARD
     assert choose_catalog([]) is None
+
+
+def _ocr_page(lines: list[str]) -> list[Page]:
+    words = [
+        Word(
+            text=text,
+            bbox=(72.0, 100.0 + 14 * i, 420.0, 111.0 + 14 * i),
+            block=0,
+            line=i,
+            confidence=0.93,
+        )
+        for i, text in enumerate(lines)
+    ]
+    return [Page(number=1, width=612, height=792, words=words, source="ocr")]
+
+
+def test_an_ocr_line_that_starts_with_a_catalog_label_gives_its_value() -> None:
+    """A fax or scan loses the table: each row comes back as one recognized line."""
+    pages = _ocr_page(
+        [
+            "Power rating 2500 kW",
+            "Enclosure type Level 2 sound attenuated walk-in enclosure",
+            "Main circuit breaker 4000AF / 4000AT",
+            "The enclosure shall be painted on site.",
+        ]
+    )
+    reader = FieldReader(pages, [], "doc_x", "0" * 64)
+    attributes = read_attributes(reader, load_catalog(PackageType.GENERATOR))
+    assert attributes["kw_rating"].value == "2500 kW"
+    assert attributes["enclosure"].value == "Level 2 sound attenuated walk-in enclosure"
+    assert attributes["main_breaker_frame"].value == "4000AF"
+    assert attributes["main_breaker_trip"].value == "4000AT"
+    assert set(attributes) == {"kw_rating", "enclosure", "main_breaker_frame", "main_breaker_trip"}
+
+
+def test_a_text_layer_line_is_never_read_as_a_table_row() -> None:
+    pages = [_ocr_page(["Power rating 2500 kW"])[0].model_copy(update={"source": "text_layer"})]
+    reader = FieldReader(pages, [], "doc_x", "0" * 64)
+    assert read_attributes(reader, load_catalog(PackageType.GENERATOR)) == {}

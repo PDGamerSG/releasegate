@@ -12,70 +12,68 @@ DTEND;VALUE=DATE:20261202
 SUMMARY:GEN-1: latest safe release
 DESCRIPTION:SYNTHETIC DATA.\nLatest safe release date for ALPHA/GEN-1: 2026
  -12-01.\nClosed: this date passed 6 days before 2026-12-07.\n\nSources:\n-
-  run run_01KC00SYNTHPREV000000000W4\, tool compute_release_window\n\nEvide
- nce:\n[1] quote-q-gn-5502\, page 1: "50-56 calendar weeks after release to
-  manufacture" (sha256 69b4b20913f0)\n[2] quote-q-gn-5502\, page 1: "14 cal
- endar days" (sha256 69b4b20913f0)\n[3] policy policies/alpha.yaml\, window
- .site_buffer_days: "site_buffer_days: 14"
+  run run_01M9599F2X60N16EDWR96NT47N\, tool compute_release_window\n\nEvide
+ nce:\n[1] doc_e2ad12b7944bde7f7abbfd76\, TASK row 59: "2028-01-25 17:00" (
+ sha256 e2ad12b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer
+ _days: "site_buffer_days: 14"\n[3] doc_69b4b20913f01df2921bd363\, page 1: 
+ "50-56 calendar weeks" (sha256 69b4b20913f0)\n[4] doc_69b4b20913f01df2921b
+ d363\, page 1: "after release to manufacture" (sha256 69b4b20913f0)\n[5] d
+ oc_69b4b20913f01df2921bd363\, page 1: "14 calendar days" (sha256 69b4b2091
+ 3f0)\n[6] policy policies/alpha.yaml:40 window.factory_calendar: "name: Al
+ pha factory (synthetic)"\n[7] policy policies/alpha.yaml:44 window.site_ca
+ lendar: "name: Alpha site (synthetic)"\n[8] doc_69b4b20913f01df2921bd363\,
+  page 1: "2026-06-30" (sha256 69b4b20913f0)
 CATEGORIES:RELEASE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:0537c06ebede2c710b90cc4f65dda4f7@releasegate
+UID:292c66ab199192760e4906eb8e4d18a1@releasegate
 DTSTAMP:20261207T033000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:GEN-1: buyer to act
 DESCRIPTION:SYNTHETIC DATA.\nDue 2026-12-07 for the buyer on ALPHA/GEN-1.\n
- Reason: The conservative release window closed on 1 December 2026. Only th
- e 50-week end of the quoted range still meets the ROS date.\nEvidence need
- ed: Written confirmation from Wrenfield Critical Power that a 50-week prod
- uction slot is available.\nQuestion: If we release GEN-1 today\, can you c
- onfirm a 50-week production slot so that it reaches site by 25 January 202
- 8?\n\nSources:\n- run run_01KC00SYNTHPREV000000000R4\, tool check_release_
- readiness\n\nEvidence: none attached in the source run.
+ Reason: The conservative window closed: the latest safe release was 1 Dece
+ mber 2026\, 6 days before 7 December 2026\; the shortest quoted lead time 
+ still works if the latest safe release is 12 January 2027 or earlier.\nEvi
+ dence needed: Written confirmation from the supplier that GEN-1 can leave 
+ the factory by 2027-12-28\, or a revised required-on-site date.\nQuestion:
+  Can GEN-1 still leave your factory by 2027-12-28 if we act today (quote Q
+ -GN-5502)?\n\nSources:\n- run run_01M9599F2X60N16EDWR96NT47N\, tool comput
+ e_release_window\n\nEvidence:\n[1] doc_69b4b20913f01df2921bd363\, page 1: 
+ "2026-06-30" (sha256 69b4b20913f0)
 CATEGORIES:HAND-OFF
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:867b1e5bfd02d3faa7d6a7b07a1713e6@releasegate
+UID:cd31bb312f53b97595522ff8010a8542@releasegate
+DTSTAMP:20261207T033000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:GEN-1: buyer to act
+DESCRIPTION:SYNTHETIC DATA.\nDue 2026-12-07 for the buyer on ALPHA/GEN-1.\n
+ Reason: Quote Q-GN-5502 was valid until 30 June 2026\, so its lead time is
+  no longer confirmed.\nEvidence needed: A written reconfirmation or revisi
+ on of the quoted lead time.\nQuestion: Is the 50-56 week lead time in quot
+ e Q-GN-5502 still valid?\n\nSources:\n- run run_01M9599F2X60N16EDWR96NT47N
+ \, tool compute_release_window\n\nEvidence:\n[1] doc_69b4b20913f01df2921bd
+ 363\, page 1: "2026-06-30" (sha256 69b4b20913f0)
+CATEGORIES:HAND-OFF
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:8a2035fd67d46a5a40f5ccb8090bc6a4@releasegate
 DTSTAMP:20261207T033000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
-SUMMARY:SWGR-B: engineer of record to act (R3)
-DESCRIPTION:SYNTHETIC DATA.\nDue 2026-12-08 for the engineer of record on A
- LPHA/SWGR-B.\nReason: Rev B is still under review\, so sections 3 to 5 sta
- y on hold.\nEvidence needed: A disposition on submittal 26 23 00-004 Rev B
-  that covers sections 3 to 5.\nQuestion: When will Rev B of 26 23 00-004 b
- e reviewed? Sections 3 to 5 cannot be released until then.\n\nSources:\n- 
- run run_01KC00SYNTHPREV000000000R3\, tool check_release_readiness\, rule R
- 3\n\nEvidence:\n[1] sub-262300-004-ra\, page 1: "[X] REVISE AND RESUBMIT" 
- (sha256 bc6679924f8d)
-CATEGORIES:HAND-OFF
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:c0a6f6321a88dae25a3479526ce58d07@releasegate
-DTSTAMP:20261207T033000Z
-DTSTART;VALUE=DATE:20261209
-DTEND;VALUE=DATE:20261210
-SUMMARY:XFMR-2: supplier to act (R10)
-DESCRIPTION:SYNTHETIC DATA.\nDue 2026-12-09 for the supplier on ALPHA/XFMR-
- 2.\nReason: Quote Q-7731 does not state the lead-time clock basis\, the we
- ek type or the transit time.\nEvidence needed: A written quote revision fr
- om Rowanbrae Energy Apparatus that states what starts the 30 to 36 week cl
- ock\, whether the weeks are calendar or working weeks\, and the transit ti
- me to site.\nQuestion: For quote Q-7731\, does the 30–36 week lead time 
- start at purchase order\, at drawing approval\, or at release to manufactu
- re? Are these calendar or working weeks\, and what transit time should we 
- plan from your factory to Fernhallow Data Park?\n\nSources:\n- run run_01K
- C00SYNTHPREV000000000R2\, tool check_release_readiness\, rule R10\n- run r
- un_01KC00SYNTHPREV000000000W2\, tool compute_release_window\, rule R10\n\n
- Evidence:\n[1] quote-q-7731\, page 1: "Delivery: Approximately 30–36 wee
- ks\, subject to factory loading. Freight is excluded and transit time will
-  be confirmed at order." (sha256 04e18cca4671)\n[2] quote-q-7731\, page 1:
-  "Delivery: Approximately 30–36 weeks\, subject to factory loading. Frei
- ght is excluded and transit time will be" (sha256 04e18cca4671)
+SUMMARY:SWGR-B: buyer to act
+DESCRIPTION:SYNTHETIC DATA.\nDue 2026-12-08 for the buyer on ALPHA/SWGR-B.\
+ nReason: Quote Q-SG-2240 was valid until 24 July 2026\, so its lead time i
+ s no longer confirmed.\nEvidence needed: A written reconfirmation or revis
+ ion of the quoted lead time.\nQuestion: Is the 46-52 week lead time in quo
+ te Q-SG-2240 still valid?\n\nSources:\n- run run_01M9599ZFA9803T4GP65SZ984
+ C\, tool compute_release_window\n\nEvidence:\n[1] doc_f2b09138750036f808c7
+ b3b7\, page 1: "2026-07-24" (sha256 f2b091387500)
 CATEGORIES:HAND-OFF
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -86,37 +84,34 @@ DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:SWGR-B: latest safe release
 DESCRIPTION:SYNTHETIC DATA.\nLatest safe release date for ALPHA/SWGR-B: 202
- 6-12-10.\nOpen: 3 days left as of 2026-12-07.\n\nSources:\n- run run_01KC0
- 0SYNTHPREV000000000W3\, tool compute_release_window\n\nEvidence:\n[1] quot
- e-q-sg-2240\, page 1: "46-52 calendar weeks after release to manufacture" 
- (sha256 f2b091387500)\n[2] quote-q-sg-2240\, page 1: "11 calendar days" (s
- ha256 f2b091387500)\n[3] policy policies/alpha.yaml\, window.site_buffer_d
- ays: "site_buffer_days: 14"
+ 6-12-10.\nOpen: 3 days left as of 2026-12-07.\n\nSources:\n- run run_01M95
+ 99ZFA9803T4GP65SZ984C\, tool compute_release_window\n\nEvidence:\n[1] doc_
+ e2ad12b7944bde7f7abbfd76\, TASK row 45: "2028-01-03 17:00" (sha256 e2ad12b
+ 7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_b
+ uffer_days: 14"\n[3] doc_f2b09138750036f808c7b3b7\, page 1: "46-52 calenda
+ r weeks" (sha256 f2b091387500)\n[4] doc_f2b09138750036f808c7b3b7\, page 1:
+  "after release to manufacture" (sha256 f2b091387500)\n[5] doc_f2b09138750
+ 036f808c7b3b7\, page 1: "11 calendar days" (sha256 f2b091387500)\n[6] poli
+ cy policies/alpha.yaml:40 window.factory_calendar: "name: Alpha factory (s
+ ynthetic)"\n[7] policy policies/alpha.yaml:44 window.site_calendar: "name:
+  Alpha site (synthetic)"\n[8] doc_f2b09138750036f808c7b3b7\, page 1: "2026
+ -07-24" (sha256 f2b091387500)
 CATEGORIES:RELEASE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:5323bdb6a17629c5f94a255decd5d8ec@releasegate
+UID:28a262aca3091110ce140cb18c3878dc@releasegate
 DTSTAMP:20261207T033000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
-SUMMARY:SWGR-A: engineer of record to act (R5)
-DESCRIPTION:SYNTHETIC DATA.\nDue 2026-12-14 for the engineer of record on A
- LPHA/SWGR-A.\nReason: PO Rev 3 raised the main bus and main breaker to 400
- 0 A after Rev B was approved at 3200 A.\nEvidence needed: An approved resu
- bmittal of 26 23 00-003 that shows the PO Rev 3 configuration: 4000 A main
-  bus\, 4000AF frame and 4000AT trip.\nQuestion: Can you review a Rev C res
- ubmittal showing the 4000 A main bus and main breaker before 14 December?\
- n\nSources:\n- run run_01KC00SYNTHPREV000000000R0\, tool check_release_rea
- diness\, rule R5\n\nEvidence:\n[1] po-alpha-1001-r3\, page 1: "Main bus am
- pacity 4000 A" (sha256 a15bd2d8c1be)\n[2] sub-262300-003-rb\, page 2: "Mai
- n bus ampacity 3200 A" (sha256 57e1507e61fc)\n[3] po-alpha-1001-r3\, page 
- 2: "- Main bus ampacity changed from 3200 A to 4000 A." (sha256 a15bd2d8c1
- be)\n[4] po-alpha-1001-r3\, page 1: "Main breaker frame 4000AF" (sha256 a1
- 5bd2d8c1be)\n[5] sub-262300-003-rb\, page 2: "Main breaker frame 3200AF" (
- sha256 57e1507e61fc)\n[6] po-alpha-1001-r3\, page 1: "Main breaker trip 40
- 00AT" (sha256 a15bd2d8c1be)\n[7] sub-262300-003-rb\, page 2: "Main breaker
-  trip 3200AT" (sha256 57e1507e61fc)
+SUMMARY:SWGR-A: buyer to act
+DESCRIPTION:SYNTHETIC DATA.\nDue 2026-12-14 for the buyer on ALPHA/SWGR-A.\
+ nReason: Quote Q-SG-2231 was valid until 10 July 2026\, so its lead time i
+ s no longer confirmed.\nEvidence needed: A written reconfirmation or revis
+ ion of the quoted lead time.\nQuestion: Is the 38-44 week lead time in quo
+ te Q-SG-2231 still valid?\n\nSources:\n- run run_01M9599YRWNESDZHH0ATM23VX
+ F\, tool compute_release_window\n\nEvidence:\n[1] doc_0aaeca246e42998d5fed
+ 2bfd\, page 1: "2026-07-10" (sha256 0aaeca246e42)
 CATEGORIES:HAND-OFF
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -127,36 +122,34 @@ DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:SWGR-A: latest safe release
 DESCRIPTION:SYNTHETIC DATA.\nLatest safe release date for ALPHA/SWGR-A: 202
- 6-12-16.\nOpen: 9 days left as of 2026-12-07.\n\nSources:\n- run run_01KC0
- 0SYNTHPREV000000000W0\, tool compute_release_window\n\nEvidence:\n[1] quot
- e-q-sg-2231\, page 1: "38-44 calendar weeks after release to manufacture" 
- (sha256 0aaeca246e42)\n[2] quote-q-sg-2231\, page 1: "12 calendar days" (s
- ha256 0aaeca246e42)\n[3] po-alpha-1001-r3\, page 1: "Required on site 2027
- -11-15" (sha256 a15bd2d8c1be)\n[4] policy policies/alpha.yaml\, window.sit
- e_buffer_days: "site_buffer_days: 14"
+ 6-12-16.\nOpen: 9 days left as of 2026-12-07.\n\nSources:\n- run run_01M95
+ 99YRWNESDZHH0ATM23VXF\, tool compute_release_window\n\nEvidence:\n[1] doc_
+ e2ad12b7944bde7f7abbfd76\, TASK row 24: "2027-11-15 17:00" (sha256 e2ad12b
+ 7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_b
+ uffer_days: 14"\n[3] doc_0aaeca246e42998d5fed2bfd\, page 1: "38-44 calenda
+ r weeks" (sha256 0aaeca246e42)\n[4] doc_0aaeca246e42998d5fed2bfd\, page 1:
+  "after release to manufacture" (sha256 0aaeca246e42)\n[5] doc_0aaeca246e4
+ 2998d5fed2bfd\, page 1: "12 calendar days" (sha256 0aaeca246e42)\n[6] poli
+ cy policies/alpha.yaml:40 window.factory_calendar: "name: Alpha factory (s
+ ynthetic)"\n[7] policy policies/alpha.yaml:44 window.site_calendar: "name:
+  Alpha site (synthetic)"\n[8] doc_0aaeca246e42998d5fed2bfd\, page 1: "2026
+ -07-10" (sha256 0aaeca246e42)
 CATEGORIES:RELEASE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:54dea4dde9fe2ed601f6baa746e8d38b@releasegate
+UID:5b98c061d58c4f8681ccca863acca0e2@releasegate
 DTSTAMP:20261207T033000Z
-DTSTART;VALUE=DATE:20261220
-DTEND;VALUE=DATE:20261221
-SUMMARY:SWBD-1: engineer of record to act (R4)
-DESCRIPTION:SYNTHETIC DATA.\nDue 2026-12-20 for the engineer of record on A
- LPHA/SWBD-1.\nReason: Review comment 1\, on the main breaker trip rating\,
-  is release-blocking and still open.\nEvidence needed: Written closure of 
- comment 1 from the Engineer of Record\, or a revised sheet E-101 that the 
- Engineer of Record accepts.\nQuestion: What must sheet E-101 show for you 
- to close comment 1 on 26 24 13-001 Rev A?\n\nSources:\n- run run_01KC00SYN
- THPREV000000000R1\, tool check_release_readiness\, rule R4\n\nEvidence:\n[
- 1] comments-262413-001-ra\, page 1: "1. Sheet E-101: Main breaker trip is 
- shown as 2500AT. The panel schedule requires 3000AT. Revise." (sha256 4964
- 7678020e)\n[2] swbd-1-comment-1-2\, body: "Sheet E-101 does not yet addres
- s comment 1 on 26 24 13-001 Rev A. The comment remains open." (sha256 4c36
- 621eeb89)\n[3] policy policies/alpha.yaml\, notes.blocking_keywords: "bloc
- king_keywords: [kaic\, sccr\, interrupting\, ampacity\, frame\, trip\, vol
- tage\, bus\, section]"
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:SWBD-1: buyer to act
+DESCRIPTION:SYNTHETIC DATA.\nDue 2026-12-19 for the buyer on ALPHA/SWBD-1.\
+ nReason: Quote Q-SB-1190 was valid until 2 August 2026\, so its lead time 
+ is no longer confirmed.\nEvidence needed: A written reconfirmation or revi
+ sion of the quoted lead time.\nQuestion: Is the 26-30 week lead time in qu
+ ote Q-SB-1190 still valid?\n\nSources:\n- run run_01M9599FJ5XAZWCH1M13N2MC
+ JK\, tool compute_release_window\n\nEvidence:\n[1] doc_e7cd888f8b864c6de1f
+ fd6db\, page 1: "2026-08-02" (sha256 e7cd888f8b86)
 CATEGORIES:HAND-OFF
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -167,13 +160,35 @@ DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:SWBD-1: latest safe release
 DESCRIPTION:SYNTHETIC DATA.\nLatest safe release date for ALPHA/SWBD-1: 202
- 6-12-22.\nOpen: 15 days left as of 2026-12-07.\n\nSources:\n- run run_01KC
- 00SYNTHPREV000000000W1\, tool compute_release_window\n\nEvidence:\n[1] quo
- te-q-sb-1190\, page 1: "26-30 calendar weeks after release to manufacture"
-  (sha256 e7cd888f8b86)\n[2] quote-q-sb-1190\, page 1: "7 calendar days" (s
- ha256 e7cd888f8b86)\n[3] policy policies/alpha.yaml\, window.site_buffer_d
- ays: "site_buffer_days: 14"
+ 6-12-22.\nOpen: 15 days left as of 2026-12-07.\n\nSources:\n- run run_01M9
+ 599FJ5XAZWCH1M13N2MCJK\, tool compute_release_window\n\nEvidence:\n[1] doc
+ _e2ad12b7944bde7f7abbfd76\, TASK row 52: "2027-08-10 17:00" (sha256 e2ad12
+ b7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_
+ buffer_days: 14"\n[3] doc_e7cd888f8b864c6de1ffd6db\, page 1: "26-30 calend
+ ar weeks" (sha256 e7cd888f8b86)\n[4] doc_e7cd888f8b864c6de1ffd6db\, page 1
+ : "after release to manufacture" (sha256 e7cd888f8b86)\n[5] doc_e7cd888f8b
+ 864c6de1ffd6db\, page 1: "7 calendar days" (sha256 e7cd888f8b86)\n[6] poli
+ cy policies/alpha.yaml:40 window.factory_calendar: "name: Alpha factory (s
+ ynthetic)"\n[7] policy policies/alpha.yaml:44 window.site_calendar: "name:
+  Alpha site (synthetic)"\n[8] doc_e7cd888f8b864c6de1ffd6db\, page 1: "2026
+ -08-02" (sha256 e7cd888f8b86)
 CATEGORIES:RELEASE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fb6e0b8928f76489714f595b64be2813@releasegate
+DTSTAMP:20261207T033000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:UPS-1: buyer to act
+DESCRIPTION:SYNTHETIC DATA.\nDue 2027-01-04 for the buyer on ALPHA/UPS-1.\n
+ Reason: Quote Q-UPS-0418 was valid until 12 August 2026\, so its lead time
+  is no longer confirmed.\nEvidence needed: A written reconfirmation or rev
+ ision of the quoted lead time.\nQuestion: Is the 24-28 week lead time in q
+ uote Q-UPS-0418 still valid?\n\nSources:\n- run run_01M959A01G3NN59V9DNCKZ
+ DJ03\, tool compute_release_window\n\nEvidence:\n[1] doc_e076955d454a14151
+ bbd99ce\, page 1: "2026-08-12" (sha256 e076955d454a)
+CATEGORIES:HAND-OFF
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -183,12 +198,18 @@ DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:UPS-1: latest safe release
 DESCRIPTION:SYNTHETIC DATA.\nLatest safe release date for ALPHA/UPS-1: 2027
- -01-06.\nOpen: 30 days left as of 2026-12-07.\n\nSources:\n- run run_01KC0
- 0SYNTHPREV000000000W5\, tool compute_release_window\n\nEvidence:\n[1] quot
- e-q-ups-0418\, page 1: "24 to 28 calendar weeks from written release for f
- abrication" (sha256 e076955d454a)\n[2] quote-q-ups-0418\, page 1: "7 calen
- dar days" (sha256 e076955d454a)\n[3] policy policies/alpha.yaml\, window.s
- ite_buffer_days: "site_buffer_days: 14"
+ -01-06.\nOpen: 30 days left as of 2026-12-07.\n\nSources:\n- run run_01M95
+ 9A01G3NN59V9DNCKZDJ03\, tool compute_release_window\n\nEvidence:\n[1] doc_
+ e2ad12b7944bde7f7abbfd76\, TASK row 38: "2027-08-11 17:00" (sha256 e2ad12b
+ 7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_b
+ uffer_days: 14"\n[3] doc_e076955d454a14151bbd99ce\, page 1: "24 to 28 cale
+ ndar weeks" (sha256 e076955d454a)\n[4] doc_e076955d454a14151bbd99ce\, page
+  1: "from written release for fabrication" (sha256 e076955d454a)\n[5] doc_
+ e076955d454a14151bbd99ce\, page 1: "7 calendar days" (sha256 e076955d454a)
+ \n[6] policy policies/alpha.yaml:40 window.factory_calendar: "name: Alpha 
+ factory (synthetic)"\n[7] policy policies/alpha.yaml:44 window.site_calend
+ ar: "name: Alpha site (synthetic)"\n[8] doc_e076955d454a14151bbd99ce\, pag
+ e 1: "2026-08-12" (sha256 e076955d454a)
 CATEGORIES:RELEASE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -199,12 +220,18 @@ DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:GEN-1: optimistic release
 DESCRIPTION:SYNTHETIC DATA.\nOptimistic release date for ALPHA/GEN-1: 2027-
- 01-12.\nOpen: 36 days left as of 2026-12-07.\n\nSources:\n- run run_01KC00
- SYNTHPREV000000000W4\, tool compute_release_window\n\nEvidence:\n[1] quote
- -q-gn-5502\, page 1: "50-56 calendar weeks after release to manufacture" (
- sha256 69b4b20913f0)\n[2] quote-q-gn-5502\, page 1: "14 calendar days" (sh
- a256 69b4b20913f0)\n[3] policy policies/alpha.yaml\, window.site_buffer_da
- ys: "site_buffer_days: 14"
+ 01-12.\nOpen: 36 days left as of 2026-12-07.\n\nSources:\n- run run_01M959
+ 9F2X60N16EDWR96NT47N\, tool compute_release_window\n\nEvidence:\n[1] doc_e
+ 2ad12b7944bde7f7abbfd76\, TASK row 59: "2028-01-25 17:00" (sha256 e2ad12b7
+ 944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_bu
+ ffer_days: 14"\n[3] doc_69b4b20913f01df2921bd363\, page 1: "50-56 calendar
+  weeks" (sha256 69b4b20913f0)\n[4] doc_69b4b20913f01df2921bd363\, page 1: 
+ "after release to manufacture" (sha256 69b4b20913f0)\n[5] doc_69b4b20913f0
+ 1df2921bd363\, page 1: "14 calendar days" (sha256 69b4b20913f0)\n[6] polic
+ y policies/alpha.yaml:40 window.factory_calendar: "name: Alpha factory (sy
+ nthetic)"\n[7] policy policies/alpha.yaml:44 window.site_calendar: "name: 
+ Alpha site (synthetic)"\n[8] doc_69b4b20913f01df2921bd363\, page 1: "2026-
+ 06-30" (sha256 69b4b20913f0)
 CATEGORIES:RELEASE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -215,12 +242,18 @@ DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:SWBD-1: optimistic release
 DESCRIPTION:SYNTHETIC DATA.\nOptimistic release date for ALPHA/SWBD-1: 2027
- -01-19.\nOpen: 43 days left as of 2026-12-07.\n\nSources:\n- run run_01KC0
- 0SYNTHPREV000000000W1\, tool compute_release_window\n\nEvidence:\n[1] quot
- e-q-sb-1190\, page 1: "26-30 calendar weeks after release to manufacture" 
- (sha256 e7cd888f8b86)\n[2] quote-q-sb-1190\, page 1: "7 calendar days" (sh
- a256 e7cd888f8b86)\n[3] policy policies/alpha.yaml\, window.site_buffer_da
- ys: "site_buffer_days: 14"
+ -01-19.\nOpen: 43 days left as of 2026-12-07.\n\nSources:\n- run run_01M95
+ 99FJ5XAZWCH1M13N2MCJK\, tool compute_release_window\n\nEvidence:\n[1] doc_
+ e2ad12b7944bde7f7abbfd76\, TASK row 52: "2027-08-10 17:00" (sha256 e2ad12b
+ 7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_b
+ uffer_days: 14"\n[3] doc_e7cd888f8b864c6de1ffd6db\, page 1: "26-30 calenda
+ r weeks" (sha256 e7cd888f8b86)\n[4] doc_e7cd888f8b864c6de1ffd6db\, page 1:
+  "after release to manufacture" (sha256 e7cd888f8b86)\n[5] doc_e7cd888f8b8
+ 64c6de1ffd6db\, page 1: "7 calendar days" (sha256 e7cd888f8b86)\n[6] polic
+ y policies/alpha.yaml:40 window.factory_calendar: "name: Alpha factory (sy
+ nthetic)"\n[7] policy policies/alpha.yaml:44 window.site_calendar: "name: 
+ Alpha site (synthetic)"\n[8] doc_e7cd888f8b864c6de1ffd6db\, page 1: "2026-
+ 08-02" (sha256 e7cd888f8b86)
 CATEGORIES:RELEASE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -231,12 +264,18 @@ DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:SWGR-B: optimistic release
 DESCRIPTION:SYNTHETIC DATA.\nOptimistic release date for ALPHA/SWGR-B: 2027
- -01-21.\nOpen: 45 days left as of 2026-12-07.\n\nSources:\n- run run_01KC0
- 0SYNTHPREV000000000W3\, tool compute_release_window\n\nEvidence:\n[1] quot
- e-q-sg-2240\, page 1: "46-52 calendar weeks after release to manufacture" 
- (sha256 f2b091387500)\n[2] quote-q-sg-2240\, page 1: "11 calendar days" (s
- ha256 f2b091387500)\n[3] policy policies/alpha.yaml\, window.site_buffer_d
- ays: "site_buffer_days: 14"
+ -01-21.\nOpen: 45 days left as of 2026-12-07.\n\nSources:\n- run run_01M95
+ 99ZFA9803T4GP65SZ984C\, tool compute_release_window\n\nEvidence:\n[1] doc_
+ e2ad12b7944bde7f7abbfd76\, TASK row 45: "2028-01-03 17:00" (sha256 e2ad12b
+ 7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_b
+ uffer_days: 14"\n[3] doc_f2b09138750036f808c7b3b7\, page 1: "46-52 calenda
+ r weeks" (sha256 f2b091387500)\n[4] doc_f2b09138750036f808c7b3b7\, page 1:
+  "after release to manufacture" (sha256 f2b091387500)\n[5] doc_f2b09138750
+ 036f808c7b3b7\, page 1: "11 calendar days" (sha256 f2b091387500)\n[6] poli
+ cy policies/alpha.yaml:40 window.factory_calendar: "name: Alpha factory (s
+ ynthetic)"\n[7] policy policies/alpha.yaml:44 window.site_calendar: "name:
+  Alpha site (synthetic)"\n[8] doc_f2b09138750036f808c7b3b7\, page 1: "2026
+ -07-24" (sha256 f2b091387500)
 CATEGORIES:RELEASE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -247,13 +286,18 @@ DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 SUMMARY:SWGR-A: optimistic release
 DESCRIPTION:SYNTHETIC DATA.\nOptimistic release date for ALPHA/SWGR-A: 2027
- -01-27.\nOpen: 51 days left as of 2026-12-07.\n\nSources:\n- run run_01KC0
- 0SYNTHPREV000000000W0\, tool compute_release_window\n\nEvidence:\n[1] quot
- e-q-sg-2231\, page 1: "38-44 calendar weeks after release to manufacture" 
- (sha256 0aaeca246e42)\n[2] quote-q-sg-2231\, page 1: "12 calendar days" (s
- ha256 0aaeca246e42)\n[3] po-alpha-1001-r3\, page 1: "Required on site 2027
- -11-15" (sha256 a15bd2d8c1be)\n[4] policy policies/alpha.yaml\, window.sit
- e_buffer_days: "site_buffer_days: 14"
+ -01-27.\nOpen: 51 days left as of 2026-12-07.\n\nSources:\n- run run_01M95
+ 99YRWNESDZHH0ATM23VXF\, tool compute_release_window\n\nEvidence:\n[1] doc_
+ e2ad12b7944bde7f7abbfd76\, TASK row 24: "2027-11-15 17:00" (sha256 e2ad12b
+ 7944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_b
+ uffer_days: 14"\n[3] doc_0aaeca246e42998d5fed2bfd\, page 1: "38-44 calenda
+ r weeks" (sha256 0aaeca246e42)\n[4] doc_0aaeca246e42998d5fed2bfd\, page 1:
+  "after release to manufacture" (sha256 0aaeca246e42)\n[5] doc_0aaeca246e4
+ 2998d5fed2bfd\, page 1: "12 calendar days" (sha256 0aaeca246e42)\n[6] poli
+ cy policies/alpha.yaml:40 window.factory_calendar: "name: Alpha factory (s
+ ynthetic)"\n[7] policy policies/alpha.yaml:44 window.site_calendar: "name:
+  Alpha site (synthetic)"\n[8] doc_0aaeca246e42998d5fed2bfd\, page 1: "2026
+ -07-10" (sha256 0aaeca246e42)
 CATEGORIES:RELEASE
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -264,12 +308,18 @@ DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:UPS-1: optimistic release
 DESCRIPTION:SYNTHETIC DATA.\nOptimistic release date for ALPHA/UPS-1: 2027-
- 02-03.\nOpen: 58 days left as of 2026-12-07.\n\nSources:\n- run run_01KC00
- SYNTHPREV000000000W5\, tool compute_release_window\n\nEvidence:\n[1] quote
- -q-ups-0418\, page 1: "24 to 28 calendar weeks from written release for fa
- brication" (sha256 e076955d454a)\n[2] quote-q-ups-0418\, page 1: "7 calend
- ar days" (sha256 e076955d454a)\n[3] policy policies/alpha.yaml\, window.si
- te_buffer_days: "site_buffer_days: 14"
+ 02-03.\nOpen: 58 days left as of 2026-12-07.\n\nSources:\n- run run_01M959
+ A01G3NN59V9DNCKZDJ03\, tool compute_release_window\n\nEvidence:\n[1] doc_e
+ 2ad12b7944bde7f7abbfd76\, TASK row 38: "2027-08-11 17:00" (sha256 e2ad12b7
+ 944b)\n[2] policy policies/alpha.yaml:35 window.site_buffer_days: "site_bu
+ ffer_days: 14"\n[3] doc_e076955d454a14151bbd99ce\, page 1: "24 to 28 calen
+ dar weeks" (sha256 e076955d454a)\n[4] doc_e076955d454a14151bbd99ce\, page 
+ 1: "from written release for fabrication" (sha256 e076955d454a)\n[5] doc_e
+ 076955d454a14151bbd99ce\, page 1: "7 calendar days" (sha256 e076955d454a)\
+ n[6] policy policies/alpha.yaml:40 window.factory_calendar: "name: Alpha f
+ actory (synthetic)"\n[7] policy policies/alpha.yaml:44 window.site_calenda
+ r: "name: Alpha site (synthetic)"\n[8] doc_e076955d454a14151bbd99ce\, page
+  1: "2026-08-12" (sha256 e076955d454a)
 CATEGORIES:RELEASE
 TRANSP:TRANSPARENT
 END:VEVENT

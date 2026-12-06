@@ -4,65 +4,31 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Now
 
-Deployment verified on 2026-12-05 (IST). The decision-engine and document work continue in separate lanes.
+6 December 2026, afternoon (IST). At the owner's request, the rest of Round 1 is built in **one pull request, #71** (`feat/round1-completion`), in small commits merged with a merge commit. It is not merged yet.
 
-| Lane | Items | State |
-|---|---|---|
-| Decision engine, schedule, platform | M3, M4, M5 | **RG-049 · Rules R1–R3** is a draft PR (#57) on `feat/rules-r1-r3` with conflicts against `main`. |
-| Document AI | M2 (RG-035 to RG-043) | RG-035 is merged (#47). **RG-036 · Submittal extraction** is a draft PR (#56) on `feat/docai-submittal` with conflicts against `main`. |
-| Features | RG-205 · Weekly executive release brief | Preview implemented on `feat/executive-brief`. Set `RG_EXECUTIVE_BRIEF_ENABLED=true` to enable it. Cited revision comparison (#69) merged as `f4295fc` with all six checks passing. |
+What #71 contains, all verified on this machine:
+- **Document AI.** Submittal, transmittal and stamp reading; review notes and closures; quotes; authority matrix and delegations; early releases; commercial status and deposits; addenda; written approvals; P6 XER and MS Project XML schedules; OCR through Tesseract for pages with no text layer ([ADR 0013](decisions/0013-ocr-tesseract.md)); and the ingestion pipeline (`ingest_documents`, `POST /v1/ingest`).
+- **Decision engine.** Rules R1 to R10, partial release coverage, the decision with its 10,000-example invariants, confidence, hand-offs and `check_release_readiness`. Verdicts are stored with their input snapshot and replay identically for every Alpha package (`releasegate_rules.verdicts`).
+- **Schedule.** Release window, critical path and float (matching every synthetic XER), and priority ranking.
+- **Platform.** REST routes for readiness, release window and priority; MCP tools 1 to 8; API and MCP images with Tesseract; `docker compose -f deploy/docker-compose.yml up --build` (or `just up`) runs the web app, API, MCP server, Postgres and Neo4j, migrates and seeds the graph.
+- **Web.** Every view reads the engine's own run over Project Alpha (`just engine-export`), with the cited pages rendered for the evidence viewer.
+- **Judge path (from the 6 December review).** `assess_package` decides a package from its files in one call: ingestion, readiness, configuration match, release window and drafts. It is served as an MCP tool, as `POST /v1/assess` and on the web page `/try`, which the landing page, sidebar and command menu link to. `just demo` runs SWGR-A through the MCP server over stdio three ways (matching PO: ready; PO Rev 3 at 4000 A: blocked on R5 citing both pages; reviewed submittals removed: needs_human) and a test runs it. The README opens with a judge guide and a live, preview or planned table.
+- **Evaluation.** 43 frozen keys (dev 25, calibration 18), written by `author-b` from each case's documents and its stated story outcome, before the first scored run; not by a separate person. Dev 100.0% (25/25), calibration 72.2% (13/18), false ready 0 in both, hand-off role 100%, every citation found. The five calibration misses are needs_human on faxes below the 0.85 OCR threshold or an unreadable stamp. Reports in [`eval/reports/`](../eval/reports/). CI runs the dev split on every pull request.
 
-Live checks confirmed 608 graph nodes and 818 edges across six synthetic projects. Both REST calendar formats and the MCP tool returned the expected cited events. The Alpha subscription feed parsed with 15 events. A Hindi hand-off kept its rating and date, and a separate request flagged a changed equipment tag.
+Engine outcome on Alpha as of 7 December: SWGR-A blocked (R5), SWBD-1 blocked (R4), XFMR-2 needs_human, SWGR-B ready_partial, GEN-1 ready (window closed 6 days ago), UPS-1 ready. Every Alpha quote's validity has lapsed by then, so `draft_actions` withholds the release letters and says why.
 
-**RG-049, where it stopped on 4 December.** It is now open as PR #57, so read that pull request before following the steps below. At the time, the branch had one draft commit (`f6c3afa`). It adds `packages/rules/src/releasegate_rules/checks/`:
-- `inputs.py` reads tool 2's output from the context, or resolves the controlling records when tool 2 has not run. It also gives the shared OCR-threshold check.
-- `r1_po.py` · `ControllingPoExecuted`:
-  - fails on an unsigned latest revision, or on a hold or cancellation;
-  - is unresolved on a missing PO, any ambiguity from tool 2, or a signature or status read below `confidence.min_ocr_confidence`.
-- `r2_submittal.py` · `ControllingSubmittalIdentified`:
-  - fails when the latest revision has been superseded without its own review (adversarial case 4);
-  - is unresolved on a missing submittal, no review, ambiguities, or a stamp revision read with low confidence.
-- `r3_disposition.py` · `DispositionPermitsFabrication`:
-  - checks every stamp on the reviewed revision;
-  - fails on Revise and Resubmit or Rejected, and on For Record Only unless `approvals.for_record_only_permits_release` allows it. The policy line is cited either way;
-  - is unresolved on an unreadable stamp (adversarial case 10, with a rescan hand-off), no disposition, a low-confidence disposition, or a transmittal that states a different disposition.
-
-The draft passes `ruff` and `pyright` but **has no tests yet**. To finish RG-049:
-1. Write tests for each rule covering pass, fail and unresolved, taken from SPEC §6, including adversarial cases 4 and 10.
-2. Add a dev-split regression from the labels (Alpha, Beta, Delta only), following `test_notes_synthetic.py`.
-3. Add a README section in `packages/rules/README.md`.
-4. Rebuild the branch as the three planned commits (R1, R2, R3, each with its tests) before opening the pull request. Merges never squash, and the branch is not shared, so rewriting it is safe. Never force-push `main`.
+Two fixes in #71 matter beyond their files: `snapshot_hash` now sorts a model's set fields, so the same inputs give the same input hash in every process; and the API tests no longer shadow the repository's `tests` folder, which had stopped CI at collection.
 
 ## Next
 
-The [feature research](../research/releasegate_feature_priorities_2026-12-05.md) prioritizes the judge-run readiness workflow and independent evaluation. Project-specific response mapping belongs with the disposition rules. Release evidence packets need authoritative verdict and replay records. Factory-slot confirmation and revision-driven date changes wait for grounded extraction and the release-window service.
-
-Decision-engine lane, in order. Each item is one pull request.
-1. **RG-049 · Rules R1–R3.** Finish it as described above.
-2. **RG-050 · Rules R4–R6.** Turn the outputs of tools 5, 3 and 4 into rules in `checks/`:
-   - R4 from `NotesResult.status`, with a result per note;
-   - R5 from the `match_configuration` outcome, including blocking changes after approval;
-   - R6 from `AuthorityResult.approval_status` and the required roles.
-3. **RG-051 · Rules R7–R10.** These are addenda after approval, commercial prerequisites, the early-release exception, and evidence completeness. R9 reuses `check_authority` releases and gives `ready_partial` scope.
-4. **RG-052 · Decision aggregator.** Add a hypothesis invariant over at least 10,000 examples: no `fail` and no `unresolved`, or the verdict is never `ready`.
-5. **RG-053 to RG-055.** These are the confidence model, the hand-off builder and the `check_release_readiness` service.
-6. **RG-057 to RG-059.** These are the release window, critical path and float, and priority.
-7. **RG-061 to RG-069.** These are the platform items. The MCP server is already in `render.yaml` (RG-065, partial). Add the worker on a paid plan only (see RG-091).
-
-**Review queue preview.** The `feat/web-review-brief` branch adds owner and deadline filters and a CSV export with source links. RG-075 remains open for live resolution and reruns.
-
-**End-to-end target for Alpha.** It should give 2 `ready` (UPS-1, GEN-1), 1 `ready_partial` (SWGR-B), 2 `blocked` (SWGR-A, SWBD-1) and 1 `needs_human` (XFMR-2). Each label scenario's description states the expected outcome. Product code never reads the labels.
+1. Merge #71 once its checks pass. Then redeploy and rerun `just web-snapshots`, since the committed snapshot's input hashes predate the hashing fix. After the deploy, check `https://releasegate.pallabdas.me/try` with the SWGR-A files and `POST https://releasegate-api.onrender.com/v1/assess`.
+2. **Submission (owner).** Video of at most five minutes, an 8 to 10 slide deck, track, division and team affiliations on Devpost by 20:00 IST. Lead the pitch with the SWGR-A 3200 A to 4000 A change. Decide how judges get the hosted MCP bearer token.
+3. **Buyer check (owner).** Ask one procurement or submittal reviewer to run the SWGR-A case: would they hold the release, who must act, what evidence would change their mind, and how long the same review takes by hand.
+4. **Held-out keys.** Someone who has not written rules code writes and freezes the Project Zeta keys (RG-086, `eval/README.md`; `author-a` and `author-b` are refused), then run `--split held_out --publish` once and publish it as it is.
+5. Open items, in cut order (SPEC §20): RG-064 verdict and replay endpoints over stored verdicts; RG-065 Claude Desktop check; RG-062 and RG-063 (stored records, worker queue); RG-038 classifier on scans; RG-039 vision stamp reader; RG-042 P&D log import; RG-066 to RG-069; RG-085 nightly live run; RG-091 to RG-098 submission.
 
 **Carry-overs.**
 - The database tables `authority_entries` and `delegations` do not have the fields added in RG-047. Those are the actions and their evidence, the row end date, the delegation reference, and the release `signed_at`. The note-closure table also lacks the RG-048 fields `revision`, `closes` and `closed_at`. Add them with an Alembic migration in RG-062.
-- The extractors should fill those same fields:
-  - RG-041 · Authority and delegation extractor;
-  - RG-037 · Review note extractor, together with the email closures from RG-033.
-
-Document AI lane, in order. Each item is one pull request.
-1. RG-036 · Submittal and transmittal extractor
-2. RG-040 · Quote extractor
-3. RG-041 · Authority and delegation extractor
 
 ## Blocked
 
@@ -71,7 +37,7 @@ Document AI lane, in order. Each item is one pull request.
 ## Open questions for the owner
 
 - Division: Students or Professionals?
-- Names and affiliations of all team members, for the Devpost submission.
+- The team members and their Devpost profiles are listed in the [README](../README.md). Confirm their college or company affiliations for submission.
 - License for the code. Note: `xerparser`, which SPEC §12 and RG-042 plan to use for P6 import, is GPL-3.0 (today it is only a test dependency), and PyMuPDF is AGPL-3.0. If the chosen license is not GPL-compatible, RG-042 will need its own XER reader.
 - Who writes the held-out answer keys for Project Zeta (RG-025)? It must not be whoever writes the rules code. They run `uv run python -m eval.author` for each Zeta package (see `eval/README.md`), and a check rejects held-out keys from a rules author.
 - Cloud hosts: on 2026-12-04 the owner chose Render, on the owner's account, with paid plans only (never the free plan, about $450 of credit). The web app, the API and Render Postgres 16 run there (PR #45). Still open for RG-091: object storage (R2 or S3), and who owns that account.
@@ -124,16 +90,16 @@ Document AI lane, in order. Each item is one pull request.
 |---|---|---|---|
 | M0 Foundation | 13 | 13 | Complete on 2026-12-03. |
 | M1 Synthetic data and answer keys | 13 | 13 | Complete on 2026-12-04. Six projects (Alpha, Beta, Gamma and the case catalog Delta, Epsilon, Zeta), 444 files, labels kept apart, and the key, split and freeze tooling. No answer keys are written yet. |
-| M2 Document AI | 18 | 10 | RG-027 to RG-035 and RG-124 merged. |
-| M3 Decision engine | 12 | 5 | RG-044 to RG-048 merged: the rule framework and tools 2 to 5. RG-049 is in progress. |
-| M4 Schedule and priority | 4 | 1 | RG-056 calendar engine merged. |
+| M2 Document AI | 18 | 15 | RG-027 to RG-037, RG-040, RG-041, RG-043 and RG-124, with RG-036, RG-037, RG-040, RG-041 and RG-043 in #71. RG-038 and RG-042 are partial (see the backlog); RG-039 is open. |
+| M3 Decision engine | 12 | 12 | RG-044 to RG-048 merged; RG-049 to RG-055 in #71. |
+| M4 Schedule and priority | 4 | 4 | RG-056 merged; RG-057 to RG-059 in #71. |
 | M5 Platform | 10 | 1 | RG-060 API skeleton merged. |
 | M6 Web app | 13 | 1 | RG-123 interface preview merged. Views read labeled preview envelopes until RG-064; RG-070 to RG-079 stay open. |
-| M7 Evaluation lab | 7 | 0 | |
-| M8 Deployment and security | 5 | 0 | The web app, the API and Postgres already run on paid Render plans (PRs #32 and #45). This is groundwork for RG-091, which stays open. |
+| M7 Evaluation lab | 7 | 3 | RG-082 to RG-084 in #71. RG-085 is partial: the dev split runs in CI, with no frozen dev keys yet. |
+| M8 Deployment and security | 5 | 1 | RG-090 one-command stack in #71. RG-089 waits only for a worker image. The web app, the API, the MCP server and Postgres run on paid Render plans; RG-091 stays open. |
 | M9 Submission | 5 | 0 | |
 | R2 Round 2 | 22 | 2 | RG-101 and RG-102 merged early (#64, #65). |
-| Expansion | 5 | 4 | RG-201 (#62), RG-202 (#66), RG-203 (#67) and RG-204 (#69) merged. RG-205 is implemented on `feat/executive-brief` and awaits merge. |
+| Expansion | 6 | 5 | RG-201–205 merged. RG-206 is implemented on `feat/release-evidence-packet` and awaits merge. |
 
 ## Merged pull requests
 
@@ -206,4 +172,5 @@ Add one line per merged pull request, newest at the bottom.
 | 2026-12-05 | RG-203 Release calendar feed | #67 | 15 | Hand-off due dates and release window dates as cited all-day events, merged across envelopes; RFC 5545 output with date-free UIDs, parsed back by `icalendar` in tests. Served over `POST /v1/calendar` and `/ics`, the MCP tool `calendar_events`, the `/calendar` page and the `/calendar/alpha.ics` feed. |
 | 2026-12-05 | (deploy) Evidence graph on Neo4j AuraDB | #68 | 3 | The Render Neo4j service never started: its generated password contained `/`, which `NEO4J_AUTH` rejects. Every API deploy since #61 then failed in its pre-deploy sync, so production stayed on #47. The API and MCP now read Neo4j AuraDB Free (`c83b5229`) over TLS, with the password set in the Render dashboard. The Render service is removed from the Blueprint, and a failed graph sync no longer blocks a deploy. Synced from a developer machine: 608 nodes, 818 edges. |
 | 2026-12-05 | RG-204 Cited revision comparison | #69 | 2 | An opt-in REST and MCP view compares two controlling-record envelopes and keeps both sets of evidence, unresolved observations and hand-offs. Enable with `RG_REVISION_COMPARISON_ENABLED=true`. |
+| 2026-12-05 | RG-205 Weekly executive release brief | #70 | 2 | An opt-in REST and MCP view summarizes existing readiness verdicts, hand-offs and cited release dates for seven days. The API also renders email-ready text. Enable with `RG_EXECUTIVE_BRIEF_ENABLED=true`. |
 | 2026-12-06 | (web) Inter type and compact buttons | #72 | 5 | Inter with its optical size axis replaces Geist for sans text; headlines track at -0.04em and section leads use a quieter type-lead style; buttons become 40 px rectangles with an 8 px radius, solid white primary and translucent secondary, with a hover arrow in place of the pilot lamp; navigation and footer links stay gray until pointed at. No backlog item; web preview only. |

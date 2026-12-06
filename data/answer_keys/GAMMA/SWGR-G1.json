@@ -1,0 +1,61 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "GAMMA",
+  "package_tag": "SWGR-G1",
+  "as_of": "2026-12-07",
+  "expected_status": "ready",
+  "failing_rules": [],
+  "unresolved_rules": [],
+  "handoff_role": null,
+  "release_date_range": null,
+  "rationale": "Gamma requires both the engineer of record and the owner's representative; both approved, the owner in writing.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "GAMMA/SWGR-G1/262300-031_RevA_reviewed.pdf",
+      "sha256": "66e04223785b13438fce5d887377e22729634288f771993d2e551e581e20edba"
+    },
+    {
+      "path": "GAMMA/SWGR-G1/GT-0201.pdf",
+      "sha256": "073803e9d8157e040865c846dce537f667ce9ebef2928d7e7d89fa6451c2fc98"
+    },
+    {
+      "path": "GAMMA/SWGR-G1/OPO-G-0412_rev0.pdf",
+      "sha256": "d709a2059715e8fcd4a590d699675a062094b4bcbd3bfa8e5b67b8af697d7800"
+    },
+    {
+      "path": "GAMMA/SWGR-G1/QS-9081.pdf",
+      "sha256": "02a1fa5054ab449f6c9dba7a1ca4a92d1291fdc7a35864cd7ff030ac5ba4a4c1"
+    },
+    {
+      "path": "GAMMA/SWGR-G1/RT-SWGR-G1-A.pdf",
+      "sha256": "d33aeb04325b46660554c8fa7e2534f2430cd3979a13c4c4defde41a1453d29c"
+    },
+    {
+      "path": "GAMMA/SWGR-G1/swgr-g1-owner-approval-1.eml",
+      "sha256": "d3339ab4b8a1783748846da81d8fc72e9b8e2d3d730a00a2d51d9ff07f30ce7c"
+    },
+    {
+      "path": "GAMMA/project/GAMMA-OFCI-003_excerpt.pdf",
+      "sha256": "60937997bc0eb10369a744e55318beccf8c5a93128532c97a2cf214cf8c232d8"
+    },
+    {
+      "path": "GAMMA/project/GAMMA_PD_log.xlsx",
+      "sha256": "07b71d5ff02bf02d26c64d4d45d4cb1b2984db15b02ce64a5562746dec7ad888"
+    },
+    {
+      "path": "GAMMA/project/GAMMA_authority_matrix_rev0.xlsx",
+      "sha256": "7270703b4ffce53a41af86e5b1475c8cc8fbb24efa69cc8335c0a0ae05c84c76"
+    },
+    {
+      "path": "GAMMA/project/GAMMA_schedule.xer",
+      "sha256": "b6881a293299879f56fb45eedacfea8e4663533b2f3d05386ff54b92661fe872"
+    },
+    {
+      "path": "GAMMA/project/GAMMA_schedule.xml",
+      "sha256": "a7ff6a5186a858cb13803a024f6d62126347c826722b2a39c3910ac9cabcb4a9"
+    }
+  ]
+}

@@ -3,7 +3,9 @@
 Generator labels give each file's true type. The held-out project is never read here
 (AGENTS.md §3). The bar is RG-030's: no document is given a wrong type, 98% or more of the
 documents with readable text are classified correctly, and documents with no readable
-text yet (scans and photos before OCR, RG-038) come back ``unknown``.
+text come back ``unknown``. A scan the generator marks as too degraded to read
+(``expected_reading`` other than ``readable``) may come back ``unknown`` even when OCR
+finds some words in it: those words are noise, and ``unknown`` is the right answer.
 """
 
 from __future__ import annotations
@@ -45,7 +47,8 @@ def test_classifier_on_a_synthetic_project(project: str) -> None:
         if result.doc_type.value == label["doc_type"]:
             outcomes["right"] += 1
         elif result.doc_type is DocType.UNKNOWN:
-            outcomes["unknown_readable" if readable else "unknown_unreadable"] += 1
+            legible = readable and label["expected_reading"] == "readable"
+            outcomes["unknown_readable" if legible else "unknown_unreadable"] += 1
         else:
             wrong.append(f"{label['path']}: {label['doc_type']} classified {result.doc_type}")
     assert wrong == []

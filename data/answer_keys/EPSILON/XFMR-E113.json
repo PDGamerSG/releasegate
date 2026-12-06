@@ -1,0 +1,63 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "EPSILON",
+  "package_tag": "XFMR-E113",
+  "as_of": "2026-12-07",
+  "expected_status": "blocked",
+  "failing_rules": [
+    "R5"
+  ],
+  "unresolved_rules": [],
+  "handoff_role": "engineer_of_record",
+  "release_date_range": null,
+  "rationale": "PO Rev 1, issued after Rev A was approved, raises the transformer rating to 3000 kVA. The approved submittal no longer matches the order.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "EPSILON/XFMR-E113/261219-113_RevA_reviewed.pdf",
+      "sha256": "285a6a0a24c8bf2516a3ef6128d18edcb676d88382a3d63b1e6ee19512cb479d"
+    },
+    {
+      "path": "EPSILON/XFMR-E113/EPO-2340_rev0.pdf",
+      "sha256": "57b23fd7874d282e4138cba34e891ca50955ced7b6ddb54f98069ffe25e9b897"
+    },
+    {
+      "path": "EPSILON/XFMR-E113/EPO-2340_rev1_scanned.pdf",
+      "sha256": "67b3f34532265f53ab4abb2de3baa39a0af32b34252ccefd9f631a26b7f45698"
+    },
+    {
+      "path": "EPSILON/XFMR-E113/ET-526.pdf",
+      "sha256": "dea730f7d3946c57300c7db574f11b512777c26a8217dffbd7936a9132a9a71a"
+    },
+    {
+      "path": "EPSILON/XFMR-E113/OFFER-4892.pdf",
+      "sha256": "c8118befa72ca909adabfc685ac2d15ca2fde3572a43edb22d02f5f8d26a7f13"
+    },
+    {
+      "path": "EPSILON/XFMR-E113/RT-XFMR-E113-A.pdf",
+      "sha256": "09c05c9ff8a567897426a0dac6a93035c2dd4942c2c4e8ba092bd7b63e622677"
+    },
+    {
+      "path": "EPSILON/project/EPSILON-EPC-005_excerpt.pdf",
+      "sha256": "f28410ceeb7eaeccacbccf511b81ee9356b42f6435702e18329c2eca48ea48c7"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_PD_log.xlsx",
+      "sha256": "0c91f61b4d478b4e2c4b61ede55a56648f2c00b9c547ffc51f6e960e083f94c4"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_authority_matrix_rev0.xlsx",
+      "sha256": "e5134cbb386e15b607d6e3f45d5ea133b6a798fc43dbb08db26b2de4a6256dce"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_schedule.xer",
+      "sha256": "f2754f92a088a1b10e0ce8e9aa96b322ffc3f8300a62f51c2b0c5e5671962a1e"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_schedule.xml",
+      "sha256": "d1f2a3102f220e80b9ebd29df99bf42f7bfbe6bc7df9d3338b61a0428916eb35"
+    }
+  ]
+}

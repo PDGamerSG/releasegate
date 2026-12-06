@@ -1,0 +1,61 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "BETA",
+  "package_tag": "SWBD-B1",
+  "as_of": "2026-12-07",
+  "expected_status": "ready",
+  "failing_rules": [],
+  "unresolved_rules": [],
+  "handoff_role": null,
+  "release_date_range": null,
+  "rationale": "Returned 'Reviewed for general conformance', which Beta's policy treats as permitting release, and the deposit is confirmed.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "BETA/SWBD-B1/262413-021_Rev0_reviewed.pdf",
+      "sha256": "d9a6003acca065167087d8886c4a7efe90342c66fd8f0220acb27a622b835dd7"
+    },
+    {
+      "path": "BETA/SWBD-B1/PO-BETA-2001_rev0.pdf",
+      "sha256": "04171d591c1658ad897edfa3f244704287ea3e0f5531eeb03b6d1e4007f16578"
+    },
+    {
+      "path": "BETA/SWBD-B1/RT-SWBD-B1-0.pdf",
+      "sha256": "fb639a05d2992ebfd48ad6c7e61005130d77d1c6a7e6355bca98a6cb0b9883a2"
+    },
+    {
+      "path": "BETA/SWBD-B1/SB-24-0611.pdf",
+      "sha256": "33bf6d2c6f3c5404b9ea06ace7660ec8fa103aebaba535b7d3d8a88fe1c430cc"
+    },
+    {
+      "path": "BETA/SWBD-B1/TX-3301.pdf",
+      "sha256": "297ca8ead3cfb176693b3e450ff8d3af3652c5fadf9ea908f02dedd49c3836de"
+    },
+    {
+      "path": "BETA/SWBD-B1/swbd-b1-deposit-1.eml",
+      "sha256": "edeb5c28d36316c529aab0f5b26d3b41f9c0731918dc1d3411b165bda1a594eb"
+    },
+    {
+      "path": "BETA/project/BETA-DB-014_excerpt.pdf",
+      "sha256": "b6f46bf30720aecc067991494154115c57a171af79c592fe31f58c8ae6511d20"
+    },
+    {
+      "path": "BETA/project/BETA_PD_log.xlsx",
+      "sha256": "ca1059f319199ded090a48890d907237eec2363fb5fc2deb95cbab3bde8b3eed"
+    },
+    {
+      "path": "BETA/project/BETA_authority_matrix_rev1.xlsx",
+      "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990"
+    },
+    {
+      "path": "BETA/project/BETA_schedule.xer",
+      "sha256": "7a21119851d27be949ec3802c05f4796d53046b30edc7707d43f849aa9a74bc1"
+    },
+    {
+      "path": "BETA/project/BETA_schedule.xml",
+      "sha256": "7fbb90960c01c4ba643a2e6b808ec0e2dfffb1436f04354250585871653e1d64"
+    }
+  ]
+}

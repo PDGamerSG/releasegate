@@ -6,7 +6,8 @@ PDF points with the origin at the top-left of the page, the same convention as
 line numbers, so a value can be cited by the exact words that print it.
 
 Native PDFs are read through PyMuPDF (:func:`read_pdf`). A page with no words has no text
-layer and goes to OCR (RG-038), which produces the same model with per-word confidence.
+layer and goes to OCR (:mod:`releasegate_docai.ocr`), which produces the same model
+with per-word confidence.
 """
 
 from __future__ import annotations
@@ -16,7 +17,8 @@ from typing import Annotated, Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from releasegate_core.evidence import BBox
-from releasegate_docai import pdf
+from releasegate_core.storage import sha256_hex
+from releasegate_docai import ocr, pdf
 
 TextSource = Literal["text_layer", "ocr"]
 
@@ -31,6 +33,8 @@ class Word(_Model):
     block: Annotated[int, Field(ge=0)]
     line: Annotated[int, Field(ge=0)]
     """Line number within the page, counted across blocks, in reading order."""
+    source_line: Annotated[int, Field(ge=0)] | None = None
+    """Line within the original PDF block, when available."""
     confidence: Annotated[float, Field(ge=0, le=1)] = 1.0
     """1.0 for a text layer; the recognizer's confidence for OCR."""
 
@@ -106,14 +110,82 @@ def _lines(words: list[pdf.RawWord]) -> list[list[pdf.RawWord]]:
     return [sorted(line, key=lambda w: w[0]) for line in lines]
 
 
-def read_pdf(data: bytes) -> list[Page]:
-    """Every page of a PDF with the words of its text layer. Raises ValueError if unreadable."""
+def _text_layer_page(raw: pdf.RawPage) -> Page:
+    words = [
+        Word(
+            text=text,
+            bbox=(x0, y0, max(x0, x1), max(y0, y1)),
+            block=block,
+            line=number,
+            source_line=source_line,
+        )
+        for number, line in enumerate(_lines(raw.words))
+        for x0, y0, x1, y1, text, block, source_line in line
+    ]
+    return Page(number=raw.number, width=raw.width, height=raw.height, words=words)
+
+
+def _ocr_page(data: bytes, sha256: str, raw: pdf.RawPage) -> Page | None:
+    """The page read by OCR, or ``None`` when OCR is off or reads nothing.
+
+    Tesseract's own lines are kept whole, because they follow the slant of a skewed scan
+    where single words would not overlap enough to share a line. Lines side by side (a
+    label and its value read as separate blocks) are then joined into rows as on a text
+    layer.
+    """
+    found = ocr.recognize_page(
+        sha256, raw.number, ocr.DPI, lambda: pdf.render_png(data, raw.number, ocr.DPI)
+    )
+    if not found:
+        return None
+    scale = 72 / ocr.DPI
+    segments: dict[int, list[ocr.OcrWord]] = {}
+    for word in found:
+        segments.setdefault(word.line, []).append(word)
+    units: list[pdf.RawWord] = []
+    members: dict[int, list[ocr.OcrWord]] = {}
+    for number, words in segments.items():
+        x0 = min(w.left for w in words) * scale
+        y0 = min(w.top for w in words) * scale
+        x1 = max(w.left + w.width for w in words) * scale
+        y1 = max(w.top + w.height for w in words) * scale
+        unit: pdf.RawWord = (x0, y0, x1, y1, " ".join(w.text for w in words), number, number)
+        members[id(unit)] = words
+        units.append(unit)
+    result: list[Word] = []
+    for row, line in enumerate(_lines(units)):
+        for unit in line:
+            for word in members[id(unit)]:
+                x0, y0 = word.left * scale, word.top * scale
+                x1 = min(raw.width, (word.left + word.width) * scale)
+                y1 = min(raw.height, (word.top + word.height) * scale)
+                x0, y0 = min(x0, x1), min(y0, y1)
+                result.append(
+                    Word(
+                        text=word.text,
+                        bbox=(x0, y0, x1, y1),
+                        block=word.block,
+                        line=row,
+                        source_line=word.line,
+                        confidence=word.confidence,
+                    )
+                )
+    return Page(number=raw.number, width=raw.width, height=raw.height, words=result, source="ocr")
+
+
+def read_pdf(data: bytes, *, ocr_pages: bool = True) -> list[Page]:
+    """Every page of a PDF with the words of its text layer. Raises ValueError if unreadable.
+
+    A page with no text layer is read by OCR (:mod:`releasegate_docai.ocr`) when it is
+    available and ``ocr_pages`` is true; its words then carry the recognizer's confidence
+    and the page's ``source`` is ``"ocr"``. Otherwise the page has no words.
+    """
     pages: list[Page] = []
+    sha256: str | None = None
     for raw in pdf.text_pages(data):
-        words = [
-            Word(text=text, bbox=(x0, y0, max(x0, x1), max(y0, y1)), block=block, line=number)
-            for number, line in enumerate(_lines(raw.words))
-            for x0, y0, x1, y1, text, block in line
-        ]
-        pages.append(Page(number=raw.number, width=raw.width, height=raw.height, words=words))
+        page = _text_layer_page(raw)
+        if not page.words and ocr_pages and ocr.ocr_available():
+            sha256 = sha256 or sha256_hex(data)
+            page = _ocr_page(data, sha256, raw) or page
+        pages.append(page)
     return pages

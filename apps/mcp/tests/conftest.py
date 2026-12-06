@@ -33,6 +33,7 @@ def make_settings(**overrides: object) -> McpSettings:
         "mcp_token": None,
         "revision_comparison_enabled": False,
         "executive_brief_enabled": False,
+        "release_evidence_enabled": False,
         "policies_dir": POLICIES,
         "corpus_dir": SYNTHETIC,
     }

@@ -10,7 +10,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 from releasegate_docai.pages import Page, Word, read_pdf
 
-from .conftest import DATA, document, text_pdf
+from .conftest import DATA, document, needs_ocr, text_pdf
 
 TOLERANCE = 2.0
 
@@ -79,10 +79,34 @@ def test_a_committed_purchase_order_reads_its_number_inside_the_page() -> None:
 def test_an_image_only_scan_has_no_text_layer() -> None:
     scans = sorted(DATA.glob("*/*/*_scanned.pdf"))
     assert scans
-    pages = read_pdf(scans[0].read_bytes())
+    pages = read_pdf(scans[0].read_bytes(), ocr_pages=False)
     assert pages
     assert not any(p.has_text_layer for p in pages)
     assert all(p.words == [] for p in pages)
+
+
+@needs_ocr
+def test_a_scan_is_read_by_ocr_with_word_confidence_and_page_boxes() -> None:
+    data = (DATA / "EPSILON/SWGR-E101/262300-101_RevA_reviewed_scanned.pdf").read_bytes()
+    pages = read_pdf(data)
+    assert [p.source for p in pages] == ["ocr", "ocr"]
+    assert not any(p.has_text_layer for p in pages)
+    first = pages[0]
+    lines = first.text().splitlines()
+    assert "TECHNICAL DATA SUBMITTAL" in lines
+    assert "Main bus ampacity 4000 A" in lines  # label and value join into one row
+    assert any(line.endswith("SHOP DRAWING REVIEW") for line in lines)
+    for word in first.words:
+        x0, y0, x1, y1 = word.bbox
+        assert 0 <= x0 <= x1 <= first.width + TOLERANCE
+        assert 0 <= y0 <= y1 <= first.height + TOLERANCE
+        assert 0 <= word.confidence <= 1
+    assert min(w.confidence for w in first.words) < 1.0
+
+
+def test_with_ocr_off_a_scan_keeps_no_words(no_ocr: None) -> None:
+    data = (DATA / "EPSILON/SWGR-E101/262300-101_RevA_reviewed_scanned.pdf").read_bytes()
+    assert all(p.words == [] for p in read_pdf(data))
 
 
 def test_bad_input_is_rejected() -> None:

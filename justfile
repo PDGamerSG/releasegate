@@ -55,6 +55,20 @@ graph-sync *args:
 graph-export:
     uv run python -m releasegate_graph export data/synthetic --out-dir apps/web/public/graph
 
+# Judge demo: switchgear SWGR-A through the MCP server, approved, changed and unreviewed
+demo:
+    uv run python scripts/demo_switchgear.py
+
+# Run the engine over Project Alpha and rebuild the web app's snapshot and page renders
+engine-export:
+    rm -f apps/web/public/evidence/*.png
+    uv run python -m releasegate_worker web-export data/synthetic/ALPHA \
+        --as-of 2026-12-07T09:00:00+05:30 --out apps/web/src/preview/engine/alpha.json \
+        --image-dir apps/web/public/evidence
+
+# Rebuild every web snapshot from a fresh engine run
+web-snapshots: engine-export drafts-export calendar-export views-export
+
 # Rebuild the web app's draft snapshot: preview envelopes through draft_actions
 drafts-export:
     #!/usr/bin/env bash
@@ -74,6 +88,20 @@ calendar-export:
     uv run python -m releasegate_actions.calendar_export "$envelopes" \
         --json apps/web/src/preview/calendar.json --ics apps/web/public/calendar/alpha.ics
 
-# Start the whole stack locally
+# Rebuild the web app's weekly brief and printable evidence packets from the preview envelopes
+views-export:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    envelopes="$(mktemp)"
+    trap 'rm -f "$envelopes"' EXIT
+    node apps/web/scripts/export-preview-envelopes.mjs > "$envelopes"
+    uv run python -m releasegate_actions.views_export "$envelopes" \
+        --brief apps/web/src/preview/brief.json --evidence-dir apps/web/public/packets
+
+# Build and start the whole stack: web on 3000, API on 8000, MCP on 8001, seeded on start
 up:
     docker compose -f deploy/docker-compose.yml up --build
+
+# Stop the whole stack (data volumes are kept)
+down:
+    docker compose -f deploy/docker-compose.yml down

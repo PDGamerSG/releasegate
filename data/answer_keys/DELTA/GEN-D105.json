@@ -1,0 +1,63 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "DELTA",
+  "package_tag": "GEN-D105",
+  "as_of": "2026-12-07",
+  "expected_status": "blocked",
+  "failing_rules": [
+    "R6"
+  ],
+  "unresolved_rules": [],
+  "handoff_role": "engineer_of_record",
+  "release_date_range": null,
+  "rationale": "The project engineer stamped Rev A under a delegation from the engineer of record that ended the day before, so the approval is not authorized.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "DELTA/GEN-D105/263213-105_RevA_reviewed.pdf",
+      "sha256": "67627008d850f6cfffeb9e257923fe1c16dcbebd5bbe4cbdc473cbd631170ddf"
+    },
+    {
+      "path": "DELTA/GEN-D105/DEL-D105.pdf",
+      "sha256": "1a1e89eed317cbc2a0f6d1380f5214a181c365ba4986d2898d6d394f3c53d549"
+    },
+    {
+      "path": "DELTA/GEN-D105/DT-510.pdf",
+      "sha256": "c698d2e8bd165700821e6304178d5b0181b153f84db26183fab5a58bcfdccc58"
+    },
+    {
+      "path": "DELTA/GEN-D105/PO-DEL-2315_rev0.pdf",
+      "sha256": "a68976d1f55237162353eb146c2924fd6fdc2a084f592658fd9d3be768fc9ce4"
+    },
+    {
+      "path": "DELTA/GEN-D105/QT-4835.pdf",
+      "sha256": "e3bf7ae60b786412933949797c0ecc45246fa1eb9b2674d2fdc1dacb4d2317c8"
+    },
+    {
+      "path": "DELTA/GEN-D105/RT-GEN-D105-A.pdf",
+      "sha256": "3417a17e4f1d230c067090a44bbe7175a3d12dfa606930fe3d050be41170d2d8"
+    },
+    {
+      "path": "DELTA/project/DELTA-GC-004_excerpt.pdf",
+      "sha256": "f2a73b1517f5d8219429a883ea648547425f511d6525e9bbb92a10fc5de587db"
+    },
+    {
+      "path": "DELTA/project/DELTA_PD_log.xlsx",
+      "sha256": "d8b748c57e7089837cb2c636c820503bc30e63d3e90e02741e8081f5a0d77375"
+    },
+    {
+      "path": "DELTA/project/DELTA_authority_matrix_rev0.xlsx",
+      "sha256": "21b49c6f28cf0ebb19b2d63e3119b04655a0cbd837d20e098361769705915c62"
+    },
+    {
+      "path": "DELTA/project/DELTA_schedule.xer",
+      "sha256": "6fc3f63931090109245d1fde49455abc56d94797043342624a44f1c07b37ca63"
+    },
+    {
+      "path": "DELTA/project/DELTA_schedule.xml",
+      "sha256": "a74915e20369c6468f97e5e04e4c4724391787c3868e3d2c483a511a1980bf00"
+    }
+  ]
+}

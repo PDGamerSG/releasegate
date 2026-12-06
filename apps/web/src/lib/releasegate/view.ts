@@ -29,6 +29,8 @@ export interface PdfDocument {
   file: string;
   title: string;
   sha256: string;
+  /** The engine's classification, e.g. `purchase_order`. */
+  doc_type?: string;
   /** Page size in PDF points; bboxes use the same space. */
   width: number;
   height: number;
@@ -43,6 +45,8 @@ export interface EmailDocument {
   file: string;
   title: string;
   sha256: string;
+  /** The engine's classification, e.g. `purchase_order`. */
+  doc_type?: string;
   from: string;
   to: string;
   cc?: string;
@@ -58,6 +62,8 @@ export interface SheetDocument {
   file: string;
   title: string;
   sha256: string;
+  /** The engine's classification, e.g. `purchase_order`. */
+  doc_type?: string;
   sheet: string;
   header: string[];
   /** Spreadsheet rows with their 1-based row numbers. */
@@ -70,8 +76,9 @@ export type SourceDocument = PdfDocument | EmailDocument | SheetDocument;
 export type WindowResult = {
   clock_basis: "from_release" | "from_drawing_approval" | "aro" | "unstated";
   week_type: "calendar" | "working" | "unstated";
-  lead_time_weeks: [number, number];
-  ros_date: string;
+  /** Shortest and longest quoted lead time; null when no quote states one. */
+  lead_time_weeks: number[] | null;
+  ros_date: string | null;
   transit_days: number | null;
   transit_source: "quote" | "policy_default" | "unknown";
   site_buffer_days: number;
@@ -79,9 +86,26 @@ export type WindowResult = {
   optimistic_release: string | null;
   slack_days: number | null;
   optimistic_slack_days: number | null;
+  /** The package's activity in the project schedule, when the schedule links one. */
+  schedule_activity?: { activity_code: string; total_float_days: number | null; critical: boolean | null } | null;
 };
 
-export type ConfigState = "match" | "mismatch" | "missing" | "changed_after_approval";
+/** `match_configuration`'s status of one attribute, or a change the approval does not cover. */
+/** "30–36" for a quoted lead-time range, or null when no quote states one. */
+export function leadRange(w: WindowResult): string | null {
+  const weeks = w.lead_time_weeks;
+  if (!weeks || weeks.length === 0) return null;
+  const lo = Math.min(...weeks);
+  const hi = Math.max(...weeks);
+  return lo === hi ? `${hi}` : `${lo}–${hi}`;
+}
+
+/** The longest quoted lead time in weeks, or null. */
+export function longestLead(w: WindowResult): number | null {
+  return w.lead_time_weeks && w.lead_time_weeks.length > 0 ? Math.max(...w.lead_time_weeks) : null;
+}
+
+export type ConfigState = "match" | "mismatch" | "missing" | "unreadable" | "review" | "changed_after_approval";
 
 export interface ConfigSide {
   value: string | null;

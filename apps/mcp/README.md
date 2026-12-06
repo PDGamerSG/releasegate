@@ -4,9 +4,11 @@ The MCP server. It exposes the ReleaseGate specialists as tools so that Amber, C
 
 It is built on the official MCP Python SDK 2.x (`MCPServer`, formerly FastMCP).
 
+Ask `assess_package` first: it takes a package's files and returns the release decision, both sides of any cited mismatch, who must act, the release window and the drafted requests. The other tools run one step each.
+
 Every tool is read-only:
 - No tool writes, sends or contacts anyone.
-- No model is called. The classifier and the PO reader run deterministic rules over the text layer.
+- No model is called. The classifier and the document readers run deterministic rules over the text layer.
 
 ## Tools
 
@@ -14,14 +16,20 @@ Every tool is read-only:
 |---|---|---|
 | `classify_document` | `file_name`, `content_base64` | Document type, confidence, the words that decided it, sha256 and `doc_id`. `needs_human` when the type is unknown or the confidence is below 0.6. |
 | `extract_purchase_order` | `file_name`, `content_base64`, optional `package_type` | A `PoRevision` record. Every value cites page, box and quote, and values not printed in the document are dropped and listed as issues. `needs_human` when the number or revision cannot be read. |
+| `assess_package` | `project_id`, `package_id`, `as_of` (with a zone), `files` (as for `ingest_documents`), optional `package_type` and `synthetic_data` | **Start here.** One call from the files to the answer: `decision` (`ready`, `ready_partial`, `blocked` or `needs_human`), the `ingest`, `readiness`, `configuration`, `window` and `drafts` envelopes, the files it could not read, `timing_ms` and `model_cost_usd`. It chains tools 1, 6, 3, 7 and 9 exactly as below. |
+| `ingest_documents` (tool 1) | `project_id`, `package_id`, `as_of` (with a zone), `files` (1 to 100, each `file_name` and `content_base64`, 60 MB together), optional `package_type` and `synthetic_data` | `envelope` (a `releasegate/1.0` envelope, `needs_human` with a hand-off to the document controller when a file cannot be classified) and `result`: the `PackageRecords` snapshot, one report per file (type, the words that decided it, readers run, record counts, `duplicate_of`), every extraction issue and the unknown files. See [`packages/docai`](../../packages/docai/README.md#ingestion-releasegate_docaiingest). |
 | `resolve_controlling_records` (tool 2) | `records`: a `PackageRecords` snapshot | A `releasegate/1.0` envelope |
 | `match_configuration` (tool 3) | `records` | A `releasegate/1.0` envelope |
 | `check_authority` (tool 4) | `records` | A `releasegate/1.0` envelope |
 | `track_review_notes` (tool 5) | `records` | A `releasegate/1.0` envelope |
+| `check_release_readiness` (tool 6) | `records` | The release decision as a `releasegate/1.0` envelope: `ready`, `ready_partial`, `blocked` or `needs_human`, one finding per rule result, hand-offs, and `result.proof_trace` for R1 to R10. See [`packages/rules`](../../packages/rules/README.md#release-decision-tool-6-check_release_readiness). |
+| `compute_release_window` (tool 7) | `records`, optional `readiness`: the package's `check_release_readiness` envelope | A `releasegate/1.0` envelope whose `result` gives `latest_release`, `optimistic_release`, `slack_days`, the binding event, the package's schedule float and delay cost, and every input with its source. `needs_human` with the supplier's question when the quote's clock basis or week type is missing or ambiguous. See [`packages/schedule`](../../packages/schedule/README.md). |
+| `rank_release_priority` (tool 8) | `envelopes`: up to 400 readiness and window envelopes of any packages and projects | A `releasegate/1.0` envelope whose `result.rows` rank the packages by SPEC §7.2, each with `next_action`, `owner_role`, `due_date` and evidence |
 | `draft_actions` (tool 9) | `envelopes`: 1 to 20 envelopes from the tools above, for one package | A `releasegate/1.0` envelope whose `result.drafts` are cited requests and RFIs, and a release letter only from a ready verdict. Nothing is sent. See [`packages/actions`](../../packages/actions/README.md). |
 | `calendar_events` | `envelopes`: 1 to 200 envelopes from any packages of a project | A `CalendarResult`: each hand-off due date and each window's latest and optimistic release date as a cited all-day event, earliest first, and the windows that gave no date. See [ADR 0009](../../docs/decisions/0009-release-calendar.md). |
 | `compare_revisions` (preview) | `snapshots` with two `resolve_controlling_records` envelopes for one package | A `RevisionComparison` with cited before-and-after values, unknowns and both runs' original hand-offs. Set `RG_REVISION_COMPARISON_ENABLED=true` to register the tool. See [ADR 0010](../../docs/decisions/0010-revision-comparison.md). |
 | `executive_brief` (preview) | `envelopes` with readiness verdicts and optional release-window results | A seven-day `ExecutiveBrief` with source runs, findings, hand-offs and cited dates. Set `RG_EXECUTIVE_BRIEF_ENABLED=true` to register the tool. See [ADR 0011](../../docs/decisions/0011-executive-brief.md). |
+| `release_evidence_packet` (preview) | `verdict` plus optional matching `controlling_records` and a `newer_verdict` | A `ReleaseEvidencePacket` that retains the supplied decision, document versions, citations and hand-offs. Set `RG_RELEASE_EVIDENCE_ENABLED=true` to register the tool. See [ADR 0012](../../docs/decisions/0012-release-evidence-packet.md). |
 | `graph_overview` | none | The projects and node and link counts of the evidence graph, and which source answered |
 | `graph_project` | `project`, optional `package` | One project's documents, orders, packages, vendors and people, with their links |
 | `graph_neighborhood` | `node_id`, `depth` (1 or 2), `limit` | A node and what lies within one or two links of it |
@@ -34,7 +42,8 @@ How the package tools work:
 - Each tool loads the project's policy from `policies/<project>.yaml` and resolves the controlling records first. The envelope it returns is the same one the rules package builds and tests; the server adds only the run id and `timing_ms`.
 - A project with no policy file is refused with a tool error. The server never falls back to a default policy.
 - The tools take a records snapshot because the stored records and the decision endpoints (RG-064) do not exist yet. When they do, the tools will also accept `project_id`, `package_id` and `as_of`.
-- `ingest_documents`, `check_release_readiness`, `compute_release_window` and `rank_release_priority` register here as they land. No tool on this server returns `ready`.
+- `check_release_readiness` runs tools 2 to 5 and every rule class exported by `releasegate_rules.checks`, R1 to R10. It answers `ready` only when all ten rules pass with cited evidence. No other tool returns `ready`.
+- `compute_release_window` loads the policy the same way but does not resolve the controlling records; a readiness verdict passed with it must be for the same project and package.
 
 The graph tools read Neo4j when `RG_NEO4J_URI` or `RG_NEO4J_HOST` is set. Otherwise they project the folders under `RG_CORPUS_DIR` in memory, with the same projection that fills Neo4j. That projection starts in the background when the server starts and takes about 7 seconds.
 

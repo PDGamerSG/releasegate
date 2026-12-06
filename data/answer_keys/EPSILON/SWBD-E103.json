@@ -1,0 +1,91 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "EPSILON",
+  "package_tag": "SWBD-E103",
+  "as_of": "2026-12-07",
+  "expected_status": "blocked",
+  "failing_rules": [
+    "R2"
+  ],
+  "unresolved_rules": [],
+  "handoff_role": "engineer_of_record",
+  "release_date_range": null,
+  "rationale": "The approval stamp on the Rev C submittal names Rev B, so the controlling Rev C has no review.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "EPSILON/SWBD-E103/262413-103_RevA_comments.pdf",
+      "sha256": "978219009449319100cd5db686cdb85f756d0d32360d9efc345cf4b8f995fb3b"
+    },
+    {
+      "path": "EPSILON/SWBD-E103/262413-103_RevA_reviewed.pdf",
+      "sha256": "256fb222f6b9eca02512d319b18d6482b810ccb09cb0700f78bbc4123315dfeb"
+    },
+    {
+      "path": "EPSILON/SWBD-E103/262413-103_RevB_comments.pdf",
+      "sha256": "5dafa592abe6e58d5b0b664a31b05d141ef499b4061b6e2135dd4ee7843f2a90"
+    },
+    {
+      "path": "EPSILON/SWBD-E103/262413-103_RevB_reviewed.pdf",
+      "sha256": "951127554cf99b1f9d0eb174ceef7301fa0f6a07d1d807ac28285e9072c7f018"
+    },
+    {
+      "path": "EPSILON/SWBD-E103/262413-103_RevC_reviewed_fax.pdf",
+      "sha256": "a5a9bd671e516f02ea6d2dc158b7ac1b238abb656e76364b28f3588a2b58f644"
+    },
+    {
+      "path": "EPSILON/SWBD-E103/EPO-2310_rev0.pdf",
+      "sha256": "069c6995604d5c231ac9faedf5c543ad6accbe40a885e502a02b22d21e237141"
+    },
+    {
+      "path": "EPSILON/SWBD-E103/ET-506.pdf",
+      "sha256": "3bae2b27dda35f0994ba7100c1b2def57527a52ff320e18c000a3a508a5bf6a8"
+    },
+    {
+      "path": "EPSILON/SWBD-E103/ET-507.pdf",
+      "sha256": "36d419752a5ab603a28b09b35e4d090830e73a3a99cb9d6076f8f9501c8dc594"
+    },
+    {
+      "path": "EPSILON/SWBD-E103/ET-508.pdf",
+      "sha256": "64352f5edc85121667502e82d520dd75d9a1110b6d4adce30058b961947165c2"
+    },
+    {
+      "path": "EPSILON/SWBD-E103/OFFER-4822.pdf",
+      "sha256": "5b2bc46a3373c5a85d5c9286acd675aeb30c86cc94fd2607250e569692b2c166"
+    },
+    {
+      "path": "EPSILON/SWBD-E103/RT-SWBD-E103-A.pdf",
+      "sha256": "678bfe08e6fc6c59c82c8a289ebb34f92b9e8d47d2ab894562c0cff581f653e1"
+    },
+    {
+      "path": "EPSILON/SWBD-E103/RT-SWBD-E103-B.pdf",
+      "sha256": "b3b4251fd04cc49629a2c93a86f70f17ef5b0bee8ab87c3a26c59028c59a2654"
+    },
+    {
+      "path": "EPSILON/SWBD-E103/RT-SWBD-E103-C.pdf",
+      "sha256": "ebebf5e1077230bc814729d7353944790213430a050c1a1cee3dfcfb6b97f437"
+    },
+    {
+      "path": "EPSILON/project/EPSILON-EPC-005_excerpt.pdf",
+      "sha256": "f28410ceeb7eaeccacbccf511b81ee9356b42f6435702e18329c2eca48ea48c7"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_PD_log.xlsx",
+      "sha256": "0c91f61b4d478b4e2c4b61ede55a56648f2c00b9c547ffc51f6e960e083f94c4"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_authority_matrix_rev0.xlsx",
+      "sha256": "e5134cbb386e15b607d6e3f45d5ea133b6a798fc43dbb08db26b2de4a6256dce"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_schedule.xer",
+      "sha256": "f2754f92a088a1b10e0ce8e9aa96b322ffc3f8300a62f51c2b0c5e5671962a1e"
+    },
+    {
+      "path": "EPSILON/project/EPSILON_schedule.xml",
+      "sha256": "d1f2a3102f220e80b9ebd29df99bf42f7bfbe6bc7df9d3338b61a0428916eb35"
+    }
+  ]
+}

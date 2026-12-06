@@ -1,0 +1,59 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "DELTA",
+  "package_tag": "GEN-D109",
+  "as_of": "2026-12-07",
+  "expected_status": "needs_human",
+  "failing_rules": [],
+  "unresolved_rules": [
+    "R3"
+  ],
+  "handoff_role": "document_controller",
+  "release_date_range": null,
+  "rationale": "The only copy of the stamped Rev A return is a badly degraded scan; the disposition and reviewer cannot be read. A rescan or the original is needed.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "DELTA/GEN-D109/263213-109_RevA_reviewed_scanned.pdf",
+      "sha256": "83ad1b241054bc4ea6eb90a77cc6b52353c1a7f382e6c6cc9e229197d413268b"
+    },
+    {
+      "path": "DELTA/GEN-D109/DT-518.pdf",
+      "sha256": "2034ebc8166d0d887ccdcb2c3eee2eb5204293be138e648cf098cd450ef39f96"
+    },
+    {
+      "path": "DELTA/GEN-D109/PO-DEL-2327_rev0.pdf",
+      "sha256": "6bd9ec0b580987af43c320b789d173c64fa5f5205b45a46c8de4b485da80aeba"
+    },
+    {
+      "path": "DELTA/GEN-D109/QT-4863.pdf",
+      "sha256": "1198d6d511d8705ed84360232c7fe4250cbfb55e7ed56706d2e598f15ea1a2fc"
+    },
+    {
+      "path": "DELTA/GEN-D109/RT-GEN-D109-A.pdf",
+      "sha256": "183d498a87a3b2edd3bcdf23746d085b9ffca2b8c475fc9e3614c5b2a60d8f07"
+    },
+    {
+      "path": "DELTA/project/DELTA-GC-004_excerpt.pdf",
+      "sha256": "f2a73b1517f5d8219429a883ea648547425f511d6525e9bbb92a10fc5de587db"
+    },
+    {
+      "path": "DELTA/project/DELTA_PD_log.xlsx",
+      "sha256": "d8b748c57e7089837cb2c636c820503bc30e63d3e90e02741e8081f5a0d77375"
+    },
+    {
+      "path": "DELTA/project/DELTA_authority_matrix_rev0.xlsx",
+      "sha256": "21b49c6f28cf0ebb19b2d63e3119b04655a0cbd837d20e098361769705915c62"
+    },
+    {
+      "path": "DELTA/project/DELTA_schedule.xer",
+      "sha256": "6fc3f63931090109245d1fde49455abc56d94797043342624a44f1c07b37ca63"
+    },
+    {
+      "path": "DELTA/project/DELTA_schedule.xml",
+      "sha256": "a74915e20369c6468f97e5e04e4c4724391787c3868e3d2c483a511a1980bf00"
+    }
+  ]
+}

@@ -6,9 +6,22 @@ from __future__ import annotations
 from pathlib import Path
 
 import pymupdf
+import pytest
+
+from releasegate_docai.ocr import ocr_available
 
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "data" / "synthetic"
+
+
+needs_ocr = pytest.mark.skipif(not ocr_available(), reason="Tesseract is not installed")
+"""For tests of what OCR reads; they run wherever the ``tesseract`` binary is."""
+
+
+@pytest.fixture
+def no_ocr(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Turn OCR off, so a scan reads as it would where Tesseract is not installed."""
+    monkeypatch.setenv("RG_OCR", "off")
 
 
 def document(path: str) -> bytes:

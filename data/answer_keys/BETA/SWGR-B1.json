@@ -1,0 +1,69 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "BETA",
+  "package_tag": "SWGR-B1",
+  "as_of": "2026-12-07",
+  "expected_status": "ready",
+  "failing_rules": [],
+  "unresolved_rules": [],
+  "handoff_role": null,
+  "release_date_range": null,
+  "rationale": "Make corrections noted with two comments: a lineup length difference to confirm on site (dimensional) and a missing revision cloud (editorial). Beta's policy makes both categories non-blocking. The faxed return is a copy of the same stamp.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "BETA/SWGR-B1/262300-018_Rev0_comments.pdf",
+      "sha256": "8dc0c7cb5a9c565d98e6be98c79e3db7a7c249f0223ab7e31d00a2ea13a3357a"
+    },
+    {
+      "path": "BETA/SWGR-B1/262300-018_Rev0_reviewed.pdf",
+      "sha256": "82b6a5bf008b9c6c9a6bea9eff4da7d8a98e1918812320dd272a2cee617b94eb"
+    },
+    {
+      "path": "BETA/SWGR-B1/262300-018_Rev0_reviewed_fax.pdf",
+      "sha256": "34810426c6d516a50fbdf6f90d95f0d121e607f215087f11f4281f94b4a6757b"
+    },
+    {
+      "path": "BETA/SWGR-B1/PO-BETA-2002_rev0.pdf",
+      "sha256": "cba697ce0f9f18235b6736c937d06944159e9c7c74696f96b2d223185cecb631"
+    },
+    {
+      "path": "BETA/SWGR-B1/RT-SWGR-B1-0.pdf",
+      "sha256": "2ddc10be2db963caa276d0ed27ba5b3ccc79a4e53358e8f40de7e177ba0b9ee4"
+    },
+    {
+      "path": "BETA/SWGR-B1/SG-24-1180.pdf",
+      "sha256": "680138d91e3fb3079223630f527b2cd7fd70b0d676076055845926a397c31166"
+    },
+    {
+      "path": "BETA/SWGR-B1/TX-3311.pdf",
+      "sha256": "0870bd9bd6a74b08d086a3c565a2b9eb7fbaec6feb4f56a35f0b2a32c8b49fff"
+    },
+    {
+      "path": "BETA/SWGR-B1/swgr-b1-deposit-1.eml",
+      "sha256": "d1dba8a044c6b163bb9b8605cacda682583cd5fcea4f19a86d7687b36584376a"
+    },
+    {
+      "path": "BETA/project/BETA-DB-014_excerpt.pdf",
+      "sha256": "b6f46bf30720aecc067991494154115c57a171af79c592fe31f58c8ae6511d20"
+    },
+    {
+      "path": "BETA/project/BETA_PD_log.xlsx",
+      "sha256": "ca1059f319199ded090a48890d907237eec2363fb5fc2deb95cbab3bde8b3eed"
+    },
+    {
+      "path": "BETA/project/BETA_authority_matrix_rev1.xlsx",
+      "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990"
+    },
+    {
+      "path": "BETA/project/BETA_schedule.xer",
+      "sha256": "7a21119851d27be949ec3802c05f4796d53046b30edc7707d43f849aa9a74bc1"
+    },
+    {
+      "path": "BETA/project/BETA_schedule.xml",
+      "sha256": "7fbb90960c01c4ba643a2e6b808ec0e2dfffb1436f04354250585871653e1d64"
+    }
+  ]
+}

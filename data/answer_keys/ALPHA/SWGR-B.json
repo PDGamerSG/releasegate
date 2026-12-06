@@ -1,0 +1,77 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "ALPHA",
+  "package_tag": "SWGR-B",
+  "as_of": "2026-12-07",
+  "expected_status": "ready_partial",
+  "failing_rules": [],
+  "unresolved_rules": [],
+  "handoff_role": null,
+  "release_date_range": null,
+  "rationale": "Rev B is still under review, but the owner's representative, who holds early-release authority, released sections 1 and 2 in writing. Only that scope may be released.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "ALPHA/SWGR-B/262300-004_RevA_comments.pdf",
+      "sha256": "7299f235e38c4996c720df679f3ba4cd3bcbb2cada92e4531cf2a75cd5818dd3"
+    },
+    {
+      "path": "ALPHA/SWGR-B/262300-004_RevA_reviewed.pdf",
+      "sha256": "bc6679924f8d886d14ca48a8b1577761c20365f818caeaec99c8ecae29e98d00"
+    },
+    {
+      "path": "ALPHA/SWGR-B/262300-004_RevB.pdf",
+      "sha256": "a14b9f7a69a31d483d5547fc559dd6d49c2391a97f3a5b64a44509e56098fa49"
+    },
+    {
+      "path": "ALPHA/SWGR-B/PO-ALPHA-1004_rev0.pdf",
+      "sha256": "aa98bbd083e534cabaebc7e94e4d3bc87a8038edcdba39f78faa89e5d151e25c"
+    },
+    {
+      "path": "ALPHA/SWGR-B/Q-SG-2240.pdf",
+      "sha256": "f2b09138750036f808c7b3b7061275fd2711d6b94ae7bfc2e0a4191509ad6168"
+    },
+    {
+      "path": "ALPHA/SWGR-B/RT-SWGR-B-A.pdf",
+      "sha256": "76f712067870074c89fd7655b5a87baf6f4ec2bce90915e771e0d08c15877cae"
+    },
+    {
+      "path": "ALPHA/SWGR-B/T-0171.pdf",
+      "sha256": "5430adeb120f4ed4983d0d19a2549e69186ff62ca6a8acd3b4724cf9c03d0733"
+    },
+    {
+      "path": "ALPHA/SWGR-B/T-0190.pdf",
+      "sha256": "e4078d5de41bbc1c756a25d87857a3a3ca61bd38574afd835b9c444e316e5cd9"
+    },
+    {
+      "path": "ALPHA/SWGR-B/swgr-b-early-release-1.eml",
+      "sha256": "5cc1a86b0e90510d4905b6912f3ec6a52588f179ea9986d8f3d8a3881937782a"
+    },
+    {
+      "path": "ALPHA/SWGR-B/swgr-b-early-release-2.eml",
+      "sha256": "8897bfc3d98a10326c5913770abc37f1e6d1902577e1b6099860afc3651ddbc1"
+    },
+    {
+      "path": "ALPHA/project/ALPHA-GC-001_excerpt.pdf",
+      "sha256": "6dc4d573f44891960d3af6541f5ea479a387d485e13c421db95737287103afc7"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_PD_log.xlsx",
+      "sha256": "1303f3cd541071ab0b64a71cfd9b1b125852fcd8eafe7d5fc8188377bf80a0d0"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_authority_matrix_rev0.xlsx",
+      "sha256": "dffb79daae3a2944f02309f43d823c0b443f4e0f75e6a599e637af37b286ad71"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_schedule.xer",
+      "sha256": "e2ad12b7944bde7f7abbfd76fa04684ae152a3ab535dfc1a30defa043ced1931"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_schedule.xml",
+      "sha256": "49df41d3135459d0c8ae466471fe027e486dd8ebb661f3df8c5e81a9218a940c"
+    }
+  ]
+}

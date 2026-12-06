@@ -226,12 +226,12 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): PO header, revision and execution status · line items mapped to catalog attributes · tests on both layouts and all revision series
   - Done when: field accuracy on Alpha POs is 98% or more, and every field is grounded.
 
-- [ ] **RG-036 · Submittal and transmittal extractor**
+- [x] **RG-036 · Submittal and transmittal extractor**
   - Branch: `feat/docai-submittal` · Depends: RG-029, RG-031, RG-034
   - Commits (3): submittal revision and sheet index · attribute tables mapped to the catalog · native stamp text (disposition, reviewer, date, revision)
   - Done when: native stamps are read correctly on every disposition variant.
 
-- [ ] **RG-037 · Review note extractor**
+- [x] **RG-037 · Review note extractor**
   - Branch: `feat/docai-review-notes` · Depends: RG-036, RG-008
   - Commits (2): numbered note extraction with locations · blocking classification, where the model proposes and the policy decides
   - Done when: each note is a separate record, and how it was classified traces back to a policy rule.
@@ -240,18 +240,19 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Branch: `feat/docai-ocr` · Depends: RG-027
   - Commits (2): PaddleOCR PP-OCRv5 wrapper producing the same word model · detection of pages with no text layer, routing them to OCR
   - Done when: scanned Alpha pages produce words with bounding boxes, OCR confidence is carried through, and mild scans and photos join the classifier's 98% measure.
+  - Status (6 Dec, partial, PR #71): Tesseract replaces PaddleOCR ([ADR 0013](decisions/0013-ocr-tesseract.md)). Pages with no text layer are OCR'd into the same word model with boxes and confidence, the rules refuse values read below `min_ocr_confidence`, and the API and MCP images and CI install Tesseract. Still open: measuring the classifier on mild scans and photos against the 98% bar.
 
 - [ ] **RG-039 · Stamp reader**
   - Branch: `feat/docai-stamp-reader` · Depends: RG-036, RG-038
   - Commits (3): stamp region detection · vision-model reading of the ticked disposition, initials, date and revision · cross-check against OCR, where disagreement gives `unresolved`
   - Done when: on the degraded-scan set, no stamp is read with the wrong disposition, and unreadable stamps give `needs_human`.
 
-- [ ] **RG-040 · Quote extractor**
+- [x] **RG-040 · Quote extractor**
   - Branch: `feat/docai-quotes` · Depends: RG-029, RG-034
   - Commits (2): lead-time range, clock basis, validity, transit and Incoterms · ambiguity detection that produces the supplier question
   - Done when: a quote with an ambiguous basis is always flagged, and never assigned a basis.
 
-- [ ] **RG-041 · Authority and delegation extractor**
+- [x] **RG-041 · Authority and delegation extractor**
   - Branch: `feat/docai-authority` · Depends: RG-032, RG-033, RG-034
   - Commits (2): authority matrix rows · delegation letters and emails with start date, end date, scope and value limit
   - Done when: every delegation in the synthetic set is extracted with its date window.
@@ -260,8 +261,9 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Branch: `feat/schedule-importers` · Depends: RG-032
   - Commits (3): P6 XER import through `xerparser` · MS Project XML import · P&D log spreadsheet import, with row citations
   - Done when: all three formats produce the same activity records for the same synthetic project.
+  - Status (6 Dec, partial, PR #71): P6 XER and MS Project XML import into the same activity records, checked on every synthetic schedule. Still open: the P&D log spreadsheet importer.
 
-- [ ] **RG-043 · Ingestion pipeline and `ingest_documents`**
+- [x] **RG-043 · Ingestion pipeline and `ingest_documents`**
   - Branch: `feat/docai-pipeline` · Depends: RG-030 to RG-042, RG-011
   - Commits (3): pipeline (deduplicate, classify, route, extract, ground, persist) · idempotent re-runs keyed by document hash and prompt version · `ingest_documents` service function returning the envelope
   - Done when: ingesting Alpha twice makes no new model calls the second time, and every record cites its source.
@@ -299,37 +301,37 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): note lifecycle (open, closed, superseded) · linking closure evidence from emails, revised sheets and RFIs · checking the closer's authority
   - Done when: a closure from an unauthorized person does not close the note.
 
-- [ ] **RG-049 · Rules R1–R3**
+- [x] **RG-049 · Rules R1–R3**
   - Branch: `feat/rules-r1-r3` · Depends: RG-045
   - Commits (3): R1, the controlling PO revision is executed · R2, the controlling submittal revision is identified · R3, the disposition permits fabrication
   - Done when: each rule has pass, fail and unresolved tests, taken from [SPEC §6](SPEC.md#6-release-decision-rules).
 
-- [ ] **RG-050 · Rules R4–R6**
+- [x] **RG-050 · Rules R4–R6**
   - Branch: `feat/rules-r4-r6` · Depends: RG-046, RG-047, RG-048
   - Commits (3): R4, approved-as-noted notes are closed · R5, the configuration matches · R6, approver authority
   - Done when: each rule has pass, fail and unresolved tests.
 
-- [ ] **RG-051 · Rules R7–R10**
+- [x] **RG-051 · Rules R7–R10**
   - Branch: `feat/rules-r7-r10` · Depends: RG-044
   - Commits (4): R7, later addenda · R8, commercial prerequisites (optional by policy) · R9, early or partial release scope · R10, evidence completeness
   - Done when: R9 produces an exact released scope, and R10 catches any prerequisite without a source.
 
-- [ ] **RG-052 · Decision aggregator and invariants**
+- [x] **RG-052 · Decision aggregator and invariants**
   - Branch: `feat/rules-aggregator` · Depends: RG-049 to RG-051
   - Commits (3): status aggregation (blocked, needs_human, ready_partial, ready) · listing every failing rule, not just the first · `hypothesis` invariant: no combination of inputs yields `ready` unless every rule passes with evidence
   - Done when: the invariant test runs 10,000 or more generated examples in CI.
 
-- [ ] **RG-053 · Confidence model**
+- [x] **RG-053 · Confidence model**
   - Branch: `feat/rules-confidence` · Depends: RG-052, RG-034
   - Commits (2): confidence built from grounding, extraction agreement, rule determinism and completeness · `confidence_basis` codes, with documentation
   - Done when: confidence never comes from model self-rating, and it is monotonic in the evidence quality signals.
 
-- [ ] **RG-054 · Hand-off builder**
+- [x] **RG-054 · Hand-off builder**
   - Branch: `feat/rules-handoff` · Depends: RG-052
   - Commits (2): role selection for each failing or unresolved rule · question and evidence-needed templates, with variables filled from the findings
   - Done when: every `blocked` and `needs_human` verdict in the synthetic set carries a hand-off.
 
-- [ ] **RG-055 · `check_release_readiness` service**
+- [x] **RG-055 · `check_release_readiness` service**
   - Branch: `feat/rules-readiness-service` · Depends: RG-052 to RG-054, RG-011
   - Commits (3): orchestration of tools 2–5 and the rules · versioned verdict persistence with the input snapshot hash · replay endpoint logic, with a test that replays every Alpha verdict
   - Done when: the Alpha verdicts match the demo script, and replays are identical.
@@ -341,17 +343,17 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Commits (3): working-day calendars with holidays · conversion between calendar weeks and working weeks · `hypothesis` property tests (adding then subtracting is identity, and results are monotonic)
   - Done when: an unstated week type raises a typed "basis needed" result, and never defaults silently.
 
-- [ ] **RG-057 · `compute_release_window`**
+- [x] **RG-057 · `compute_release_window`**
   - Branch: `feat/schedule-release-window` · Depends: RG-056, RG-040
   - Commits (3): conservative and optimistic dates for each clock basis · review-cycle handling when a resubmittal is needed · output with every input cited and policy defaults labeled `assumption`
   - Done when: hand-calculated cases from [SPEC §7.1](SPEC.md#71-release-window-compute_release_window) pass, including negative slack.
 
-- [ ] **RG-058 · Critical path and float**
+- [x] **RG-058 · Critical path and float**
   - Branch: `feat/schedule-cpm` · Depends: RG-042
   - Commits (3): CPM forward and backward pass over the imported network · float calculation with calendars · check against the float values stored in the XER, with a mismatch warning
   - Done when: the float values match the generator's for every synthetic schedule.
 
-- [ ] **RG-059 · `rank_release_priority`**
+- [x] **RG-059 · `rank_release_priority`**
   - Branch: `feat/schedule-priority` · Depends: RG-055, RG-057, RG-058
   - Commits (3): sort keys from [SPEC §7.2](SPEC.md#72-priority-rank_release_priority) · next action, owner role and due date for each row · ranking across projects
   - Done when: the order is stable and deterministic, and ties are broken by package ID.
@@ -392,8 +394,8 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
       - stdio and streamable HTTP transports, and bearer-token authentication for HTTP;
       - read-only tools for document classification, PO extraction, tools 2 to 5 over a `PackageRecords` snapshot, and the evidence graph;
       - `releasegate-mcp` added to `render.yaml` ([ADR 0006](decisions/0006-mcp-server.md)).
+    - Done since (6 Dec, PR #71): tools 1 and 6 to 8 (`ingest_documents`, `check_release_readiness`, `compute_release_window`, `rank_release_priority`), plus `draft_actions` and the calendar.
     - Still open:
-      - tools 1 and 6 to 8, as they land;
       - reading stored records by `project_id`, `package_id` and `as_of` once RG-064 exists;
       - the Claude Desktop check against seeded data.
 
@@ -501,17 +503,17 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
 
 ## M7 · Evaluation lab (Fri 4 – Sun 6 Dec)
 
-- [ ] **RG-082 · Evaluation runner**
+- [x] **RG-082 · Evaluation runner**
   - Branch: `eval/runner` · Depends: RG-025, RG-055
   - Commits (3): case loader by split · runner that calls the real service functions (no shortcuts) · per-case result records, with full envelopes stored
   - Done when: `uv run python -m eval.run --split dev` runs every dev case.
 
-- [ ] **RG-083 · Evaluation metrics**
+- [x] **RG-083 · Evaluation metrics**
   - Branch: `eval/metrics` · Depends: RG-082
   - Commits (3): decision accuracy, false-ready count, coverage and hand-off rate · citation accuracy (does the cited region contain the value?) and release-date error · calibration by confidence bin, plus cost and latency percentiles
   - Done when: each metric has a unit test with a hand-computed example.
 
-- [ ] **RG-084 · Evaluation reports**
+- [x] **RG-084 · Evaluation reports**
   - Branch: `eval/reports` · Depends: RG-083
   - Commits (2): Markdown, JSON and HTML reports, listing misses · `eval/CHANGELOG.md` for key corrections
   - Done when: every miss in a report links to its case and envelope.
@@ -520,6 +522,7 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Branch: `ci/eval-gate` · Depends: RG-084, RG-028
   - Commits (2): pull-request gate on the dev split using cassettes · nightly live run against the API, with the report uploaded as an artifact
   - Done when: a pull request that adds a false-ready result fails the gate.
+  - Status (6 Dec, partial, PR #71): CI runs the dev split on every pull request and fails on a false ready against a frozen key, with the reports and envelopes uploaded. Still open: frozen dev keys (so the gate has something to score) and the nightly live run.
 
 - [ ] **RG-086 · First frozen held-out run**
   - Branch: `eval/heldout-run-1` · Depends: RG-085 and all of M2 to M4
@@ -542,8 +545,9 @@ All generated data is fictional and labeled synthetic. See [SPEC §18](SPEC.md#1
   - Branch: `build/dockerfiles` · Depends: RG-065, RG-070
   - Commits (3): multi-stage Dockerfiles for api, mcp and worker, running as non-root · web Dockerfile · image build in CI, with size and vulnerability scanning (Trivy)
   - Done when: the images build in CI, and none has critical vulnerabilities.
+  - Status (6 Dec, partial): the API, MCP and web images are multi-stage and non-root, CI builds them and fails on a fixable critical vulnerability, and the API and MCP images carry Tesseract. Still open: a worker image, which waits for RG-063.
 
-- [ ] **RG-090 · One-command stack**
+- [x] **RG-090 · One-command stack**
   - Branch: `build/compose-full` · Depends: RG-089, RG-069
   - Commits (2): the full Compose stack, with migrations and seeding on first start · `just up` and a README quick start, tested on a clean machine
   - Done when: `docker compose up` gives a seeded, working app at `localhost:3000`.
@@ -740,3 +744,8 @@ Add items here as they are taken from [`EXPANSION.md`](EXPANSION.md), using the 
   - Branch: `feat/executive-brief` · Depends on RG-203 and RG-065 (partial)
   - Changes include the briefing model, schemas, deterministic report and plain-text rendering, and opt-in REST and MCP entry points.
   - Done when: the brief uses the latest supplied verdict per package, keeps its original source, findings and hand-offs, reports cited deadlines against the seven-day reporting period, and keeps missing dates unknown. Partial release scope remains visible in the email-ready copy. The preview defaults to off. See [ADR 0011](decisions/0011-executive-brief.md).
+
+- [x] **RG-206 · Release evidence packet preview (E-24)**
+  - Branch: `feat/release-evidence-packet` · Depends on RG-204 and RG-065 (partial)
+  - Includes JSON, printable HTML, MCP and tests of the supplied-verdict export.
+  - Done when: the packet keeps the verdict, digest, citation locations and quotes, required hand-offs and optional matching controlling revisions. Document versions stay distinct and a later supplied verdict marks the packet superseded. The preview defaults to off. Live freshness and replay remain part of the stored-verdict work. See [ADR 0012](decisions/0012-release-evidence-packet.md).

@@ -1,0 +1,59 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "GAMMA",
+  "package_tag": "XFMR-G1",
+  "as_of": "2026-12-07",
+  "expected_status": "blocked",
+  "failing_rules": [
+    "R6"
+  ],
+  "unresolved_rules": [],
+  "handoff_role": "owner_representative",
+  "release_date_range": null,
+  "rationale": "The engineer approved it, but the owner's approval that Gamma requires is missing.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "GAMMA/XFMR-G1/261219-030_RevA_reviewed.pdf",
+      "sha256": "71c0c836003483d3196e98db9df2862d71b30492b193263ac8e2ea259f3b92e4"
+    },
+    {
+      "path": "GAMMA/XFMR-G1/GT-0207.pdf",
+      "sha256": "822d8d9b45923a4bfe4b48e5339dc6333a4a4ce8012dcb5ab357bf18e416c32f"
+    },
+    {
+      "path": "GAMMA/XFMR-G1/OPO-G-0415_rev0.pdf",
+      "sha256": "5c5f94b53c91af58d6d4ca83bdd2277bd53a1abb99dd154181ab5eb6b847d6a8"
+    },
+    {
+      "path": "GAMMA/XFMR-G1/RT-XFMR-G1-A.pdf",
+      "sha256": "7dded21923dbdb19bca06a7234f794d093b62be548a0396eda39caca94c93448"
+    },
+    {
+      "path": "GAMMA/XFMR-G1/TR-6620.pdf",
+      "sha256": "4722d2b6b5654147a411920999fbc31af07dac6de9542ea9534de938b567fe9a"
+    },
+    {
+      "path": "GAMMA/project/GAMMA-OFCI-003_excerpt.pdf",
+      "sha256": "60937997bc0eb10369a744e55318beccf8c5a93128532c97a2cf214cf8c232d8"
+    },
+    {
+      "path": "GAMMA/project/GAMMA_PD_log.xlsx",
+      "sha256": "07b71d5ff02bf02d26c64d4d45d4cb1b2984db15b02ce64a5562746dec7ad888"
+    },
+    {
+      "path": "GAMMA/project/GAMMA_authority_matrix_rev0.xlsx",
+      "sha256": "7270703b4ffce53a41af86e5b1475c8cc8fbb24efa69cc8335c0a0ae05c84c76"
+    },
+    {
+      "path": "GAMMA/project/GAMMA_schedule.xer",
+      "sha256": "b6881a293299879f56fb45eedacfea8e4663533b2f3d05386ff54b92661fe872"
+    },
+    {
+      "path": "GAMMA/project/GAMMA_schedule.xml",
+      "sha256": "a7ff6a5186a858cb13803a024f6d62126347c826722b2a39c3910ac9cabcb4a9"
+    }
+  ]
+}

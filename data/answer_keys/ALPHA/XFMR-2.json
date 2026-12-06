@@ -1,0 +1,59 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "ALPHA",
+  "package_tag": "XFMR-2",
+  "as_of": "2026-12-07",
+  "expected_status": "needs_human",
+  "failing_rules": [],
+  "unresolved_rules": [
+    "R10"
+  ],
+  "handoff_role": "supplier",
+  "release_date_range": null,
+  "rationale": "The quote gives a lead time but never says what event starts the clock, so the release date cannot be computed. The supplier must state the lead-time basis.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "ALPHA/XFMR-2/261219-002_RevA_reviewed.pdf",
+      "sha256": "e23194c9b1be7dd3f310c66524619ec5c6ee9e57cc2553bf44fe18553e391153"
+    },
+    {
+      "path": "ALPHA/XFMR-2/PO-ALPHA-1007_rev0.pdf",
+      "sha256": "1838cd1aa6095fe72ec1884290f7325443e965e78974fcdbc38a87b3b5614590"
+    },
+    {
+      "path": "ALPHA/XFMR-2/Q-7731.pdf",
+      "sha256": "e3b808e8e48067d53851ae82c3da45e019dee04b37071975e2277fe1078b3c0a"
+    },
+    {
+      "path": "ALPHA/XFMR-2/RT-XFMR-2-A.pdf",
+      "sha256": "4b0b525e446a46e919161ee79dfde9e3144fce999fcea288226d35aaaa9edbf8"
+    },
+    {
+      "path": "ALPHA/XFMR-2/T-0144.pdf",
+      "sha256": "ace81eeab1b21e3aac2d15046d87a46bc4e7d38cc583445fd1aa734756f1f4d9"
+    },
+    {
+      "path": "ALPHA/project/ALPHA-GC-001_excerpt.pdf",
+      "sha256": "6dc4d573f44891960d3af6541f5ea479a387d485e13c421db95737287103afc7"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_PD_log.xlsx",
+      "sha256": "1303f3cd541071ab0b64a71cfd9b1b125852fcd8eafe7d5fc8188377bf80a0d0"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_authority_matrix_rev0.xlsx",
+      "sha256": "dffb79daae3a2944f02309f43d823c0b443f4e0f75e6a599e637af37b286ad71"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_schedule.xer",
+      "sha256": "e2ad12b7944bde7f7abbfd76fa04684ae152a3ab535dfc1a30defa043ced1931"
+    },
+    {
+      "path": "ALPHA/project/ALPHA_schedule.xml",
+      "sha256": "49df41d3135459d0c8ae466471fe027e486dd8ebb661f3df8c5e81a9218a940c"
+    }
+  ]
+}

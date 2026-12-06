@@ -1,5 +1,9 @@
+import os
+import subprocess
+import sys
 from datetime import UTC, date, datetime
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 from hypothesis import given
@@ -54,3 +58,26 @@ def test_hash_is_deterministic(data: dict[str, int | str]) -> None:
     reordered = dict(reversed(list(data.items())))
     assert snapshot_hash(data) == snapshot_hash(reordered)
     assert len(snapshot_hash(data)) == 64
+
+
+def test_a_models_set_fields_hash_the_same_under_every_hash_seed() -> None:
+    # Set iteration order follows the process's hash seed; the hash must not.
+    root = Path(__file__).resolve().parents[3]
+    script = (
+        "from pathlib import Path\n"
+        "from releasegate_core.policy import load_policy\n"
+        "from releasegate_core.snapshot import snapshot_hash\n"
+        f"p = load_policy(Path({str(root / 'policies' / 'alpha.yaml')!r}))\n"
+        "print(snapshot_hash({'policy': p}))\n"
+    )
+    hashes = {
+        subprocess.run(
+            [sys.executable, "-c", script],
+            env={**os.environ, "PYTHONHASHSEED": seed},
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        for seed in ("1", "2", "3", "4")
+    }
+    assert len(hashes) == 1

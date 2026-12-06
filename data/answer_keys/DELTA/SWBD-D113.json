@@ -1,0 +1,63 @@
+{
+  "schema": "releasegate-answer-key/1",
+  "synthetic": true,
+  "project": "DELTA",
+  "package_tag": "SWBD-D113",
+  "as_of": "2026-12-07",
+  "expected_status": "blocked",
+  "failing_rules": [
+    "R7"
+  ],
+  "unresolved_rules": [],
+  "handoff_role": "engineer_of_record",
+  "release_date_range": null,
+  "rationale": "Rev A was approved at 42 kAIC; a later addendum raises the required interrupting rating to 65 kAIC.",
+  "author": "author-b",
+  "written_on": "2026-12-06",
+  "documents": [
+    {
+      "path": "DELTA/SWBD-D113/262413-113_RevA_reviewed.pdf",
+      "sha256": "4797df702bf5a94a4ba1a05135456be5c59bad14e524f3b22b256602e40d69a9"
+    },
+    {
+      "path": "DELTA/SWBD-D113/Addendum_02_SWBD-D113.pdf",
+      "sha256": "3d4bae138b149d3b9ba637775d442a0ac023ffe8cf5529caa82bc533e109d69f"
+    },
+    {
+      "path": "DELTA/SWBD-D113/DT-526.pdf",
+      "sha256": "869862b5ce01dae54302c569ec368d2201a9a673b0324670cd082334d7655a03"
+    },
+    {
+      "path": "DELTA/SWBD-D113/PO-DEL-2339_rev0.pdf",
+      "sha256": "ddc22ba7658a935bc0cf65a06547305576a4ffd736c24b0dce64ec42f6c35c92"
+    },
+    {
+      "path": "DELTA/SWBD-D113/QT-4891.pdf",
+      "sha256": "29eff17e5154bc5417e28f8091d53c54d33ed055d4ea68d9645d0ada5b573e9d"
+    },
+    {
+      "path": "DELTA/SWBD-D113/RT-SWBD-D113-A.pdf",
+      "sha256": "0b3a5c9d1f5af1a606286943a7723b8472f68d1c2bbad74ed7f6e76268aad89e"
+    },
+    {
+      "path": "DELTA/project/DELTA-GC-004_excerpt.pdf",
+      "sha256": "f2a73b1517f5d8219429a883ea648547425f511d6525e9bbb92a10fc5de587db"
+    },
+    {
+      "path": "DELTA/project/DELTA_PD_log.xlsx",
+      "sha256": "d8b748c57e7089837cb2c636c820503bc30e63d3e90e02741e8081f5a0d77375"
+    },
+    {
+      "path": "DELTA/project/DELTA_authority_matrix_rev0.xlsx",
+      "sha256": "21b49c6f28cf0ebb19b2d63e3119b04655a0cbd837d20e098361769705915c62"
+    },
+    {
+      "path": "DELTA/project/DELTA_schedule.xer",
+      "sha256": "6fc3f63931090109245d1fde49455abc56d94797043342624a44f1c07b37ca63"
+    },
+    {
+      "path": "DELTA/project/DELTA_schedule.xml",
+      "sha256": "a74915e20369c6468f97e5e04e4c4724391787c3868e3d2c483a511a1980bf00"
+    }
+  ]
+}

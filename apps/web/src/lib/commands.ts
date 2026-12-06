@@ -21,11 +21,13 @@ export interface MenuEntry {
 }
 
 const PAGES: MenuEntry[] = [
+  { id: "page-try", group: "Pages", label: "Try your own package", href: "/try", keywords: ["upload", "assess", "my documents", "decide", "test", "own files"] },
   { id: "page-board", group: "Pages", label: "Release board", href: "/board", keywords: ["packages", "ranked", "board"] },
   { id: "page-review", group: "Pages", label: "Review queue", href: "/review", keywords: ["hand-offs", "handoffs", "questions", "inbox"] },
   { id: "page-drafts", group: "Pages", label: "Drafts", href: "/drafts", keywords: ["letters", "rfi", "resubmittal", "approval request", "release letter", "email"] },
   { id: "page-priority", group: "Pages", label: "Priority", href: "/priority", keywords: ["rank", "order", "chase", "cost of delay"] },
   { id: "page-calendar", group: "Pages", label: "Release calendar", href: "/calendar", keywords: ["ics", "subscribe", "due dates", "deadlines", "agenda", "webcal", "outlook", "google calendar"] },
+  { id: "page-brief", group: "Pages", label: "Weekly release brief", href: "/brief", keywords: ["executive", "summary", "email", "report", "evidence packet", "print", "audit"] },
   { id: "page-analytics", group: "Pages", label: "Analytics", href: "/analytics", keywords: ["charts", "graphs", "dashboard", "metrics", "runway", "exposure"] },
   { id: "page-graph", group: "Pages", label: "Evidence graph", href: "/graph", keywords: ["neo4j", "network", "vendors", "people", "revisions", "links", "impact"] },
   { id: "page-vendors", group: "Pages", label: "Vendor scorecard", href: "/vendors", keywords: ["suppliers", "delivery risk", "reissues", "holds", "cancelled", "factory"] },

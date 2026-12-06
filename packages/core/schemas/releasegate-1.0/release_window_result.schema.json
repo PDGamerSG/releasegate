@@ -1,0 +1,697 @@
+{
+  "$defs": {
+    "ApprovalStatus": {
+      "description": "Drawing approval state, read from a supplied readiness verdict.",
+      "enum": [
+        "approved",
+        "pending",
+        "resubmittal_required",
+        "unknown"
+      ],
+      "title": "ApprovalStatus",
+      "type": "string"
+    },
+    "BindingEvent": {
+      "description": "The event whose deadline ``latest_release`` and ``optimistic_release`` give.",
+      "enum": [
+        "release_to_manufacture",
+        "drawing_approval",
+        "resubmittal",
+        "purchase_order",
+        "clock_running"
+      ],
+      "title": "BindingEvent",
+      "type": "string"
+    },
+    "ClockBasis": {
+      "description": "Event that starts a supplier's lead-time clock (SPEC \u00a77.1).",
+      "enum": [
+        "aro",
+        "from_drawing_approval",
+        "from_release",
+        "unstated"
+      ],
+      "title": "ClockBasis",
+      "type": "string"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "One citation.\n\nFor ``document`` evidence, ``doc_id`` and ``sha256`` are required, plus at least one\nlocation: ``page`` (with an optional ``bbox``), ``row`` (spreadsheets), or\n``locator`` (for example ``body`` of an email). ``assumption`` and ``policy``\nevidence must name their ``source``.",
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bbox"
+        },
+        "column": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column"
+        },
+        "doc_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doc Id"
+        },
+        "kind": {
+          "$ref": "#/$defs/EvidenceKind",
+          "default": "document"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locator"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExtractionMethod"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "row": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Row"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "sheet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sheet"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "quote"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "EvidenceKind": {
+      "description": "What a piece of evidence points at.",
+      "enum": [
+        "document",
+        "assumption",
+        "policy",
+        "input"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "ExtractionMethod": {
+      "description": "How a value was read from its source. Drives confidence (SPEC \u00a76).",
+      "enum": [
+        "native_text",
+        "ocr",
+        "vision",
+        "spreadsheet",
+        "email",
+        "schedule",
+        "structured_input",
+        "manual"
+      ],
+      "title": "ExtractionMethod",
+      "type": "string"
+    },
+    "InputSource": {
+      "description": "Where one input of the window came from.",
+      "enum": [
+        "quote",
+        "schedule",
+        "purchase_order",
+        "stamp",
+        "readiness",
+        "policy",
+        "assumption",
+        "missing"
+      ],
+      "title": "InputSource",
+      "type": "string"
+    },
+    "ScheduleLink": {
+      "additionalProperties": false,
+      "description": "The schedule activity of the package with the least total float.",
+      "properties": {
+        "activity_code": {
+          "minLength": 1,
+          "title": "Activity Code",
+          "type": "string"
+        },
+        "critical": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Critical"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "float_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Float Source"
+        },
+        "total_float_days": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total Float Days"
+        }
+      },
+      "required": [
+        "activity_code",
+        "total_float_days",
+        "float_source",
+        "critical"
+      ],
+      "title": "ScheduleLink",
+      "type": "object"
+    },
+    "TransitSource": {
+      "enum": [
+        "quote",
+        "policy_default",
+        "unknown"
+      ],
+      "title": "TransitSource",
+      "type": "string"
+    },
+    "WeekType": {
+      "description": "Whether a lead time in weeks counts calendar weeks or working weeks.",
+      "enum": [
+        "calendar",
+        "working",
+        "unstated"
+      ],
+      "title": "WeekType",
+      "type": "string"
+    },
+    "WindowInput": {
+      "additionalProperties": false,
+      "description": "One input of the calculation, with its value as text and its source.",
+      "properties": {
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/InputSource"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "source"
+      ],
+      "title": "WindowInput",
+      "type": "object"
+    }
+  },
+  "$id": "https://github.com/PDGamerSG/releasegate/schemas/releasegate/1.0/release_window_result.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "``result`` of a ``compute_release_window`` envelope.",
+  "properties": {
+    "action_due_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Action Due Date"
+    },
+    "approval_status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ApprovalStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "as_of_date": {
+      "format": "date",
+      "title": "As Of Date",
+      "type": "string"
+    },
+    "binding_event": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BindingEvent"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "clock_basis": {
+      "$ref": "#/$defs/ClockBasis"
+    },
+    "clock_start": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Clock Start"
+    },
+    "cost_of_delay_per_day_usd": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cost Of Delay Per Day Usd"
+    },
+    "days_closed": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Days Closed"
+    },
+    "expected_ship": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Ship"
+    },
+    "factory_calendar": {
+      "title": "Factory Calendar",
+      "type": "string"
+    },
+    "gated_by_drawings": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Gated By Drawings"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/WindowInput"
+      },
+      "title": "Inputs",
+      "type": "array"
+    },
+    "latest_approval": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latest Approval"
+    },
+    "latest_arrival": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latest Arrival"
+    },
+    "latest_release": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latest Release"
+    },
+    "latest_resubmittal": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latest Resubmittal"
+    },
+    "latest_ship": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Latest Ship"
+    },
+    "lead_time_weeks": {
+      "anyOf": [
+        {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Lead Time Weeks"
+    },
+    "optimistic_release": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Optimistic Release"
+    },
+    "optimistic_ship": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Optimistic Ship"
+    },
+    "optimistic_slack_days": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Optimistic Slack Days"
+    },
+    "review_cycle_days": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Review Cycle Days"
+    },
+    "ros_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Ros Date"
+    },
+    "schedule_activity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ScheduleLink"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "site_buffer_days": {
+      "title": "Site Buffer Days",
+      "type": "integer"
+    },
+    "site_calendar": {
+      "title": "Site Calendar",
+      "type": "string"
+    },
+    "slack_days": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Slack Days"
+    },
+    "transit_days": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Transit Days"
+    },
+    "transit_source": {
+      "$ref": "#/$defs/TransitSource"
+    },
+    "week_type": {
+      "$ref": "#/$defs/WeekType"
+    },
+    "window_closed": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Window Closed"
+    }
+  },
+  "required": [
+    "clock_basis",
+    "week_type",
+    "lead_time_weeks",
+    "ros_date",
+    "transit_days",
+    "transit_source",
+    "site_buffer_days",
+    "as_of_date",
+    "factory_calendar",
+    "site_calendar"
+  ],
+  "title": "ReleaseWindowResult",
+  "type": "object"
+}
