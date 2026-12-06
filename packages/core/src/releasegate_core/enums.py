@@ -234,6 +234,7 @@ class ExtractionMethod(StrEnum):
     NATIVE_TEXT = "native_text"
     OCR = "ocr"
     VISION = "vision"
+    MODEL_EXTRACTED = "model_extracted"
     SPREADSHEET = "spreadsheet"
     EMAIL = "email"
     SCHEDULE = "schedule"
