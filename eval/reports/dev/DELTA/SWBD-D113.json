@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M958VQJ9JE2C62ERY444GJQK",
+  "run_id": "run_01M95GSD690FWF9VWEXG5QE83E",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWBD-D113",
@@ -3733,13 +3733,13 @@
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 12,
+  "timing_ms": 11,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M958VQJKPQSWW0P0SCKTD58N",
+  "run_id": "run_01M95GSD6HZ8D805MY2BEEB2KC",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWBD-D113",
@@ -6009,7 +6009,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M958VQJKPQSWW0P0SCKTD58P",
+  "run_id": "run_01M95GSD6J30QG83RXV640GDSB",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWBD-D113",

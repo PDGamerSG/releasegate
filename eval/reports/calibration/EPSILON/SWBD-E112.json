@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M958VB32F0K2JF3MK7G21ESS",
+  "run_id": "run_01M95GTGJGH6RVSHSRNH2H0T7H",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWBD-E112",
@@ -781,13 +781,13 @@
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 11,
+  "timing_ms": 9,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M958VB3ABMYDBCT3Z0GM6PCZ",
+  "run_id": "run_01M95GTGJRBY8NP5HY3DA60JM9",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWBD-E112",
@@ -873,7 +873,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M958VB3ABMYDBCT3Z0GM6PD0",
+  "run_id": "run_01M95GTGJRBY8NP5HY3DA60JMA",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWBD-E112",

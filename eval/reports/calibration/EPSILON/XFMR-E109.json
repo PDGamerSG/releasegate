@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M958W18H8Z6TNEYRZYG8Z951",
+  "run_id": "run_01M95GV24NCWH50KV7M8YQNGT7",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E109",
@@ -899,7 +899,7 @@
    {
     "rule": "R6",
     "status": "unresolved",
-    "detail": "Farah Ugarte's authority on None could not be confirmed: the signing date could not be read.",
+    "detail": "Farah Ugarte's authority could not be confirmed: the signing date could not be read.",
     "code": "R6.date_unknown",
     "evidence": [
      {
@@ -1140,7 +1140,7 @@
    },
    {
     "role": "document_controller",
-    "reason": "Farah Ugarte's authority on None could not be confirmed: the signing date could not be read.",
+    "reason": "Farah Ugarte's authority could not be confirmed: the signing date could not be read.",
     "evidence_needed": "A copy that shows the signing date (doc_54ac076565723805f248e7f4).",
     "question": "Approver authority: Was the approver of XFMR-E109 authorized for this role, scope and value on the signature date?",
     "rule": "R6",
@@ -2335,7 +2335,7 @@
        "rule": "R6",
        "status": "unresolved",
        "code": "R6.date_unknown",
-       "detail": "Farah Ugarte's authority on None could not be confirmed: the signing date could not be read.",
+       "detail": "Farah Ugarte's authority could not be confirmed: the signing date could not be read.",
        "evidence": [
         {
          "kind": "document",
@@ -2398,7 +2398,7 @@
        },
        "handoff": {
         "role": "document_controller",
-        "reason": "Farah Ugarte's authority on None could not be confirmed: the signing date could not be read.",
+        "reason": "Farah Ugarte's authority could not be confirmed: the signing date could not be read.",
         "evidence_needed": "A copy that shows the signing date (doc_54ac076565723805f248e7f4).",
         "question": null
        }
@@ -2679,7 +2679,7 @@
      "confidence_basis": [
       "abstained"
      ],
-     "summary": "Approver authority needs a person: Farah Ugarte's authority on None could not be confirmed: the signing date could not be read; an approval by the engineer of record is required, and an approval on file could not be confirmed",
+     "summary": "Approver authority needs a person: Farah Ugarte's authority could not be confirmed: the signing date could not be read; an approval by the engineer of record is required, and an approval on file could not be confirmed",
      "findings": {
       "pass": 0,
       "fail": 0,
@@ -2718,8 +2718,8 @@
    "confidence_signals": {
     "reading": 0.89568382,
     "methods": [
-     "native_text",
-     "ocr"
+     "ocr",
+     "native_text"
     ],
     "unknown_methods": 0,
     "document_citations": 32,
@@ -2739,13 +2739,13 @@
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 14,
+  "timing_ms": 12,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M958W18X6EEBWQ3K5AKW7N31",
+  "run_id": "run_01M95GV24YS20HJEZ7G35YHQEZ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E109",
@@ -4658,7 +4658,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M958W18YTDJ6XXG9YS3V2KKJ",
+  "run_id": "run_01M95GV24ZPN4RPD2SGP3JVMKG",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E109",

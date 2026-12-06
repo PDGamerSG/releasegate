@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M958VNH3ZXW5FKNV3J58FJA0",
+  "run_id": "run_01M95GSBHTB9R5H6B0NK3C0QXM",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "GEN-D109",
@@ -781,13 +781,13 @@
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 11,
+  "timing_ms": 9,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M958VNHC1AC3M87KBF05C4C6",
+  "run_id": "run_01M95GSBJ1A2P7DHW7G1MSJ7M9",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "GEN-D109",
@@ -873,7 +873,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M958VNHDNWK2X0Z1XYMVKS6S",
+  "run_id": "run_01M95GSBJ1A2P7DHW7G1MSJ7MA",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "GEN-D109",

@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M958TAXX2W0THK7VME38PAKW",
+  "run_id": "run_01M95GRAF9SS6HPGQZQKT9T9N9",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "GEN-1",
@@ -3216,8 +3216,8 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "spreadsheet",
      "native_text",
+     "spreadsheet",
      "email"
     ],
     "unknown_methods": 0,
@@ -3238,13 +3238,13 @@
    "policy_source": "policies/alpha.yaml"
   },
   "model_usage": [],
-  "timing_ms": 10,
+  "timing_ms": 8,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M958TAY5G53J7NNQJ3GXDZR9",
+  "run_id": "run_01M95GRAFF1DK345YR6NGG9RSS",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "GEN-1",
@@ -5024,7 +5024,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M958TAY5G53J7NNQJ3GXDZRA",
+  "run_id": "run_01M95GRAFF1DK345YR6NGG9RST",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "GEN-1",

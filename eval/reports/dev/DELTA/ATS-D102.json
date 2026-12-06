@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M958VC2R0AKTBZSXJY6JG131",
+  "run_id": "run_01M95GS3VM0EYZRKDW8N04T9XS",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "ATS-D102",
@@ -2700,8 +2700,8 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "spreadsheet",
-     "native_text"
+     "native_text",
+     "spreadsheet"
     ],
     "unknown_methods": 0,
     "document_citations": 31,
@@ -2721,13 +2721,13 @@
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 12,
+  "timing_ms": 10,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M958VC316TXCW8BG8MWXVWWN",
+  "run_id": "run_01M95GS3VWRH0MHB5E6HJNMKCZ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "ATS-D102",
@@ -4071,7 +4071,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M958VC32VYG435CS3Z3Z3VB9",
+  "run_id": "run_01M95GS3VWRH0MHB5E6HJNMKD0",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "ATS-D102",

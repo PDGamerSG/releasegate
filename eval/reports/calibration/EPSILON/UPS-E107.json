@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M958VQBTT8FW4WKZDBZ9J8RS",
+  "run_id": "run_01M95GTTG84RBARH9FAY3DDBCX",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E107",
@@ -2826,13 +2826,13 @@
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 12,
+  "timing_ms": 10,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M958VQC3JF332V9JKQ5CSFQA",
+  "run_id": "run_01M95GTTGHV4E60TARH17FH186",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E107",
@@ -4240,7 +4240,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M958VQC3JF332V9JKQ5CSFQB",
+  "run_id": "run_01M95GTTGHV4E60TARH17FH187",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E107",

@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M958VAZWQ8104R56MYSBR7ZA",
+  "run_id": "run_01M95GS316ZFH8E5A9QTYE9H44",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "XFMR-B1",
@@ -3129,13 +3129,13 @@
    "policy_source": "policies/beta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 10,
+  "timing_ms": 7,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M958VB05EVZEATQ811JDZC4M",
+  "run_id": "run_01M95GS31C3G8VK77BYKZ03AAW",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "XFMR-B1",
@@ -5087,7 +5087,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M958VB06TR89YTVXAFKESJ0R",
+  "run_id": "run_01M95GS31DCPYMX3PMXAGC6NSG",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "XFMR-B1",

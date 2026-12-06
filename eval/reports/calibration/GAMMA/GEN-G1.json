@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M958TKTAFG8JBQ86TBM6T372",
+  "run_id": "run_01M95GSYAV6RYHWT53XTKSPTYW",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "GEN-G1",
@@ -742,13 +742,13 @@
    "policy_source": "policies/gamma.yaml"
   },
   "model_usage": [],
-  "timing_ms": 6,
+  "timing_ms": 5,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M958TKTFD6CA9KZ8WW8KN1FW",
+  "run_id": "run_01M95GSYAZ1FBAVWCAV5S3DT7W",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "GEN-G1",
@@ -834,7 +834,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M958TKTFD6CA9KZ8WW8KN1FX",
+  "run_id": "run_01M95GSYAZ1FBAVWCAV5S3DT7X",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "GEN-G1",
