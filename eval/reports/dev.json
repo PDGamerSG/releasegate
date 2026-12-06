@@ -5,7 +5,7 @@
     "BETA",
     "DELTA"
   ],
-  "run_at": "2026-12-06T08:22:53.927527Z",
+  "run_at": "2026-12-06T08:52:33.466476Z",
   "synthetic_data": true,
   "cases": [
     {
@@ -14,9 +14,9 @@
       "package": "GEN-1",
       "as_of": "2026-12-07",
       "status": "ready",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "ready",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [],
       "unresolved_rules": [],
       "handoff_roles": [],
@@ -26,7 +26,7 @@
       "citations_found": 94,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 334.1,
+      "latency_ms": 417.6,
       "envelopes": "dev/ALPHA/GEN-1.json"
     },
     {
@@ -35,9 +35,9 @@
       "package": "SWBD-1",
       "as_of": "2026-12-07",
       "status": "blocked",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "blocked",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [
         "R4"
       ],
@@ -54,7 +54,7 @@
       "citations_found": 98,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 375.5,
+      "latency_ms": 472.7,
       "envelopes": "dev/ALPHA/SWBD-1.json"
     },
     {
@@ -63,9 +63,9 @@
       "package": "SWGR-A",
       "as_of": "2026-12-07",
       "status": "blocked",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "blocked",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [
         "R5"
       ],
@@ -81,7 +81,7 @@
       "citations_found": 119,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 11850.6,
+      "latency_ms": 13768.4,
       "envelopes": "dev/ALPHA/SWGR-A.json"
     },
     {
@@ -90,9 +90,9 @@
       "package": "SWGR-B",
       "as_of": "2026-12-07",
       "status": "ready_partial",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "ready_partial",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [],
       "unresolved_rules": [],
       "handoff_roles": [],
@@ -102,7 +102,7 @@
       "citations_found": 118,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 540.5,
+      "latency_ms": 878.4,
       "envelopes": "dev/ALPHA/SWGR-B.json"
     },
     {
@@ -111,9 +111,9 @@
       "package": "UPS-1",
       "as_of": "2026-12-07",
       "status": "ready",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "ready",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [],
       "unresolved_rules": [],
       "handoff_roles": [],
@@ -123,7 +123,7 @@
       "citations_found": 86,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 367.1,
+      "latency_ms": 479.1,
       "envelopes": "dev/ALPHA/UPS-1.json"
     },
     {
@@ -132,9 +132,9 @@
       "package": "XFMR-2",
       "as_of": "2026-12-07",
       "status": "needs_human",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "needs_human",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [],
       "unresolved_rules": [
         "R10"
@@ -148,7 +148,7 @@
       "citations_found": 88,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 317.4,
+      "latency_ms": 365.9,
       "envelopes": "dev/ALPHA/XFMR-2.json"
     },
     {
@@ -157,9 +157,9 @@
       "package": "ATS-B1",
       "as_of": "2026-12-07",
       "status": "blocked",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "blocked",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [
         "R8"
       ],
@@ -173,7 +173,7 @@
       "citations_found": 77,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 228.2,
+      "latency_ms": 325.5,
       "envelopes": "dev/BETA/ATS-B1.json"
     },
     {
@@ -182,9 +182,9 @@
       "package": "GEN-B1",
       "as_of": "2026-12-07",
       "status": "blocked",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "blocked",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [
         "R6"
       ],
@@ -198,7 +198,7 @@
       "citations_found": 92,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 233.7,
+      "latency_ms": 271.0,
       "envelopes": "dev/BETA/GEN-B1.json"
     },
     {
@@ -207,9 +207,9 @@
       "package": "SWBD-B1",
       "as_of": "2026-12-07",
       "status": "ready",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "ready",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [],
       "unresolved_rules": [],
       "handoff_roles": [],
@@ -219,7 +219,7 @@
       "citations_found": 106,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 260.6,
+      "latency_ms": 308.3,
       "envelopes": "dev/BETA/SWBD-B1.json"
     },
     {
@@ -227,25 +227,20 @@
       "project": "BETA",
       "package": "SWGR-B1",
       "as_of": "2026-12-07",
-      "status": "blocked",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
-      "failing_rules": [
-        "R4"
-      ],
+      "status": "ready",
+      "expected_status": "ready",
+      "correct": true,
+      "false_ready": false,
+      "failing_rules": [],
       "unresolved_rules": [],
-      "handoff_roles": [
-        "engineer_of_record",
-        "engineer_of_record"
-      ],
+      "handoff_roles": [],
       "confidence": 1.0,
       "latest_release": "2026-12-12",
       "citations_checked": 107,
       "citations_found": 107,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 3189.8,
+      "latency_ms": 4453.5,
       "envelopes": "dev/BETA/SWGR-B1.json"
     },
     {
@@ -253,24 +248,20 @@
       "project": "BETA",
       "package": "UPS-B1",
       "as_of": "2026-12-07",
-      "status": "blocked",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
-      "failing_rules": [
-        "R4"
-      ],
+      "status": "ready_partial",
+      "expected_status": "ready_partial",
+      "correct": true,
+      "false_ready": false,
+      "failing_rules": [],
       "unresolved_rules": [],
-      "handoff_roles": [
-        "engineer_of_record"
-      ],
+      "handoff_roles": [],
       "confidence": 1.0,
       "latest_release": "2027-01-16",
-      "citations_checked": 90,
-      "citations_found": 90,
+      "citations_checked": 91,
+      "citations_found": 91,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 300.6,
+      "latency_ms": 506.6,
       "envelopes": "dev/BETA/UPS-B1.json"
     },
     {
@@ -279,9 +270,9 @@
       "package": "XFMR-B1",
       "as_of": "2026-12-07",
       "status": "blocked",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "blocked",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [
         "R7"
       ],
@@ -298,7 +289,7 @@
       "citations_found": 92,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 250.9,
+      "latency_ms": 370.7,
       "envelopes": "dev/BETA/XFMR-B1.json"
     },
     {
@@ -307,9 +298,9 @@
       "package": "ATS-D102",
       "as_of": "2026-12-07",
       "status": "ready",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "ready",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [],
       "unresolved_rules": [],
       "handoff_roles": [],
@@ -319,7 +310,7 @@
       "citations_found": 75,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 285.3,
+      "latency_ms": 336.9,
       "envelopes": "dev/DELTA/ATS-D102.json"
     },
     {
@@ -328,9 +319,9 @@
       "package": "ATS-D108",
       "as_of": "2026-12-07",
       "status": "blocked",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "blocked",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [
         "R2",
         "R3",
@@ -350,7 +341,7 @@
       "citations_found": 83,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 419.0,
+      "latency_ms": 506.9,
       "envelopes": "dev/DELTA/ATS-D108.json"
     },
     {
@@ -359,9 +350,9 @@
       "package": "GEN-D105",
       "as_of": "2026-12-07",
       "status": "blocked",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "blocked",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [
         "R6"
       ],
@@ -376,7 +367,7 @@
       "citations_found": 90,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 364.0,
+      "latency_ms": 361.2,
       "envelopes": "dev/DELTA/GEN-D105.json"
     },
     {
@@ -385,9 +376,9 @@
       "package": "GEN-D109",
       "as_of": "2026-12-07",
       "status": "needs_human",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "needs_human",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [],
       "unresolved_rules": [
         "R2",
@@ -412,7 +403,7 @@
       "citations_found": 9,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 5569.6,
+      "latency_ms": 6515.5,
       "envelopes": "dev/DELTA/GEN-D109.json"
     },
     {
@@ -421,9 +412,9 @@
       "package": "SWBD-D103",
       "as_of": "2026-12-07",
       "status": "ready",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "ready",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [],
       "unresolved_rules": [],
       "handoff_roles": [],
@@ -433,7 +424,7 @@
       "citations_found": 111,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 381.4,
+      "latency_ms": 445.0,
       "envelopes": "dev/DELTA/SWBD-D103.json"
     },
     {
@@ -442,9 +433,9 @@
       "package": "SWBD-D113",
       "as_of": "2026-12-07",
       "status": "blocked",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "blocked",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [
         "R7"
       ],
@@ -458,7 +449,7 @@
       "citations_found": 111,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 369.6,
+      "latency_ms": 361.2,
       "envelopes": "dev/DELTA/SWBD-D113.json"
     },
     {
@@ -467,9 +458,9 @@
       "package": "SWGR-D101",
       "as_of": "2026-12-07",
       "status": "ready_partial",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "ready_partial",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [],
       "unresolved_rules": [],
       "handoff_roles": [],
@@ -479,7 +470,7 @@
       "citations_found": 118,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 455.8,
+      "latency_ms": 584.4,
       "envelopes": "dev/DELTA/SWGR-D101.json"
     },
     {
@@ -488,9 +479,9 @@
       "package": "SWGR-D107",
       "as_of": "2026-12-07",
       "status": "blocked",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "blocked",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [
         "R5"
       ],
@@ -506,7 +497,7 @@
       "citations_found": 119,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 444.5,
+      "latency_ms": 496.0,
       "envelopes": "dev/DELTA/SWGR-D107.json"
     },
     {
@@ -515,9 +506,9 @@
       "package": "SWGR-D112",
       "as_of": "2026-12-07",
       "status": "ready",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "ready",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [],
       "unresolved_rules": [],
       "handoff_roles": [],
@@ -527,7 +518,7 @@
       "citations_found": 107,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 334.6,
+      "latency_ms": 411.8,
       "envelopes": "dev/DELTA/SWGR-D112.json"
     },
     {
@@ -536,9 +527,9 @@
       "package": "UPS-D104",
       "as_of": "2026-12-07",
       "status": "ready",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "ready",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [],
       "unresolved_rules": [],
       "handoff_roles": [],
@@ -548,7 +539,7 @@
       "citations_found": 79,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 351.9,
+      "latency_ms": 509.4,
       "envelopes": "dev/DELTA/UPS-D104.json"
     },
     {
@@ -557,9 +548,9 @@
       "package": "UPS-D106",
       "as_of": "2026-12-07",
       "status": "ready",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "ready",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [],
       "unresolved_rules": [],
       "handoff_roles": [],
@@ -569,7 +560,7 @@
       "citations_found": 82,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 311.2,
+      "latency_ms": 419.8,
       "envelopes": "dev/DELTA/UPS-D106.json"
     },
     {
@@ -578,9 +569,9 @@
       "package": "XFMR-D110",
       "as_of": "2026-12-07",
       "status": "needs_human",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "needs_human",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [],
       "unresolved_rules": [
         "R10"
@@ -594,7 +585,7 @@
       "citations_found": 87,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 293.1,
+      "latency_ms": 369.3,
       "envelopes": "dev/DELTA/XFMR-D110.json"
     },
     {
@@ -603,9 +594,9 @@
       "package": "XFMR-D111",
       "as_of": "2026-12-07",
       "status": "blocked",
-      "expected_status": null,
-      "correct": null,
-      "false_ready": null,
+      "expected_status": "blocked",
+      "correct": true,
+      "false_ready": false,
       "failing_rules": [
         "R2"
       ],
@@ -619,22 +610,74 @@
       "citations_found": 95,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 595.1,
+      "latency_ms": 756.7,
       "envelopes": "dev/DELTA/XFMR-D111.json"
     }
   ],
-  "keyed_cases": 0,
-  "metrics": null,
+  "keyed_cases": 25,
+  "metrics": {
+    "cases": 25,
+    "decision_accuracy": 1.0,
+    "false_ready": 0,
+    "false_ready_cases": [],
+    "decisive_coverage": 0.88,
+    "handoff_rate": 1.0,
+    "citation_accuracy": 1.0,
+    "citations_checked": 2334,
+    "release_date_error_days": null,
+    "release_dates_scored": 0,
+    "calibration": [
+      {
+        "low": 0.0,
+        "high": 0.5,
+        "cases": 1,
+        "accuracy": 1.0,
+        "mean_confidence": 0.4
+      },
+      {
+        "low": 0.5,
+        "high": 0.7,
+        "cases": 0,
+        "accuracy": null,
+        "mean_confidence": null
+      },
+      {
+        "low": 0.7,
+        "high": 0.85,
+        "cases": 0,
+        "accuracy": null,
+        "mean_confidence": null
+      },
+      {
+        "low": 0.85,
+        "high": 0.95,
+        "cases": 2,
+        "accuracy": 1.0,
+        "mean_confidence": 0.9
+      },
+      {
+        "low": 0.95,
+        "high": 1.0,
+        "cases": 22,
+        "accuracy": 1.0,
+        "mean_confidence": 1.0
+      }
+    ],
+    "cost_usd_p50": 0.0,
+    "cost_usd_p95": 0.0,
+    "latency_ms_p50": 444.96308302041143,
+    "latency_ms_p95": 6515.450834063813
+  },
   "decisions": {
-    "ready": 8,
-    "blocked": 12,
-    "ready_partial": 2,
+    "ready": 9,
+    "blocked": 10,
+    "ready_partial": 3,
     "needs_human": 3
   },
   "decisive_coverage": 0.88,
   "citation_accuracy": 1.0,
-  "citations_checked": 2333,
-  "latency_ms_p50": 364.0,
-  "latency_ms_p95": 5569.6,
+  "citations_checked": 2334,
+  "latency_ms_p50": 445.0,
+  "latency_ms_p95": 6515.5,
   "cost_usd_total": 0.0
 }

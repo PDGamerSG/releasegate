@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M9574D2DRBSE0RRCBB8ZTAVB",
+  "run_id": "run_01M958TC95CGQNDJY7K7XXTWVW",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWBD-1",
@@ -3315,17 +3315,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "b2594d20494c71805a58d1d19d7b42988608dd22b6742c9cfa6959664b69bebf",
+   "input_hash": "0bc41f726c9e0f3e171842c3dba52061cce1496b5c2bbb32014a5228aadb1c2f",
    "policy_source": "policies/alpha.yaml"
   },
   "model_usage": [],
-  "timing_ms": 5,
+  "timing_ms": 10,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M9574D2HSJND49D3PRMK9T8Q",
+  "run_id": "run_01M958TC9C740DGCBEZF3H4F5F",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWBD-1",
@@ -5595,7 +5595,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M9574D2HSJND49D3PRMK9T8R",
+  "run_id": "run_01M958TC9DJWWM36J6B9HRD874",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWBD-1",

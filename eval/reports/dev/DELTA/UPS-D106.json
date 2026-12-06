@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M9575PVZ4H3YR04YA2TS6SR9",
+  "run_id": "run_01M958VZWPSA1BWMNVCWMYHSFK",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "UPS-D106",
@@ -2901,8 +2901,8 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "native_text",
      "spreadsheet",
+     "native_text",
      "email"
     ],
     "unknown_methods": 0,
@@ -2919,17 +2919,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "933b9dac7ca8e79dab485fd4c6084024613ec18169d5cc7e2323cd8d732bf951",
+   "input_hash": "b5636f9d1e253a1bc48d2a0c0f4969b99c125a867468d063c5d116493083a0e9",
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 6,
+  "timing_ms": 14,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M9575PW3VABX1EKGD26A4J1S",
+  "run_id": "run_01M958VZX1NAY4J9GBSKGE0A03",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "UPS-D106",
@@ -4337,7 +4337,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M9575PW3VABX1EKGD26A4J1T",
+  "run_id": "run_01M958VZX1NAY4J9GBSKGE0A04",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "UPS-D106",

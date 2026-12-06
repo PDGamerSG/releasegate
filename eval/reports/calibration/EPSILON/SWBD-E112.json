@@ -1,0 +1,1377 @@
+{
+ "synthetic_data": true,
+ "case_id": "EPSILON/SWBD-E112",
+ "as_of": "2026-12-07",
+ "readiness": {
+  "schema": "releasegate/1.0",
+  "tool": "check_release_readiness",
+  "run_id": "run_01M958VB32F0K2JF3MK7G21ESS",
+  "as_of": "2026-12-07T12:00:00Z",
+  "project_id": "EPSILON",
+  "package_id": "SWBD-E112",
+  "synthetic_data": true,
+  "status": "needs_human",
+  "confidence": 0.4,
+  "confidence_basis": [
+   "grounded_all_fields",
+   "native_text_layer",
+   "policy_settings",
+   "deterministic_rules",
+   "incomplete_rules"
+  ],
+  "summary": "SWBD-E112 needs a person: 6 rules unresolved (R2, R3, R4, R5, R6, R10). No submittal for the package is on file as of 2026-12-07.",
+  "findings": [
+   {
+    "rule": "R1",
+    "status": "pass",
+    "detail": "Revision 0 of EPO-2337 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "code": "R1.latest_executed",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_e87a6b8f0df092f3dc5182d5",
+      "sha256": "e87a6b8f0df092f3dc5182d52bac3172da2cfdccb487106b1d76e3b4c938cc0a",
+      "page": 1,
+      "bbox": [
+       333.4627990722656,
+       112.75286865234375,
+       343.4627990722656,
+       126.60287475585938
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "00",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_e87a6b8f0df092f3dc5182d5",
+      "sha256": "e87a6b8f0df092f3dc5182d52bac3172da2cfdccb487106b1d76e3b4c938cc0a",
+      "page": 2,
+      "bbox": [
+       454.8424987792969,
+       74.66287231445312,
+       492.052490234375,
+       88.00286865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R2",
+    "status": "unresolved",
+    "detail": "No submittal for the package is on file as of 2026-12-07.",
+    "code": "R2.submittal_missing",
+    "evidence": []
+   },
+   {
+    "rule": "R3",
+    "status": "unresolved",
+    "detail": "No review stamp names a revision of the submittal on file, so no disposition can be read.",
+    "code": "R3.no_review",
+    "evidence": []
+   },
+   {
+    "rule": "R4",
+    "status": "unresolved",
+    "detail": "No review stamp names a revision of the submittal on file, so no review notes are in force.",
+    "code": "R4.no_review",
+    "evidence": []
+   },
+   {
+    "rule": "R5",
+    "status": "unresolved",
+    "detail": "No submittal revision has a review stamp, so no approved configuration is on file.",
+    "code": "R5.no_approved_submittal",
+    "evidence": []
+   },
+   {
+    "rule": "R6",
+    "status": "unresolved",
+    "detail": "No submittal revision has a review stamp, so there is no approval.",
+    "code": "R6.no_approval",
+    "evidence": []
+   },
+   {
+    "rule": "R7",
+    "status": "pass",
+    "detail": "No addendum is on file as of 2026-12-07; checked against the documents on file as of 2026-12-07.",
+    "code": "R7.no_addenda",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_e87a6b8f0df092f3dc5182d5",
+      "sha256": "e87a6b8f0df092f3dc5182d52bac3172da2cfdccb487106b1d76e3b4c938cc0a",
+      "page": 1,
+      "bbox": [
+       333.4627990722656,
+       112.75286865234375,
+       343.4627990722656,
+       126.60287475585938
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "00",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R8",
+    "status": "pass",
+    "detail": "The project policy requires a confirmed price, and the commercial record shows it is confirmed.",
+    "code": "R8.price_confirmed",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_e87a6b8f0df092f3dc5182d5",
+      "sha256": "e87a6b8f0df092f3dc5182d52bac3172da2cfdccb487106b1d76e3b4c938cc0a",
+      "page": 1,
+      "bbox": [
+       421.1101989746094,
+       729.347900390625,
+       498.3302001953125,
+       742.6879272460938
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "INR 32,823,500.00",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "commercial.require_confirmed_price: true",
+      "source": "policies/epsilon.yaml:26 commercial.require_confirmed_price",
+      "method": null
+     }
+    ]
+   },
+   {
+    "rule": "R8",
+    "status": "pass",
+    "detail": "The project policy does not require a paid deposit before release.",
+    "code": "R8.deposit_not_required",
+    "evidence": [
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "commercial.require_deposit: false",
+      "source": "policies/epsilon.yaml:27 commercial.require_deposit",
+      "method": null
+     }
+    ]
+   },
+   {
+    "rule": "R9",
+    "status": "pass",
+    "detail": "No written early or partial release of SWBD-E112 is on file as of 2026-12-07, so no exception applies.",
+    "code": "R9.not_requested",
+    "evidence": [
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "early_release.allowed: true",
+      "source": "policies/epsilon.yaml:30 early_release.allowed",
+      "method": null
+     }
+    ]
+   },
+   {
+    "rule": "R10",
+    "status": "unresolved",
+    "detail": "No submittal revision for the package is on file.",
+    "code": "R10.submittal_missing",
+    "evidence": []
+   },
+   {
+    "rule": "R10",
+    "status": "unresolved",
+    "detail": "262413-112_RevA_reviewed_fax.pdf could not be read (cues are weak (confidence 0.00) and no model fallback is set). What it says is not known, and it may change the decision.",
+    "code": "R10.document_unread",
+    "evidence": []
+   }
+  ],
+  "handoff": {
+   "role": "document_controller",
+   "reason": "No submittal for the package is on file.",
+   "evidence_needed": "Every revision of the submittal, with its review stamp and transmittal.",
+   "question": "Controlling submittal revision identified: Which revision of the submittal was last reviewed for SWBD-E112?",
+   "rule": "R2",
+   "due_date": null
+  },
+  "handoffs": [
+   {
+    "role": "document_controller",
+    "reason": "No submittal for the package is on file.",
+    "evidence_needed": "Every revision of the submittal, with its review stamp and transmittal.",
+    "question": "Controlling submittal revision identified: Which revision of the submittal was last reviewed for SWBD-E112?",
+    "rule": "R2",
+    "due_date": null
+   },
+   {
+    "role": "document_controller",
+    "reason": "No review of the submittal is on file.",
+    "evidence_needed": "The stamped review of the latest revision of the submittal.",
+    "question": "Disposition permits fabrication: Which disposition applies to the reviewed revision of the submittal?",
+    "rule": "R3",
+    "due_date": null
+   },
+   {
+    "role": "document_controller",
+    "reason": "No review of the submittal is on file.",
+    "evidence_needed": "The stamped review of the latest revision of the submittal and its review notes.",
+    "question": "Approved-as-noted notes closed: Are all release-blocking review notes on the submittal closed?",
+    "rule": "R4",
+    "due_date": null
+   },
+   {
+    "role": "document_controller",
+    "reason": "No reviewed submittal revision is on file.",
+    "evidence_needed": "The stamped submittal for the package, with its configuration pages.",
+    "question": "Configuration match: Do the controlling purchase order and the approved submittal for SWBD-E112 agree on every release-critical attribute?",
+    "rule": "R5",
+    "due_date": null
+   },
+   {
+    "role": "document_controller",
+    "reason": "No approval of the submittal is on file.",
+    "evidence_needed": "The stamped review of the submittal, showing the reviewer's name and the date.",
+    "question": "Approver authority: Was the approver of SWBD-E112 authorized for this role, scope and value on the signature date?",
+    "rule": "R6",
+    "due_date": null
+   },
+   {
+    "role": "document_controller",
+    "reason": "No submittal for the package is on file.",
+    "evidence_needed": "Every revision of the submittal, with its review stamp and transmittal.",
+    "question": "Evidence completeness: Which documents support each prerequisite of SWBD-E112?",
+    "rule": "R10",
+    "due_date": null
+   },
+   {
+    "role": "document_controller",
+    "reason": "262413-112_RevA_reviewed_fax.pdf could not be read.",
+    "evidence_needed": "A native PDF or a legible rescan of 262413-112_RevA_reviewed_fax.pdf, or a note saying what the document is.",
+    "question": "Evidence completeness: Which documents support each prerequisite of SWBD-E112?",
+    "rule": "R10",
+    "due_date": null
+   }
+  ],
+  "result": {
+   "decision": {
+    "status": "needs_human",
+    "failing": [],
+    "unresolved": [
+     "R2",
+     "R3",
+     "R4",
+     "R5",
+     "R6",
+     "R10"
+    ],
+    "passing": [
+     "R1",
+     "R7",
+     "R8",
+     "R9"
+    ],
+    "released_scope": null,
+    "hold": null
+   },
+   "proof_trace": [
+    {
+     "rule": "R1",
+     "title": "Controlling PO revision identified and executed",
+     "results": [
+      {
+       "rule": "R1",
+       "status": "pass",
+       "code": "R1.latest_executed",
+       "detail": "Revision 0 of EPO-2337 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_e87a6b8f0df092f3dc5182d5",
+         "sha256": "e87a6b8f0df092f3dc5182d52bac3172da2cfdccb487106b1d76e3b4c938cc0a",
+         "page": 1,
+         "bbox": [
+          333.4627990722656,
+          112.75286865234375,
+          343.4627990722656,
+          126.60287475585938
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "00",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_e87a6b8f0df092f3dc5182d5",
+         "sha256": "e87a6b8f0df092f3dc5182d52bac3172da2cfdccb487106b1d76e3b4c938cc0a",
+         "page": 2,
+         "bbox": [
+          454.8424987792969,
+          74.66287231445312,
+          492.052490234375,
+          88.00286865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": null,
+       "inputs": {
+        "po_number": "EPO-2337",
+        "latest_revision": "0",
+        "controlling_revision": "0"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R2",
+     "title": "Controlling submittal revision identified",
+     "results": [
+      {
+       "rule": "R2",
+       "status": "unresolved",
+       "code": "R2.submittal_missing",
+       "detail": "No submittal for the package is on file as of 2026-12-07.",
+       "evidence": [],
+       "subject": null,
+       "inputs": {},
+       "handoff": {
+        "role": "document_controller",
+        "reason": "No submittal for the package is on file.",
+        "evidence_needed": "Every revision of the submittal, with its review stamp and transmittal.",
+        "question": null
+       }
+      }
+     ],
+     "status": "unresolved"
+    },
+    {
+     "rule": "R3",
+     "title": "Disposition permits fabrication",
+     "results": [
+      {
+       "rule": "R3",
+       "status": "unresolved",
+       "code": "R3.no_review",
+       "detail": "No review stamp names a revision of the submittal on file, so no disposition can be read.",
+       "evidence": [],
+       "subject": null,
+       "inputs": {},
+       "handoff": {
+        "role": "document_controller",
+        "reason": "No review of the submittal is on file.",
+        "evidence_needed": "The stamped review of the latest revision of the submittal.",
+        "question": null
+       }
+      }
+     ],
+     "status": "unresolved"
+    },
+    {
+     "rule": "R4",
+     "title": "Approved-as-noted notes closed",
+     "results": [
+      {
+       "rule": "R4",
+       "status": "unresolved",
+       "code": "R4.no_review",
+       "detail": "No review stamp names a revision of the submittal on file, so no review notes are in force.",
+       "evidence": [],
+       "subject": null,
+       "inputs": {},
+       "handoff": {
+        "role": "document_controller",
+        "reason": "No review of the submittal is on file.",
+        "evidence_needed": "The stamped review of the latest revision of the submittal and its review notes.",
+        "question": null
+       }
+      }
+     ],
+     "status": "unresolved"
+    },
+    {
+     "rule": "R5",
+     "title": "Configuration match",
+     "results": [
+      {
+       "rule": "R5",
+       "status": "unresolved",
+       "code": "R5.no_approved_submittal",
+       "detail": "No submittal revision has a review stamp, so no approved configuration is on file.",
+       "evidence": [],
+       "subject": null,
+       "inputs": {},
+       "handoff": {
+        "role": "document_controller",
+        "reason": "No reviewed submittal revision is on file.",
+        "evidence_needed": "The stamped submittal for the package, with its configuration pages.",
+        "question": null
+       }
+      }
+     ],
+     "status": "unresolved"
+    },
+    {
+     "rule": "R6",
+     "title": "Approver authority",
+     "results": [
+      {
+       "rule": "R6",
+       "status": "unresolved",
+       "code": "R6.no_approval",
+       "detail": "No submittal revision has a review stamp, so there is no approval.",
+       "evidence": [],
+       "subject": null,
+       "inputs": {
+        "package_type": "switchboard",
+        "owner_furnished": "no",
+        "required_roles": "engineer_of_record",
+        "authority_matrix": "on file"
+       },
+       "handoff": {
+        "role": "document_controller",
+        "reason": "No approval of the submittal is on file.",
+        "evidence_needed": "The stamped review of the submittal, showing the reviewer's name and the date.",
+        "question": null
+       }
+      }
+     ],
+     "status": "unresolved"
+    },
+    {
+     "rule": "R7",
+     "title": "No later addenda or spec changes affecting the package",
+     "results": [
+      {
+       "rule": "R7",
+       "status": "pass",
+       "code": "R7.no_addenda",
+       "detail": "No addendum is on file as of 2026-12-07; checked against the documents on file as of 2026-12-07.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_e87a6b8f0df092f3dc5182d5",
+         "sha256": "e87a6b8f0df092f3dc5182d52bac3172da2cfdccb487106b1d76e3b4c938cc0a",
+         "page": 1,
+         "bbox": [
+          333.4627990722656,
+          112.75286865234375,
+          343.4627990722656,
+          126.60287475585938
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "00",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": null,
+       "inputs": {
+        "reviewed_revision": "none",
+        "approval_date": "unknown",
+        "addenda_checked": "0"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R8",
+     "title": "Commercial prerequisites",
+     "results": [
+      {
+       "rule": "R8",
+       "status": "pass",
+       "code": "R8.price_confirmed",
+       "detail": "The project policy requires a confirmed price, and the commercial record shows it is confirmed.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_e87a6b8f0df092f3dc5182d5",
+         "sha256": "e87a6b8f0df092f3dc5182d52bac3172da2cfdccb487106b1d76e3b4c938cc0a",
+         "page": 1,
+         "bbox": [
+          421.1101989746094,
+          729.347900390625,
+          498.3302001953125,
+          742.6879272460938
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "INR 32,823,500.00",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "policy",
+         "doc_id": null,
+         "sha256": null,
+         "page": null,
+         "bbox": null,
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "commercial.require_confirmed_price: true",
+         "source": "policies/epsilon.yaml:26 commercial.require_confirmed_price",
+         "method": null
+        }
+       ],
+       "subject": "price",
+       "inputs": {
+        "required": "true",
+        "read": "true"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R8",
+       "status": "pass",
+       "code": "R8.deposit_not_required",
+       "detail": "The project policy does not require a paid deposit before release.",
+       "evidence": [
+        {
+         "kind": "policy",
+         "doc_id": null,
+         "sha256": null,
+         "page": null,
+         "bbox": null,
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "commercial.require_deposit: false",
+         "source": "policies/epsilon.yaml:27 commercial.require_deposit",
+         "method": null
+        }
+       ],
+       "subject": "deposit",
+       "inputs": {
+        "required": "false"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R9",
+     "title": "Early or partial release exception",
+     "results": [
+      {
+       "rule": "R9",
+       "status": "pass",
+       "code": "R9.not_requested",
+       "detail": "No written early or partial release of SWBD-E112 is on file as of 2026-12-07, so no exception applies.",
+       "evidence": [
+        {
+         "kind": "policy",
+         "doc_id": null,
+         "sha256": null,
+         "page": null,
+         "bbox": null,
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "early_release.allowed: true",
+         "source": "policies/epsilon.yaml:30 early_release.allowed",
+         "method": null
+        }
+       ],
+       "subject": null,
+       "inputs": {},
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R10",
+     "title": "Evidence completeness",
+     "results": [
+      {
+       "rule": "R10",
+       "status": "unresolved",
+       "code": "R10.submittal_missing",
+       "detail": "No submittal revision for the package is on file.",
+       "evidence": [],
+       "subject": "submittal",
+       "inputs": {
+        "present": "purchase_order,po_signature,po_configuration,authority_matrix,lead_time_basis"
+       },
+       "handoff": {
+        "role": "document_controller",
+        "reason": "No submittal for the package is on file.",
+        "evidence_needed": "Every revision of the submittal, with its review stamp and transmittal.",
+        "question": null
+       }
+      },
+      {
+       "rule": "R10",
+       "status": "unresolved",
+       "code": "R10.document_unread",
+       "detail": "262413-112_RevA_reviewed_fax.pdf could not be read (cues are weak (confidence 0.00) and no model fallback is set). What it says is not known, and it may change the decision.",
+       "evidence": [],
+       "subject": "document:doc_7280eb8a072cc2aea1a1bf07",
+       "inputs": {
+        "present": "purchase_order,po_signature,po_configuration,authority_matrix,lead_time_basis"
+       },
+       "handoff": {
+        "role": "document_controller",
+        "reason": "262413-112_RevA_reviewed_fax.pdf could not be read.",
+        "evidence_needed": "A native PDF or a legible rescan of 262413-112_RevA_reviewed_fax.pdf, or a note saying what the document is.",
+        "question": null
+       }
+      }
+     ],
+     "status": "unresolved"
+    }
+   ],
+   "specialists": {
+    "resolve_controlling_records": {
+     "status": "needs_human",
+     "confidence": 0.0,
+     "confidence_basis": [
+      "abstained"
+     ],
+     "summary": "Which records control SWBD-E112 needs a person: no submittal for SWBD-E112 is on file",
+     "findings": {
+      "pass": 1,
+      "fail": 0,
+      "unresolved": 1
+     },
+     "handoffs": 1
+    },
+    "match_configuration": {
+     "status": "needs_human",
+     "confidence": 0.0,
+     "confidence_basis": [
+      "abstained"
+     ],
+     "summary": "The configuration of SWBD-E112 needs a person: no submittal revision has a review stamp, so there is no approval",
+     "findings": {
+      "pass": 0,
+      "fail": 0,
+      "unresolved": 1
+     },
+     "handoffs": 1
+    },
+    "check_authority": {
+     "status": "needs_human",
+     "confidence": 0.0,
+     "confidence_basis": [
+      "abstained"
+     ],
+     "summary": "Approver authority needs a person: no submittal revision has a review stamp, so there is no approval",
+     "findings": {
+      "pass": 0,
+      "fail": 0,
+      "unresolved": 1
+     },
+     "handoffs": 1
+    },
+    "track_review_notes": {
+     "status": "needs_human",
+     "confidence": 0.0,
+     "confidence_basis": [
+      "abstained"
+     ],
+     "summary": "Review notes need a person: no submittal revision has a review stamp, so no notes are in force",
+     "findings": {
+      "pass": 0,
+      "fail": 0,
+      "unresolved": 1
+     },
+     "handoffs": 1
+    }
+   },
+   "rules_registered": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10"
+   ],
+   "confidence_signals": {
+    "reading": 1.0,
+    "methods": [
+     "native_text"
+    ],
+    "unknown_methods": 0,
+    "document_citations": 3,
+    "ungrounded": 0,
+    "dropped": 0,
+    "assumptions": 0,
+    "policy_citations": 3,
+    "input_citations": 0,
+    "decided": 4,
+    "total": 10,
+    "count_completeness": true,
+    "rule_errors": 0,
+    "not_registered": 0,
+    "below_ocr_threshold": false
+   },
+   "input_hash": "43c5a59538440bd11f61733f24209202cdeebcc66441c29bde0c71cdb8e4ec48",
+   "policy_source": "policies/epsilon.yaml"
+  },
+  "model_usage": [],
+  "timing_ms": 11,
+  "warnings": []
+ },
+ "configuration": {
+  "schema": "releasegate/1.0",
+  "tool": "match_configuration",
+  "run_id": "run_01M958VB3ABMYDBCT3Z0GM6PCZ",
+  "as_of": "2026-12-07T12:00:00Z",
+  "project_id": "EPSILON",
+  "package_id": "SWBD-E112",
+  "synthetic_data": true,
+  "status": "needs_human",
+  "confidence": 0.0,
+  "confidence_basis": [
+   "abstained"
+  ],
+  "summary": "The configuration of SWBD-E112 needs a person: no submittal revision has a review stamp, so there is no approval",
+  "findings": [
+   {
+    "rule": "configuration",
+    "status": "unresolved",
+    "detail": "no submittal revision has a review stamp, so there is no approval",
+    "code": "configuration.not_compared",
+    "evidence": []
+   }
+  ],
+  "handoff": {
+   "role": "document_controller",
+   "reason": "no submittal revision has a review stamp, so there is no approval",
+   "evidence_needed": "the executed PO and the stamped submittal for the package",
+   "question": null,
+   "rule": "R5",
+   "due_date": null
+  },
+  "handoffs": [
+   {
+    "role": "document_controller",
+    "reason": "no submittal revision has a review stamp, so there is no approval",
+    "evidence_needed": "the executed PO and the stamped submittal for the package",
+    "question": null,
+    "rule": "R5",
+    "due_date": null
+   }
+  ],
+  "result": {
+   "project_id": "EPSILON",
+   "package_id": "SWBD-E112",
+   "package_type": "switchboard",
+   "as_of": "2026-12-07T12:00:00Z",
+   "catalog_version": 1,
+   "po": {
+    "doc_id": "doc_e87a6b8f0df092f3dc5182d5",
+    "revision": "0",
+    "revision_date": "2026-06-04",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_e87a6b8f0df092f3dc5182d5",
+     "sha256": "e87a6b8f0df092f3dc5182d52bac3172da2cfdccb487106b1d76e3b4c938cc0a",
+     "page": 1,
+     "bbox": [
+      333.4627990722656,
+      112.75286865234375,
+      343.4627990722656,
+      126.60287475585938
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "00",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "submittal": null,
+   "approval_date": null,
+   "approval_evidence": null,
+   "po_at_approval": null,
+   "changes_checked": false,
+   "comparisons": [],
+   "changes_after_approval": [],
+   "problems": [
+    "no submittal revision has a review stamp, so there is no approval"
+   ]
+  },
+  "model_usage": [],
+  "timing_ms": 0,
+  "warnings": []
+ },
+ "window": {
+  "schema": "releasegate/1.0",
+  "tool": "compute_release_window",
+  "run_id": "run_01M958VB3ABMYDBCT3Z0GM6PD0",
+  "as_of": "2026-12-07T12:00:00Z",
+  "project_id": "EPSILON",
+  "package_id": "SWBD-E112",
+  "synthetic_data": true,
+  "status": "ok",
+  "confidence": 1.0,
+  "confidence_basis": [
+   "deterministic_date_arithmetic",
+   "grounding_floor",
+   "document_completeness"
+  ],
+  "summary": "Latest safe release for SWBD-E112 is 13 July 2027, 218 days after 7 December 2026.",
+  "findings": [
+   {
+    "rule": "ros",
+    "status": "pass",
+    "detail": "Required on site 22 March 2028 (activity SWBD-E112-ROS).",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_f2754f92a088a1b10e0ce8e9",
+      "sha256": "f2754f92a088a1b10e0ce8e9aa96b322ffc3f8300a62f51c2b0c5e5671962a1e",
+      "page": null,
+      "bbox": null,
+      "sheet": "TASK",
+      "row": 94,
+      "column": "cstr_date",
+      "locator": null,
+      "quote": "2028-03-22 17:00",
+      "source": null,
+      "method": "schedule"
+     }
+    ]
+   },
+   {
+    "rule": "site_buffer",
+    "status": "pass",
+    "detail": "14 days for receiving and inspection before ROS, from policy.",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "site_buffer_days: 14",
+      "source": "policies/epsilon.yaml:34 window.site_buffer_days",
+      "method": null
+     }
+    ]
+   },
+   {
+    "rule": "lead_time",
+    "status": "pass",
+    "detail": "Lead time 26-32 weeks, from quote QTN-4885.",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_4ff3a1b3f469e5107915326b",
+      "sha256": "4ff3a1b3f469e5107915326b9ad8476be594fd0e5ff27d1522852501db8ab3fe",
+      "page": 1,
+      "bbox": [
+       104.64570617675781,
+       245.9346466064453,
+       204.9417266845703,
+       259.941650390625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "26\u201332 weeks (calendar",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "clock_basis",
+    "status": "pass",
+    "detail": "The lead-time clock runs from release to manufacture.",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_4ff3a1b3f469e5107915326b",
+      "sha256": "4ff3a1b3f469e5107915326b9ad8476be594fd0e5ff27d1522852501db8ab3fe",
+      "page": 1,
+      "bbox": [
+       207.5667266845703,
+       245.9346466064453,
+       369.665771484375,
+       259.941650390625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "after receipt of release to manufacture",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "week_type",
+    "status": "pass",
+    "detail": "Lead time counted in calendar weeks, as the quote states.",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_4ff3a1b3f469e5107915326b",
+      "sha256": "4ff3a1b3f469e5107915326b9ad8476be594fd0e5ff27d1522852501db8ab3fe",
+      "page": 1,
+      "bbox": [
+       104.64570617675781,
+       245.9346466064453,
+       204.9417266845703,
+       259.941650390625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "26\u201332 weeks (calendar",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "transit",
+    "status": "pass",
+    "detail": "15 calendar days of transit, from the quote.",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_4ff3a1b3f469e5107915326b",
+      "sha256": "4ff3a1b3f469e5107915326b9ad8476be594fd0e5ff27d1522852501db8ab3fe",
+      "page": 1,
+      "bbox": [
+       468.2502746582031,
+       245.9346466064453,
+       503.24676513671875,
+       259.941650390625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "15 days",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "calendars",
+    "status": "pass",
+    "detail": "Factory dates on the Epsilon factory (synthetic) calendar, site dates on the Epsilon site (synthetic) calendar.",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "name: Epsilon factory (synthetic)",
+      "source": "policies/epsilon.yaml:39 window.factory_calendar",
+      "method": null
+     },
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "name: Epsilon site (synthetic)",
+      "source": "policies/epsilon.yaml:43 window.site_calendar",
+      "method": null
+     }
+    ]
+   },
+   {
+    "rule": "quote_validity",
+    "status": "unresolved",
+    "detail": "Quote QTN-4885 was valid until 13 August 2026, so its lead time is no longer confirmed.",
+    "code": "quote_expired",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_4ff3a1b3f469e5107915326b",
+      "sha256": "4ff3a1b3f469e5107915326b9ad8476be594fd0e5ff27d1522852501db8ab3fe",
+      "page": 1,
+      "bbox": [
+       161.8181915283203,
+       263.0596618652344,
+       231.52769470214844,
+       277.066650390625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "13 August 2026",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   }
+  ],
+  "handoff": {
+   "role": "buyer",
+   "reason": "Quote QTN-4885 was valid until 13 August 2026, so its lead time is no longer confirmed",
+   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "question": "Is the 26-32 week lead time in quote QTN-4885 still valid?",
+   "rule": null,
+   "due_date": "2027-07-10"
+  },
+  "handoffs": [
+   {
+    "role": "buyer",
+    "reason": "Quote QTN-4885 was valid until 13 August 2026, so its lead time is no longer confirmed",
+    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "question": "Is the 26-32 week lead time in quote QTN-4885 still valid?",
+    "rule": null,
+    "due_date": "2027-07-10"
+   }
+  ],
+  "result": {
+   "clock_basis": "from_release",
+   "week_type": "calendar",
+   "lead_time_weeks": [
+    26,
+    32
+   ],
+   "ros_date": "2028-03-22",
+   "transit_days": 15,
+   "transit_source": "quote",
+   "site_buffer_days": 14,
+   "review_cycle_days": null,
+   "approval_status": null,
+   "binding_event": "release_to_manufacture",
+   "clock_start": null,
+   "latest_arrival": "2028-03-08",
+   "latest_ship": "2028-02-22",
+   "latest_approval": null,
+   "latest_resubmittal": null,
+   "latest_release": "2027-07-13",
+   "optimistic_release": "2027-08-24",
+   "expected_ship": null,
+   "optimistic_ship": null,
+   "slack_days": 218,
+   "optimistic_slack_days": 260,
+   "window_closed": false,
+   "days_closed": null,
+   "gated_by_drawings": null,
+   "action_due_date": "2027-07-10",
+   "schedule_activity": {
+    "activity_code": "SWBD-E112-INS",
+    "total_float_days": 40,
+    "float_source": "printed",
+    "critical": false,
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_f2754f92a088a1b10e0ce8e9",
+      "sha256": "f2754f92a088a1b10e0ce8e9aa96b322ffc3f8300a62f51c2b0c5e5671962a1e",
+      "page": null,
+      "bbox": null,
+      "sheet": "TASK",
+      "row": 95,
+      "column": "total_float_hr_cnt",
+      "locator": null,
+      "quote": "320",
+      "source": null,
+      "method": "schedule"
+     }
+    ]
+   },
+   "cost_of_delay_per_day_usd": "30000",
+   "as_of_date": "2026-12-07",
+   "factory_calendar": "Epsilon factory (synthetic)",
+   "site_calendar": "Epsilon site (synthetic)",
+   "inputs": [
+    {
+     "name": "ros_date",
+     "value": "2028-03-22",
+     "source": "schedule",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_f2754f92a088a1b10e0ce8e9",
+       "sha256": "f2754f92a088a1b10e0ce8e9aa96b322ffc3f8300a62f51c2b0c5e5671962a1e",
+       "page": null,
+       "bbox": null,
+       "sheet": "TASK",
+       "row": 94,
+       "column": "cstr_date",
+       "locator": null,
+       "quote": "2028-03-22 17:00",
+       "source": null,
+       "method": "schedule"
+      }
+     ]
+    },
+    {
+     "name": "site_buffer_days",
+     "value": "14 days",
+     "source": "policy",
+     "evidence": [
+      {
+       "kind": "policy",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "site_buffer_days: 14",
+       "source": "policies/epsilon.yaml:34 window.site_buffer_days",
+       "method": null
+      }
+     ]
+    },
+    {
+     "name": "lead_time",
+     "value": "26-32 weeks",
+     "source": "quote",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_4ff3a1b3f469e5107915326b",
+       "sha256": "4ff3a1b3f469e5107915326b9ad8476be594fd0e5ff27d1522852501db8ab3fe",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        204.9417266845703,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "26\u201332 weeks (calendar",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "name": "clock_basis",
+     "value": "from_release",
+     "source": "quote",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_4ff3a1b3f469e5107915326b",
+       "sha256": "4ff3a1b3f469e5107915326b9ad8476be594fd0e5ff27d1522852501db8ab3fe",
+       "page": 1,
+       "bbox": [
+        207.5667266845703,
+        245.9346466064453,
+        369.665771484375,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after receipt of release to manufacture",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "name": "week_type",
+     "value": "calendar",
+     "source": "quote",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_4ff3a1b3f469e5107915326b",
+       "sha256": "4ff3a1b3f469e5107915326b9ad8476be594fd0e5ff27d1522852501db8ab3fe",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        204.9417266845703,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "26\u201332 weeks (calendar",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "name": "transit",
+     "value": "15 days",
+     "source": "quote",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_4ff3a1b3f469e5107915326b",
+       "sha256": "4ff3a1b3f469e5107915326b9ad8476be594fd0e5ff27d1522852501db8ab3fe",
+       "page": 1,
+       "bbox": [
+        468.2502746582031,
+        245.9346466064453,
+        503.24676513671875,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "15 days",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "name": "total_float",
+     "value": "40 days",
+     "source": "schedule",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_f2754f92a088a1b10e0ce8e9",
+       "sha256": "f2754f92a088a1b10e0ce8e9aa96b322ffc3f8300a62f51c2b0c5e5671962a1e",
+       "page": null,
+       "bbox": null,
+       "sheet": "TASK",
+       "row": 95,
+       "column": "total_float_hr_cnt",
+       "locator": null,
+       "quote": "320",
+       "source": null,
+       "method": "schedule"
+      }
+     ]
+    },
+    {
+     "name": "cost_of_delay_per_day_usd",
+     "value": "30000",
+     "source": "policy",
+     "evidence": [
+      {
+       "kind": "policy",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "cost_of_delay_per_day_usd: 30000",
+       "source": "policies/epsilon.yaml:49 priority.cost_of_delay_per_day_usd",
+       "method": null
+      }
+     ]
+    }
+   ]
+  },
+  "model_usage": [],
+  "timing_ms": 0,
+  "warnings": [
+   "Quote QTN-4885 was valid until 13 August 2026, so its lead time is no longer confirmed."
+  ]
+ },
+ "window_error": null
+}

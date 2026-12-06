@@ -1,0 +1,4313 @@
+{
+ "synthetic_data": true,
+ "case_id": "EPSILON/ATS-E108",
+ "as_of": "2026-12-07",
+ "readiness": {
+  "schema": "releasegate/1.0",
+  "tool": "check_release_readiness",
+  "run_id": "run_01M958TT42PACCX3EENQARTRCP",
+  "as_of": "2026-12-07T12:00:00Z",
+  "project_id": "EPSILON",
+  "package_id": "ATS-E108",
+  "synthetic_data": true,
+  "status": "needs_human",
+  "confidence": 0.9,
+  "confidence_basis": [
+   "grounded_all_fields",
+   "native_text_layer",
+   "spreadsheet_cells",
+   "policy_settings",
+   "deterministic_rules",
+   "incomplete_rules"
+  ],
+  "summary": "ATS-E108 needs a person: 1 rule unresolved (R10). Quote PQ-4857 does not state what event starts the lead-time clock, so the latest release date cannot be computed. The quote gives a lead time of '32 to 40 business weeks.' but does not say what event starts the clock.",
+  "findings": [
+   {
+    "rule": "R1",
+    "status": "pass",
+    "detail": "Revision 0 of EPO-2325 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "code": "R1.latest_executed",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       331.5228271484375,
+       112.75286865234375,
+       341.5228271484375,
+       126.60287475585938
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "00",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       454.8424987792969,
+       648.0211181640625,
+       492.052490234375,
+       661.3611450195312
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R2",
+    "status": "pass",
+    "detail": "Revision A of 26 36 23-108 is the latest on file, and the review stamp names it.",
+    "code": "R2.latest_reviewed",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       121.40315246582031,
+       104.61442565917969,
+       127.4061508178711,
+       116.98043060302734
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "A",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       423.5265197753906,
+       177.29393005371094,
+       428.1955261230469,
+       186.91192626953125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "A",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R3",
+    "status": "pass",
+    "detail": "The stamp in doc_bb83c2571a2b0b7638566545 marks revision A of 26 36 23-108 Approved, which permits fabrication.",
+    "code": "R3.permits",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       370.54901123046875,
+       122.02531433105469,
+       501.9549865722656,
+       137.1723175048828
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "NO EXCEPTIONS TAKEN",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       423.5265197753906,
+       177.29393005371094,
+       428.1955261230469,
+       186.91192626953125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "A",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R4",
+    "status": "pass",
+    "detail": "No review notes are on file for revision A of 26 36 23-108, and its review does not call for any.",
+    "code": "R4.no_notes",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       338.7075500488281,
+       167.65614318847656,
+       378.3975524902344,
+       177.27413940429688
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "18 JUL 2026",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       423.5265197753906,
+       177.29393005371094,
+       428.1955261230469,
+       186.91192626953125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "A",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       370.54901123046875,
+       122.02531433105469,
+       501.9549865722656,
+       137.1723175048828
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "NO EXCEPTIONS TAKEN",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Ampacity match: PO Rev 0 = 3000 A; approved submittal Rev A = 3000 A.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       292.6747741699219,
+       258.0743103027344,
+       306.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "3000 A",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       307.28759765625,
+       295.8177185058594,
+       319.6535949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "3000 A",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "System voltage match: PO Rev 0 = 415 V/240 V wye; approved submittal Rev A = 415 V/240 V wye.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       311.1747741699219,
+       268.35430908203125,
+       324.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "415/240V",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       324.53759765625,
+       305.8257141113281,
+       336.9035949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "415/240V",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Poles match: PO Rev 0 = 4; approved submittal Rev A = 4.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       329.6747741699219,
+       233.35430908203125,
+       343.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "4",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       341.78759765625,
+       272.30072021484375,
+       354.1535949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "4",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Transition type match: PO Rev 0 = closed; approved submittal Rev A = closed.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       348.1747741699219,
+       296.414306640625,
+       361.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Closed transition",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       359.03759765625,
+       334.3197326660156,
+       371.4035949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Closed transition",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Bypass isolation match: PO Rev 0 = with_bypass; approved submittal Rev A = with_bypass.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       366.6747741699219,
+       278.0743408203125,
+       380.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "With bypass",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       376.28759765625,
+       316.31072998046875,
+       388.6535949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "With bypass",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Withstand and closing rating match: PO Rev 0 needs at least 100 kA; approved submittal Rev A = 100 kA.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       385.1747741699219,
+       299.46429443359375,
+       398.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "100 kA withstand",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       393.53759765625,
+       335.83172607421875,
+       405.9035949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "100 kA withstand",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Enclosure match: PO Rev 0 = NEMA 1; approved submittal Rev A = NEMA 1.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       403.6747741699219,
+       265.2943115234375,
+       417.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "NEMA 1",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       441.7108154296875,
+       300.8037109375,
+       454.0768127441406
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "NEMA 1",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "UL listing match: PO Rev 0 = UL 1008; approved submittal Rev A = UL 1008.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       422.1747741699219,
+       264.184326171875,
+       435.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "UL 1008",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       458.9608154296875,
+       301.3167419433594,
+       471.3268127441406
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "UL 1008",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Controller match: PO Rev 0 = Microprocessor controller with Ethernet; approved submittal Rev A = Microprocessor controller with Ethernet.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       440.6747741699219,
+       389.1543273925781,
+       454.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Microprocessor controller with Ethernet",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       476.2108154296875,
+       423.3387451171875,
+       488.5768127441406
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Microprocessor controller with Ethernet",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R5",
+    "status": "pass",
+    "detail": "Finish match: PO Rev 0 = ANSI 61 light gray; approved submittal Rev A = ANSI 61 light gray.",
+    "code": "R5.attribute_match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       459.1747741699219,
+       305.2943115234375,
+       472.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "ANSI 61 light gray",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       493.4608154296875,
+       339.8277282714844,
+       505.8268127441406
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "ANSI 61 light gray",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R6",
+    "status": "pass",
+    "detail": "Farah Ugarte was authorized to approve submittals on 2026-07-18 as engineer of record through the matrix row for Farah Ugarte.",
+    "code": "R6.signer_authorized",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       363.9915466308594,
+       148.38052368164062,
+       405.2285461425781,
+       157.99851989746094
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Farah Ugarte",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       338.7075500488281,
+       167.65614318847656,
+       378.3975524902344,
+       177.27413940429688
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "18 JUL 2026",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_e5134cbb386e15b607d6e3f4",
+      "sha256": "e5134cbb386e15b607d6e3f45d5ea133b6a798fc43dbb08db26b2de4a6256dce",
+      "page": null,
+      "bbox": null,
+      "sheet": "Authority matrix",
+      "row": 7,
+      "column": "A",
+      "locator": null,
+      "quote": "Farah Ugarte",
+      "source": null,
+      "method": "spreadsheet"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_e5134cbb386e15b607d6e3f4",
+      "sha256": "e5134cbb386e15b607d6e3f45d5ea133b6a798fc43dbb08db26b2de4a6256dce",
+      "page": null,
+      "bbox": null,
+      "sheet": "Authority matrix",
+      "row": 7,
+      "column": "B",
+      "locator": null,
+      "quote": "engineer of record",
+      "source": null,
+      "method": "spreadsheet"
+     }
+    ]
+   },
+   {
+    "rule": "R6",
+    "status": "pass",
+    "detail": "The policy requires an approval by the engineer of record, and Farah Ugarte approved with that authority.",
+    "code": "R6.role_approved",
+    "evidence": [
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "approvals.required_roles: [engineer_of_record]",
+      "source": "policies/epsilon.yaml:21 approvals.required_roles",
+      "method": null
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       363.9915466308594,
+       148.38052368164062,
+       405.2285461425781,
+       157.99851989746094
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Farah Ugarte",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       338.7075500488281,
+       167.65614318847656,
+       378.3975524902344,
+       177.27413940429688
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "18 JUL 2026",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_e5134cbb386e15b607d6e3f4",
+      "sha256": "e5134cbb386e15b607d6e3f45d5ea133b6a798fc43dbb08db26b2de4a6256dce",
+      "page": null,
+      "bbox": null,
+      "sheet": "Authority matrix",
+      "row": 7,
+      "column": "A",
+      "locator": null,
+      "quote": "Farah Ugarte",
+      "source": null,
+      "method": "spreadsheet"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_e5134cbb386e15b607d6e3f4",
+      "sha256": "e5134cbb386e15b607d6e3f45d5ea133b6a798fc43dbb08db26b2de4a6256dce",
+      "page": null,
+      "bbox": null,
+      "sheet": "Authority matrix",
+      "row": 7,
+      "column": "B",
+      "locator": null,
+      "quote": "engineer of record",
+      "source": null,
+      "method": "spreadsheet"
+     }
+    ]
+   },
+   {
+    "rule": "R7",
+    "status": "pass",
+    "detail": "No addendum is on file as of 2026-12-07; checked against the approval of revision A of 26 36 23-108 on 2026-07-18.",
+    "code": "R7.no_addenda",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       338.7075500488281,
+       167.65614318847656,
+       378.3975524902344,
+       177.27413940429688
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "18 JUL 2026",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "R8",
+    "status": "pass",
+    "detail": "The project policy requires a confirmed price, and the commercial record shows it is confirmed.",
+    "code": "R8.price_confirmed",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       421.1101989746094,
+       599.8479614257812,
+       493.3302001953125,
+       613.18798828125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "INR 7,702,500.00",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "commercial.require_confirmed_price: true",
+      "source": "policies/epsilon.yaml:26 commercial.require_confirmed_price",
+      "method": null
+     }
+    ]
+   },
+   {
+    "rule": "R8",
+    "status": "pass",
+    "detail": "The project policy does not require a paid deposit before release.",
+    "code": "R8.deposit_not_required",
+    "evidence": [
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "commercial.require_deposit: false",
+      "source": "policies/epsilon.yaml:27 commercial.require_deposit",
+      "method": null
+     }
+    ]
+   },
+   {
+    "rule": "R9",
+    "status": "pass",
+    "detail": "No written early or partial release of ATS-E108 is on file as of 2026-12-07, so no exception applies.",
+    "code": "R9.not_requested",
+    "evidence": [
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "early_release.allowed: true",
+      "source": "policies/epsilon.yaml:30 early_release.allowed",
+      "method": null
+     }
+    ]
+   },
+   {
+    "rule": "R10",
+    "status": "unresolved",
+    "detail": "Quote PQ-4857 does not state what event starts the lead-time clock, so the latest release date cannot be computed. The quote gives a lead time of '32 to 40 business weeks.' but does not say what event starts the clock.",
+    "code": "R10.lead_time_basis_unstated",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_ed9d7890c394507f50ffa633",
+      "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+      "page": 1,
+      "bbox": [
+       151.2,
+       250.32,
+       254.16,
+       257.76
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "32 to 40 business weeks",
+      "source": null,
+      "method": "ocr"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_ed9d7890c394507f50ffa633",
+      "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+      "page": 1,
+      "bbox": [
+       127.67999999999999,
+       114.47999999999999,
+       173.51999999999998,
+       125.75999999999999
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "PQ-4857/0",
+      "source": null,
+      "method": "ocr"
+     }
+    ]
+   }
+  ],
+  "handoff": {
+   "role": "supplier",
+   "reason": "Quote PQ-4857 does not state what event starts the lead-time clock.",
+   "evidence_needed": "A written quote revision from Wrenfield Critical Power that states what event starts the lead-time clock.",
+   "question": "For quote PQ-4857, please confirm in writing which event starts the lead time of 32 to 40 business weeks.: receipt of the purchase order (ARO), approval of the shop drawings, or release to manufacture.",
+   "rule": "R10",
+   "due_date": null
+  },
+  "handoffs": [
+   {
+    "role": "supplier",
+    "reason": "Quote PQ-4857 does not state what event starts the lead-time clock.",
+    "evidence_needed": "A written quote revision from Wrenfield Critical Power that states what event starts the lead-time clock.",
+    "question": "For quote PQ-4857, please confirm in writing which event starts the lead time of 32 to 40 business weeks.: receipt of the purchase order (ARO), approval of the shop drawings, or release to manufacture.",
+    "rule": "R10",
+    "due_date": null
+   }
+  ],
+  "result": {
+   "decision": {
+    "status": "needs_human",
+    "failing": [],
+    "unresolved": [
+     "R10"
+    ],
+    "passing": [
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "R5",
+     "R6",
+     "R7",
+     "R8",
+     "R9"
+    ],
+    "released_scope": null,
+    "hold": null
+   },
+   "proof_trace": [
+    {
+     "rule": "R1",
+     "title": "Controlling PO revision identified and executed",
+     "results": [
+      {
+       "rule": "R1",
+       "status": "pass",
+       "code": "R1.latest_executed",
+       "detail": "Revision 0 of EPO-2325 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+         "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+         "page": 1,
+         "bbox": [
+          331.5228271484375,
+          112.75286865234375,
+          341.5228271484375,
+          126.60287475585938
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "00",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+         "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+         "page": 1,
+         "bbox": [
+          454.8424987792969,
+          648.0211181640625,
+          492.052490234375,
+          661.3611450195312
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": null,
+       "inputs": {
+        "po_number": "EPO-2325",
+        "latest_revision": "0",
+        "controlling_revision": "0"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R2",
+     "title": "Controlling submittal revision identified",
+     "results": [
+      {
+       "rule": "R2",
+       "status": "pass",
+       "code": "R2.latest_reviewed",
+       "detail": "Revision A of 26 36 23-108 is the latest on file, and the review stamp names it.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          121.40315246582031,
+          104.61442565917969,
+          127.4061508178711,
+          116.98043060302734
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "A",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          423.5265197753906,
+          177.29393005371094,
+          428.1955261230469,
+          186.91192626953125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "A",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": null,
+       "inputs": {
+        "submittal_number": "26 36 23-108",
+        "latest_revision": "A",
+        "reviewed_revision": "A"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R3",
+     "title": "Disposition permits fabrication",
+     "results": [
+      {
+       "rule": "R3",
+       "status": "pass",
+       "code": "R3.permits",
+       "detail": "The stamp in doc_bb83c2571a2b0b7638566545 marks revision A of 26 36 23-108 Approved, which permits fabrication.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          370.54901123046875,
+          122.02531433105469,
+          501.9549865722656,
+          137.1723175048828
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "NO EXCEPTIONS TAKEN",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          423.5265197753906,
+          177.29393005371094,
+          428.1955261230469,
+          186.91192626953125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "A",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "doc_bb83c2571a2b0b7638566545",
+       "inputs": {
+        "submittal_number": "26 36 23-108",
+        "reviewed_revision": "A",
+        "disposition": "approved"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R4",
+     "title": "Approved-as-noted notes closed",
+     "results": [
+      {
+       "rule": "R4",
+       "status": "pass",
+       "code": "R4.no_notes",
+       "detail": "No review notes are on file for revision A of 26 36 23-108, and its review does not call for any.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          338.7075500488281,
+          167.65614318847656,
+          378.3975524902344,
+          177.27413940429688
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "18 JUL 2026",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          423.5265197753906,
+          177.29393005371094,
+          428.1955261230469,
+          186.91192626953125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "A",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          370.54901123046875,
+          122.02531433105469,
+          501.9549865722656,
+          137.1723175048828
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "NO EXCEPTIONS TAKEN",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": null,
+       "inputs": {
+        "submittal_number": "26 36 23-108",
+        "reviewed_revision": "A",
+        "reviewed_on": "2026-07-18"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R5",
+     "title": "Configuration match",
+     "results": [
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Ampacity match: PO Rev 0 = 3000 A; approved submittal Rev A = 3000 A.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+         "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          292.6747741699219,
+          258.0743103027344,
+          306.0147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "3000 A",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          307.28759765625,
+          295.8177185058594,
+          319.6535949707031
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "3000 A",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "ampacity",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "A",
+        "approval_date": "2026-07-18",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "ampacity",
+        "comparison": "exact",
+        "po_value": "3000 A",
+        "submittal_value": "3000 A"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "System voltage match: PO Rev 0 = 415 V/240 V wye; approved submittal Rev A = 415 V/240 V wye.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+         "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          311.1747741699219,
+          268.35430908203125,
+          324.5147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "415/240V",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          324.53759765625,
+          305.8257141113281,
+          336.9035949707031
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "415/240V",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "system_voltage",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "A",
+        "approval_date": "2026-07-18",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "system_voltage",
+        "comparison": "exact",
+        "po_value": "415 V/240 V wye",
+        "submittal_value": "415 V/240 V wye"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Poles match: PO Rev 0 = 4; approved submittal Rev A = 4.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+         "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          329.6747741699219,
+          233.35430908203125,
+          343.0147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "4",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          341.78759765625,
+          272.30072021484375,
+          354.1535949707031
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "4",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "poles",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "A",
+        "approval_date": "2026-07-18",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "poles",
+        "comparison": "exact",
+        "po_value": "4",
+        "submittal_value": "4"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Transition type match: PO Rev 0 = closed; approved submittal Rev A = closed.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+         "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          348.1747741699219,
+          296.414306640625,
+          361.5147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Closed transition",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          359.03759765625,
+          334.3197326660156,
+          371.4035949707031
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Closed transition",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "transition_type",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "A",
+        "approval_date": "2026-07-18",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "transition_type",
+        "comparison": "exact",
+        "po_value": "closed",
+        "submittal_value": "closed"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Bypass isolation match: PO Rev 0 = with_bypass; approved submittal Rev A = with_bypass.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+         "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          366.6747741699219,
+          278.0743408203125,
+          380.0147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "With bypass",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          376.28759765625,
+          316.31072998046875,
+          388.6535949707031
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "With bypass",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "bypass_isolation",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "A",
+        "approval_date": "2026-07-18",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "bypass_isolation",
+        "comparison": "exact",
+        "po_value": "with_bypass",
+        "submittal_value": "with_bypass"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Withstand and closing rating match: PO Rev 0 needs at least 100 kA; approved submittal Rev A = 100 kA.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+         "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          385.1747741699219,
+          299.46429443359375,
+          398.5147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "100 kA withstand",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          393.53759765625,
+          335.83172607421875,
+          405.9035949707031
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "100 kA withstand",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "withstand_rating",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "A",
+        "approval_date": "2026-07-18",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "withstand_rating",
+        "comparison": "at_least",
+        "po_value": "100 kA",
+        "submittal_value": "100 kA"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Enclosure match: PO Rev 0 = NEMA 1; approved submittal Rev A = NEMA 1.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+         "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          403.6747741699219,
+          265.2943115234375,
+          417.0147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "NEMA 1",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          441.7108154296875,
+          300.8037109375,
+          454.0768127441406
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "NEMA 1",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "enclosure",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "A",
+        "approval_date": "2026-07-18",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "enclosure",
+        "comparison": "exact",
+        "po_value": "NEMA 1",
+        "submittal_value": "NEMA 1"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "UL listing match: PO Rev 0 = UL 1008; approved submittal Rev A = UL 1008.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+         "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          422.1747741699219,
+          264.184326171875,
+          435.5147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "UL 1008",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          458.9608154296875,
+          301.3167419433594,
+          471.3268127441406
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "UL 1008",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "ul_standard",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "A",
+        "approval_date": "2026-07-18",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "ul_standard",
+        "comparison": "set_equal",
+        "po_value": "UL 1008",
+        "submittal_value": "UL 1008"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Controller match: PO Rev 0 = Microprocessor controller with Ethernet; approved submittal Rev A = Microprocessor controller with Ethernet.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+         "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          440.6747741699219,
+          389.1543273925781,
+          454.0147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Microprocessor controller with Ethernet",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          476.2108154296875,
+          423.3387451171875,
+          488.5768127441406
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Microprocessor controller with Ethernet",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "controls",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "A",
+        "approval_date": "2026-07-18",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "controls",
+        "comparison": "exact",
+        "po_value": "Microprocessor controller with Ethernet",
+        "submittal_value": "Microprocessor controller with Ethernet"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R5",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Finish match: PO Rev 0 = ANSI 61 light gray; approved submittal Rev A = ANSI 61 light gray.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+         "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+         "page": 1,
+         "bbox": [
+          228.35430908203125,
+          459.1747741699219,
+          305.2943115234375,
+          472.5147705078125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "ANSI 61 light gray",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          267.2967224121094,
+          493.4608154296875,
+          339.8277282714844,
+          505.8268127441406
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "ANSI 61 light gray",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": "finish",
+       "inputs": {
+        "po_revision": "0",
+        "submittal_revision": "A",
+        "approval_date": "2026-07-18",
+        "po_at_approval": "0",
+        "changes_checked": "yes",
+        "attribute": "finish",
+        "comparison": "exact",
+        "po_value": "ANSI 61 light gray",
+        "submittal_value": "ANSI 61 light gray"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R6",
+     "title": "Approver authority",
+     "results": [
+      {
+       "rule": "R6",
+       "status": "pass",
+       "code": "R6.signer_authorized",
+       "detail": "Farah Ugarte was authorized to approve submittals on 2026-07-18 as engineer of record through the matrix row for Farah Ugarte.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          363.9915466308594,
+          148.38052368164062,
+          405.2285461425781,
+          157.99851989746094
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Farah Ugarte",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          338.7075500488281,
+          167.65614318847656,
+          378.3975524902344,
+          177.27413940429688
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "18 JUL 2026",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_e5134cbb386e15b607d6e3f4",
+         "sha256": "e5134cbb386e15b607d6e3f45d5ea133b6a798fc43dbb08db26b2de4a6256dce",
+         "page": null,
+         "bbox": null,
+         "sheet": "Authority matrix",
+         "row": 7,
+         "column": "A",
+         "locator": null,
+         "quote": "Farah Ugarte",
+         "source": null,
+         "method": "spreadsheet"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_e5134cbb386e15b607d6e3f4",
+         "sha256": "e5134cbb386e15b607d6e3f45d5ea133b6a798fc43dbb08db26b2de4a6256dce",
+         "page": null,
+         "bbox": null,
+         "sheet": "Authority matrix",
+         "row": 7,
+         "column": "B",
+         "locator": null,
+         "quote": "engineer of record",
+         "source": null,
+         "method": "spreadsheet"
+        }
+       ],
+       "subject": "doc_bb83c2571a2b0b7638566545",
+       "inputs": {
+        "package_type": "ats",
+        "owner_furnished": "no",
+        "required_roles": "engineer_of_record",
+        "authority_matrix": "on file",
+        "signer": "Farah Ugarte",
+        "signed_on": "2026-07-18",
+        "order_value": "7,702,500",
+        "verdict": "authorized",
+        "authority_role": "engineer_of_record",
+        "authority_basis": "matrix"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R6",
+       "status": "pass",
+       "code": "R6.role_approved",
+       "detail": "The policy requires an approval by the engineer of record, and Farah Ugarte approved with that authority.",
+       "evidence": [
+        {
+         "kind": "policy",
+         "doc_id": null,
+         "sha256": null,
+         "page": null,
+         "bbox": null,
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "approvals.required_roles: [engineer_of_record]",
+         "source": "policies/epsilon.yaml:21 approvals.required_roles",
+         "method": null
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          363.9915466308594,
+          148.38052368164062,
+          405.2285461425781,
+          157.99851989746094
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Farah Ugarte",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          338.7075500488281,
+          167.65614318847656,
+          378.3975524902344,
+          177.27413940429688
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "18 JUL 2026",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_e5134cbb386e15b607d6e3f4",
+         "sha256": "e5134cbb386e15b607d6e3f45d5ea133b6a798fc43dbb08db26b2de4a6256dce",
+         "page": null,
+         "bbox": null,
+         "sheet": "Authority matrix",
+         "row": 7,
+         "column": "A",
+         "locator": null,
+         "quote": "Farah Ugarte",
+         "source": null,
+         "method": "spreadsheet"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_e5134cbb386e15b607d6e3f4",
+         "sha256": "e5134cbb386e15b607d6e3f45d5ea133b6a798fc43dbb08db26b2de4a6256dce",
+         "page": null,
+         "bbox": null,
+         "sheet": "Authority matrix",
+         "row": 7,
+         "column": "B",
+         "locator": null,
+         "quote": "engineer of record",
+         "source": null,
+         "method": "spreadsheet"
+        }
+       ],
+       "subject": "role.engineer_of_record",
+       "inputs": {
+        "package_type": "ats",
+        "owner_furnished": "no",
+        "required_roles": "engineer_of_record",
+        "authority_matrix": "on file",
+        "role": "engineer_of_record"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R7",
+     "title": "No later addenda or spec changes affecting the package",
+     "results": [
+      {
+       "rule": "R7",
+       "status": "pass",
+       "code": "R7.no_addenda",
+       "detail": "No addendum is on file as of 2026-12-07; checked against the approval of revision A of 26 36 23-108 on 2026-07-18.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_bb83c2571a2b0b7638566545",
+         "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+         "page": 1,
+         "bbox": [
+          338.7075500488281,
+          167.65614318847656,
+          378.3975524902344,
+          177.27413940429688
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "18 JUL 2026",
+         "source": null,
+         "method": "native_text"
+        }
+       ],
+       "subject": null,
+       "inputs": {
+        "reviewed_revision": "A",
+        "approval_date": "2026-07-18",
+        "addenda_checked": "0"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R8",
+     "title": "Commercial prerequisites",
+     "results": [
+      {
+       "rule": "R8",
+       "status": "pass",
+       "code": "R8.price_confirmed",
+       "detail": "The project policy requires a confirmed price, and the commercial record shows it is confirmed.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+         "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+         "page": 1,
+         "bbox": [
+          421.1101989746094,
+          599.8479614257812,
+          493.3302001953125,
+          613.18798828125
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "INR 7,702,500.00",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "policy",
+         "doc_id": null,
+         "sha256": null,
+         "page": null,
+         "bbox": null,
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "commercial.require_confirmed_price: true",
+         "source": "policies/epsilon.yaml:26 commercial.require_confirmed_price",
+         "method": null
+        }
+       ],
+       "subject": "price",
+       "inputs": {
+        "required": "true",
+        "read": "true"
+       },
+       "handoff": null
+      },
+      {
+       "rule": "R8",
+       "status": "pass",
+       "code": "R8.deposit_not_required",
+       "detail": "The project policy does not require a paid deposit before release.",
+       "evidence": [
+        {
+         "kind": "policy",
+         "doc_id": null,
+         "sha256": null,
+         "page": null,
+         "bbox": null,
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "commercial.require_deposit: false",
+         "source": "policies/epsilon.yaml:27 commercial.require_deposit",
+         "method": null
+        }
+       ],
+       "subject": "deposit",
+       "inputs": {
+        "required": "false"
+       },
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R9",
+     "title": "Early or partial release exception",
+     "results": [
+      {
+       "rule": "R9",
+       "status": "pass",
+       "code": "R9.not_requested",
+       "detail": "No written early or partial release of ATS-E108 is on file as of 2026-12-07, so no exception applies.",
+       "evidence": [
+        {
+         "kind": "policy",
+         "doc_id": null,
+         "sha256": null,
+         "page": null,
+         "bbox": null,
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "early_release.allowed: true",
+         "source": "policies/epsilon.yaml:30 early_release.allowed",
+         "method": null
+        }
+       ],
+       "subject": null,
+       "inputs": {},
+       "handoff": null
+      }
+     ],
+     "status": "pass"
+    },
+    {
+     "rule": "R10",
+     "title": "Evidence completeness",
+     "results": [
+      {
+       "rule": "R10",
+       "status": "unresolved",
+       "code": "R10.lead_time_basis_unstated",
+       "detail": "Quote PQ-4857 does not state what event starts the lead-time clock, so the latest release date cannot be computed. The quote gives a lead time of '32 to 40 business weeks.' but does not say what event starts the clock.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_ed9d7890c394507f50ffa633",
+         "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+         "page": 1,
+         "bbox": [
+          151.2,
+          250.32,
+          254.16,
+          257.76
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "32 to 40 business weeks",
+         "source": null,
+         "method": "ocr"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_ed9d7890c394507f50ffa633",
+         "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+         "page": 1,
+         "bbox": [
+          127.67999999999999,
+          114.47999999999999,
+          173.51999999999998,
+          125.75999999999999
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "PQ-4857/0",
+         "source": null,
+         "method": "ocr"
+        }
+       ],
+       "subject": "quote:doc_ed9d7890c394507f50ffa633",
+       "inputs": {
+        "present": "purchase_order,po_signature,po_configuration,submittal,submittal_configuration,review,disposition,review_date,reviewer,authority_matrix"
+       },
+       "handoff": {
+        "role": "supplier",
+        "reason": "Quote PQ-4857 does not state what event starts the lead-time clock.",
+        "evidence_needed": "A written quote revision from Wrenfield Critical Power that states what event starts the lead-time clock.",
+        "question": "For quote PQ-4857, please confirm in writing which event starts the lead time of 32 to 40 business weeks.: receipt of the purchase order (ARO), approval of the shop drawings, or release to manufacture."
+       }
+      }
+     ],
+     "status": "unresolved"
+    }
+   ],
+   "specialists": {
+    "resolve_controlling_records": {
+     "status": "ok",
+     "confidence": 1.0,
+     "confidence_basis": [
+      "deterministic_revision_order",
+      "grounding_floor"
+     ],
+     "summary": "PO revision 0 and submittal revision A identified for ATS-E108.",
+     "findings": {
+      "pass": 2,
+      "fail": 0,
+      "unresolved": 0
+     },
+     "handoffs": 0
+    },
+    "match_configuration": {
+     "status": "ok",
+     "confidence": 1.0,
+     "confidence_basis": [
+      "deterministic_comparison",
+      "normalized_units",
+      "grounding_floor"
+     ],
+     "summary": "All 10 release-critical attributes stated in PO Rev 0 match approved submittal Rev A.",
+     "findings": {
+      "pass": 10,
+      "fail": 0,
+      "unresolved": 0
+     },
+     "handoffs": 0
+    },
+    "check_authority": {
+     "status": "ok",
+     "confidence": 1.0,
+     "confidence_basis": [
+      "deterministic_rules",
+      "grounding_floor"
+     ],
+     "summary": "Every signature was authorized on its date: Farah Ugarte was authorized to approve submittals on 2026-07-18 as engineer of record through the matrix row for Farah Ugarte",
+     "findings": {
+      "pass": 2,
+      "fail": 0,
+      "unresolved": 0
+     },
+     "handoffs": 0
+    },
+    "track_review_notes": {
+     "status": "ok",
+     "confidence": 1.0,
+     "confidence_basis": [
+      "deterministic_rules",
+      "policy_classification"
+     ],
+     "summary": "No release-blocking notes on revision A.",
+     "findings": {
+      "pass": 1,
+      "fail": 0,
+      "unresolved": 0
+     },
+     "handoffs": 0
+    }
+   },
+   "rules_registered": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10"
+   ],
+   "confidence_signals": {
+    "reading": 1.0,
+    "methods": [
+     "native_text",
+     "spreadsheet"
+    ],
+    "unknown_methods": 0,
+    "document_citations": 30,
+    "ungrounded": 0,
+    "dropped": 0,
+    "assumptions": 0,
+    "policy_citations": 4,
+    "input_citations": 0,
+    "decided": 9,
+    "total": 10,
+    "count_completeness": true,
+    "rule_errors": 0,
+    "not_registered": 0,
+    "below_ocr_threshold": false
+   },
+   "input_hash": "a20b599c0e0272bd170b35314be11d4b0ceda30c49f7051d3f762b153a93c8f1",
+   "policy_source": "policies/epsilon.yaml"
+  },
+  "model_usage": [],
+  "timing_ms": 11,
+  "warnings": []
+ },
+ "configuration": {
+  "schema": "releasegate/1.0",
+  "tool": "match_configuration",
+  "run_id": "run_01M958TT4B8C8NAB14XWRZ125N",
+  "as_of": "2026-12-07T12:00:00Z",
+  "project_id": "EPSILON",
+  "package_id": "ATS-E108",
+  "synthetic_data": true,
+  "status": "ok",
+  "confidence": 1.0,
+  "confidence_basis": [
+   "deterministic_comparison",
+   "normalized_units",
+   "grounding_floor"
+  ],
+  "summary": "All 10 release-critical attributes stated in PO Rev 0 match approved submittal Rev A.",
+  "findings": [
+   {
+    "rule": "configuration.ampacity",
+    "status": "pass",
+    "detail": "Ampacity match: PO Rev 0 = 3000 A; approved submittal Rev A = 3000 A",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       292.6747741699219,
+       258.0743103027344,
+       306.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "3000 A",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       307.28759765625,
+       295.8177185058594,
+       319.6535949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "3000 A",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.system_voltage",
+    "status": "pass",
+    "detail": "System voltage match: PO Rev 0 = 415 V/240 V wye; approved submittal Rev A = 415 V/240 V wye",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       311.1747741699219,
+       268.35430908203125,
+       324.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "415/240V",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       324.53759765625,
+       305.8257141113281,
+       336.9035949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "415/240V",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.poles",
+    "status": "pass",
+    "detail": "Poles match: PO Rev 0 = 4; approved submittal Rev A = 4",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       329.6747741699219,
+       233.35430908203125,
+       343.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "4",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       341.78759765625,
+       272.30072021484375,
+       354.1535949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "4",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.transition_type",
+    "status": "pass",
+    "detail": "Transition type match: PO Rev 0 = closed; approved submittal Rev A = closed",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       348.1747741699219,
+       296.414306640625,
+       361.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Closed transition",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       359.03759765625,
+       334.3197326660156,
+       371.4035949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Closed transition",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.bypass_isolation",
+    "status": "pass",
+    "detail": "Bypass isolation match: PO Rev 0 = with_bypass; approved submittal Rev A = with_bypass",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       366.6747741699219,
+       278.0743408203125,
+       380.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "With bypass",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       376.28759765625,
+       316.31072998046875,
+       388.6535949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "With bypass",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.withstand_rating",
+    "status": "pass",
+    "detail": "Withstand and closing rating match: PO Rev 0 needs at least 100 kA; approved submittal Rev A = 100 kA",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       385.1747741699219,
+       299.46429443359375,
+       398.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "100 kA withstand",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       393.53759765625,
+       335.83172607421875,
+       405.9035949707031
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "100 kA withstand",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.enclosure",
+    "status": "pass",
+    "detail": "Enclosure match: PO Rev 0 = NEMA 1; approved submittal Rev A = NEMA 1",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       403.6747741699219,
+       265.2943115234375,
+       417.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "NEMA 1",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       441.7108154296875,
+       300.8037109375,
+       454.0768127441406
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "NEMA 1",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.ul_standard",
+    "status": "pass",
+    "detail": "UL listing match: PO Rev 0 = UL 1008; approved submittal Rev A = UL 1008",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       422.1747741699219,
+       264.184326171875,
+       435.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "UL 1008",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       458.9608154296875,
+       301.3167419433594,
+       471.3268127441406
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "UL 1008",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.controls",
+    "status": "pass",
+    "detail": "Controller match: PO Rev 0 = Microprocessor controller with Ethernet; approved submittal Rev A = Microprocessor controller with Ethernet",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       440.6747741699219,
+       389.1543273925781,
+       454.0147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Microprocessor controller with Ethernet",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       476.2108154296875,
+       423.3387451171875,
+       488.5768127441406
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Microprocessor controller with Ethernet",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   },
+   {
+    "rule": "configuration.finish",
+    "status": "pass",
+    "detail": "Finish match: PO Rev 0 = ANSI 61 light gray; approved submittal Rev A = ANSI 61 light gray",
+    "code": "configuration.match",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 1,
+      "bbox": [
+       228.35430908203125,
+       459.1747741699219,
+       305.2943115234375,
+       472.5147705078125
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "ANSI 61 light gray",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+      "page": 1,
+      "bbox": [
+       267.2967224121094,
+       493.4608154296875,
+       339.8277282714844,
+       505.8268127441406
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "ANSI 61 light gray",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
+   }
+  ],
+  "handoff": null,
+  "handoffs": [],
+  "result": {
+   "project_id": "EPSILON",
+   "package_id": "ATS-E108",
+   "package_type": "ats",
+   "as_of": "2026-12-07T12:00:00Z",
+   "catalog_version": 1,
+   "po": {
+    "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+    "revision": "0",
+    "revision_date": "2026-05-21",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+     "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+     "page": 1,
+     "bbox": [
+      331.5228271484375,
+      112.75286865234375,
+      341.5228271484375,
+      126.60287475585938
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "00",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "submittal": {
+    "doc_id": "doc_bb83c2571a2b0b7638566545",
+    "revision": "A",
+    "revision_date": "2026-07-02",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_bb83c2571a2b0b7638566545",
+     "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+     "page": 1,
+     "bbox": [
+      121.40315246582031,
+      104.61442565917969,
+      127.4061508178711,
+      116.98043060302734
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "A",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "approval_date": "2026-07-18",
+   "approval_evidence": {
+    "kind": "document",
+    "doc_id": "doc_bb83c2571a2b0b7638566545",
+    "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+    "page": 1,
+    "bbox": [
+     338.7075500488281,
+     167.65614318847656,
+     378.3975524902344,
+     177.27413940429688
+    ],
+    "sheet": null,
+    "row": null,
+    "column": null,
+    "locator": null,
+    "quote": "18 JUL 2026",
+    "source": null,
+    "method": "native_text"
+   },
+   "po_at_approval": {
+    "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+    "revision": "0",
+    "revision_date": "2026-05-21",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+     "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+     "page": 1,
+     "bbox": [
+      331.5228271484375,
+      112.75286865234375,
+      341.5228271484375,
+      126.60287475585938
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "00",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "changes_checked": true,
+   "comparisons": [
+    {
+     "key": "ampacity",
+     "label": "Ampacity",
+     "kind": "current",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "revision": "0",
+      "text": "3000 A",
+      "value": "3000 A",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+       "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        292.6747741699219,
+        258.0743103027344,
+        306.0147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "3000 A",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "revision": "A",
+      "text": "3000 A",
+      "value": "3000 A",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_bb83c2571a2b0b7638566545",
+       "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        307.28759765625,
+        295.8177185058594,
+        319.6535949707031
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "3000 A",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Ampacity match: PO Rev 0 = 3000 A; approved submittal Rev A = 3000 A"
+    },
+    {
+     "key": "system_voltage",
+     "label": "System voltage",
+     "kind": "voltage_system",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "revision": "0",
+      "text": "415/240V",
+      "value": "415 V/240 V wye",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+       "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        311.1747741699219,
+        268.35430908203125,
+        324.5147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "415/240V",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "revision": "A",
+      "text": "415/240V",
+      "value": "415 V/240 V wye",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_bb83c2571a2b0b7638566545",
+       "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        324.53759765625,
+        305.8257141113281,
+        336.9035949707031
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "415/240V",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "System voltage match: PO Rev 0 = 415 V/240 V wye; approved submittal Rev A = 415 V/240 V wye"
+    },
+    {
+     "key": "poles",
+     "label": "Poles",
+     "kind": "integer",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "revision": "0",
+      "text": "4",
+      "value": "4",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+       "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        329.6747741699219,
+        233.35430908203125,
+        343.0147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "4",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "revision": "A",
+      "text": "4",
+      "value": "4",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_bb83c2571a2b0b7638566545",
+       "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        341.78759765625,
+        272.30072021484375,
+        354.1535949707031
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "4",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Poles match: PO Rev 0 = 4; approved submittal Rev A = 4"
+    },
+    {
+     "key": "transition_type",
+     "label": "Transition type",
+     "kind": "enum",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "revision": "0",
+      "text": "Closed transition",
+      "value": "closed",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+       "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        348.1747741699219,
+        296.414306640625,
+        361.5147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Closed transition",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "revision": "A",
+      "text": "Closed transition",
+      "value": "closed",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_bb83c2571a2b0b7638566545",
+       "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        359.03759765625,
+        334.3197326660156,
+        371.4035949707031
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Closed transition",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Transition type match: PO Rev 0 = closed; approved submittal Rev A = closed"
+    },
+    {
+     "key": "bypass_isolation",
+     "label": "Bypass isolation",
+     "kind": "enum",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "revision": "0",
+      "text": "With bypass",
+      "value": "with_bypass",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+       "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        366.6747741699219,
+        278.0743408203125,
+        380.0147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "With bypass",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "revision": "A",
+      "text": "With bypass",
+      "value": "with_bypass",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_bb83c2571a2b0b7638566545",
+       "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        376.28759765625,
+        316.31072998046875,
+        388.6535949707031
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "With bypass",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Bypass isolation match: PO Rev 0 = with_bypass; approved submittal Rev A = with_bypass"
+    },
+    {
+     "key": "withstand_rating",
+     "label": "Withstand and closing rating",
+     "kind": "withstand",
+     "mode": "at_least",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "revision": "0",
+      "text": "100 kA withstand",
+      "value": "100 kA",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+       "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        385.1747741699219,
+        299.46429443359375,
+        398.5147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "100 kA withstand",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "revision": "A",
+      "text": "100 kA withstand",
+      "value": "100 kA",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_bb83c2571a2b0b7638566545",
+       "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        393.53759765625,
+        335.83172607421875,
+        405.9035949707031
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "100 kA withstand",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Withstand and closing rating match: PO Rev 0 needs at least 100 kA; approved submittal Rev A = 100 kA"
+    },
+    {
+     "key": "enclosure",
+     "label": "Enclosure",
+     "kind": "nema",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "revision": "0",
+      "text": "NEMA 1",
+      "value": "NEMA 1",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+       "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        403.6747741699219,
+        265.2943115234375,
+        417.0147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "NEMA 1",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "revision": "A",
+      "text": "NEMA 1",
+      "value": "NEMA 1",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_bb83c2571a2b0b7638566545",
+       "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        441.7108154296875,
+        300.8037109375,
+        454.0768127441406
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "NEMA 1",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Enclosure match: PO Rev 0 = NEMA 1; approved submittal Rev A = NEMA 1"
+    },
+    {
+     "key": "ul_standard",
+     "label": "UL listing",
+     "kind": "standards",
+     "mode": "set_equal",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "revision": "0",
+      "text": "UL 1008",
+      "value": "UL 1008",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+       "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        422.1747741699219,
+        264.184326171875,
+        435.5147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "UL 1008",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "revision": "A",
+      "text": "UL 1008",
+      "value": "UL 1008",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_bb83c2571a2b0b7638566545",
+       "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        458.9608154296875,
+        301.3167419433594,
+        471.3268127441406
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "UL 1008",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "UL listing match: PO Rev 0 = UL 1008; approved submittal Rev A = UL 1008"
+    },
+    {
+     "key": "controls",
+     "label": "Controller",
+     "kind": "text",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "revision": "0",
+      "text": "Microprocessor controller with Ethernet",
+      "value": "Microprocessor controller with Ethernet",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+       "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        440.6747741699219,
+        389.1543273925781,
+        454.0147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Microprocessor controller with Ethernet",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "revision": "A",
+      "text": "Microprocessor controller with Ethernet",
+      "value": "Microprocessor controller with Ethernet",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_bb83c2571a2b0b7638566545",
+       "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        476.2108154296875,
+        423.3387451171875,
+        488.5768127441406
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Microprocessor controller with Ethernet",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Controller match: PO Rev 0 = Microprocessor controller with Ethernet; approved submittal Rev A = Microprocessor controller with Ethernet"
+    },
+    {
+     "key": "finish",
+     "label": "Finish",
+     "kind": "text",
+     "mode": "exact",
+     "release_critical": true,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "revision": "0",
+      "text": "ANSI 61 light gray",
+      "value": "ANSI 61 light gray",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+       "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        459.1747741699219,
+        305.2943115234375,
+        472.5147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "ANSI 61 light gray",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "revision": "A",
+      "text": "ANSI 61 light gray",
+      "value": "ANSI 61 light gray",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_bb83c2571a2b0b7638566545",
+       "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        493.4608154296875,
+        339.8277282714844,
+        505.8268127441406
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "ANSI 61 light gray",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Finish match: PO Rev 0 = ANSI 61 light gray; approved submittal Rev A = ANSI 61 light gray"
+    },
+    {
+     "key": "nameplate",
+     "label": "Nameplate",
+     "kind": "text",
+     "mode": "exact",
+     "release_critical": false,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "revision": "0",
+      "text": "Engraved phenolic",
+      "value": "Engraved phenolic",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+       "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        477.6747741699219,
+        303.61431884765625,
+        491.0147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Engraved phenolic",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "revision": "A",
+      "text": "Engraved phenolic",
+      "value": "Engraved phenolic",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_bb83c2571a2b0b7638566545",
+       "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        510.7108154296875,
+        341.834716796875,
+        523.0767822265625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Engraved phenolic",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Nameplate match: PO Rev 0 = Engraved phenolic; approved submittal Rev A = Engraved phenolic"
+    },
+    {
+     "key": "ship_to",
+     "label": "Ship to",
+     "kind": "text",
+     "mode": "exact",
+     "release_critical": false,
+     "status": "match",
+     "po": {
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "revision": "0",
+      "text": "Electrical room 1.20",
+      "value": "Electrical room 1.20",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+       "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+       "page": 1,
+       "bbox": [
+        228.35430908203125,
+        496.1747741699219,
+        310.2843017578125,
+        509.5147705078125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Electrical room 1.20",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "submittal": {
+      "doc_id": "doc_bb83c2571a2b0b7638566545",
+      "revision": "A",
+      "text": "Electrical room 1.20",
+      "value": "Electrical room 1.20",
+      "evidence": {
+       "kind": "document",
+       "doc_id": "doc_bb83c2571a2b0b7638566545",
+       "sha256": "bb83c2571a2b0b7638566545770e95a8c60b4b51247a1ce0df0fd985cc01030e",
+       "page": 1,
+       "bbox": [
+        267.2967224121094,
+        527.9608154296875,
+        346.8207092285156,
+        540.3267822265625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Electrical room 1.20",
+       "source": null,
+       "method": "native_text"
+      },
+      "confidence": 1.0,
+      "problem": null
+     },
+     "detail": "Ship to match: PO Rev 0 = Electrical room 1.20; approved submittal Rev A = Electrical room 1.20"
+    }
+   ],
+   "changes_after_approval": [],
+   "problems": []
+  },
+  "model_usage": [],
+  "timing_ms": 0,
+  "warnings": []
+ },
+ "window": {
+  "schema": "releasegate/1.0",
+  "tool": "compute_release_window",
+  "run_id": "run_01M958TT4B8C8NAB14XWRZ125P",
+  "as_of": "2026-12-07T12:00:00Z",
+  "project_id": "EPSILON",
+  "package_id": "ATS-E108",
+  "synthetic_data": true,
+  "status": "needs_human",
+  "confidence": 0.57,
+  "confidence_basis": [
+   "deterministic_date_arithmetic",
+   "grounding_floor",
+   "document_completeness",
+   "abstained"
+  ],
+  "summary": "No release window for ATS-E108 yet: The quote's lead-time wording is ambiguous: The quote gives a lead time of '32 to 40 business weeks.' but does not say what event starts the clock.; The quote does not say whether the lead time is in calendar or working weeks.",
+  "findings": [
+   {
+    "rule": "ros",
+    "status": "pass",
+    "detail": "Required on site 8 March 2028 (activity ATS-E108-ROS).",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_f2754f92a088a1b10e0ce8e9",
+      "sha256": "f2754f92a088a1b10e0ce8e9aa96b322ffc3f8300a62f51c2b0c5e5671962a1e",
+      "page": null,
+      "bbox": null,
+      "sheet": "TASK",
+      "row": 80,
+      "column": "cstr_date",
+      "locator": null,
+      "quote": "2028-03-08 17:00",
+      "source": null,
+      "method": "schedule"
+     }
+    ]
+   },
+   {
+    "rule": "site_buffer",
+    "status": "pass",
+    "detail": "14 days for receiving and inspection before ROS, from policy.",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "site_buffer_days: 14",
+      "source": "policies/epsilon.yaml:34 window.site_buffer_days",
+      "method": null
+     }
+    ]
+   },
+   {
+    "rule": "lead_time",
+    "status": "pass",
+    "detail": "Lead time 32-40 weeks, from quote PQ-4857.",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_ed9d7890c394507f50ffa633",
+      "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+      "page": 1,
+      "bbox": [
+       151.2,
+       250.32,
+       254.16,
+       257.76
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "32 to 40 business weeks",
+      "source": null,
+      "method": "ocr"
+     }
+    ]
+   },
+   {
+    "rule": "clock_basis",
+    "status": "unresolved",
+    "detail": "The quote's lead-time wording is ambiguous: The quote gives a lead time of '32 to 40 business weeks.' but does not say what event starts the clock.",
+    "code": "clock_basis_missing",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_ed9d7890c394507f50ffa633",
+      "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+      "page": 1,
+      "bbox": [
+       151.2,
+       250.32,
+       254.16,
+       257.76
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "32 to 40 business weeks",
+      "source": null,
+      "method": "ocr"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_ed9d7890c394507f50ffa633",
+      "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+      "page": 1,
+      "bbox": [
+       151.2,
+       250.32,
+       254.16,
+       257.76
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "32 to 40 business weeks",
+      "source": null,
+      "method": "ocr"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_ed9d7890c394507f50ffa633",
+      "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+      "page": 1,
+      "bbox": [
+       127.67999999999999,
+       114.47999999999999,
+       173.51999999999998,
+       125.75999999999999
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "PQ-4857/0",
+      "source": null,
+      "method": "ocr"
+     }
+    ]
+   },
+   {
+    "rule": "week_type",
+    "status": "unresolved",
+    "detail": "The quote does not say whether the lead time is in calendar or working weeks",
+    "code": "week_type_missing",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_ed9d7890c394507f50ffa633",
+      "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+      "page": 1,
+      "bbox": [
+       151.2,
+       250.32,
+       254.16,
+       257.76
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "32 to 40 business weeks",
+      "source": null,
+      "method": "ocr"
+     }
+    ]
+   },
+   {
+    "rule": "transit",
+    "status": "pass",
+    "detail": "9 calendar days of transit, from the quote.",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_ed9d7890c394507f50ffa633",
+      "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+      "page": 1,
+      "bbox": [
+       353.52,
+       250.56,
+       382.32,
+       260.4
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "9 days",
+      "source": null,
+      "method": "ocr"
+     }
+    ]
+   },
+   {
+    "rule": "calendars",
+    "status": "pass",
+    "detail": "Factory dates on the Epsilon factory (synthetic) calendar, site dates on the Epsilon site (synthetic) calendar.",
+    "code": null,
+    "evidence": [
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "name: Epsilon factory (synthetic)",
+      "source": "policies/epsilon.yaml:39 window.factory_calendar",
+      "method": null
+     },
+     {
+      "kind": "policy",
+      "doc_id": null,
+      "sha256": null,
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "name: Epsilon site (synthetic)",
+      "source": "policies/epsilon.yaml:43 window.site_calendar",
+      "method": null
+     }
+    ]
+   }
+  ],
+  "handoff": {
+   "role": "supplier",
+   "reason": "The quote's lead-time wording is ambiguous: The quote gives a lead time of '32 to 40 business weeks.' but does not say what event starts the clock.; The quote does not say whether the lead time is in calendar or working weeks",
+   "evidence_needed": "A written quote revision or confirmation that states what starts the lead-time clock and whether the lead time is in calendar weeks or working weeks",
+   "question": "For quote PQ-4857, please confirm in writing which event starts the lead time of 32 to 40 business weeks.: receipt of the purchase order (ARO), approval of the shop drawings, or release to manufacture.",
+   "rule": null,
+   "due_date": null
+  },
+  "handoffs": [
+   {
+    "role": "supplier",
+    "reason": "The quote's lead-time wording is ambiguous: The quote gives a lead time of '32 to 40 business weeks.' but does not say what event starts the clock.; The quote does not say whether the lead time is in calendar or working weeks",
+    "evidence_needed": "A written quote revision or confirmation that states what starts the lead-time clock and whether the lead time is in calendar weeks or working weeks",
+    "question": "For quote PQ-4857, please confirm in writing which event starts the lead time of 32 to 40 business weeks.: receipt of the purchase order (ARO), approval of the shop drawings, or release to manufacture.",
+    "rule": null,
+    "due_date": null
+   }
+  ],
+  "result": {
+   "clock_basis": "unstated",
+   "week_type": "unstated",
+   "lead_time_weeks": [
+    32,
+    40
+   ],
+   "ros_date": "2028-03-08",
+   "transit_days": 9,
+   "transit_source": "quote",
+   "site_buffer_days": 14,
+   "review_cycle_days": null,
+   "approval_status": null,
+   "binding_event": null,
+   "clock_start": null,
+   "latest_arrival": null,
+   "latest_ship": null,
+   "latest_approval": null,
+   "latest_resubmittal": null,
+   "latest_release": null,
+   "optimistic_release": null,
+   "expected_ship": null,
+   "optimistic_ship": null,
+   "slack_days": null,
+   "optimistic_slack_days": null,
+   "window_closed": null,
+   "days_closed": null,
+   "gated_by_drawings": null,
+   "action_due_date": null,
+   "schedule_activity": {
+    "activity_code": "ATS-E108-INS",
+    "total_float_days": 0,
+    "float_source": "printed",
+    "critical": true,
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_f2754f92a088a1b10e0ce8e9",
+      "sha256": "f2754f92a088a1b10e0ce8e9aa96b322ffc3f8300a62f51c2b0c5e5671962a1e",
+      "page": null,
+      "bbox": null,
+      "sheet": "TASK",
+      "row": 81,
+      "column": "total_float_hr_cnt",
+      "locator": null,
+      "quote": "0",
+      "source": null,
+      "method": "schedule"
+     }
+    ]
+   },
+   "cost_of_delay_per_day_usd": "30000",
+   "as_of_date": "2026-12-07",
+   "factory_calendar": "Epsilon factory (synthetic)",
+   "site_calendar": "Epsilon site (synthetic)",
+   "inputs": [
+    {
+     "name": "ros_date",
+     "value": "2028-03-08",
+     "source": "schedule",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_f2754f92a088a1b10e0ce8e9",
+       "sha256": "f2754f92a088a1b10e0ce8e9aa96b322ffc3f8300a62f51c2b0c5e5671962a1e",
+       "page": null,
+       "bbox": null,
+       "sheet": "TASK",
+       "row": 80,
+       "column": "cstr_date",
+       "locator": null,
+       "quote": "2028-03-08 17:00",
+       "source": null,
+       "method": "schedule"
+      }
+     ]
+    },
+    {
+     "name": "site_buffer_days",
+     "value": "14 days",
+     "source": "policy",
+     "evidence": [
+      {
+       "kind": "policy",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "site_buffer_days: 14",
+       "source": "policies/epsilon.yaml:34 window.site_buffer_days",
+       "method": null
+      }
+     ]
+    },
+    {
+     "name": "lead_time",
+     "value": "32-40 weeks",
+     "source": "quote",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_ed9d7890c394507f50ffa633",
+       "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+       "page": 1,
+       "bbox": [
+        151.2,
+        250.32,
+        254.16,
+        257.76
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "32 to 40 business weeks",
+       "source": null,
+       "method": "ocr"
+      }
+     ]
+    },
+    {
+     "name": "clock_basis",
+     "value": null,
+     "source": "missing",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_ed9d7890c394507f50ffa633",
+       "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+       "page": 1,
+       "bbox": [
+        151.2,
+        250.32,
+        254.16,
+        257.76
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "32 to 40 business weeks",
+       "source": null,
+       "method": "ocr"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_ed9d7890c394507f50ffa633",
+       "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+       "page": 1,
+       "bbox": [
+        151.2,
+        250.32,
+        254.16,
+        257.76
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "32 to 40 business weeks",
+       "source": null,
+       "method": "ocr"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_ed9d7890c394507f50ffa633",
+       "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+       "page": 1,
+       "bbox": [
+        127.67999999999999,
+        114.47999999999999,
+        173.51999999999998,
+        125.75999999999999
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "PQ-4857/0",
+       "source": null,
+       "method": "ocr"
+      }
+     ]
+    },
+    {
+     "name": "week_type",
+     "value": null,
+     "source": "missing",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_ed9d7890c394507f50ffa633",
+       "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+       "page": 1,
+       "bbox": [
+        151.2,
+        250.32,
+        254.16,
+        257.76
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "32 to 40 business weeks",
+       "source": null,
+       "method": "ocr"
+      }
+     ]
+    },
+    {
+     "name": "transit",
+     "value": "9 days",
+     "source": "quote",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_ed9d7890c394507f50ffa633",
+       "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+       "page": 1,
+       "bbox": [
+        353.52,
+        250.56,
+        382.32,
+        260.4
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "9 days",
+       "source": null,
+       "method": "ocr"
+      }
+     ]
+    },
+    {
+     "name": "total_float",
+     "value": "0 days",
+     "source": "schedule",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_f2754f92a088a1b10e0ce8e9",
+       "sha256": "f2754f92a088a1b10e0ce8e9aa96b322ffc3f8300a62f51c2b0c5e5671962a1e",
+       "page": null,
+       "bbox": null,
+       "sheet": "TASK",
+       "row": 81,
+       "column": "total_float_hr_cnt",
+       "locator": null,
+       "quote": "0",
+       "source": null,
+       "method": "schedule"
+      }
+     ]
+    },
+    {
+     "name": "cost_of_delay_per_day_usd",
+     "value": "30000",
+     "source": "policy",
+     "evidence": [
+      {
+       "kind": "policy",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "cost_of_delay_per_day_usd: 30000",
+       "source": "policies/epsilon.yaml:49 priority.cost_of_delay_per_day_usd",
+       "method": null
+      }
+     ]
+    }
+   ]
+  },
+  "model_usage": [],
+  "timing_ms": 0,
+  "warnings": []
+ },
+ "window_error": null
+}

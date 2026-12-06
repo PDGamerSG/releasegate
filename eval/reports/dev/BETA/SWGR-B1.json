@@ -5,22 +5,23 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95753V7VRCVS8WNDSZ02VPA",
+  "run_id": "run_01M958V8C5VQE0HZ5XC8GVVZYC",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "SWGR-B1",
   "synthetic_data": true,
-  "status": "blocked",
+  "status": "ready",
   "confidence": 1.0,
   "confidence_basis": [
    "grounded_all_fields",
    "native_text_layer",
+   "spreadsheet_cells",
+   "email_body",
    "policy_settings",
    "deterministic_rules",
-   "decisive_failures",
    "all_rules_decided"
   ],
-  "summary": "SWGR-B1 is blocked by 1 failing rule: R4 (Approved-as-noted notes closed): On revision 0 of 26 23 00-018, note 1 (release-blocking, notes.unknown_category_blocks (no category)) is open: no response.",
+  "summary": "SWGR-B1 is ready for release: every rule R1 to R10 passes with cited evidence.",
   "findings": [
    {
     "rule": "R1",
@@ -162,9 +163,9 @@
    },
    {
     "rule": "R4",
-    "status": "fail",
-    "detail": "On revision 0 of 26 23 00-018, note 1 (release-blocking, notes.unknown_category_blocks (no category)) is open: no response.",
-    "code": "R4.note_open",
+    "status": "pass",
+    "detail": "On revision 0 of 26 23 00-018, note 1 (non-blocking, notes.categories.non_blocking: dimensional (no category printed; inferred from 'length')) is open: no response; it does not block release.",
+    "code": "R4.note_not_blocking",
     "evidence": [
      {
       "kind": "document",
@@ -195,17 +196,17 @@
       "row": null,
       "column": null,
       "locator": null,
-      "quote": "notes.unknown_category_blocks: true",
-      "source": "policies/beta.yaml notes.unknown_category_blocks",
+      "quote": "notes.categories.non_blocking: [dimensional, documentation, editorial, nameplate]",
+      "source": "policies/beta.yaml:15 notes.categories.non_blocking",
       "method": null
      }
     ]
    },
    {
     "rule": "R4",
-    "status": "fail",
-    "detail": "On revision 0 of 26 23 00-018, note 2 (release-blocking, notes.unknown_category_blocks (no category)) is open: no response.",
-    "code": "R4.note_open",
+    "status": "pass",
+    "detail": "On revision 0 of 26 23 00-018, note 2 (non-blocking, notes.categories.non_blocking: editorial (no category printed; inferred from 'revision cloud')) is open: no response; it does not block release.",
+    "code": "R4.note_not_blocking",
     "evidence": [
      {
       "kind": "document",
@@ -236,8 +237,8 @@
       "row": null,
       "column": null,
       "locator": null,
-      "quote": "notes.unknown_category_blocks: true",
-      "source": "policies/beta.yaml notes.unknown_category_blocks",
+      "quote": "notes.categories.non_blocking: [dimensional, documentation, editorial, nameplate]",
+      "source": "policies/beta.yaml:15 notes.categories.non_blocking",
       "method": null
      }
     ]
@@ -1571,43 +1572,18 @@
     ]
    }
   ],
-  "handoff": {
-   "role": "engineer_of_record",
-   "reason": "Release-blocking note 1 on revision 0 of 26 23 00-018 is open.",
-   "evidence_needed": "Written confirmation from the engineer of record that note 1 on revision 0 is fully resolved, or a revised submittal.",
-   "question": "Is note 1 on revision 0 ('Overall lineup length differs from the room drawing by 150 mm. Confirm clearances on site.') resolved?",
-   "rule": "R4",
-   "due_date": null
-  },
-  "handoffs": [
-   {
-    "role": "engineer_of_record",
-    "reason": "Release-blocking note 1 on revision 0 of 26 23 00-018 is open.",
-    "evidence_needed": "Written confirmation from the engineer of record that note 1 on revision 0 is fully resolved, or a revised submittal.",
-    "question": "Is note 1 on revision 0 ('Overall lineup length differs from the room drawing by 150 mm. Confirm clearances on site.') resolved?",
-    "rule": "R4",
-    "due_date": null
-   },
-   {
-    "role": "engineer_of_record",
-    "reason": "Release-blocking note 2 on revision 0 of 26 23 00-018 is open.",
-    "evidence_needed": "Written confirmation from the engineer of record that note 2 on revision 0 is fully resolved, or a revised submittal.",
-    "question": "Is note 2 on revision 0 ('Revision cloud missing on sheet E-101.') resolved?",
-    "rule": "R4",
-    "due_date": null
-   }
-  ],
+  "handoff": null,
+  "handoffs": [],
   "result": {
    "decision": {
-    "status": "blocked",
-    "failing": [
-     "R4"
-    ],
+    "status": "ready",
+    "failing": [],
     "unresolved": [],
     "passing": [
      "R1",
      "R2",
      "R3",
+     "R4",
      "R5",
      "R6",
      "R7",
@@ -1805,9 +1781,9 @@
      "results": [
       {
        "rule": "R4",
-       "status": "fail",
-       "code": "R4.note_open",
-       "detail": "On revision 0 of 26 23 00-018, note 1 (release-blocking, notes.unknown_category_blocks (no category)) is open: no response.",
+       "status": "pass",
+       "code": "R4.note_not_blocking",
+       "detail": "On revision 0 of 26 23 00-018, note 1 (non-blocking, notes.categories.non_blocking: dimensional (no category printed; inferred from 'length')) is open: no response; it does not block release.",
        "evidence": [
         {
          "kind": "document",
@@ -1838,8 +1814,8 @@
          "row": null,
          "column": null,
          "locator": null,
-         "quote": "notes.unknown_category_blocks: true",
-         "source": "policies/beta.yaml notes.unknown_category_blocks",
+         "quote": "notes.categories.non_blocking: [dimensional, documentation, editorial, nameplate]",
+         "source": "policies/beta.yaml:15 notes.categories.non_blocking",
          "method": null
         }
        ],
@@ -1850,20 +1826,15 @@
         "reviewed_on": "2026-07-29",
         "note": "1",
         "note_status": "open",
-        "blocking_basis": "notes.unknown_category_blocks (no category)"
+        "blocking_basis": "notes.categories.non_blocking: dimensional (no category printed; inferred from 'length')"
        },
-       "handoff": {
-        "role": "engineer_of_record",
-        "reason": "Release-blocking note 1 on revision 0 of 26 23 00-018 is open.",
-        "evidence_needed": "Written confirmation from the engineer of record that note 1 on revision 0 is fully resolved, or a revised submittal.",
-        "question": "Is note 1 on revision 0 ('Overall lineup length differs from the room drawing by 150 mm. Confirm clearances on site.') resolved?"
-       }
+       "handoff": null
       },
       {
        "rule": "R4",
-       "status": "fail",
-       "code": "R4.note_open",
-       "detail": "On revision 0 of 26 23 00-018, note 2 (release-blocking, notes.unknown_category_blocks (no category)) is open: no response.",
+       "status": "pass",
+       "code": "R4.note_not_blocking",
+       "detail": "On revision 0 of 26 23 00-018, note 2 (non-blocking, notes.categories.non_blocking: editorial (no category printed; inferred from 'revision cloud')) is open: no response; it does not block release.",
        "evidence": [
         {
          "kind": "document",
@@ -1894,8 +1865,8 @@
          "row": null,
          "column": null,
          "locator": null,
-         "quote": "notes.unknown_category_blocks: true",
-         "source": "policies/beta.yaml notes.unknown_category_blocks",
+         "quote": "notes.categories.non_blocking: [dimensional, documentation, editorial, nameplate]",
+         "source": "policies/beta.yaml:15 notes.categories.non_blocking",
          "method": null
         }
        ],
@@ -1906,17 +1877,12 @@
         "reviewed_on": "2026-07-29",
         "note": "2",
         "note_status": "open",
-        "blocking_basis": "notes.unknown_category_blocks (no category)"
+        "blocking_basis": "notes.categories.non_blocking: editorial (no category printed; inferred from 'revision cloud')"
        },
-       "handoff": {
-        "role": "engineer_of_record",
-        "reason": "Release-blocking note 2 on revision 0 of 26 23 00-018 is open.",
-        "evidence_needed": "Written confirmation from the engineer of record that note 2 on revision 0 is fully resolved, or a revised submittal.",
-        "question": "Is note 2 on revision 0 ('Revision cloud missing on sheet E-101.') resolved?"
-       }
+       "handoff": null
       }
      ],
-     "status": "fail"
+     "status": "pass"
     },
     {
      "rule": "R5",
@@ -3627,13 +3593,13 @@
       "deterministic_rules",
       "policy_classification"
      ],
-     "summary": "Open release-blocking notes: Note 1 (release-blocking, notes.unknown_category_blocks (no category)) is open: no response; Note 2 (release-blocking, notes.unknown_category_blocks (no category)) is open: no response",
+     "summary": "No release-blocking notes on revision 0.",
      "findings": {
-      "pass": 0,
-      "fail": 2,
+      "pass": 2,
+      "fail": 0,
       "unresolved": 0
      },
-     "handoffs": 2
+     "handoffs": 0
     }
    },
    "rules_registered": [
@@ -3651,33 +3617,35 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "native_text"
+     "spreadsheet",
+     "native_text",
+     "email"
     ],
     "unknown_methods": 0,
-    "document_citations": 2,
+    "document_citations": 50,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
-    "policy_citations": 1,
+    "policy_citations": 5,
     "input_citations": 0,
     "decided": 10,
     "total": 10,
-    "count_completeness": false,
+    "count_completeness": true,
     "rule_errors": 0,
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "9b02aca586fde30d5812c7f706f5f6563832ff9230e41720147a7cb230cd5407",
+   "input_hash": "350fd66c16ea0dca21001dcd6fa978b9067944826b2af6d3c537e7e2f04d9fcf",
    "policy_source": "policies/beta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 5,
+  "timing_ms": 75,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95753VAEN2Z0PR61S26ZJ9Q",
+  "run_id": "run_01M958V8EDXE146FKGVB0MWXDQ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "SWGR-B1",
@@ -6019,7 +5987,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95753VB8KX36NQ102MP957W",
+  "run_id": "run_01M958V8EDXE146FKGVB0MWXDR",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "SWGR-B1",

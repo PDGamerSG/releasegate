@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95755PB3WW2DF9TKSJ2TCG0",
+  "run_id": "run_01M958VAZWQ8104R56MYSBR7ZA",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "XFMR-B1",
@@ -3125,17 +3125,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "90f6d40421d6634cd68140527841d8289599dc5ba1fa534bee77d76b73ab711b",
+   "input_hash": "6badffd1467ec5fc91b4f6753ae3bc913b4274fff0a72a616dc9384df2a280aa",
    "policy_source": "policies/beta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 4,
+  "timing_ms": 10,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95755PEJ42VNGR76VF6N4XH",
+  "run_id": "run_01M958VB05EVZEATQ811JDZC4M",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "XFMR-B1",
@@ -5087,7 +5087,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95755PEJ42VNGR76VF6N4XJ",
+  "run_id": "run_01M958VB06TR89YTVXAFKESJ0R",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "XFMR-B1",

@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M9574V5J9VHWSPTBS4VQR1KT",
+  "run_id": "run_01M958TX9GNK8FXZM26WCJC13Z",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWGR-B",
@@ -4047,8 +4047,8 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "native_text",
      "spreadsheet",
+     "native_text",
      "email"
     ],
     "unknown_methods": 0,
@@ -4065,17 +4065,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "1ef0b65d7e738f8227776bd0c7b74ebb901c8ccb0aee9d74574c6d6eff3de311",
+   "input_hash": "9747ecb0fe6d7f67cbec1aca5b1bd0390b30df15ea0cee791dc7da77438d25cb",
    "policy_source": "policies/alpha.yaml"
   },
   "model_usage": [],
-  "timing_ms": 6,
+  "timing_ms": 10,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M9574V5PGBYK7F6SJ2DHEPYF",
+  "run_id": "run_01M958TX9R910GKP3BBZRRE2P8",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWGR-B",
@@ -6417,7 +6417,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M9574V5W9Z1CZ4AVGP4GP3W8",
+  "run_id": "run_01M958TX9SJBJYVZY8Z6WDWF6Z",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWGR-B",
@@ -6912,7 +6912,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 2,
+  "timing_ms": 0,
   "warnings": [
    "Quote Q-SG-2240 was valid until 24 July 2026, so its lead time is no longer confirmed."
   ]

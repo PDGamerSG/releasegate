@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M9574YEVQA3PYHVXPQGM8DVT",
+  "run_id": "run_01M958V198ME3DCK1SJHW2SJ3E",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "ATS-B1",
@@ -2735,17 +2735,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "127a5cd5c4a981d671821c767cc0de6dbcda93def43ccc7ee6c19f1b552bc6e8",
+   "input_hash": "e15c005f3049c42b53a3edf1514c0f7b9b95c9ff6320e6d357ffb67b808fd54d",
    "policy_source": "policies/beta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 5,
+  "timing_ms": 7,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M9574YEZ9EGACKNMAB3MW543",
+  "run_id": "run_01M958V19DZMJWCGSKSJXJ8767",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "ATS-B1",
@@ -4089,7 +4089,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M9574YEZ9EGACKNMAB3MW544",
+  "run_id": "run_01M958V19EFC2FX21RECPCGV98",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "ATS-B1",

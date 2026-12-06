@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M9574BXQHBVXG1G7N9BYAXAF",
+  "run_id": "run_01M958TAXX2W0THK7VME38PAKW",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "GEN-1",
@@ -3216,8 +3216,8 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "native_text",
      "spreadsheet",
+     "native_text",
      "email"
     ],
     "unknown_methods": 0,
@@ -3234,17 +3234,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "825e42ce7fde6e08ba76d954b45990f18d417f566d4d4f225bd83e720e47cb88",
+   "input_hash": "f9d3edb21fda7cf9c0b322dc41cd3d7bf364fb3cded4a81e0e246bdde1502305",
    "policy_source": "policies/alpha.yaml"
   },
   "model_usage": [],
-  "timing_ms": 5,
+  "timing_ms": 10,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M9574BXTVVDYBFN2KS0KE41A",
+  "run_id": "run_01M958TAY5G53J7NNQJ3GXDZR9",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "GEN-1",
@@ -5024,7 +5024,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M9574BXVVT9TSD0PGVPXDF4P",
+  "run_id": "run_01M958TAY5G53J7NNQJ3GXDZRA",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "GEN-1",

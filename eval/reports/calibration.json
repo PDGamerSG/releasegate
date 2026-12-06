@@ -1,0 +1,574 @@
+{
+  "split": "calibration",
+  "projects": [
+    "GAMMA",
+    "EPSILON"
+  ],
+  "run_at": "2026-12-06T08:52:39.561193Z",
+  "synthetic_data": true,
+  "cases": [
+    {
+      "case_id": "GAMMA/ATS-G1",
+      "project": "GAMMA",
+      "package": "ATS-G1",
+      "as_of": "2026-12-07",
+      "status": "blocked",
+      "expected_status": "blocked",
+      "correct": true,
+      "false_ready": false,
+      "failing_rules": [
+        "R6"
+      ],
+      "unresolved_rules": [],
+      "handoff_roles": [
+        "engineer_of_record",
+        "owner_representative"
+      ],
+      "confidence": 1.0,
+      "latest_release": null,
+      "citations_checked": 96,
+      "citations_found": 96,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 354.1,
+      "envelopes": "calibration/GAMMA/ATS-G1.json"
+    },
+    {
+      "case_id": "GAMMA/GEN-G1",
+      "project": "GAMMA",
+      "package": "GEN-G1",
+      "as_of": "2026-12-07",
+      "status": "needs_human",
+      "expected_status": "needs_human",
+      "correct": true,
+      "false_ready": false,
+      "failing_rules": [],
+      "unresolved_rules": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R10"
+      ],
+      "handoff_roles": [
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller"
+      ],
+      "confidence": 0.4,
+      "latest_release": "2026-11-17",
+      "citations_checked": 8,
+      "citations_found": 8,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 8565.8,
+      "envelopes": "calibration/GAMMA/GEN-G1.json"
+    },
+    {
+      "case_id": "GAMMA/SWGR-G1",
+      "project": "GAMMA",
+      "package": "SWGR-G1",
+      "as_of": "2026-12-07",
+      "status": "ready",
+      "expected_status": "ready",
+      "correct": true,
+      "false_ready": false,
+      "failing_rules": [],
+      "unresolved_rules": [],
+      "handoff_roles": [],
+      "confidence": 1.0,
+      "latest_release": "2026-11-05",
+      "citations_checked": 127,
+      "citations_found": 127,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 388.5,
+      "envelopes": "calibration/GAMMA/SWGR-G1.json"
+    },
+    {
+      "case_id": "GAMMA/UPS-G1",
+      "project": "GAMMA",
+      "package": "UPS-G1",
+      "as_of": "2026-12-07",
+      "status": "ready",
+      "expected_status": "ready",
+      "correct": true,
+      "false_ready": false,
+      "failing_rules": [],
+      "unresolved_rules": [],
+      "handoff_roles": [],
+      "confidence": 1.0,
+      "latest_release": null,
+      "citations_checked": 107,
+      "citations_found": 107,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 295.5,
+      "envelopes": "calibration/GAMMA/UPS-G1.json"
+    },
+    {
+      "case_id": "GAMMA/XFMR-G1",
+      "project": "GAMMA",
+      "package": "XFMR-G1",
+      "as_of": "2026-12-07",
+      "status": "blocked",
+      "expected_status": "blocked",
+      "correct": true,
+      "false_ready": false,
+      "failing_rules": [
+        "R6"
+      ],
+      "unresolved_rules": [],
+      "handoff_roles": [
+        "owner_representative"
+      ],
+      "confidence": 1.0,
+      "latest_release": "2026-11-10",
+      "citations_checked": 94,
+      "citations_found": 94,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 248.6,
+      "envelopes": "calibration/GAMMA/XFMR-G1.json"
+    },
+    {
+      "case_id": "EPSILON/ATS-E108",
+      "project": "EPSILON",
+      "package": "ATS-E108",
+      "as_of": "2026-12-07",
+      "status": "needs_human",
+      "expected_status": "needs_human",
+      "correct": true,
+      "false_ready": false,
+      "failing_rules": [],
+      "unresolved_rules": [
+        "R10"
+      ],
+      "handoff_roles": [
+        "supplier"
+      ],
+      "confidence": 0.9,
+      "latest_release": null,
+      "citations_checked": 67,
+      "citations_found": 67,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 3049.6,
+      "envelopes": "calibration/EPSILON/ATS-E108.json"
+    },
+    {
+      "case_id": "EPSILON/GEN-E105",
+      "project": "EPSILON",
+      "package": "GEN-E105",
+      "as_of": "2026-12-07",
+      "status": "needs_human",
+      "expected_status": "ready",
+      "correct": false,
+      "false_ready": false,
+      "failing_rules": [],
+      "unresolved_rules": [
+        "R5"
+      ],
+      "handoff_roles": [
+        "document_controller",
+        "document_controller"
+      ],
+      "confidence": 0.68,
+      "latest_release": "2027-04-30",
+      "citations_checked": 95,
+      "citations_found": 95,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 3919.3,
+      "envelopes": "calibration/EPSILON/GEN-E105.json"
+    },
+    {
+      "case_id": "EPSILON/GEN-E106",
+      "project": "EPSILON",
+      "package": "GEN-E106",
+      "as_of": "2026-12-07",
+      "status": "needs_human",
+      "expected_status": "ready",
+      "correct": false,
+      "false_ready": false,
+      "failing_rules": [],
+      "unresolved_rules": [
+        "R5"
+      ],
+      "handoff_roles": [
+        "document_controller"
+      ],
+      "confidence": 0.63,
+      "latest_release": "2027-05-28",
+      "citations_checked": 91,
+      "citations_found": 91,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 3273.9,
+      "envelopes": "calibration/EPSILON/GEN-E106.json"
+    },
+    {
+      "case_id": "EPSILON/SWBD-E103",
+      "project": "EPSILON",
+      "package": "SWBD-E103",
+      "as_of": "2026-12-07",
+      "status": "blocked",
+      "expected_status": "blocked",
+      "correct": true,
+      "false_ready": false,
+      "failing_rules": [
+        "R3",
+        "R4"
+      ],
+      "unresolved_rules": [
+        "R2",
+        "R10"
+      ],
+      "handoff_roles": [
+        "supplier",
+        "engineer_of_record",
+        "engineer_of_record",
+        "document_controller"
+      ],
+      "confidence": 1.0,
+      "latest_release": "2027-04-23",
+      "citations_checked": 92,
+      "citations_found": 92,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 4214.5,
+      "envelopes": "calibration/EPSILON/SWBD-E103.json"
+    },
+    {
+      "case_id": "EPSILON/SWBD-E112",
+      "project": "EPSILON",
+      "package": "SWBD-E112",
+      "as_of": "2026-12-07",
+      "status": "needs_human",
+      "expected_status": "needs_human",
+      "correct": true,
+      "false_ready": false,
+      "failing_rules": [],
+      "unresolved_rules": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R10"
+      ],
+      "handoff_roles": [
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller"
+      ],
+      "confidence": 0.4,
+      "latest_release": "2027-07-13",
+      "citations_checked": 9,
+      "citations_found": 9,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 3281.2,
+      "envelopes": "calibration/EPSILON/SWBD-E112.json"
+    },
+    {
+      "case_id": "EPSILON/SWGR-E101",
+      "project": "EPSILON",
+      "package": "SWGR-E101",
+      "as_of": "2026-12-07",
+      "status": "blocked",
+      "expected_status": "ready",
+      "correct": false,
+      "false_ready": false,
+      "failing_rules": [
+        "R4"
+      ],
+      "unresolved_rules": [
+        "R2",
+        "R3",
+        "R5"
+      ],
+      "handoff_roles": [
+        "engineer_of_record",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller"
+      ],
+      "confidence": 1.0,
+      "latest_release": "2027-04-06",
+      "citations_checked": 107,
+      "citations_found": 107,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 7460.5,
+      "envelopes": "calibration/EPSILON/SWGR-E101.json"
+    },
+    {
+      "case_id": "EPSILON/SWGR-E102",
+      "project": "EPSILON",
+      "package": "SWGR-E102",
+      "as_of": "2026-12-07",
+      "status": "ready_partial",
+      "expected_status": "ready_partial",
+      "correct": true,
+      "false_ready": false,
+      "failing_rules": [],
+      "unresolved_rules": [],
+      "handoff_roles": [],
+      "confidence": 1.0,
+      "latest_release": "2027-06-15",
+      "citations_checked": 120,
+      "citations_found": 120,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 514.4,
+      "envelopes": "calibration/EPSILON/SWGR-E102.json"
+    },
+    {
+      "case_id": "EPSILON/SWGR-E110",
+      "project": "EPSILON",
+      "package": "SWGR-E110",
+      "as_of": "2026-12-07",
+      "status": "blocked",
+      "expected_status": "blocked",
+      "correct": true,
+      "false_ready": false,
+      "failing_rules": [
+        "R7"
+      ],
+      "unresolved_rules": [],
+      "handoff_roles": [
+        "engineer_of_record"
+      ],
+      "confidence": 0.86,
+      "latest_release": "2027-05-21",
+      "citations_checked": 111,
+      "citations_found": 111,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 1637.2,
+      "envelopes": "calibration/EPSILON/SWGR-E110.json"
+    },
+    {
+      "case_id": "EPSILON/UPS-E107",
+      "project": "EPSILON",
+      "package": "UPS-E107",
+      "as_of": "2026-12-07",
+      "status": "ready",
+      "expected_status": "ready",
+      "correct": true,
+      "false_ready": false,
+      "failing_rules": [],
+      "unresolved_rules": [],
+      "handoff_roles": [],
+      "confidence": 1.0,
+      "latest_release": "2027-07-19",
+      "citations_checked": 79,
+      "citations_found": 79,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 277.3,
+      "envelopes": "calibration/EPSILON/UPS-E107.json"
+    },
+    {
+      "case_id": "EPSILON/UPS-E111",
+      "project": "EPSILON",
+      "package": "UPS-E111",
+      "as_of": "2026-12-07",
+      "status": "needs_human",
+      "expected_status": "blocked",
+      "correct": false,
+      "false_ready": false,
+      "failing_rules": [],
+      "unresolved_rules": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R10"
+      ],
+      "handoff_roles": [
+        "engineer_of_record",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "document_controller"
+      ],
+      "confidence": 0.29,
+      "latest_release": "2027-04-12",
+      "citations_checked": 10,
+      "citations_found": 10,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 4179.0,
+      "envelopes": "calibration/EPSILON/UPS-E111.json"
+    },
+    {
+      "case_id": "EPSILON/XFMR-E104",
+      "project": "EPSILON",
+      "package": "XFMR-E104",
+      "as_of": "2026-12-07",
+      "status": "ready_partial",
+      "expected_status": "ready_partial",
+      "correct": true,
+      "false_ready": false,
+      "failing_rules": [],
+      "unresolved_rules": [],
+      "handoff_roles": [],
+      "confidence": 1.0,
+      "latest_release": "2027-05-28",
+      "citations_checked": 106,
+      "citations_found": 106,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 478.6,
+      "envelopes": "calibration/EPSILON/XFMR-E104.json"
+    },
+    {
+      "case_id": "EPSILON/XFMR-E109",
+      "project": "EPSILON",
+      "package": "XFMR-E109",
+      "as_of": "2026-12-07",
+      "status": "needs_human",
+      "expected_status": "ready",
+      "correct": false,
+      "false_ready": false,
+      "failing_rules": [],
+      "unresolved_rules": [
+        "R5",
+        "R6",
+        "R10"
+      ],
+      "handoff_roles": [
+        "document_controller",
+        "document_controller",
+        "document_controller",
+        "engineer_of_record",
+        "document_controller"
+      ],
+      "confidence": 0.51,
+      "latest_release": "2026-11-13",
+      "citations_checked": 79,
+      "citations_found": 79,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 3965.3,
+      "envelopes": "calibration/EPSILON/XFMR-E109.json"
+    },
+    {
+      "case_id": "EPSILON/XFMR-E113",
+      "project": "EPSILON",
+      "package": "XFMR-E113",
+      "as_of": "2026-12-07",
+      "status": "blocked",
+      "expected_status": "blocked",
+      "correct": true,
+      "false_ready": false,
+      "failing_rules": [
+        "R5"
+      ],
+      "unresolved_rules": [],
+      "handoff_roles": [
+        "engineer_of_record",
+        "buyer",
+        "document_controller",
+        "document_controller"
+      ],
+      "confidence": 0.7,
+      "latest_release": "2027-05-24",
+      "citations_checked": 103,
+      "citations_found": 103,
+      "citations_missed": [],
+      "cost_usd": 0.0,
+      "latency_ms": 7161.2,
+      "envelopes": "calibration/EPSILON/XFMR-E113.json"
+    }
+  ],
+  "keyed_cases": 18,
+  "metrics": {
+    "cases": 18,
+    "decision_accuracy": 0.7222222222222222,
+    "false_ready": 0,
+    "false_ready_cases": [],
+    "decisive_coverage": 0.6111111111111112,
+    "handoff_rate": 1.0,
+    "citation_accuracy": 1.0,
+    "citations_checked": 1501,
+    "release_date_error_days": null,
+    "release_dates_scored": 0,
+    "calibration": [
+      {
+        "low": 0.0,
+        "high": 0.5,
+        "cases": 3,
+        "accuracy": 0.6666666666666666,
+        "mean_confidence": 0.36333333333333334
+      },
+      {
+        "low": 0.5,
+        "high": 0.7,
+        "cases": 3,
+        "accuracy": 0.0,
+        "mean_confidence": 0.6066666666666667
+      },
+      {
+        "low": 0.7,
+        "high": 0.85,
+        "cases": 1,
+        "accuracy": 1.0,
+        "mean_confidence": 0.7
+      },
+      {
+        "low": 0.85,
+        "high": 0.95,
+        "cases": 2,
+        "accuracy": 1.0,
+        "mean_confidence": 0.88
+      },
+      {
+        "low": 0.95,
+        "high": 1.0,
+        "cases": 9,
+        "accuracy": 0.8888888888888888,
+        "mean_confidence": 1.0
+      }
+    ],
+    "cost_usd_p50": 0.0,
+    "cost_usd_p95": 0.0,
+    "latency_ms_p50": 3049.590333015658,
+    "latency_ms_p95": 8565.791916917078
+  },
+  "decisions": {
+    "blocked": 6,
+    "needs_human": 7,
+    "ready": 3,
+    "ready_partial": 2
+  },
+  "decisive_coverage": 0.6111111111111112,
+  "citation_accuracy": 1.0,
+  "citations_checked": 1501,
+  "latency_ms_p50": 3049.6,
+  "latency_ms_p95": 8565.8,
+  "cost_usd_total": 0.0
+}

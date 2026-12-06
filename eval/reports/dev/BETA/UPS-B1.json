@@ -5,22 +5,23 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95754Z7W8CXFTEMJJ8XZCGM",
+  "run_id": "run_01M958V9YN7HY5WVDSQ9D5YW7B",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "UPS-B1",
   "synthetic_data": true,
-  "status": "blocked",
+  "status": "ready_partial",
   "confidence": 1.0,
   "confidence_basis": [
    "grounded_all_fields",
    "native_text_layer",
+   "spreadsheet_cells",
+   "email_body",
    "policy_settings",
    "deterministic_rules",
-   "decisive_failures",
    "all_rules_decided"
   ],
-  "summary": "UPS-B1 is blocked by 1 failing rule: R4 (Approved-as-noted notes closed): On revision 0 of 26 33 53-009, note 1 (release-blocking, notes.unknown_category_blocks (no category)) is open: no response.",
+  "summary": "UPS-B1 may be released in part: only power modules and battery cabinets, under the R9 early or partial release exception. Everything outside that scope stays on hold.",
   "findings": [
    {
     "rule": "R1",
@@ -190,9 +191,9 @@
    },
    {
     "rule": "R4",
-    "status": "fail",
-    "detail": "On revision 0 of 26 33 53-009, note 1 (release-blocking, notes.unknown_category_blocks (no category)) is open: no response.",
-    "code": "R4.note_open",
+    "status": "pass",
+    "detail": "Passes for power modules and battery cabinets only, through the written early release (R9): the open note belongs to revision 0, which was returned for resubmission, and names nothing in the released scope. On revision 0 of 26 33 53-009, note 1 (release-blocking, notes.categories.blocking: configuration (no category printed; inferred from 'one-line')) is open: no response.",
+    "code": "R4.covered_by_partial_release",
     "evidence": [
      {
       "kind": "document",
@@ -223,9 +224,23 @@
       "row": null,
       "column": null,
       "locator": null,
-      "quote": "notes.unknown_category_blocks: true",
-      "source": "policies/beta.yaml notes.unknown_category_blocks",
+      "quote": "notes.categories.blocking: [code, configuration, rating, safety]",
+      "source": "policies/beta.yaml:14 notes.categories.blocking",
       "method": null
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_3192a5e42a6ebec4189d88be",
+      "sha256": "3192a5e42a6ebec4189d88becddc6d29a4bcfcac55a9ef044faf5c7185cbfa92",
+      "page": null,
+      "bbox": null,
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": "body",
+      "quote": "power modules and battery cabinets",
+      "source": null,
+      "method": "email"
      }
     ]
    },
@@ -1381,35 +1396,18 @@
     ]
    }
   ],
-  "handoff": {
-   "role": "engineer_of_record",
-   "reason": "Release-blocking note 1 on revision 0 of 26 33 53-009 is open.",
-   "evidence_needed": "Written confirmation from the engineer of record that note 1 on revision 0 is fully resolved, or a revised submittal.",
-   "question": "Is note 1 on revision 0 ('The bypass cabinet arrangement does not match the one-line. Provide a separate maintenance bypass.') resolved?",
-   "rule": "R4",
-   "due_date": null
-  },
-  "handoffs": [
-   {
-    "role": "engineer_of_record",
-    "reason": "Release-blocking note 1 on revision 0 of 26 33 53-009 is open.",
-    "evidence_needed": "Written confirmation from the engineer of record that note 1 on revision 0 is fully resolved, or a revised submittal.",
-    "question": "Is note 1 on revision 0 ('The bypass cabinet arrangement does not match the one-line. Provide a separate maintenance bypass.') resolved?",
-    "rule": "R4",
-    "due_date": null
-   }
-  ],
+  "handoff": null,
+  "handoffs": [],
   "result": {
    "decision": {
-    "status": "blocked",
-    "failing": [
-     "R4"
-    ],
+    "status": "ready_partial",
+    "failing": [],
     "unresolved": [],
     "passing": [
      "R1",
      "R2",
      "R3",
+     "R4",
      "R5",
      "R6",
      "R7",
@@ -1417,7 +1415,172 @@
      "R9",
      "R10"
     ],
-    "released_scope": null,
+    "released_scope": {
+     "scope": "power modules and battery cabinets",
+     "sections": null,
+     "detail": "Bram Eskildsen released 'power modules and battery cabinets' of UPS-B1 on 2026-12-01, in force through 2027-01-29; Bram Eskildsen was authorized to authorize an early or partial release on 2026-12-01 as project manager through the matrix row for Bram Eskildsen. Only this scope may release, never the whole package.",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_3192a5e42a6ebec4189d88be",
+       "sha256": "3192a5e42a6ebec4189d88becddc6d29a4bcfcac55a9ef044faf5c7185cbfa92",
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": "body",
+       "quote": "power modules and battery cabinets",
+       "source": null,
+       "method": "email"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_3192a5e42a6ebec4189d88be",
+       "sha256": "3192a5e42a6ebec4189d88becddc6d29a4bcfcac55a9ef044faf5c7185cbfa92",
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": "body",
+       "quote": "UPS-B1",
+       "source": null,
+       "method": "email"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_3192a5e42a6ebec4189d88be",
+       "sha256": "3192a5e42a6ebec4189d88becddc6d29a4bcfcac55a9ef044faf5c7185cbfa92",
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": "body",
+       "quote": "2026-12-02",
+       "source": null,
+       "method": "email"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_3192a5e42a6ebec4189d88be",
+       "sha256": "3192a5e42a6ebec4189d88becddc6d29a4bcfcac55a9ef044faf5c7185cbfa92",
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": "body",
+       "quote": "2027-01-29",
+       "source": null,
+       "method": "email"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_3192a5e42a6ebec4189d88be",
+       "sha256": "3192a5e42a6ebec4189d88becddc6d29a4bcfcac55a9ef044faf5c7185cbfa92",
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": "header:from",
+       "quote": "Bram Eskildsen",
+       "source": null,
+       "method": "email"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_3192a5e42a6ebec4189d88be",
+       "sha256": "3192a5e42a6ebec4189d88becddc6d29a4bcfcac55a9ef044faf5c7185cbfa92",
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": "header:date",
+       "quote": "Tue, 01 Dec 2026 14:10:00 -0700",
+       "source": null,
+       "method": "email"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_f178c06bf455d6e7a188c269",
+       "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990",
+       "page": null,
+       "bbox": null,
+       "sheet": "Authority matrix",
+       "row": 11,
+       "column": "A",
+       "locator": null,
+       "quote": "Bram Eskildsen",
+       "source": null,
+       "method": "spreadsheet"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_f178c06bf455d6e7a188c269",
+       "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990",
+       "page": null,
+       "bbox": null,
+       "sheet": "Authority matrix",
+       "row": 11,
+       "column": "B",
+       "locator": null,
+       "quote": "project manager",
+       "source": null,
+       "method": "spreadsheet"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_f178c06bf455d6e7a188c269",
+       "sha256": "f178c06bf455d6e7a188c269253c1ef00d84adec62d18b5db16e7d3a1c106990",
+       "page": null,
+       "bbox": null,
+       "sheet": "Authority matrix",
+       "row": 11,
+       "column": "I",
+       "locator": null,
+       "quote": "1,500,000",
+       "source": null,
+       "method": "spreadsheet"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_813cd1214b1b500ba050f03b",
+       "sha256": "813cd1214b1b500ba050f03b8de17370b15b36afe1092e19b71be3c9ee14c3b0",
+       "page": 1,
+       "bbox": [
+        421.1101989746094,
+        581.3479614257812,
+        488.6101989746094,
+        594.68798828125
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "USD 778,500.00",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "policy",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "early_release.authorized_roles: [owner_representative, project_manager]",
+       "source": "policies/beta.yaml:31 early_release.authorized_roles",
+       "method": null
+      }
+     ]
+    },
     "hold": null
    },
    "proof_trace": [
@@ -1639,9 +1802,9 @@
      "results": [
       {
        "rule": "R4",
-       "status": "fail",
-       "code": "R4.note_open",
-       "detail": "On revision 0 of 26 33 53-009, note 1 (release-blocking, notes.unknown_category_blocks (no category)) is open: no response.",
+       "status": "pass",
+       "code": "R4.covered_by_partial_release",
+       "detail": "Passes for power modules and battery cabinets only, through the written early release (R9): the open note belongs to revision 0, which was returned for resubmission, and names nothing in the released scope. On revision 0 of 26 33 53-009, note 1 (release-blocking, notes.categories.blocking: configuration (no category printed; inferred from 'one-line')) is open: no response.",
        "evidence": [
         {
          "kind": "document",
@@ -1672,9 +1835,23 @@
          "row": null,
          "column": null,
          "locator": null,
-         "quote": "notes.unknown_category_blocks: true",
-         "source": "policies/beta.yaml notes.unknown_category_blocks",
+         "quote": "notes.categories.blocking: [code, configuration, rating, safety]",
+         "source": "policies/beta.yaml:14 notes.categories.blocking",
          "method": null
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_3192a5e42a6ebec4189d88be",
+         "sha256": "3192a5e42a6ebec4189d88becddc6d29a4bcfcac55a9ef044faf5c7185cbfa92",
+         "page": null,
+         "bbox": null,
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": "body",
+         "quote": "power modules and battery cabinets",
+         "source": null,
+         "method": "email"
         }
        ],
        "subject": "doc_19a009e414839476238cbed1#1",
@@ -1684,17 +1861,14 @@
         "reviewed_on": "2026-09-02",
         "note": "1",
         "note_status": "open",
-        "blocking_basis": "notes.unknown_category_blocks (no category)"
+        "blocking_basis": "notes.categories.blocking: configuration (no category printed; inferred from 'one-line')",
+        "covered_code": "R4.note_open",
+        "released_scope": "power modules and battery cabinets"
        },
-       "handoff": {
-        "role": "engineer_of_record",
-        "reason": "Release-blocking note 1 on revision 0 of 26 33 53-009 is open.",
-        "evidence_needed": "Written confirmation from the engineer of record that note 1 on revision 0 is fully resolved, or a revised submittal.",
-        "question": "Is note 1 on revision 0 ('The bypass cabinet arrangement does not match the one-line. Provide a separate maintenance bypass.') resolved?"
-       }
+       "handoff": null
       }
      ],
-     "status": "fail"
+     "status": "pass"
     },
     {
      "rule": "R5",
@@ -3143,7 +3317,7 @@
       "deterministic_rules",
       "policy_classification"
      ],
-     "summary": "Open release-blocking notes: Note 1 (release-blocking, notes.unknown_category_blocks (no category)) is open: no response",
+     "summary": "Open release-blocking notes: Note 1 (release-blocking, notes.categories.blocking: configuration (no category printed; inferred from 'one-line')) is open: no response",
      "findings": {
       "pass": 0,
       "fail": 1,
@@ -3167,33 +3341,35 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "native_text"
+     "spreadsheet",
+     "native_text",
+     "email"
     ],
     "unknown_methods": 0,
-    "document_citations": 1,
+    "document_citations": 45,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
-    "policy_citations": 1,
+    "policy_citations": 5,
     "input_citations": 0,
     "decided": 10,
     "total": 10,
-    "count_completeness": false,
+    "count_completeness": true,
     "rule_errors": 0,
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "18814bff737e2b4440dff1941a847ffa2e25f4964ce33fac6ff048195bbd0c26",
+   "input_hash": "552d655f04fb3022de73acf4a99a88b0bc3175ca1310a172bf7a3e89ebb781e1",
    "policy_source": "policies/beta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 4,
+  "timing_ms": 13,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95754ZAZYS7JSPXR4KQDWZM",
+  "run_id": "run_01M958V9YWWAJ0SC0FMEGNS6W8",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "UPS-B1",
@@ -4601,7 +4777,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95754ZB627779FV3DFHQ1J7",
+  "run_id": "run_01M958V9YX6TPX7DP0D5WKZF39",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "UPS-B1",

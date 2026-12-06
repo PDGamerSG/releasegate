@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M9574XH6ZR89BGJ06Y389AVG",
+  "run_id": "run_01M958V06FC745T5645FHXC88Z",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "XFMR-2",
@@ -2915,8 +2915,8 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "native_text",
-     "spreadsheet"
+     "spreadsheet",
+     "native_text"
     ],
     "unknown_methods": 0,
     "document_citations": 40,
@@ -2932,17 +2932,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "75ea593a06e04912c858e27b1dcb27443d8dfdbe3d77f786f10fa6d19ea82b57",
+   "input_hash": "9b71a9b24ffb4a91f7e92d65fbde46547fe434cf1b8884fc425b8ce6a01eb7d0",
    "policy_source": "policies/alpha.yaml"
   },
   "model_usage": [],
-  "timing_ms": 42,
+  "timing_ms": 8,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M9574XJF3APQTCDGYXT2PCBX",
+  "run_id": "run_01M958V06PX1T185BZESPAGNBG",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "XFMR-2",
@@ -4894,7 +4894,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M9574XJF3APQTCDGYXT2PCBY",
+  "run_id": "run_01M958V06PX1T185BZESPAGNBH",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "XFMR-2",

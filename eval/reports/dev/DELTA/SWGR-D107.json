@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M9575K5H913QDJMW9H17BY42",
+  "run_id": "run_01M958VTRZNVKY34C4XKS8ZYQH",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWGR-D107",
@@ -3831,17 +3831,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "a5e29ebe2e6009f75d5011fb186ceabb1485b1c471ea49b560291b34a7b17c45",
+   "input_hash": "f0f8040970cfd77c9b3825a27a0334dbb865ec6f017db331f61d3f1c10fffa11",
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 7,
+  "timing_ms": 14,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M9575K5PJ0XP0P5MXA0F5ZP7",
+  "run_id": "run_01M958VTSBV9MPK6DS4042VX4G",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWGR-D107",
@@ -6527,7 +6527,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M9575K5Q0109NC1BKFNMMENK",
+  "run_id": "run_01M958VTSCXM8N1F1GR9EDRGGA",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWGR-D107",
