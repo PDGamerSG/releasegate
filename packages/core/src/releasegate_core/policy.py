@@ -211,6 +211,18 @@ class Policy(BaseModel):
     def zone(self) -> ZoneInfo:
         return ZoneInfo(self.timezone)
 
+    @property
+    def lines(self) -> dict[str, int]:
+        """The YAML line of each setting, by dotted path, as cited in evidence."""
+        return dict(self._lines)
+
+    def with_lines(self, lines: dict[str, int]) -> Policy:
+        """This policy with its line index restored, for a policy read back from JSON
+        (a stored input snapshot), so its citations name the same lines as before."""
+        restored = self.model_copy()
+        restored._lines = dict(lines)
+        return restored
+
     def cite(self, path: str, quote: str, *, assumption: bool = False) -> Evidence:
         """Evidence pointing at one policy setting, such as ``window.site_buffer_days``.
 
