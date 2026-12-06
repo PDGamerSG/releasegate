@@ -55,3 +55,4 @@ The cases or measurements that will show the decision was right, or wrong.
 | [0010](0010-revision-comparison.md) | Cited revision comparison | Accepted |
 | [0011](0011-executive-brief.md) | Weekly executive release brief | Accepted |
 | [0012](0012-release-evidence-packet.md) | Release evidence packet | Accepted |
+| [0013](0013-ocr-tesseract.md) | OCR through Tesseract, not PaddleOCR | Accepted |

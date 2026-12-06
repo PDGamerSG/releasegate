@@ -114,7 +114,7 @@ Every specialist meets these requirements:
 
 | # | Tool | Input | Output | Notes |
 |---|---|---|---|---|
-| 1 | `ingest_documents` | Files: PDF (native or scanned), image, .eml/.msg, .xlsx/.csv, .xer/.xml | Typed records: PO lines, transmittals, stamps, notes, quotes, schedule rows. Each field carries `{value, unit, doc_id, page, bbox, quote}`. | Uses PyMuPDF/Docling for native PDFs and PaddleOCR for scans. A vision model reads stamp regions: ticked disposition, reviewer and date. The grounding guard rejects any value not found in the source. |
+| 1 | `ingest_documents` | Files: PDF (native or scanned), image, .eml/.msg, .xlsx/.csv, .xer/.xml | Typed records: PO lines, transmittals, stamps, notes, quotes, schedule rows. Each field carries `{value, unit, doc_id, page, bbox, quote}`. | Uses PyMuPDF for native PDFs and Tesseract OCR for scans ([ADR 0013](decisions/0013-ocr-tesseract.md)). A vision model reads stamp regions: ticked disposition, reviewer and date. The grounding guard rejects any value not found in the source. |
 | 2 | `resolve_controlling_records` | `project_id`, `package_id`, `as_of` | The controlling PO revision, the controlling submittal revision, the superseded chain, and the precedence rule applied | Uses explicit supersession first, then executed status and date, then the contract order of precedence. If the answer is ambiguous, returns `needs_human`. |
 | 3 | `match_configuration` | Controlling PO revision plus the approved submittal revision | Attribute-by-attribute diff with match / mismatch / missing for each release-critical attribute, each cited on both sides | The model extracts attributes. Code normalizes units and compares them. |
 | 4 | `check_authority` | Approvals, authority matrix, delegations, contract role requirements | For each approval: whether the signer was authorized on that date, for that scope and value | Expired or out-of-scope delegation gives `fail`. A missing matrix gives `unresolved`. |
@@ -282,7 +282,7 @@ All facts are append-only. Verdicts store the hash of the input snapshot, so any
 | MCP | The official MCP Python SDK 2.x (`MCPServer`, formerly FastMCP; MCP spec 2025-11-25), over both stdio and streamable HTTP ([ADR 0006](decisions/0006-mcp-server.md)) |
 | Workers | Redis with Dramatiq (or arq) |
 | Storage | Postgres 16, MinIO locally, S3 or R2 in the cloud. Neo4j 2025 Community for the evidence graph ([ADR 0004](decisions/0004-evidence-graph-neo4j.md)). |
-| Document AI | PyMuPDF, Docling (layout and tables), PaddleOCR PP-OCRv5 (scans), a vision LLM for stamps |
+| Document AI | PyMuPDF (text and tables, [ADR 0002](decisions/0002-table-extraction.md)), Tesseract OCR (scans, [ADR 0013](decisions/0013-ocr-tesseract.md)), a vision LLM for stamps |
 | Schedules | `xerparser` (P6 XER), MS Project XML parser, `numpy.busday` / `workalendar` for calendars |
 | Rules | Python rule engine with YAML policies, one per project |
 | Models | `claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`. Private mode uses an open-weight model served by Ollama or vLLM, chosen and measured at build time. |
