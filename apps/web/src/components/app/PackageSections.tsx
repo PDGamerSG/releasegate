@@ -13,6 +13,7 @@ import { packetFor, packetHref } from "@/lib/brief";
 const BASIS: Record<string, string> = {
   grounded_all_fields: "Every value found in its source",
   native_text_layer: "Read from PDF text, not OCR",
+  model_extracted: "Some values were located by the extraction model",
   deterministic_rules: "Decided by code",
   missing_clock_basis: "Lead-time clock not stated",
   email_body: "Read from the email body",

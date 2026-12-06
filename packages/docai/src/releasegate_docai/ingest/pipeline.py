@@ -11,7 +11,8 @@ For every file, in order:
 3. **Route.** The readers registered for the type run (:mod:`.readers`); an email also
    runs every email reader. Attachments of an email are queued as files of their own.
 4. **Extract and ground.** Each reader keeps only values the document prints; dropped
-   values come back as issues.
+   values come back as issues. In live mode or with a matching replay cassette, a
+   model can locate missing values in the text of a classified PDF.
 5. **Assemble** one :class:`~releasegate_core.records.PackageRecords`.
 
 **Package type.** Taken from the caller when given. Otherwise from the package tag when
@@ -66,6 +67,7 @@ from releasegate_core.records import (
 )
 from releasegate_docai.classify import Classification, Classifier
 from releasegate_docai.extract.deposit import DepositConfirmation
+from releasegate_docai.extract.fallback import ExtractionFallback
 from releasegate_docai.ingest.readers import (
     DEFAULT_READERS,
     Extracted,
@@ -73,6 +75,7 @@ from releasegate_docai.ingest.readers import (
     Reader,
     ReaderRegistry,
 )
+from releasegate_docai.llm.client import ModelClient
 from releasegate_docai.mail import MailError, parse_mail
 
 log = logging.getLogger(__name__)
@@ -237,6 +240,7 @@ class _Run:
     classifier: Classifier
     package_type: PackageType | None
     queue: list[InputFile]
+    fallback: ExtractionFallback | None = None
     seen: dict[str, tuple[str, DocType]] = field(default_factory=dict[str, tuple[str, DocType]])
     documents: list[SourceDocument] = field(default_factory=list[SourceDocument])
     files: list[FileReport] = field(default_factory=list[FileReport])
@@ -330,7 +334,10 @@ class _Run:
             sha256=sha256,
             doc_type=doc_type,
             package_type=self.package_type,
+            fallback=self.fallback if _suffix(item.name) == ".pdf" else None,
         )
+        meter = context.fallback.client.meter if context.fallback is not None else None
+        usage_start = len(meter.records) if meter is not None else 0
         found = Extracted()
         for reader in readers:
             try:
@@ -340,6 +347,8 @@ class _Run:
                 found.issues.append(
                     _issue(doc_id, reader.name, "reader_failed", type(error).__name__)
                 )
+        if meter is not None:
+            found.model_usage.extend(meter.records[usage_start:])
         self._keep(found, doc_id)
         self.files.append(
             report.model_copy(
@@ -360,6 +369,8 @@ class _Run:
         return message.sent
 
     def _keep(self, found: Extracted, doc_id: str) -> None:
+        self.usage.extend(found.model_usage)
+        found.model_usage = []
         printed = [
             record.package_tag.value
             for record in (*found.po_revisions, *found.submittal_revisions)
@@ -380,8 +391,6 @@ class _Run:
             return
         self.issues.extend(found.issues)
         found.issues = []
-        self.usage.extend(found.model_usage)
-        found.model_usage = []
         self.extracted.extend(found)
 
 
@@ -569,7 +578,10 @@ def _prefer_text_layer[R: SubmittalRevision | PoRevision](
     aside, the document used instead.
     """
     native = {
-        identity(r): r for r in found if r.revision.evidence.method is not ExtractionMethod.OCR
+        identity(r): r
+        for r in found
+        if r.revision.evidence.method
+        not in {ExtractionMethod.OCR, ExtractionMethod.MODEL_EXTRACTED}
     }
     kept: list[R] = []
     for record in found:
@@ -600,6 +612,7 @@ def ingest_package(
     package_type: PackageType | None = None,
     readers: ReaderRegistry = DEFAULT_READERS,
     classifier: Classifier | None = None,
+    llm_client: ModelClient | None = None,
     synthetic_data: bool = False,
     owner_furnished: bool = False,
     description: str | None = None,
@@ -618,6 +631,7 @@ def ingest_package(
         classifier=classifier or Classifier(),
         package_type=chosen,
         queue=list(files),
+        fallback=ExtractionFallback.configured(llm_client),
     )
     index = 0
     while index < len(run.queue):
@@ -791,6 +805,7 @@ def ingest_documents(
     package_type: PackageType | None = None,
     readers: ReaderRegistry = DEFAULT_READERS,
     classifier: Classifier | None = None,
+    llm_client: ModelClient | None = None,
     synthetic_data: bool = False,
     run_id: str | None = None,
 ) -> IngestedDocuments:
@@ -804,6 +819,7 @@ def ingest_documents(
         package_type=package_type,
         readers=readers,
         classifier=classifier,
+        llm_client=llm_client,
         synthetic_data=synthetic_data,
     )
     elapsed = int((time.perf_counter() - started) * 1000)

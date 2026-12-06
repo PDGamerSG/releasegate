@@ -1,2 +1,4 @@
 # Released prompt versions: <id> <version> <sha256>. Never edit a line.
 classify 1 92bfa718d1b36ff17a2dee77034ae9b14b2e6cb91fe7027e54af9496750f44d4
+extract_missing_fields 1 2734590a6e7021355efcc8c9d4aeedfe14394f71287213df514fffd3fa59acac
+extract_missing_fields 2 a55cb3b6a174c123ccff929412493da6656965b976d2514b8e5e012f2794e62b

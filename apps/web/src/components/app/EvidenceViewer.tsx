@@ -11,6 +11,7 @@ const METHOD: Record<string, string> = {
   native_text: "Read from the PDF text layer",
   ocr: "Read by OCR",
   vision: "Read by a vision model",
+  model_extracted: "Located by the extraction model and verified against the page text",
   spreadsheet: "Read from the spreadsheet",
   email: "Read from the email body",
 };

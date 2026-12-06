@@ -105,7 +105,8 @@ class AnthropicTransport:
                 output_config=params["output_config"],
                 stream=False,
             )
-        except anthropic.APIError as error:
+        except (anthropic.APIError, TypeError) as error:
+            # The SDK reports missing authentication as TypeError before sending.
             raise ModelError(f"{params['model']} call failed: {type(error).__name__}") from error
         text = next((block.text for block in message.content if block.type == "text"), "")
         usage = message.usage
@@ -220,23 +221,31 @@ class ModelClient:
         and ``effort``. Its id, version and hash go into the usage record. Raises
         :class:`ModelError` instead of returning a guess.
         """
-        meta = prompt.meta
         purpose = purpose or prompt.id
-        params = self.params(
-            meta.task,
-            prompt.text,
-            content,
-            output,
-            max_tokens or meta.max_tokens or DEFAULT_MAX_TOKENS,
-            effort or meta.effort,
-        )
+        params = self._prompt_params(prompt, content, output, max_tokens, effort)
         key = request_key(params)
         if self.mode == "replay":
             cassette = self.store.load(key)
             response, latency_ms, cached = cassette.response, cassette.latency_ms, True
         else:
             started = self._clock()
-            response = self._live().send(params)
+            try:
+                response = self._live().send(params)
+            except (ModelError, OSError):
+                self.meter.add(
+                    ModelUsage(
+                        model=self.settings.model_for(prompt.meta.task),
+                        purpose=purpose,
+                        input_tokens=0,
+                        output_tokens=0,
+                        cost_usd=0.0,
+                        latency_ms=max(0, round((self._clock() - started) * 1000)),
+                        prompt_id=prompt.id,
+                        prompt_version=str(prompt.version),
+                        prompt_hash=prompt.sha256,
+                    )
+                )
+                raise
             latency_ms = max(0, round((self._clock() - started) * 1000))
             cached = False
             if self.mode == "record":
@@ -257,6 +266,32 @@ class ModelClient:
         )
         self.meter.add(usage)
         return ModelResult[output](data=_parse(response, output), usage=usage)
+
+    def has_cassette(
+        self, prompt: Prompt, content: list[dict[str, Any]], output: type[BaseModel]
+    ) -> bool:
+        """Whether a call using the prompt's default settings has an exact recording."""
+        return self.store.path_for(
+            request_key(self._prompt_params(prompt, content, output))
+        ).is_file()
+
+    def _prompt_params(
+        self,
+        prompt: Prompt,
+        content: list[dict[str, Any]],
+        output: type[BaseModel],
+        max_tokens: int | None = None,
+        effort: Effort | None = None,
+    ) -> dict[str, Any]:
+        meta = prompt.meta
+        return self.params(
+            meta.task,
+            prompt.text,
+            content,
+            output,
+            max_tokens or meta.max_tokens or DEFAULT_MAX_TOKENS,
+            effort or meta.effort,
+        )
 
 
 def _all_input(tokens: TokenCounts) -> int:
