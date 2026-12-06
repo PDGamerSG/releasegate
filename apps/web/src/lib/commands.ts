@@ -21,6 +21,7 @@ export interface MenuEntry {
 }
 
 const PAGES: MenuEntry[] = [
+  { id: "page-try", group: "Pages", label: "Try your own package", href: "/try", keywords: ["upload", "assess", "my documents", "decide", "test", "own files"] },
   { id: "page-board", group: "Pages", label: "Release board", href: "/board", keywords: ["packages", "ranked", "board"] },
   { id: "page-review", group: "Pages", label: "Review queue", href: "/review", keywords: ["hand-offs", "handoffs", "questions", "inbox"] },
   { id: "page-drafts", group: "Pages", label: "Drafts", href: "/drafts", keywords: ["letters", "rfi", "resubmittal", "approval request", "release letter", "email"] },

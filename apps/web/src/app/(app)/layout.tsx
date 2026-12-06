@@ -5,6 +5,7 @@ import { CommandMenu, CommandMenuTrigger } from "@/components/app/CommandMenu";
 import { menuEntries } from "@/lib/commands";
 
 const NAV: NavItem[] = [
+  { href: "/try", label: "Try your package", icon: "try" },
   { href: "/board", label: "Board", icon: "board" },
   { href: "/review", label: "Review queue", icon: "review" },
   { href: "/drafts", label: "Drafts", icon: "drafts" },

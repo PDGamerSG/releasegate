@@ -140,6 +140,9 @@ export function Hero() {
               Open the release board
               <span className="btn-lamp" aria-hidden />
             </Link>
+            <Link data-hero-cta href="/try" className="btn btn-ghost h-12 px-6 text-[15px] font-medium backdrop-blur-sm">
+              Try your own package
+            </Link>
             <a data-hero-cta href="#proof" className="btn btn-ghost h-12 px-6 text-[15px] font-medium backdrop-blur-sm">
               See how it decided
             </a>
