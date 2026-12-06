@@ -426,3 +426,13 @@ def test_billed_extraction_and_matching_offline_replay(tmp_path: Path) -> None:
     assert replayed.envelope.model_usage[0].cached is True
     assert replayed.result.records == result.result.records
     assert replayed.envelope.model_usage == offline.meter.records
+
+
+def test_context_leaves_out_unknown_and_requested_fields(tmp_path: Path) -> None:
+    transport = reply()
+    ingest(text_pdf(QUOTE), client(tmp_path, "live", transport))
+    (params,) = transport.sent
+    payload = json.loads(params["messages"][0]["content"][0]["text"])
+    requested = set(params["output_config"]["format"]["schema"]["properties"])
+    assert "lead_time" in requested
+    assert payload["known"] == {"quote_number": "Q-7731"}

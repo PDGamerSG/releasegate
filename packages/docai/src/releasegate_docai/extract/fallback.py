@@ -147,7 +147,10 @@ class ExtractionFallback:
             for name, description in missing.items()
         }
         output = create_model("MissingFields", __config__=_CONFIG, **schema_fields)
-        payload = {"kind": kind, "known": known or {}, "pages": pages}
+        # A null or requested field in the context reads as "known to be absent" and
+        # biases the model to return null for the very field it is asked to find.
+        context = {k: v for k, v in (known or {}).items() if v is not None and k not in missing}
+        payload = {"kind": kind, "known": context, "pages": pages}
         content = [text_block(json.dumps(payload, ensure_ascii=False))]
         try:
             if self.client.mode == "replay" and not self.client.has_cassette(
