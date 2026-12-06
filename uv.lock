@@ -1365,6 +1365,7 @@ dependencies = [
     { name = "releasegate-graph" },
     { name = "releasegate-rules" },
     { name = "releasegate-schedule" },
+    { name = "releasegate-worker" },
     { name = "sqlalchemy" },
     { name = "uvicorn", extra = ["standard"] },
 ]
@@ -1382,6 +1383,7 @@ requires-dist = [
     { name = "releasegate-graph", editable = "packages/graph" },
     { name = "releasegate-rules", editable = "packages/rules" },
     { name = "releasegate-schedule", editable = "packages/schedule" },
+    { name = "releasegate-worker", editable = "apps/worker" },
     { name = "sqlalchemy", specifier = ">=2.0.36" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.55" },
 ]

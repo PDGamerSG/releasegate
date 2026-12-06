@@ -295,6 +295,60 @@
         "title": "AuthorityEntry",
         "type": "object"
       },
+      "Body_assess_v1_assess_post": {
+        "properties": {
+          "as_of": {
+            "description": "e.g. 2026-12-07 or 2026-12-07T12:00:00Z",
+            "title": "As Of",
+            "type": "string"
+          },
+          "files": {
+            "description": "The documents.",
+            "items": {
+              "contentMediaType": "application/octet-stream",
+              "format": "binary",
+              "type": "string"
+            },
+            "title": "Files",
+            "type": "array"
+          },
+          "package_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Package Id",
+            "type": "string"
+          },
+          "package_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PackageType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "project_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Project Id",
+            "type": "string"
+          },
+          "synthetic_data": {
+            "default": false,
+            "title": "Synthetic Data",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "files",
+          "project_id",
+          "package_id",
+          "as_of"
+        ],
+        "title": "Body_assess_v1_assess_post",
+        "type": "object"
+      },
       "Body_ingest_v1_ingest_post": {
         "properties": {
           "as_of": {
@@ -2792,6 +2846,143 @@
           "doc_id"
         ],
         "title": "NoteClosure",
+        "type": "object"
+      },
+      "PackageAssessment": {
+        "additionalProperties": false,
+        "description": "Everything the engine says about one package, from its files.",
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "configuration": {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/EnvelopeStatus"
+          },
+          "drafts": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Envelope"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "drafts_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Drafts Error"
+          },
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/FileReport"
+            },
+            "title": "Files",
+            "type": "array"
+          },
+          "ingest": {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/ExtractionIssue"
+            },
+            "title": "Issues",
+            "type": "array"
+          },
+          "model_cost_usd": {
+            "title": "Model Cost Usd",
+            "type": "number"
+          },
+          "model_usage": {
+            "items": {
+              "$ref": "#/components/schemas/ModelUsage"
+            },
+            "title": "Model Usage",
+            "type": "array"
+          },
+          "package_id": {
+            "title": "Package Id",
+            "type": "string"
+          },
+          "package_type": {
+            "title": "Package Type",
+            "type": "string"
+          },
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "readiness": {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "synthetic_data": {
+            "title": "Synthetic Data",
+            "type": "boolean"
+          },
+          "timing_ms": {
+            "title": "Timing Ms",
+            "type": "integer"
+          },
+          "unknown": {
+            "items": {
+              "$ref": "#/components/schemas/UnknownDocument"
+            },
+            "title": "Unknown",
+            "type": "array"
+          },
+          "window": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Envelope"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "window_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Window Error"
+          }
+        },
+        "required": [
+          "synthetic_data",
+          "project_id",
+          "package_id",
+          "package_type",
+          "as_of",
+          "decision",
+          "summary",
+          "ingest",
+          "readiness",
+          "configuration",
+          "timing_ms",
+          "model_cost_usd"
+        ],
+        "title": "PackageAssessment",
         "type": "object"
       },
       "PackageRecords-Input": {
@@ -5433,6 +5624,60 @@
         "summary": "Readiness probe",
         "tags": [
           "health"
+        ]
+      }
+    },
+    "/v1/assess": {
+      "post": {
+        "description": "Multipart upload of one package's files and its project's files (PDF, .eml/.msg, .xlsx/.csv, .xer/.xml), at most 100 files, 20 MB each and 60 MB together. Returns `decision` (`ready`, `ready_partial`, `blocked` or `needs_human`) and the `ingest`, `readiness`, `configuration`, `window` and `drafts` envelopes, the files that could not be read, `timing_ms` and `model_cost_usd`. `ready` appears only when every rule R1 to R10 passes with cited evidence. Nothing is stored or sent.",
+        "operationId": "assess_v1_assess_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_assess_v1_assess_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackageAssessment"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Decide whether one package may be released, from its files",
+        "tags": [
+          "assess"
         ]
       }
     },

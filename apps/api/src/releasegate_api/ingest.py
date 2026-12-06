@@ -36,7 +36,7 @@ _CHUNK = 1024 * 1024
 router = APIRouter(prefix="/ingest", tags=["ingest"])
 
 
-def _as_of(text: str) -> datetime:
+def as_of_form(text: str) -> datetime:
     try:
         value: date | datetime = date.fromisoformat(text)
     except ValueError:
@@ -54,7 +54,7 @@ def _as_of(text: str) -> datetime:
         ) from error
 
 
-async def _read(upload: UploadFile, used: int) -> bytes:
+async def read_upload(upload: UploadFile, used: int) -> bytes:
     """The file's bytes, refusing a file or an upload that is too large while reading."""
     parts: list[bytes] = []
     size = 0
@@ -92,11 +92,11 @@ async def ingest(
         raise ProblemError(422, "ingest-input", "Upload at least one file.")
     if len(files) > MAX_FILES:
         raise ProblemError(413, "upload-too-large", f"Upload at most {MAX_FILES} files.")
-    moment = _as_of(as_of)
+    moment = as_of_form(as_of)
     uploads: list[InputFile] = []
     used = 0
     for number, upload in enumerate(files, start=1):
-        data = await _read(upload, used)
+        data = await read_upload(upload, used)
         used += len(data)
         if not data:
             raise ProblemError(422, "ingest-input", f"File {number} is empty.")
