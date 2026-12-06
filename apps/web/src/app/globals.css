@@ -177,15 +177,22 @@
   /* Headlines: tight, set solid, one weight. */
   .type-display {
     font-weight: 600;
-    letter-spacing: -0.045em;
-    line-height: 0.98;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
     text-wrap: balance;
   }
 
   /* Section and panel titles. */
   .type-title {
     font-weight: 600;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
+  }
+
+  /* Supporting copy under a headline: larger, quieter, set a touch tight. */
+  .type-lead {
+    font-weight: 450;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
   }
 
   /* Ranks, rule numbers and tags in dense boards and tables. */

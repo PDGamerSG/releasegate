@@ -38,7 +38,7 @@ export function WindowSection({ packages, asOf }: { packages: PackageView[]; asO
         <div className="grid gap-12 lg:grid-cols-[minmax(0,28rem)_1fr] lg:gap-x-16 lg:gap-y-14">
           <div>
             <h2 id="window-title" className="type-display text-[clamp(2.2rem,4.2vw,4rem)]">Count back from the day it must be on site.</h2>
-            <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-paper/75">
+            <p className="mt-5 max-w-[46ch] type-lead text-[17px] leading-relaxed text-white/60">
               Required-on-site date, minus site buffer, minus transit, minus the longest quoted lead time. Each input carries its source, and a policy default is labeled as an assumption. When a quote does not say what starts the clock, there is no date, only a question.
             </p>
           </div>
@@ -73,7 +73,7 @@ export function HandoffSection({ packages }: { packages: PackageView[] }) {
         <h2 id="handoffs-title" className="type-display max-w-[18ch] text-[clamp(2.2rem,4.2vw,4rem)]">
           When the evidence runs out, it asks the right person.
         </h2>
-        <p className="mt-5 max-w-[60ch] text-[17px] leading-relaxed text-[#4a5257]">
+        <p className="type-lead mt-5 max-w-[60ch] text-[17px] leading-relaxed text-[#4a5257]">
           A wrong “ready” is the worst mistake a release tool can make. So nothing defaults to ready. Missing, unreadable or ambiguous evidence becomes a hand-off that names the role, the reason and the exact document that would settle it.
         </p>
 
@@ -258,7 +258,7 @@ export function AmberSection({ packages }: { packages: PackageView[] }) {
         <div className="grid gap-14 lg:grid-cols-[minmax(0,30rem)_1fr]">
           <div>
             <h2 id="amber-title" className="type-display text-[clamp(2.2rem,4.2vw,4rem)]">Eight specialists Amber can call.</h2>
-            <p className="mt-5 max-w-[48ch] text-[17px] leading-relaxed text-paper/75">
+            <p className="mt-5 max-w-[48ch] type-lead text-[17px] leading-relaxed text-white/60">
               Each specialist is an MCP tool. Amber can call one, or chain them. Every one returns the same <span className="font-mono text-[15px]">releasegate/1.0</span> envelope: a status, findings with evidence, a confidence built from that evidence, and a hand-off when a person must act.
             </p>
             <ToolChain />
@@ -294,7 +294,7 @@ export function Principles() {
         <div className="grid gap-y-14 md:grid-cols-3 md:gap-x-10">
           {PRINCIPLES.map((p) => (
             <div key={p.head} className="border-t-2 border-[#15191c] pt-6">
-              <h3 className="type-title text-[clamp(1.5rem,2.2vw,2rem)] font-bold leading-[1.1]">{p.head}</h3>
+              <h3 className="type-title text-[clamp(1.5rem,2.2vw,2rem)] leading-[1.1]">{p.head}</h3>
               <p className="mt-4 max-w-[38ch] text-[16px] leading-relaxed text-[#4a5257]">{p.body}</p>
             </div>
           ))}
