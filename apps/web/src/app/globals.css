@@ -105,7 +105,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --color-bg: var(--bg);
@@ -147,11 +147,14 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Inter character variants: plain 1 (cv01), tailed l (cv05), flat-top 3 (cv09), single-storey a (cv11). */
   body {
     font-family: var(--font-sans);
     font-size: 15px;
     line-height: 1.55;
-    letter-spacing: -0.006em;
+    letter-spacing: -0.01em;
+    font-feature-settings: "cv01", "cv05", "cv09", "cv11";
+    font-optical-sizing: auto;
   }
 
   ::selection {
