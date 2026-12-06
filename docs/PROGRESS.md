@@ -87,13 +87,13 @@ Two fixes in #71 matter beyond their files: `snapshot_hash` now sorts a model's 
 |---|---|---|---|
 | M0 Foundation | 13 | 13 | Complete on 2026-12-03. |
 | M1 Synthetic data and answer keys | 13 | 13 | Complete on 2026-12-04. Six projects (Alpha, Beta, Gamma and the case catalog Delta, Epsilon, Zeta), 444 files, labels kept apart, and the key, split and freeze tooling. No answer keys are written yet. |
-| M2 Document AI | 18 | 10 | RG-027 to RG-035 and RG-124 merged. |
-| M3 Decision engine | 12 | 5 | RG-044 to RG-048 merged: the rule framework and tools 2 to 5. RG-049 is in progress. |
-| M4 Schedule and priority | 4 | 1 | RG-056 calendar engine merged. |
+| M2 Document AI | 18 | 15 | RG-027 to RG-037, RG-040, RG-041, RG-043 and RG-124, with RG-036, RG-037, RG-040, RG-041 and RG-043 in #71. RG-038 and RG-042 are partial (see the backlog); RG-039 is open. |
+| M3 Decision engine | 12 | 12 | RG-044 to RG-048 merged; RG-049 to RG-055 in #71. |
+| M4 Schedule and priority | 4 | 4 | RG-056 merged; RG-057 to RG-059 in #71. |
 | M5 Platform | 10 | 1 | RG-060 API skeleton merged. |
 | M6 Web app | 13 | 1 | RG-123 interface preview merged. Views read labeled preview envelopes until RG-064; RG-070 to RG-079 stay open. |
-| M7 Evaluation lab | 7 | 0 | |
-| M8 Deployment and security | 5 | 0 | The web app, the API and Postgres already run on paid Render plans (PRs #32 and #45). This is groundwork for RG-091, which stays open. |
+| M7 Evaluation lab | 7 | 3 | RG-082 to RG-084 in #71. RG-085 is partial: the dev split runs in CI, with no frozen dev keys yet. |
+| M8 Deployment and security | 5 | 1 | RG-090 one-command stack in #71. RG-089 waits only for a worker image. The web app, the API, the MCP server and Postgres run on paid Render plans; RG-091 stays open. |
 | M9 Submission | 5 | 0 | |
 | R2 Round 2 | 22 | 2 | RG-101 and RG-102 merged early (#64, #65). |
 | Expansion | 6 | 5 | RG-201–205 merged. RG-206 is implemented on `feat/release-evidence-packet` and awaits merge. |
