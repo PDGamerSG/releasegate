@@ -83,7 +83,19 @@ def test_the_command_writes_both_reports_and_fails_on_a_false_ready(tmp_path: Pa
     assert saved["synthetic_data"] is True
     assert saved["cases"][0]["as_of"] == date(2026, 12, 7).isoformat()
     assert (out / "dev.md").read_text().startswith("# Evaluation run: dev split")
+    assert saved["cases"][0]["envelopes"] == "dev/ALPHA/UPS-1.json"
+    stored = json.loads((out / "dev" / "ALPHA" / "UPS-1.json").read_text())
+    assert stored["synthetic_data"] is True
+    assert stored["readiness"]["schema"] == "releasegate/1.0"
+    assert stored["readiness"]["result"]["decision"]
+    page = (out / "dev.html").read_text()
+    assert '<a href="dev/ALPHA/UPS-1.json">ALPHA/UPS-1</a>' in page
+    assert "[ALPHA/UPS-1](dev/ALPHA/UPS-1.json)" in (out / "dev.md").read_text()
     assert main([*args, "--keys", str(_key(tmp_path, "blocked"))]) == 1
+    report = (out / "dev.md").read_text()
+    assert "## Decisions that differ from the key" in report
+    assert "returned ready, key blocked" in report
+    assert '<tr class="miss">' in (out / "dev.html").read_text()
 
 
 def test_the_held_out_split_runs_only_when_published(capsys: pytest.CaptureFixture[str]) -> None:

@@ -16,12 +16,15 @@ were scored against a key, so a run with no keys cannot pass for an accuracy fig
 The held-out split is sealed: it runs only with ``--publish``, and its first run is
 published as it is, misses included. Never tune prompts, rules or thresholds on it.
 
-The report goes to ``eval/reports/<split>.json`` and ``eval/reports/<split>.md``.
+The report goes to ``eval/reports/<split>.json``, ``<split>.md`` and ``<split>.html``. The
+full envelopes of every case are stored next to it, in ``<split>/<project>/<package>.json``,
+and each case in the reports links to its own file.
 """
 
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import sys
 import time
@@ -85,6 +88,8 @@ class CaseResult(_Model):
     """``doc_id: quote`` of each citation whose quote was not found where it points."""
     cost_usd: float
     latency_ms: float
+    envelopes: str | None = None
+    """Where this case's full envelopes are stored, relative to the report."""
 
 
 class RunReport(_Model):
@@ -131,6 +136,7 @@ def run_case(
     as_of: date,
     key: AnswerKey | None,
     index: dict[str, Path],
+    envelope_dir: Path | None = None,
 ) -> tuple[CaseResult, CaseOutcome | None]:
     policy = load_policy(POLICIES / f"{project.lower()}.yaml", relative_to=ROOT)
     started = time.perf_counter()
@@ -148,6 +154,21 @@ def run_case(
     latest = (window or {}).get("latest_release")
     latest_day = date.fromisoformat(latest) if isinstance(latest, str) else None
     roles = [h.role.value for h in run.readiness.handoffs]
+    stored: str | None = None
+    if envelope_dir is not None:
+        target = envelope_dir / project / f"{folder.name}.json"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        dumped = {
+            "synthetic_data": True,
+            "case_id": f"{project}/{folder.name}",
+            "as_of": as_of.isoformat(),
+            "readiness": run.readiness.model_dump(mode="json", by_alias=True),
+            "configuration": run.configuration.model_dump(mode="json", by_alias=True),
+            "window": (run.window.model_dump(mode="json", by_alias=True) if run.window else None),
+            "window_error": run.window_error,
+        }
+        target.write_text(json.dumps(dumped, indent=1) + "\n", "utf-8")
+        stored = f"{envelope_dir.name}/{project}/{folder.name}.json"
     confidence = run.readiness.confidence or 0.0
     outcome = (
         CaseOutcome(
@@ -183,6 +204,7 @@ def run_case(
         citations_missed=[f"{e.doc_id}: {e.quote}" for e, found in checks if not found],
         cost_usd=_cost(envelopes),
         latency_ms=round(latency, 1),
+        envelopes=stored,
     )
     return result, outcome
 
@@ -194,7 +216,9 @@ def run_split(
     keys: Path = KEYS,
     projects: Sequence[str] | None = None,
     packages: Sequence[str] | None = None,
+    envelope_dir: Path | None = None,
 ) -> RunReport:
+    """Run every package of the split's projects; store full envelopes in ``envelope_dir``."""
     chosen = list(projects) if projects else load_splits().projects(split)
     index = manifest_index(documents)
     wanted = {p.upper() for p in packages} if packages else None
@@ -209,7 +233,7 @@ def run_split(
             path = key_path(keys, project, folder.name)
             key = load_key(path) if path.is_file() else None
             day = key.as_of if key is not None else default_day
-            result, outcome = run_case(folder, project, day, key, index)
+            result, outcome = run_case(folder, project, day, key, index, envelope_dir)
             results.append(result)
             if outcome is not None:
                 outcomes.append(outcome)
@@ -299,15 +323,82 @@ def markdown(report: RunReport) -> str:
         key = c.expected_status.value if c.expected_status else "no key"
         mark = "" if c.correct is None else (" ✓" if c.correct else " ✗")
         lines.append(
-            f"| {c.case_id} | {c.status.value}{mark} | {key} | {', '.join(c.failing_rules) or '-'} "
+            f"| {_case_link(c)} | {c.status.value}{mark} | {key} "
+            f"| {', '.join(c.failing_rules) or '-'} "
             f"| {', '.join(c.unresolved_rules) or '-'} | {', '.join(c.handoff_roles) or '-'} "
             f"| {c.citations_found}/{c.citations_checked} |"
         )
-    missed = [(c.case_id, m) for c in report.cases for m in c.citations_missed]
+    wrong = [c for c in report.cases if c.correct is False]
+    if wrong:
+        lines += ["", "## Decisions that differ from the key", ""]
+        lines += [
+            f"- {_case_link(c)}: returned {c.status.value}, key "
+            f"{c.expected_status.value if c.expected_status else '-'}"
+            for c in wrong
+        ]
+    missed = [(c, m) for c in report.cases for m in c.citations_missed]
     if missed:
         lines += ["", "## Citations not found where they point", ""]
-        lines += [f"- {case}: {miss}" for case, miss in missed]
+        lines += [f"- {_case_link(case)}: {miss}" for case, miss in missed]
     return "\n".join(lines) + "\n"
+
+
+def _case_link(case: CaseResult) -> str:
+    return f"[{case.case_id}]({case.envelopes})" if case.envelopes else case.case_id
+
+
+def _cell(text: str, href: str | None = None) -> str:
+    body = html.escape(text)
+    return f'<td><a href="{html.escape(href)}">{body}</a></td>' if href else f"<td>{body}</td>"
+
+
+def html_report(report: RunReport) -> str:
+    """The same report as a standalone HTML page, each case linked to its envelopes."""
+    summary = [
+        f"Cases: {len(report.cases)}; scored against a frozen answer key: {report.keyed_cases}",
+        "Decisions: " + ", ".join(f"{k} {v}" for k, v in sorted(report.decisions.items())),
+        f"Decided without a person: {_share(report.decisive_coverage)}",
+        f"Citation accuracy: {_share(report.citation_accuracy)} of "
+        f"{report.citations_checked} checked citations",
+    ]
+    m = report.metrics
+    if m is not None:
+        summary += [
+            f"Decision accuracy: {_share(m.decision_accuracy)} of {m.cases}",
+            f"False readies: {m.false_ready}",
+        ]
+    rows: list[str] = []
+    for c in report.cases:
+        miss = c.correct is False or bool(c.citations_missed)
+        rows.append(
+            f'<tr class="{"miss" if miss else ""}">'
+            + _cell(c.case_id, c.envelopes)
+            + _cell(c.status.value)
+            + _cell(c.expected_status.value if c.expected_status else "no key")
+            + _cell(", ".join(c.failing_rules) or "-")
+            + _cell(", ".join(c.unresolved_rules) or "-")
+            + _cell(", ".join(c.handoff_roles) or "-")
+            + _cell(f"{c.citations_found}/{c.citations_checked}")
+            + _cell("; ".join(c.citations_missed) or "-")
+            + "</tr>"
+        )
+    title = f"Evaluation run: {report.split} split"
+    return (
+        '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">'
+        f"<title>{html.escape(title)}</title><style>"
+        "body{font:14px system-ui,sans-serif;margin:2rem;color:#1a1a1a}"
+        "table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px;"
+        "text-align:left}tr.miss{background:#fde8e8}</style></head><body>"
+        f"<h1>{html.escape(title)}</h1>"
+        f"<p><strong>SYNTHETIC.</strong> Projects {html.escape(', '.join(report.projects))}; "
+        f"run at {report.run_at:%Y-%m-%d %H:%M} UTC.</p><ul>"
+        + "".join(f"<li>{html.escape(line)}</li>" for line in summary)
+        + "</ul><table><thead><tr><th>Case</th><th>Decision</th><th>Key</th>"
+        "<th>Failing</th><th>Unresolved</th><th>Hand-off</th><th>Citations</th>"
+        "<th>Citations not found</th></tr></thead><tbody>"
+        + "".join(rows)
+        + "</tbody></table></body></html>\n"
+    )
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -333,17 +424,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     outside = sorted(set(projects) - set(split_projects))
     if outside:
         parser.error(f"not in the {args.split} split: {', '.join(outside)}")
+    stem = args.out_dir / args.split
     report = run_split(
         args.split,
         documents=args.documents,
         keys=args.keys,
         projects=projects,
         packages=args.package,
+        envelope_dir=stem,
     )
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    stem = args.out_dir / args.split
     stem.with_suffix(".json").write_text(report.model_dump_json(indent=2) + "\n", "utf-8")
     stem.with_suffix(".md").write_text(markdown(report), "utf-8")
+    stem.with_suffix(".html").write_text(html_report(report), "utf-8")
     print(markdown(report))
     false_ready = report.metrics.false_ready if report.metrics else 0
     return 1 if false_ready else 0
