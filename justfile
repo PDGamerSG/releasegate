@@ -59,6 +59,11 @@ graph-export:
 demo:
     uv run python scripts/demo_switchgear.py
 
+# Assess a package folder without starting the server
+[positional-arguments]
+check *args:
+    uv run releasegate check "$@"
+
 # Rebuild the Alpha snapshot and page renders (override with as_of=YYYY-MM-DD)
 engine-export as_of='2026-12-07':
     #!/usr/bin/env bash
