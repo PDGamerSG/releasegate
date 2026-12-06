@@ -127,6 +127,7 @@ export interface PriorityRow {
   next_action: string;
   owner_role: Role;
   due_date: string | null;
+  primary_citation?: Pick<Evidence, "page" | "quote"> & { document: string };
 }
 
 export interface TimelineEvent {

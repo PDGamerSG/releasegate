@@ -6,16 +6,27 @@ import type { Decision, PackageView } from "@/lib/releasegate/view";
 import { DECISION, DECISION_ORDER, ROLE_LABEL } from "@/lib/status";
 import { cn, shortDate, slackLabel } from "@/lib/format";
 import { blockerFor } from "@/lib/summary";
+import { boardCsv } from "@/lib/boardCsv";
 import { DecisionBadge, Nameplate } from "@/components/app/Status";
 import { AnnunciatorButton } from "@/components/ui/Annunciator";
 
 type Filter = Decision | "all";
 
 /** The release board: one row per package, ranked, with a decision filter. */
-export function BoardView({ packages }: { packages: PackageView[] }) {
+export function BoardView({ packages, projectId, asOf }: { packages: PackageView[]; projectId: string; asOf: string }) {
   const [filter, setFilter] = useState<Filter>("all");
   const shown = filter === "all" ? packages : packages.filter((p) => p.readiness.status === filter);
   const count = (d: Decision) => packages.filter((p) => p.readiness.status === d).length;
+
+  function downloadCsv() {
+    const file = new Blob(["\uFEFF", boardCsv(shown, projectId)], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `releasegate-${projectId.toLowerCase()}-board-${asOf.slice(0, 10)}.csv`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 
   return (
     <div>
@@ -24,6 +35,20 @@ export function BoardView({ packages }: { packages: PackageView[] }) {
         {DECISION_ORDER.map((d) => (
           <AnnunciatorButton key={d} pressed={filter === d} onClick={() => setFilter(d)} label={DECISION[d].label} count={count(d)} lamp={DECISION[d].lamp} />
         ))}
+      </div>
+
+      <div className="mb-4 flex justify-end">
+        <button
+          type="button"
+          onClick={downloadCsv}
+          disabled={shown.length === 0}
+          className="inline-flex h-10 items-center gap-2 rounded-lg bg-text px-4 text-[14px] font-semibold text-bg hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+            <path d="M8 2v8m-3-3 3 3 3-3M2.5 11v2.5h11V11" />
+          </svg>
+          Download CSV
+        </button>
       </div>
 
       <div className="hidden grid-cols-[3rem_minmax(0,1.5fr)_10rem_9rem_minmax(0,1.6fr)_11rem] gap-4 px-5 pb-2 text-[12px] font-medium text-text-3 xl:grid" aria-hidden>

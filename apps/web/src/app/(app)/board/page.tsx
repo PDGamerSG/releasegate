@@ -22,7 +22,7 @@ export default function BoardPage() {
         }
       />
 
-      <BoardView packages={packages} />
+      <BoardView packages={packages} projectId={alpha.project_id} asOf={alpha.as_of} />
 
       <section aria-labelledby="windows-title" className="mt-14 rounded-xl border border-line bg-surface p-5 md:p-7">
         <SectionTitle

@@ -1,3 +1,5 @@
+import { rowsToCsv } from "./csv";
+
 interface ManualNote {
   kind: "note";
   from: string;
@@ -115,10 +117,6 @@ export function parseTable(input: string): string[][] {
     }
   }
   return rows;
-}
-
-export function rowsToCsv(rows: readonly (readonly string[])[]): string {
-  return rows.map((row) => row.map((cell) => '"' + cell.replace(/"/g, '""') + '"').join(",") + CRLF).join("");
 }
 
 export function manualDocument(entry: ManualEntry) {
