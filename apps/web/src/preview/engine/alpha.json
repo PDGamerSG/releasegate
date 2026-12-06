@@ -10,7 +10,7 @@
    "readiness": {
     "schema": "releasegate/1.0",
     "tool": "check_release_readiness",
-    "run_id": "run_01M9599F2P3VR54PR882EDGKP9",
+    "run_id": "run_01M95FRFHB8WBA8NYVP8J18TZE",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "GEN-1",
@@ -1434,13 +1434,13 @@
      "policy_source": "policies/alpha.yaml"
     },
     "model_usage": [],
-    "timing_ms": 9,
+    "timing_ms": 8,
     "warnings": []
    },
    "configuration": {
     "schema": "releasegate/1.0",
     "tool": "match_configuration",
-    "run_id": "run_01M9599F2WDYNA2SVHBMYQXRVF",
+    "run_id": "run_01M95FRFHHNPFEBCNH9YX5ES3W",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "GEN-1",
@@ -3220,7 +3220,7 @@
    "window": {
     "schema": "releasegate/1.0",
     "tool": "compute_release_window",
-    "run_id": "run_01M9599F2X60N16EDWR96NT47N",
+    "run_id": "run_01M95FRFHHNPFEBCNH9YX5ES3X",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "GEN-1",
@@ -3736,7 +3736,7 @@
    "readiness": {
     "schema": "releasegate/1.0",
     "tool": "check_release_readiness",
-    "run_id": "run_01M9599FHXMXS6PSZ3SGCBC0RD",
+    "run_id": "run_01M95FRFWYACPFS72RRJFNW7PN",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWBD-1",
@@ -5178,13 +5178,13 @@
      "policy_source": "policies/alpha.yaml"
     },
     "model_usage": [],
-    "timing_ms": 9,
+    "timing_ms": 8,
     "warnings": []
    },
    "configuration": {
     "schema": "releasegate/1.0",
     "tool": "match_configuration",
-    "run_id": "run_01M9599FJ5XAZWCH1M13N2MCJJ",
+    "run_id": "run_01M95FRFX59TD1FESFVE0J7J7M",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWBD-1",
@@ -7454,7 +7454,7 @@
    "window": {
     "schema": "releasegate/1.0",
     "tool": "compute_release_window",
-    "run_id": "run_01M9599FJ5XAZWCH1M13N2MCJK",
+    "run_id": "run_01M95FRFX59TD1FESFVE0J7J7N",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWBD-1",
@@ -7962,7 +7962,7 @@
    "readiness": {
     "schema": "releasegate/1.0",
     "tool": "check_release_readiness",
-    "run_id": "run_01M9599YR80XXJPF8Q6VFY0NJ5",
+    "run_id": "run_01M95FRVP564QSG4G94RQGK2YC",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWGR-A",
@@ -9669,13 +9669,13 @@
      "policy_source": "policies/alpha.yaml"
     },
     "model_usage": [],
-    "timing_ms": 24,
+    "timing_ms": 11,
     "warnings": []
    },
    "configuration": {
     "schema": "releasegate/1.0",
     "tool": "match_configuration",
-    "run_id": "run_01M9599YRVAXGZ88XARFJHP5V2",
+    "run_id": "run_01M95FRVPE0QVRQT1FT9QAAMKC",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWGR-A",
@@ -12361,7 +12361,7 @@
    "window": {
     "schema": "releasegate/1.0",
     "tool": "compute_release_window",
-    "run_id": "run_01M9599YRWNESDZHH0ATM23VXF",
+    "run_id": "run_01M95FRVPE0QVRQT1FT9QAAMKD",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWGR-A",
@@ -12869,7 +12869,7 @@
    "readiness": {
     "schema": "releasegate/1.0",
     "tool": "check_release_readiness",
-    "run_id": "run_01M9599ZERP1N8GHMH0JT7B6H7",
+    "run_id": "run_01M95FRW47KKX9NRB56XFXPV3Y",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWGR-B",
@@ -14759,13 +14759,13 @@
      "policy_source": "policies/alpha.yaml"
     },
     "model_usage": [],
-    "timing_ms": 25,
+    "timing_ms": 8,
     "warnings": []
    },
    "configuration": {
     "schema": "releasegate/1.0",
     "tool": "match_configuration",
-    "run_id": "run_01M9599ZF9VTKBD095E9GFY07Q",
+    "run_id": "run_01M95FRW4EDY351QY924JD5977",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWGR-B",
@@ -17107,7 +17107,7 @@
    "window": {
     "schema": "releasegate/1.0",
     "tool": "compute_release_window",
-    "run_id": "run_01M9599ZFA9803T4GP65SZ984C",
+    "run_id": "run_01M95FRW4EDY351QY924JD5978",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "SWGR-B",
@@ -17615,7 +17615,7 @@
    "readiness": {
     "schema": "releasegate/1.0",
     "tool": "check_release_readiness",
-    "run_id": "run_01M959A0192GWF75PHCHD8Q8XT",
+    "run_id": "run_01M95FRWFRHK0GQMEZ79YRC2N4",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "UPS-1",
@@ -18963,13 +18963,13 @@
      "policy_source": "policies/alpha.yaml"
     },
     "model_usage": [],
-    "timing_ms": 8,
+    "timing_ms": 9,
     "warnings": []
    },
    "configuration": {
     "schema": "releasegate/1.0",
     "tool": "match_configuration",
-    "run_id": "run_01M959A01FEWWVVT6PB24NWW0P",
+    "run_id": "run_01M95FRWFYPHT92HH15A1D3BSF",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "UPS-1",
@@ -20641,7 +20641,7 @@
    "window": {
     "schema": "releasegate/1.0",
     "tool": "compute_release_window",
-    "run_id": "run_01M959A01G3NN59V9DNCKZDJ03",
+    "run_id": "run_01M95FRWFZP2XKNXF4AWQQ0VNB",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "UPS-1",
@@ -21149,7 +21149,7 @@
    "readiness": {
     "schema": "releasegate/1.0",
     "tool": "check_release_readiness",
-    "run_id": "run_01M959A0CN03XZ5TGFXX0WR6CB",
+    "run_id": "run_01M95FRWTJVMR0882Y3E8QPV3J",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "XFMR-2",
@@ -22423,13 +22423,13 @@
      "policy_source": "policies/alpha.yaml"
     },
     "model_usage": [],
-    "timing_ms": 10,
+    "timing_ms": 7,
     "warnings": []
    },
    "configuration": {
     "schema": "releasegate/1.0",
     "tool": "match_configuration",
-    "run_id": "run_01M959A0CWF65PN66XZ7PJTVYD",
+    "run_id": "run_01M95FRWTRX787P3N6MZP2V7T2",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "XFMR-2",
@@ -24381,7 +24381,7 @@
    "window": {
     "schema": "releasegate/1.0",
     "tool": "compute_release_window",
-    "run_id": "run_01M959A0CXBPQ5BNGY9SWB3CT9",
+    "run_id": "run_01M95FRWTRX787P3N6MZP2V7T3",
     "as_of": "2026-12-07T09:00:00+05:30",
     "project_id": "ALPHA",
     "package_id": "XFMR-2",
@@ -25004,7 +25004,7 @@
  "priority": {
   "schema": "releasegate/1.0",
   "tool": "rank_release_priority",
-  "run_id": "run_01M959A0CXBPQ5BNGY9SWB3CTA",
+  "run_id": "run_01M95FRWTSCMS3BX8RNSX3ZAVT",
   "as_of": "2026-12-07T09:00:00+05:30",
   "project_id": "ALPHA",
   "package_id": null,
@@ -25015,7 +25015,7 @@
    "deterministic_sort",
    "min_input_confidence"
   ],
-  "summary": "6 packages ranked across ALPHA. First: ALPHA/SWGR-A (blocked): Get an approved resubmittal showing main bus ampacity 4000 A as PO Rev 3 requires, or a PO revision that matches approved submittal Rev B from the engineer of record, owner engineer_of_record, due 2026-12-14.",
+  "summary": "6 packages ranked across ALPHA. First: ALPHA/GEN-1 (ready): Release to manufacture now: the conservative window closed 6 days ago; confirm the supplier can still meet the required-on-site date, owner buyer, due 2026-12-07.",
   "findings": [],
   "handoff": null,
   "handoffs": [],
@@ -25025,7 +25025,7 @@
     "ALPHA"
    ],
    "sort_keys": [
-    "severity: blocked with negative slack, blocked, needs_human, ready_partial, ready",
+    "urgency: overdue ready and ready_partial releases first, then by severity (blocked with negative slack, blocked, needs_human, ready_partial, ready)",
     "slack_days ascending, unknown first",
     "total float ascending, critical first, unknown last",
     "cost of delay per day descending, unknown last",
@@ -25034,6 +25034,98 @@
    "rows": [
     {
      "rank": 1,
+     "project_id": "ALPHA",
+     "package_id": "GEN-1",
+     "status": "ready",
+     "severity": 4,
+     "slack_days": -6,
+     "optimistic_slack_days": 36,
+     "window_closed": true,
+     "latest_release": "2026-12-01",
+     "total_float_days": 0,
+     "critical": true,
+     "cost_of_delay_per_day_usd": "40000",
+     "next_action": "Release to manufacture now: the conservative window closed 6 days ago; confirm the supplier can still meet the required-on-site date",
+     "owner_role": "buyer",
+     "due_date": "2026-12-07",
+     "overdue_days": null,
+     "reason": "ready; window closed 6 days ago; 0 days of float, critical path; delay costs USD 40,000 a day.",
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_e2ad12b7944bde7f7abbfd76",
+       "sha256": "e2ad12b7944bde7f7abbfd76fa04684ae152a3ab535dfc1a30defa043ced1931",
+       "page": null,
+       "bbox": null,
+       "sheet": "TASK",
+       "row": 59,
+       "column": "cstr_date",
+       "locator": null,
+       "quote": "2028-01-25 17:00",
+       "source": null,
+       "method": "schedule"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_69b4b20913f01df2921bd363",
+       "sha256": "69b4b20913f01df2921bd363d191299d646825faa751157b15c25b4b44d5fb5c",
+       "page": 1,
+       "bbox": [
+        181.51182556152344,
+        283.27581787109375,
+        269.5498352050781,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "50-56 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_e2ad12b7944bde7f7abbfd76",
+       "sha256": "e2ad12b7944bde7f7abbfd76fa04684ae152a3ab535dfc1a30defa043ced1931",
+       "page": null,
+       "bbox": null,
+       "sheet": "TASK",
+       "row": 60,
+       "column": "total_float_hr_cnt",
+       "locator": null,
+       "quote": "0",
+       "source": null,
+       "method": "schedule"
+      },
+      {
+       "kind": "policy",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "cost_of_delay_per_day_usd: 40000",
+       "source": "policies/alpha.yaml:50 priority.cost_of_delay_per_day_usd",
+       "method": null
+      }
+     ],
+     "sources": [
+      {
+       "run_id": "run_01M95FRFHB8WBA8NYVP8J18TZE",
+       "tool": "check_release_readiness"
+      },
+      {
+       "run_id": "run_01M95FRFHHNPFEBCNH9YX5ES3X",
+       "tool": "compute_release_window"
+      }
+     ]
+    },
+    {
+     "rank": 2,
      "project_id": "ALPHA",
      "package_id": "SWGR-A",
      "status": "blocked",
@@ -25305,17 +25397,17 @@
      ],
      "sources": [
       {
-       "run_id": "run_01M9599YR80XXJPF8Q6VFY0NJ5",
+       "run_id": "run_01M95FRVP564QSG4G94RQGK2YC",
        "tool": "check_release_readiness"
       },
       {
-       "run_id": "run_01M9599YRWNESDZHH0ATM23VXF",
+       "run_id": "run_01M95FRVPE0QVRQT1FT9QAAMKD",
        "tool": "compute_release_window"
       }
      ]
     },
     {
-     "rank": 2,
+     "rank": 3,
      "project_id": "ALPHA",
      "package_id": "SWBD-1",
      "status": "blocked",
@@ -25472,17 +25564,17 @@
      ],
      "sources": [
       {
-       "run_id": "run_01M9599FHXMXS6PSZ3SGCBC0RD",
+       "run_id": "run_01M95FRFWYACPFS72RRJFNW7PN",
        "tool": "check_release_readiness"
       },
       {
-       "run_id": "run_01M9599FJ5XAZWCH1M13N2MCJK",
+       "run_id": "run_01M95FRFX59TD1FESFVE0J7J7N",
        "tool": "compute_release_window"
       }
      ]
     },
     {
-     "rank": 3,
+     "rank": 4,
      "project_id": "ALPHA",
      "package_id": "XFMR-2",
      "status": "needs_human",
@@ -25583,17 +25675,17 @@
      ],
      "sources": [
       {
-       "run_id": "run_01M959A0CN03XZ5TGFXX0WR6CB",
+       "run_id": "run_01M95FRWTJVMR0882Y3E8QPV3J",
        "tool": "check_release_readiness"
       },
       {
-       "run_id": "run_01M959A0CXBPQ5BNGY9SWB3CT9",
+       "run_id": "run_01M95FRWTRX787P3N6MZP2V7T3",
        "tool": "compute_release_window"
       }
      ]
     },
     {
-     "rank": 4,
+     "rank": 5,
      "project_id": "ALPHA",
      "package_id": "SWGR-B",
      "status": "ready_partial",
@@ -25675,103 +25767,11 @@
      ],
      "sources": [
       {
-       "run_id": "run_01M9599ZERP1N8GHMH0JT7B6H7",
+       "run_id": "run_01M95FRW47KKX9NRB56XFXPV3Y",
        "tool": "check_release_readiness"
       },
       {
-       "run_id": "run_01M9599ZFA9803T4GP65SZ984C",
-       "tool": "compute_release_window"
-      }
-     ]
-    },
-    {
-     "rank": 5,
-     "project_id": "ALPHA",
-     "package_id": "GEN-1",
-     "status": "ready",
-     "severity": 4,
-     "slack_days": -6,
-     "optimistic_slack_days": 36,
-     "window_closed": true,
-     "latest_release": "2026-12-01",
-     "total_float_days": 0,
-     "critical": true,
-     "cost_of_delay_per_day_usd": "40000",
-     "next_action": "Release to manufacture now: the conservative window closed 6 days ago; confirm the supplier can still meet the required-on-site date",
-     "owner_role": "buyer",
-     "due_date": "2026-12-07",
-     "overdue_days": null,
-     "reason": "ready; window closed 6 days ago; 0 days of float, critical path; delay costs USD 40,000 a day.",
-     "evidence": [
-      {
-       "kind": "document",
-       "doc_id": "doc_e2ad12b7944bde7f7abbfd76",
-       "sha256": "e2ad12b7944bde7f7abbfd76fa04684ae152a3ab535dfc1a30defa043ced1931",
-       "page": null,
-       "bbox": null,
-       "sheet": "TASK",
-       "row": 59,
-       "column": "cstr_date",
-       "locator": null,
-       "quote": "2028-01-25 17:00",
-       "source": null,
-       "method": "schedule"
-      },
-      {
-       "kind": "document",
-       "doc_id": "doc_69b4b20913f01df2921bd363",
-       "sha256": "69b4b20913f01df2921bd363d191299d646825faa751157b15c25b4b44d5fb5c",
-       "page": 1,
-       "bbox": [
-        181.51182556152344,
-        283.27581787109375,
-        269.5498352050781,
-        295.6418151855469
-       ],
-       "sheet": null,
-       "row": null,
-       "column": null,
-       "locator": null,
-       "quote": "50-56 calendar weeks",
-       "source": null,
-       "method": "native_text"
-      },
-      {
-       "kind": "document",
-       "doc_id": "doc_e2ad12b7944bde7f7abbfd76",
-       "sha256": "e2ad12b7944bde7f7abbfd76fa04684ae152a3ab535dfc1a30defa043ced1931",
-       "page": null,
-       "bbox": null,
-       "sheet": "TASK",
-       "row": 60,
-       "column": "total_float_hr_cnt",
-       "locator": null,
-       "quote": "0",
-       "source": null,
-       "method": "schedule"
-      },
-      {
-       "kind": "policy",
-       "doc_id": null,
-       "sha256": null,
-       "page": null,
-       "bbox": null,
-       "sheet": null,
-       "row": null,
-       "column": null,
-       "locator": null,
-       "quote": "cost_of_delay_per_day_usd: 40000",
-       "source": "policies/alpha.yaml:50 priority.cost_of_delay_per_day_usd",
-       "method": null
-      }
-     ],
-     "sources": [
-      {
-       "run_id": "run_01M9599F2P3VR54PR882EDGKP9",
-       "tool": "check_release_readiness"
-      },
-      {
-       "run_id": "run_01M9599F2X60N16EDWR96NT47N",
+       "run_id": "run_01M95FRW4EDY351QY924JD5978",
        "tool": "compute_release_window"
       }
      ]
@@ -25859,11 +25859,11 @@
      ],
      "sources": [
       {
-       "run_id": "run_01M959A0192GWF75PHCHD8Q8XT",
+       "run_id": "run_01M95FRWFRHK0GQMEZ79YRC2N4",
        "tool": "check_release_readiness"
       },
       {
-       "run_id": "run_01M959A01G3NN59V9DNCKZDJ03",
+       "run_id": "run_01M95FRWFZP2XKNXF4AWQQ0VNB",
        "tool": "compute_release_window"
       }
      ]

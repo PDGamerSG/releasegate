@@ -30,8 +30,8 @@ export default function BoardPage() {
           title="Release windows"
           lead={
             late
-              ? `${late} ${late === 1 ? "package has" : "packages have"} already passed the conservative release date. Ranking puts holds first, then the tightest windows.`
-              : "Ranking puts holds first, then the tightest windows."
+              ? `${late} ${late === 1 ? "package has" : "packages have"} already passed the conservative release date.`
+              : undefined
           }
         />
         <SlackChart

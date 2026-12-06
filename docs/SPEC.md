@@ -181,7 +181,7 @@ Inputs:
 ### 7.2 Priority (`rank_release_priority`)
 
 Packages are sorted by these keys, in order:
-1. Status severity: `blocked` with negative slack, then `blocked`, then `needs_human`, then `ready_partial`, then `ready` (not yet released).
+1. Urgency group: `ready` and `ready_partial` with negative slack come first because they can be released today. Then rank by status severity: `blocked` with negative slack, `blocked`, `needs_human`, `ready_partial`, `ready`.
 2. `slack_days`, ascending.
 3. Total float of the linked schedule activity, ascending. Critical-path items come first.
 4. Cost of delay per day, when available (contract liquidated damages or a policy value).
