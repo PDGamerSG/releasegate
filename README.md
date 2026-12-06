@@ -14,7 +14,7 @@ For each package, it checks purchase orders, reviewed submittals, approval recor
 
 The repository contains a release board, a deterministic rules engine, a REST API and MCP tools that Kaya AI's procurement agent, Amber, can call. In the synthetic demo, a switchgear order is blocked after a revised purchase order raises the main breaker rating from the approved 3,200 A to 4,000 A.
 
-[Open the release board](https://releasegate.pallabdas.me/board) · [Quick start](#quick-start) · [MCP setup](apps/mcp/README.md) · [Evaluation report](eval/reports/dev.md)
+[Try your own package](https://releasegate.pallabdas.me/try) · [Open the release board](https://releasegate.pallabdas.me/board) · [Judge guide](#for-judges-test-it-on-your-own-package) · [Quick start](#quick-start) · [MCP setup](apps/mcp/README.md) · [Evaluation report](eval/reports/dev.md)
 
 [![ci](https://github.com/PDGamerSG/releasegate/actions/workflows/ci.yml/badge.svg)](https://github.com/PDGamerSG/releasegate/actions/workflows/ci.yml)
 [![attribution](https://github.com/PDGamerSG/releasegate/actions/workflows/attribution.yml/badge.svg)](https://github.com/PDGamerSG/releasegate/actions/workflows/attribution.yml)
@@ -22,6 +22,51 @@ The repository contains a release board, a deterministic rules engine, a REST AP
 <p align="center">
   <img src="docs/images/hero.png" width="760" alt="ReleaseGate overview with the SWGR-A switchgear lineup and the purchase order change that blocks release">
 </p>
+
+## For judges: test it on your own package
+
+Three ways to ask *"What changed, can I release it, and which pages prove it?"*, from quickest to most complete:
+
+1. **In the browser.** Open [Try your own package](https://releasegate.pallabdas.me/try), pick a project policy, give the package tag and upload the package's files with its project's files (contract, authority matrix, schedule). The page shows the decision, every failing or unresolved rule with the quoted text and page that prove it, who must act, the release window and the drafted requests. Nothing is stored or sent. The hosted API sleeps when idle, so the first upload can take about a minute.
+2. **Through MCP, with one command.** `just demo` (or `uv run python scripts/demo_switchgear.py`) starts the MCP server over stdio and calls `assess_package` three times on switchgear SWGR-A. Expected output, abridged:
+
+   ```text
+   [approved] PO Rev 0 to Rev 2 match the approved 3200 A submittal
+     decision: READY  (expected ready)  model cost: $0.0000
+     release window: latest 2026-12-16, slack 9 days
+   [changed] PO Rev 3 raises the rating to 4000 A after approval
+     decision: BLOCKED  (expected blocked)  time: 1802 ms  model cost: $0.0000
+     R5 fail: Main bus ampacity changed from 3200 A to 4000 A by PO Rev 3 after the 2026-08-14 approval; ...
+         cites PO-ALPHA-1001_rev2.pdf p.1: "3200 A"
+         cites PO-ALPHA-1001_rev3.pdf p.1: "4000 A"
+         cites 262300-003_RevB_reviewed.pdf p.2: "3200 A"
+     hand-off to engineer_of_record: An approved resubmittal showing main bus ampacity 4000 A as PO Rev 3 requires, ...
+     drafted (not sent): resubmittal_request to supplier, approval_request to engineer_of_record, ...
+   [unreviewed] The reviewed submittals and review transmittals are removed
+     decision: NEEDS_HUMAN  (expected needs_human)  time: 439 ms  model cost: $0.0000
+     R2 unresolved: No submittal for the package is on file as of 2026-12-07.
+     hand-off to document_controller: Every revision of the submittal, with its review stamp and transmittal.
+   SYNTHETIC DATA. 3/3 decisions as expected
+   ```
+
+   The script sends the files unchanged and exits 1 if any decision differs. A test runs it in CI.
+3. **From your own agent.** Call the MCP tool `assess_package` (or `POST /v1/assess`) with `project_id`, `package_id`, `as_of` and the files. It returns the decision and the `releasegate/1.0` envelopes for ingestion, readiness, configuration match, release window and drafts. To use the hosted MCP endpoint, ask the team for a bearer token; or run `docker compose -f deploy/docker-compose.yml up` and use `http://localhost:8001/mcp` with the local development token (see [Quick start](#quick-start)).
+
+A package is decided under its project's policy in [`policies/`](policies). Uploads for a project with no policy are refused rather than judged under a default.
+
+### What is live, preview or planned
+
+| Capability | Status | Where |
+|---|---|---|
+| Read PDFs (text layer and Tesseract OCR), emails, spreadsheets, P6 and MS Project schedules, with cited values | Live | `assess_package`, `ingest_documents`, `/try` |
+| Release decision from files: controlling revisions, configuration match, signer authority, review notes, rules R1 to R10 | Live | `assess_package`, `check_release_readiness`, `POST /v1/assess` |
+| Release window and priority ranking | Live | `compute_release_window`, `rank_release_priority`, `POST /v1/assess` |
+| Cited drafts (resubmittal, approval request, RFI, release letter) for a person to send | Live | `draft_actions`, `/drafts` |
+| Release board, package review, evidence viewer, calendar, analytics | Live, on the engine's own output for synthetic Project Alpha | `/board`, `/packages/swgr-a` |
+| Evidence graph and vendor scorecard | Live | `/graph`, `/vendors`, graph MCP tools |
+| Revision comparison, weekly brief, evidence packet | Preview, off unless enabled | `RG_*_ENABLED` flags |
+| Stored decisions per project and automatic re-run when a revision arrives | Planned | RG-064, Round 2 |
+| Procore and Autodesk ACC connectors | Planned | Round 2 |
 
 ## Features
 
@@ -61,11 +106,11 @@ flowchart TB
   mcp --> evidence_db
 ```
 
-The web app in this checkout reads engine exports for Project Alpha. The graph view queries Neo4j through the REST API and falls back to a bundled snapshot. MCP clients can call the document, readiness and scheduling tools individually. See the [architecture specification](docs/SPEC.md#10-architecture) and [MCP tool reference](apps/mcp/README.md#tools).
+The web app in this checkout reads engine exports for Project Alpha. The graph view queries Neo4j through the REST API and falls back to a bundled snapshot. MCP clients can decide a package from its files in one call with `assess_package`, or call the document, readiness and scheduling tools one at a time. See the [architecture specification](docs/SPEC.md#10-architecture) and [MCP tool reference](apps/mcp/README.md#tools).
 
 ## Screenshots
 
-The overview above and these 1440 × 900 browser views show the hosted demo's labeled preview verdicts for synthetic Project Alpha.
+The overview above and these 1440 × 900 browser views show synthetic Project Alpha.
 
 | Release board | Package review |
 |---|---|
@@ -172,6 +217,10 @@ Render hosts the [public demo](https://releasegate.pallabdas.me/), the [REST API
 
 The document model router defaults to `claude-haiku-5-5` for classification, `claude-sonnet-5-5` for extraction and `claude-opus-5-5` for conflict adjudication. The local Docker setup uses replay mode.
 
+No model ran in the published runs or the demo: classification, extraction and every decision are deterministic code over the text layer and OCR, so the measured model cost is $0.0000. The model client meters every call into `model_usage` when live extraction is switched on with `RG_LLM_MODE=live`.
+
+Measured on the demo path (`just demo` on a developer Mac): SWGR-A with 18 files decided in 1.8 s; the first call of a run is slower (about 16 s) because it OCRs the scanned submittal once. The whole demo, including the MCP server start, takes about 23 s.
+
 The [published dev run](eval/reports/dev.md) covered 25 synthetic packages and matched 2,333 checked citations. Per-case latency was 364 ms at p50 and 5,570 ms at p95, with $0 in model charges for that run. Decision accuracy and false-ready scoring require independently frozen answer keys.
 
 ## Data
@@ -253,7 +302,8 @@ See the [workspace layout](docs/SPEC.md#12-repository-layout) for the service an
 
 ## Known limits
 
-- The release board ships with bundled engine results for synthetic Project Alpha. To evaluate another package, submit its records through the REST API or MCP tools.
+- The release board shows bundled engine results for synthetic Project Alpha. Another package is decided from its files on [`/try`](https://releasegate.pallabdas.me/try), with `POST /v1/assess` or with the MCP tool `assess_package`; those results are not stored.
+- A scan with no text layer is read by Tesseract OCR. A badly degraded page or stamp goes to `needs_human` rather than being guessed.
 - Automatic re-evaluation on document changes, live Procore and Autodesk ACC integrations, and air-gapped deployment are on the [Round 2 roadmap](docs/SPEC.md#25-round-2-roadmap-top-10-1217-december).
 
 ## License
