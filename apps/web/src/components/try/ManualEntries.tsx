@@ -38,7 +38,7 @@ export function ManualEntries({
   }
 
   return (
-    <details className="rounded-xl border border-line bg-bg p-4 md:col-span-3">
+    <details className="rounded-xl border border-line bg-bg p-4 md:col-span-4">
       <summary className="cursor-pointer text-[14px] font-medium">Type it in</summary>
       <section className="mt-4 space-y-4">
         <h2 className="type-title text-[17px] font-semibold">Add data by hand</h2>
