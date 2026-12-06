@@ -13,8 +13,7 @@ renders the cited pages of every cited PDF for the evidence viewer:
   spreadsheet's header and rows.
 
 Document ids stay the engine's own, so a citation in the app names the same document as
-the API and the MCP server. Nothing is read from ``data/answer_keys``, ``data/labels``
-or ``eval``.
+the API and the MCP server. Nothing is read but the run and the project folder.
 """
 
 from __future__ import annotations

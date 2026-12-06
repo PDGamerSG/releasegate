@@ -14,7 +14,7 @@ and then ranks every package of the project by release priority (tool 8). Each o
 the same ``releasegate/1.0`` envelope the MCP server and the REST API return. Nothing is
 sent anywhere and nothing is stored: the result is one JSON document.
 
-The batch never reads ``data/answer_keys``, ``data/labels`` or ``eval``: it sees only the
+The batch reads nothing but the project folder and its policy: it sees only the
 documents a user would upload.
 """
 
