@@ -21,7 +21,7 @@ uv run python -m eval.author --documents data/synthetic --project ALPHA --tag SW
 | calibration | 18 (Gamma, Epsilon) | ReleaseGate team (`author-b`) | Same |
 | held_out | 0 (Zeta) | — | Not written yet |
 
-The dev and calibration keys were written by the ReleaseGate team, under the shared author id `author-b`, on 6 December 2026. Each expected outcome comes from what the case's documents show and the outcome its story states, never from an engine run, and every key was frozen before the first scored run. The same team also writes the rules code, so these keys are not independent in the sense of SPEC §18. The held-out Zeta keys are written by the team under an author id that is not listed in `rules_authors`, and only then is the held-out split run and published.
+The dev and calibration keys were written by the ReleaseGate team, under the shared author id `author-b`, on 6 December 2026. Each expected outcome comes from what the case's documents show and the outcome its story states, never from an engine run, and every key was frozen before the first scored run. The same team also writes the rules code, so these keys are not independent in the sense of SPEC §18. The held-out Zeta keys must come from a person who has not written rules code (keys from any id in `rules_authors` are refused), and only then is the held-out split run and published.
 
 ## Splits
 
