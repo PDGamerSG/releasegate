@@ -55,6 +55,10 @@ graph-sync *args:
 graph-export:
     uv run python -m releasegate_graph export data/synthetic --out-dir apps/web/public/graph
 
+# Judge demo: switchgear SWGR-A through the MCP server, approved, changed and unreviewed
+demo:
+    uv run python scripts/demo_switchgear.py
+
 # Run the engine over Project Alpha and rebuild the web app's snapshot and page renders
 engine-export:
     rm -f apps/web/public/evidence/*.png
