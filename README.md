@@ -225,7 +225,7 @@ The engine's decisions are scored against 43 frozen answer keys: every case of t
 What the numbers do and do not show:
 - **Every miss is a safe abstention.** The five calibration misses are `needs_human` where the key says `ready` or `blocked`: faxed pages whose OCR confidence is below the policy's 0.85 threshold (GEN-E105, GEN-E106, SWGR-E101, UPS-E111, XFMR-E109) or a stamp OCR cannot read. No case in either split was wrongly released.
 - **Dev was used to fix the engine.** The first keyed dev run scored 92.0% and calibration 66.7%. Two false blocks on Beta (an uncategorised review note, and a partial release that covers a differently named part) and three reading faults were fixed, each with tests. The calibration cases were not tuned one by one.
-- **The keys are not independent.** They were written from each case's documents and the outcome its story states in [SPEC §18](docs/SPEC.md) and [`data/README.md`](data/README.md), and frozen before the first scored run, by a team member who also writes rules code. See [`eval/CHANGELOG.md`](eval/CHANGELOG.md).
+- **The keys are not independent.** They were written from each case's documents and the outcome its story states in [SPEC §18](docs/SPEC.md) and [`data/README.md`](data/README.md), and frozen before the first scored run, by the ReleaseGate team, which also writes the rules code. See [`eval/CHANGELOG.md`](eval/CHANGELOG.md).
 - **The held-out split is still sealed.** Project Zeta has no keys yet. They must be written by someone who has not written rules code, and its first run will be published as it is, misses included.
 
 Rerun any split with `uv run python -m eval.run --split dev` (or `calibration`). CI runs the dev split on every pull request and fails on a false `ready`.
