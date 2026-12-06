@@ -1,6 +1,6 @@
 ---
 id: extract_missing_fields
-version: 1
+version: 2
 task: extract
 description: Locate missing procurement and review fields in classified documents.
 effort: low
@@ -21,7 +21,9 @@ and the review stamp separate. Use only the selected disposition on the stamp an
 revision that the stamp itself names. Do not treat a choice in a checklist, a request
 for approval, or a transmittal's forwarding reference as a stamp approval.
 
-Use the terms for the quoted equipment. Lead time is the duration and its stated units,
-not transit or quote validity. A clock start must name exactly one specific event.
-The duration's weeks must explicitly be calendar or working weeks. Leave either
-field null if it is unstated or ambiguous.
+Use the terms for the quoted equipment. Lead time is the manufacturing duration and its
+stated units, however it is labelled (lead time, production time, fabrication time or
+allowance), not transit or quote validity. Return the lead time line even when calendar
+or working weeks are stated on another line. A clock start must name exactly one
+specific event. Return a week type only for a line that says calendar or working weeks
+explicitly. Leave a field null if it is unstated or ambiguous.

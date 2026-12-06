@@ -514,7 +514,11 @@ def supplier_question(
 
 
 _TERMS = {
-    "lead_time": "Duration of the quoted lead time, in weeks; copy the full labelled line",
+    "lead_time": (
+        "Duration of the quoted manufacturing lead time in weeks, however it is labelled "
+        "(lead time, production time, fabrication time or allowance, shipment after "
+        "release); copy the full labelled line"
+    ),
     "week_type": "Calendar or working weeks for this lead time; copy the full labelled line",
     "clock_basis": "The event explicitly starting lead time; copy the full labelled line",
 }
