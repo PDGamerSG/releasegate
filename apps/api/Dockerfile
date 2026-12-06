@@ -47,9 +47,11 @@ RUN --mount=type=cache,target=/root/.cache/uv \
  && python -m compileall -q -j 0 packages apps
 
 FROM ${PYTHON_IMAGE} AS runtime
-# Debian security fixes published since the base image was built.
+# Debian security fixes published since the base image was built, and Tesseract for
+# the scanned and faxed pages that have no text layer (RG-038).
 RUN apt-get update \
  && apt-get upgrade -y --no-install-recommends \
+ && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng \
  && rm -rf /var/lib/apt/lists/* \
  && groupadd --system --gid 10001 releasegate \
  && useradd --system --uid 10001 --gid releasegate --create-home \
