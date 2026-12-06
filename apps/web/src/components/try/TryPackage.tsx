@@ -277,7 +277,7 @@ function AssessmentView({ result, manualNames }: AssessmentRun) {
         </p>
         <p className="mt-2 max-w-[80ch] text-[15px] leading-relaxed">{result.summary}</p>
         <p className="mt-3 text-[12.5px] text-text-3">
-          {result.files.length} files read in {(result.timing_ms / 1000).toFixed(1)} s · model cost ${result.model_cost_usd.toFixed(4)} · {passed.length} rule results pass
+          {result.files.length} file{result.files.length === 1 ? "" : "s"} read in {(result.timing_ms / 1000).toFixed(1)} s · model cost ${result.model_cost_usd.toFixed(4)} · {passed.length} rule results pass
         </p>
       </div>
 
