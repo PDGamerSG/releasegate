@@ -100,7 +100,7 @@ def readiness(records: PackageRecords, *, commercial_required: bool = True) -> E
 
 def ups_with_quote(data: bytes, model: ModelClient) -> IngestedDocuments:
     files = [
-        item for item in folder_files(DATA / "alpha", "UPS-1") if item.name != "Q-UPS-0418.pdf"
+        item for item in folder_files(DATA / "ALPHA", "UPS-1") if item.name != "Q-UPS-0418.pdf"
     ]
     files.append(InputFile("supplier.pdf", data))
     return ingest_documents(
@@ -329,7 +329,7 @@ def test_unmarked_stamp_option_cannot_become_approval(tmp_path: Path) -> None:
 
 
 def test_invented_transmittal_disposition_requires_review(tmp_path: Path) -> None:
-    files = folder_files(DATA / "alpha", "UPS-1")
+    files = folder_files(DATA / "ALPHA", "UPS-1")
     files.append(
         InputFile(
             "transmittal.pdf",
