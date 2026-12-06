@@ -72,6 +72,7 @@ A package is decided under its project's policy in [`policies/`](policies). Uplo
 | Release board, package review, evidence viewer, calendar, analytics | Live, on the engine's own output for synthetic Project Alpha | `/board`, `/packages/swgr-a` |
 | Evidence graph and vendor scorecard | Live | `/graph`, `/vendors`, graph MCP tools |
 | Revision comparison, weekly brief, evidence packet | Preview, off unless enabled | `RG_*_ENABLED` flags |
+| Model fallback for fields the deterministic readers miss on unfamiliar layouts; each value is kept only if the grounding guard finds it on the page | Live with `RG_LLM_MODE=live`; off in replay mode and on the hosted API | `ingest_documents`, `assess_package`, `releasegate check` |
 | Stored decisions per project and automatic re-run when a revision arrives | Planned | RG-064, Round 2 |
 | Procore and Autodesk ACC connectors | Planned | Round 2 |
 
@@ -234,8 +235,8 @@ The engine's decisions are scored against 43 frozen answer keys: every case of t
 
 | Split | Cases | Decision accuracy | False `ready` | Sent to a person | Hand-off to the right role | Citations found where they point |
 |---|---:|---:|---:|---:|---:|---:|
-| [dev](eval/reports/dev.md) | 25 | **100.0%** (25/25) | **0** | 3 (12%) | 100% | 2,334 / 2,334 |
-| [calibration](eval/reports/calibration.md) | 18 | **72.2%** (13/18) | **0** | 7 (39%) | 100% | 1,501 / 1,501 |
+| [dev](eval/reports/dev.md) | 25 | **100.0%** (25/25) | **0** | 3 (12%) | 100% | 2,359 / 2,359 |
+| [calibration](eval/reports/calibration.md) | 18 | **72.2%** (13/18) | **0** | 7 (39%) | 100% | 1,519 / 1,519 |
 
 **976/976 tampered values stopped** in a separate Project Alpha benchmark. The verifier also found all 976 original citations at their cited locations. Rerun it with `uv run python -m eval.tamper`. [Citation tamper report](eval/reports/tamper.md)
 
@@ -253,9 +254,11 @@ The document model router defaults to `claude-haiku-5-5` for classification, `cl
 
 No model ran in the published runs or the demo: classification, extraction and every decision are deterministic code over the text layer and OCR, so the measured model cost is $0.0000. The model client meters every call into `model_usage` when live extraction is switched on with `RG_LLM_MODE=live`.
 
+With `RG_LLM_MODE=live`, ingestion asks `claude-sonnet-5-5` for purchase order, submittal, stamp, transmittal and quote fields that the deterministic readers left empty. The model may only point at printed lines. The grounding guard checks each one against the page, keeps it with the `model_extracted` method and lower confidence, and drops anything not printed there, so the rule stays unresolved and the package goes to a person. A live check on 6 December, on a synthetic one-page quote with labels the readers do not know, recovered the week type and clock start with citations for $0.0032 and about 2.5 s. It left an unusually labelled lead time empty, so that package still needs a person. See [`packages/docai/README.md`](packages/docai/README.md#model-extraction-fallback).
+
 Measured on the demo path (`just demo` on a developer Mac): each SWGR-A variant is decided in under 2 s, and the whole demo, including the MCP server start, takes about 6 s. With the scanned copy of submittal Rev B included, OCR adds about 15 s the first time that page is read; on a heavily loaded machine Tesseract can hit its 60 s page limit, and the engine then answers `needs_human` for the unread page rather than guessing.
 
-Per-case latency in the dev run was 445 ms at p50 and 6,516 ms at p95; scanned and faxed calibration cases took 3,050 ms at p50 and 8,566 ms at p95. See [Accuracy](#accuracy) for the scores.
+Per-case latency in the dev run was 313 ms at p50 and 5,347 ms at p95; scanned and faxed calibration cases took 2,397 ms at p50 and 6,460 ms at p95. See [Accuracy](#accuracy) for the scores.
 
 ## Data
 
@@ -337,7 +340,7 @@ See the [workspace layout](docs/SPEC.md#12-repository-layout) for the service an
 ## Known limits
 
 - **Simulated data.** The bundled demo and evaluation use fictional project documents. The ReleaseGate team wrote both the frozen dev and calibration answer keys and the rules they score.
-- **Replay mode.** The local Docker stack defaults to replay mode, and the hosted API is configured to use it. In this mode, model calls use recorded responses. The published scores and demo used deterministic text and OCR readers and made zero model calls.
+- **Replay mode.** The local Docker stack defaults to replay mode, and the hosted API is configured to use it. In this mode, model calls use recorded responses and the model fallback for missing fields is off. The published scores and demo used deterministic text and OCR readers and made zero model calls.
 - The release board shows bundled engine results for synthetic Project Alpha. Assessments from `releasegate check`, the browser sandbox, `POST /v1/assess` and the MCP tool `assess_package` run from the supplied files and return their result directly. [Browser sandbox](https://releasegate.pallabdas.me/try)
 - A scan with no text layer is read by Tesseract OCR. A badly degraded page or stamp goes to `needs_human` rather than being guessed.
 - Automatic re-evaluation on document changes, live Procore and Autodesk ACC integrations, and air-gapped deployment are on the [Round 2 roadmap](docs/SPEC.md#25-round-2-roadmap-top-10-1217-december).
