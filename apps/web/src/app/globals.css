@@ -247,76 +247,84 @@
     height: 9px;
   }
 
-  /* Buttons press in, and the primary one carries a pilot lamp that lights when armed. */
+  /* Buttons: small rounded rectangles with tight, medium-weight labels.
+     Primary is solid white on dark; secondary is a translucent white fill. */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    border-radius: 999px;
-    font-weight: 600;
+    gap: 0.5rem;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
     white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
     transition:
       transform 160ms var(--ease-gate),
-      background-color 200ms ease,
-      border-color 200ms ease,
-      color 200ms ease;
+      background-color 150ms ease,
+      color 150ms ease;
   }
 
   .btn:active {
     transform: scale(0.97);
   }
 
-  .btn-paper {
-    background: var(--paper);
-    color: var(--switchroom);
-    box-shadow:
-      inset 0 1px 0 #fff,
-      0 1px 2px rgb(0 0 0 / 0.25),
-      0 8px 20px -10px rgb(0 0 0 / 0.5);
+  .btn-sm {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 13px;
   }
 
-  .btn-paper:hover {
+  .btn-lg {
+    height: 44px;
+    padding: 0 20px;
+    font-size: 15px;
+  }
+
+  .btn-primary {
     background: #fff;
+    color: #000;
   }
 
-  .btn-ghost {
-    border: 1px solid rgb(255 255 255 / 0.18);
-    background: rgb(255 255 255 / 0.03);
-    color: var(--paper);
+  .btn-secondary {
+    background: rgb(255 255 255 / 0.1);
+    color: #fff;
+    backdrop-filter: blur(8px);
   }
 
-  .btn-ghost:hover {
-    border-color: rgb(255 255 255 / 0.5);
-  }
-
-  .btn-lamp {
-    width: 8px;
-    height: 8px;
-    flex: none;
-    border-radius: 999px;
-    background: #9aa1a5;
-    box-shadow: inset 0 1px 1.5px rgb(0 0 0 / 0.45);
-    transition:
-      background-color 200ms ease,
-      box-shadow 200ms ease;
-  }
-
-  .btn:focus-visible .btn-lamp {
-    background: #3fcf8e;
-    box-shadow:
-      0 0 0 3px rgb(63 207 142 / 0.2),
-      0 1px 8px rgb(63 207 142 / 0.85);
+  .btn-arrow {
+    transition: transform 200ms var(--ease-gate);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .btn:hover .btn-lamp {
-      background: #3fcf8e;
-      box-shadow:
-        0 0 0 3px rgb(63 207 142 / 0.2),
-        0 1px 8px rgb(63 207 142 / 0.85);
+    .btn-primary:hover {
+      background: rgb(255 255 255 / 0.86);
     }
+
+    .btn-secondary:hover {
+      background: rgb(255 255 255 / 0.16);
+    }
+
+    .btn:hover .btn-arrow {
+      transform: translateX(2px);
+    }
+  }
+
+  /* Quiet text links, as in a navigation bar: gray until pointed at. */
+  .link-quiet {
+    color: #999;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    transition: color 150ms ease;
+  }
+
+  .link-quiet:hover,
+  .link-quiet:focus-visible {
+    color: #fff;
   }
 
   /* An annunciator window: an engraved legend that lights from behind in its status color. */

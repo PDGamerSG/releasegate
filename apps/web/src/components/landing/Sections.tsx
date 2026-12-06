@@ -4,6 +4,7 @@ import { DocumentPage } from "@/components/ui/DocumentPage";
 import { JsonBlock } from "@/components/ui/JsonBlock";
 import { SlackChart, WindowRuler } from "@/components/ui/WindowRuler";
 import { Brand } from "@/components/ui/Brand";
+import { ButtonArrow } from "@/components/ui/ButtonArrow";
 import { documents } from "@/preview/documents";
 import { DECISION, ROLE_LABEL } from "@/lib/status";
 import { daysBetween, longDate, shortDate } from "@/lib/format";
@@ -303,9 +304,9 @@ export function Principles() {
         <div className="gate relative mt-28 grid overflow-hidden rounded-[20px] bg-switchroom text-paper shadow-[0_30px_60px_-30px_rgb(21_25_28/0.6)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div className="relative z-10 flex flex-col items-start justify-between gap-10 p-8 md:p-14">
             <h2 className="type-display max-w-[14ch] text-[clamp(2rem,4vw,3.6rem)]">See all six Alpha packages with their proof.</h2>
-            <Link href="/board" className="gate-cta btn btn-paper h-12 pl-6 pr-5 text-[15px]">
+            <Link href="/board" className="gate-cta btn btn-primary btn-lg">
               Open the release board
-              <span className="btn-lamp" aria-hidden />
+              <ButtonArrow />
             </Link>
           </div>
           <BarrierGate />
@@ -355,7 +356,7 @@ function BarrierGate() {
 
 export function Footer() {
   return (
-    <footer className="bg-[#15181b] text-paper/70">
+    <footer className="bg-[#15181b] text-white/60">
       <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-14 md:grid-cols-[1fr_auto] md:px-10">
         <div className="max-w-[62ch] space-y-3 text-[14px] leading-relaxed">
           <Brand tone="light" />
@@ -365,10 +366,10 @@ export function Footer() {
           <p>Built for Track 03 of the Kaya AI Grand Challenge, Edition 2.</p>
         </div>
         <ul className="flex gap-6 text-[14px] md:flex-col md:gap-2 md:text-right">
-          <li><Link className="hover:text-paper" href="/board">Release board</Link></li>
-          <li><Link className="hover:text-paper" href="/review">Review queue</Link></li>
-          <li><Link className="hover:text-paper" href="/policy">Policy</Link></li>
-          <li><a className="hover:text-paper" href="https://github.com/PDGamerSG/releasegate">GitHub</a></li>
+          <li><Link className="link-quiet" href="/board">Release board</Link></li>
+          <li><Link className="link-quiet" href="/review">Review queue</Link></li>
+          <li><Link className="link-quiet" href="/policy">Policy</Link></li>
+          <li><a className="link-quiet" href="https://github.com/PDGamerSG/releasegate">GitHub</a></li>
         </ul>
       </div>
     </footer>
