@@ -4,6 +4,7 @@ import { DocumentPage } from "@/components/ui/DocumentPage";
 import { JsonBlock } from "@/components/ui/JsonBlock";
 import { SlackChart, WindowRuler } from "@/components/ui/WindowRuler";
 import { Brand } from "@/components/ui/Brand";
+import { ButtonArrow } from "@/components/ui/ButtonArrow";
 import { documents } from "@/preview/documents";
 import { DECISION, ROLE_LABEL } from "@/lib/status";
 import { daysBetween, longDate, shortDate } from "@/lib/format";
@@ -38,7 +39,7 @@ export function WindowSection({ packages, asOf }: { packages: PackageView[]; asO
         <div className="grid gap-12 lg:grid-cols-[minmax(0,28rem)_1fr] lg:gap-x-16 lg:gap-y-14">
           <div>
             <h2 id="window-title" className="type-display text-[clamp(2.2rem,4.2vw,4rem)]">Count back from the day it must be on site.</h2>
-            <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-paper/75">
+            <p className="mt-5 max-w-[46ch] type-lead text-[17px] leading-relaxed text-white/60">
               Required-on-site date, minus site buffer, minus transit, minus the longest quoted lead time. Each input carries its source, and a policy default is labeled as an assumption. When a quote does not say what starts the clock, there is no date, only a question.
             </p>
           </div>
@@ -73,7 +74,7 @@ export function HandoffSection({ packages }: { packages: PackageView[] }) {
         <h2 id="handoffs-title" className="type-display max-w-[18ch] text-[clamp(2.2rem,4.2vw,4rem)]">
           When the evidence runs out, it asks the right person.
         </h2>
-        <p className="mt-5 max-w-[60ch] text-[17px] leading-relaxed text-[#4a5257]">
+        <p className="type-lead mt-5 max-w-[60ch] text-[17px] leading-relaxed text-[#4a5257]">
           A wrong “ready” is the worst mistake a release tool can make. So nothing defaults to ready. Missing, unreadable or ambiguous evidence becomes a hand-off that names the role, the reason and the exact document that would settle it.
         </p>
 
@@ -258,7 +259,7 @@ export function AmberSection({ packages }: { packages: PackageView[] }) {
         <div className="grid gap-14 lg:grid-cols-[minmax(0,30rem)_1fr]">
           <div>
             <h2 id="amber-title" className="type-display text-[clamp(2.2rem,4.2vw,4rem)]">Eight specialists Amber can call.</h2>
-            <p className="mt-5 max-w-[48ch] text-[17px] leading-relaxed text-paper/75">
+            <p className="mt-5 max-w-[48ch] type-lead text-[17px] leading-relaxed text-white/60">
               Each specialist is an MCP tool. Amber can call one, or chain them. Every one returns the same <span className="font-mono text-[15px]">releasegate/1.0</span> envelope: a status, findings with evidence, a confidence built from that evidence, and a hand-off when a person must act.
             </p>
             <ToolChain />
@@ -294,7 +295,7 @@ export function Principles() {
         <div className="grid gap-y-14 md:grid-cols-3 md:gap-x-10">
           {PRINCIPLES.map((p) => (
             <div key={p.head} className="border-t-2 border-[#15191c] pt-6">
-              <h3 className="type-title text-[clamp(1.5rem,2.2vw,2rem)] font-bold leading-[1.1]">{p.head}</h3>
+              <h3 className="type-title text-[clamp(1.5rem,2.2vw,2rem)] leading-[1.1]">{p.head}</h3>
               <p className="mt-4 max-w-[38ch] text-[16px] leading-relaxed text-[#4a5257]">{p.body}</p>
             </div>
           ))}
@@ -303,9 +304,9 @@ export function Principles() {
         <div className="gate relative mt-28 grid overflow-hidden rounded-[20px] bg-switchroom text-paper shadow-[0_30px_60px_-30px_rgb(21_25_28/0.6)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div className="relative z-10 flex flex-col items-start justify-between gap-10 p-8 md:p-14">
             <h2 className="type-display max-w-[14ch] text-[clamp(2rem,4vw,3.6rem)]">See all six Alpha packages with their proof.</h2>
-            <Link href="/board" className="gate-cta btn btn-paper h-12 pl-6 pr-5 text-[15px]">
+            <Link href="/board" className="gate-cta btn btn-primary btn-lg">
               Open the release board
-              <span className="btn-lamp" aria-hidden />
+              <ButtonArrow />
             </Link>
           </div>
           <BarrierGate />
@@ -355,7 +356,7 @@ function BarrierGate() {
 
 export function Footer() {
   return (
-    <footer className="bg-[#15181b] text-paper/70">
+    <footer className="bg-[#15181b] text-white/60">
       <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-14 md:grid-cols-[1fr_auto] md:px-10">
         <div className="max-w-[62ch] space-y-3 text-[14px] leading-relaxed">
           <Brand tone="light" />
@@ -365,10 +366,10 @@ export function Footer() {
           <p>Built for Track 03 of the Kaya AI Grand Challenge, Edition 2.</p>
         </div>
         <ul className="flex gap-6 text-[14px] md:flex-col md:gap-2 md:text-right">
-          <li><Link className="hover:text-paper" href="/board">Release board</Link></li>
-          <li><Link className="hover:text-paper" href="/review">Review queue</Link></li>
-          <li><Link className="hover:text-paper" href="/policy">Policy</Link></li>
-          <li><a className="hover:text-paper" href="https://github.com/PDGamerSG/releasegate">GitHub</a></li>
+          <li><Link className="link-quiet" href="/board">Release board</Link></li>
+          <li><Link className="link-quiet" href="/review">Review queue</Link></li>
+          <li><Link className="link-quiet" href="/policy">Policy</Link></li>
+          <li><a className="link-quiet" href="https://github.com/PDGamerSG/releasegate">GitHub</a></li>
         </ul>
       </div>
     </footer>
