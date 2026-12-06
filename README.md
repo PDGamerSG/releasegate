@@ -25,10 +25,17 @@ The repository contains a release board, a deterministic rules engine, a REST AP
 
 ## For judges: test it on your own package
 
-Three ways to ask *"What changed, can I release it, and which pages prove it?"*, from quickest to most complete:
+Use any of these four paths to ask *"What changed, can I release it, and which pages prove it?"*
 
 1. **In the browser.** Open [Try your own package](https://releasegate.pallabdas.me/try), pick a project policy, give the package tag and upload the package's files with its project's files (contract, authority matrix, schedule). The page shows the decision, every failing or unresolved rule with the quoted text and page that prove it, who must act, the release window and the drafted requests. Nothing is stored or sent. The hosted API sleeps when idle, so the first upload can take about a minute.
-2. **Through MCP, with one command.** `just demo` (or `uv run python scripts/demo_switchgear.py`) starts the MCP server over stdio and calls `assess_package` three times on switchgear SWGR-A. Expected output, abridged:
+2. **From a local folder.** Run this command from the repository root with `uv` installed.
+
+   ```bash
+   uv run releasegate check data/synthetic/ALPHA/SWGR-A --project-id ALPHA --package-id SWGR-A --as-of 2026-12-07
+   ```
+
+   The sample returns `blocked` with the R5 citations, the hand-off to the engineer of record, the release window and unsent drafts. For your own package, supply its folder and put any shared contract, authority or schedule files in a sibling `project/` folder, or include them directly in the package folder. Omit `--as-of` to use today. Add `--json` for the full assessment, `--package-type` if the equipment type needs to be specified, or `--synthetic-data` to label copied sample files. `just check` accepts the same arguments. The exit code is 0 for `ready`, 1 for `blocked`, `needs_human` or `ready_partial`, and 2 for a usage error.
+3. **Through MCP, with one command.** `just demo` (or `uv run python scripts/demo_switchgear.py`) starts the MCP server over stdio and calls `assess_package` three times on switchgear SWGR-A. Expected output, abridged:
 
    ```text
    [approved] PO Rev 0 to Rev 2 match the approved 3200 A submittal
@@ -50,7 +57,7 @@ Three ways to ask *"What changed, can I release it, and which pages prove it?"*,
    ```
 
    The script sends the files unchanged, except that it leaves out the scanned duplicate of submittal Rev B (the native copy is sent), and exits 1 if any decision differs. A test runs it in CI.
-3. **From your own agent.** Call the MCP tool `assess_package` (or `POST /v1/assess`) with `project_id`, `package_id`, `as_of` and the files. It returns the decision and the `releasegate/1.0` envelopes for ingestion, readiness, configuration match, release window and drafts. To use the hosted MCP endpoint, ask the team for a bearer token; or run `docker compose -f deploy/docker-compose.yml up` and use `http://localhost:8001/mcp` with the local development token (see [Quick start](#quick-start)).
+4. **From your own agent.** Call the MCP tool `assess_package` (or `POST /v1/assess`) with `project_id`, `package_id`, `as_of` and the files. It returns the decision and the `releasegate/1.0` envelopes for ingestion, readiness, configuration match, release window and drafts. To use the hosted MCP endpoint, ask the team for a bearer token; or run `docker compose -f deploy/docker-compose.yml up` and use `http://localhost:8001/mcp` with the local development token (see [Quick start](#quick-start)).
 
 A package is decided under its project's policy in [`policies/`](policies). Uploads for a project with no policy are refused rather than judged under a default.
 
@@ -65,8 +72,15 @@ A package is decided under its project's policy in [`policies/`](policies). Uplo
 | Release board, package review, evidence viewer, calendar, analytics | Live, on the engine's own output for synthetic Project Alpha | `/board`, `/packages/swgr-a` |
 | Evidence graph and vendor scorecard | Live | `/graph`, `/vendors`, graph MCP tools |
 | Revision comparison, weekly brief, evidence packet | Preview, off unless enabled | `RG_*_ENABLED` flags |
+| Model fallback for fields the deterministic readers miss on unfamiliar layouts; each value is kept only if the grounding guard finds it on the page | Live with `RG_LLM_MODE=live`; off in replay mode and on the hosted API | `ingest_documents`, `assess_package`, `releasegate check` |
 | Stored decisions per project and automatic re-run when a revision arrives | Planned | RG-064, Round 2 |
 | Procore and Autodesk ACC connectors | Planned | Round 2 |
+
+## Why this fits Amber
+
+Kaya's OFCI workflow tracks owner-furnished, contractor-installed equipment from procurement through delivery. Kaya lets teams link submittals to the corresponding entries in their procurement and delivery (P&D) log. Amber could use that link to pass the reviewed submittal, current purchase order, approval records and schedule for one package to ReleaseGate over MCP. ReleaseGate returns a cited release decision, who needs to act and when the release window closes if the source documents support a date. [Kaya OFCI](https://usekaya.ai/products/ofci) · [Kaya Visual Linking](https://usekaya.ai/)
+
+The Track 01 brief gives Amber the goal of getting the 480 V switchgear package for Project Alpha ordered by 2027-03-15 within budget X. ReleaseGate is a Track 03 specialist for the release-to-manufacture step in that workflow. In the synthetic SWGR-A example, PO Rev 3 raises the main breaker rating from the approved 3,200 A to 4,000 A. ReleaseGate cites both records, holds the release and asks the engineer of record for an approved resubmittal. [Challenge brief](research/challenge_brief.md) · [SWGR-A case](eval/reports/dev/ALPHA/SWGR-A.json)
 
 ## Features
 
@@ -140,6 +154,8 @@ See [Third-party software](#third-party-software) for the full dependency credit
 ## Web app
 
 The web app runs on its own, with no API or key. Its views in this checkout read a committed snapshot of the engine's output for synthetic Project Alpha. `just engine-export` runs ingestion, rules R1 to R10, the configuration match, the release window and the priority ranking over every Alpha package folder, writes the envelopes to `apps/web/src/preview/engine/`, and renders each cited page for the evidence viewer. `just web-snapshots` also rebuilds the drafts, the calendar, the weekly brief and the evidence packets from that run.
+
+The engine export defaults to 7 December 2026. Run `just engine-export as_of=YYYY-MM-DD` to regenerate the board for another date.
 
 ```bash
 pnpm --dir apps/web install
@@ -219,11 +235,13 @@ The engine's decisions are scored against 43 frozen answer keys: every case of t
 
 | Split | Cases | Decision accuracy | False `ready` | Sent to a person | Hand-off to the right role | Citations found where they point |
 |---|---:|---:|---:|---:|---:|---:|
-| [dev](eval/reports/dev.md) | 25 | **100.0%** (25/25) | **0** | 3 (12%) | 100% | 2,334 / 2,334 |
-| [calibration](eval/reports/calibration.md) | 18 | **72.2%** (13/18) | **0** | 7 (39%) | 100% | 1,501 / 1,501 |
+| [dev](eval/reports/dev.md) | 25 | **100.0%** (25/25) | **0** | 3 (12%) | 100% | 2,359 / 2,359 |
+| [calibration](eval/reports/calibration.md) | 18 | **72.2%** (13/18) | **0** | 7 (39%) | 100% | 1,519 / 1,519 |
+
+**976/976 tampered values stopped** in a separate Project Alpha benchmark. The verifier also found all 976 original citations at their cited locations. Rerun it with `uv run python -m eval.tamper`. [Citation tamper report](eval/reports/tamper.md)
 
 What the numbers do and do not show:
-- **Every miss is a safe abstention.** The five calibration misses are `needs_human` where the key says `ready` or `blocked`: faxed pages whose OCR confidence is below the policy's 0.85 threshold (GEN-E105, GEN-E106, SWGR-E101, UPS-E111, XFMR-E109) or a stamp OCR cannot read. No case in either split was wrongly released.
+- **Five calibration cases differ from the keys.** Four returned `needs_human` (GEN-E105, GEN-E106, UPS-E111 and XFMR-E109). SWGR-E101 returned `blocked` on R4 where the key expected `ready`. Both splits recorded zero false `ready` results.
 - **Dev was used to fix the engine.** The first keyed dev run scored 92.0% and calibration 66.7%. Two false blocks on Beta (an uncategorised review note, and a partial release that covers a differently named part) and three reading faults were fixed, each with tests. The calibration cases were not tuned one by one.
 - **The keys are not independent.** They were written from each case's documents and the outcome its story states in [SPEC §18](docs/SPEC.md) and [`data/README.md`](data/README.md), and frozen before the first scored run, by the ReleaseGate team, which also writes the rules code. See [`eval/CHANGELOG.md`](eval/CHANGELOG.md).
 - **The held-out split is still sealed.** Project Zeta has no keys yet. They must be written by someone who has not written rules code, and its first run will be published as it is, misses included.
@@ -236,9 +254,11 @@ The document model router defaults to `claude-haiku-5-5` for classification, `cl
 
 No model ran in the published runs or the demo: classification, extraction and every decision are deterministic code over the text layer and OCR, so the measured model cost is $0.0000. The model client meters every call into `model_usage` when live extraction is switched on with `RG_LLM_MODE=live`.
 
+With `RG_LLM_MODE=live`, ingestion asks `claude-sonnet-5-5` for purchase order, submittal, stamp, transmittal and quote fields that the deterministic readers left empty. The model may only point at printed lines. The grounding guard checks each one against the page, keeps it with the `model_extracted` method and lower confidence, and drops anything not printed there, so the rule stays unresolved and the package goes to a person. A live check on 6 December, on a synthetic one-page quote with labels the readers do not know, recovered the week type and clock start with citations for $0.0032 and about 2.5 s. It left an unusually labelled lead time empty, so that package still needs a person. See [`packages/docai/README.md`](packages/docai/README.md#model-extraction-fallback).
+
 Measured on the demo path (`just demo` on a developer Mac): each SWGR-A variant is decided in under 2 s, and the whole demo, including the MCP server start, takes about 6 s. With the scanned copy of submittal Rev B included, OCR adds about 15 s the first time that page is read; on a heavily loaded machine Tesseract can hit its 60 s page limit, and the engine then answers `needs_human` for the unread page rather than guessing.
 
-Per-case latency in the dev run was 445 ms at p50 and 6,516 ms at p95; scanned and faxed calibration cases took 3,050 ms at p50 and 8,566 ms at p95. See [Accuracy](#accuracy) for the scores.
+Per-case latency in the dev run was 313 ms at p50 and 5,347 ms at p95; scanned and faxed calibration cases took 2,397 ms at p50 and 6,460 ms at p95. See [Accuracy](#accuracy) for the scores.
 
 ## Data
 
@@ -319,7 +339,9 @@ See the [workspace layout](docs/SPEC.md#12-repository-layout) for the service an
 
 ## Known limits
 
-- The release board shows bundled engine results for synthetic Project Alpha. Another package is decided from its files on [`/try`](https://releasegate.pallabdas.me/try), with `POST /v1/assess` or with the MCP tool `assess_package`; those results are not stored.
+- **Simulated data.** The bundled demo and evaluation use fictional project documents. The ReleaseGate team wrote both the frozen dev and calibration answer keys and the rules they score.
+- **Replay mode.** The local Docker stack defaults to replay mode, and the hosted API is configured to use it. In this mode, model calls use recorded responses and the model fallback for missing fields is off. The published scores and demo used deterministic text and OCR readers and made zero model calls.
+- The release board shows bundled engine results for synthetic Project Alpha. Assessments from `releasegate check`, the browser sandbox, `POST /v1/assess` and the MCP tool `assess_package` run from the supplied files and return their result directly. [Browser sandbox](https://releasegate.pallabdas.me/try)
 - A scan with no text layer is read by Tesseract OCR. A badly degraded page or stamp goes to `needs_human` rather than being guessed.
 - Automatic re-evaluation on document changes, live Procore and Autodesk ACC integrations, and air-gapped deployment are on the [Round 2 roadmap](docs/SPEC.md#25-round-2-roadmap-top-10-1217-december).
 

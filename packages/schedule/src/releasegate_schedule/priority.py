@@ -3,9 +3,10 @@
 Each package is ranked from its ``check_release_readiness`` verdict and its
 ``compute_release_window`` envelope, by these keys in order:
 
-1. **Severity.** ``blocked`` with negative slack, then ``blocked``, then
-   ``needs_human``, then ``ready_partial``, then ``ready``. A package with no verdict
-   ranks with ``needs_human``: it is never treated as ready.
+1. **Urgency group.** ``ready`` and ``ready_partial`` with negative slack come first
+   because they can be released today. Then rank by severity: ``blocked`` with negative
+   slack, ``blocked``, ``needs_human``, ``ready_partial``, ``ready``. A package with
+   no verdict ranks with ``needs_human``.
 2. **Slack**, ascending. Unknown slack (no window, or a window that needs a person) comes
    first, because a window nobody can compute may already have closed.
 3. **Total float** of the linked schedule activity, ascending, critical activities first.
@@ -40,7 +41,8 @@ from releasegate_core.priority import PriorityResult, PriorityRow, PrioritySourc
 from releasegate_core.release_window import ReleaseWindowResult
 
 SORT_KEYS: Final = [
-    "severity: blocked with negative slack, blocked, needs_human, ready_partial, ready",
+    "urgency: overdue ready and ready_partial releases first, then by severity "
+    "(blocked with negative slack, blocked, needs_human, ready_partial, ready)",
     "slack_days ascending, unknown first",
     "total float ascending, critical first, unknown last",
     "cost of delay per day descending, unknown last",
@@ -180,8 +182,9 @@ def _key(package: _Package) -> tuple[object, ...]:
     if critical is None and total is not None:
         critical = total <= 0
     cost = window.cost_of_delay_per_day_usd if window is not None else None
+    can_release = _status(package) in ("ready", "ready_partial")
     return (
-        _severity(package, slack),
+        -1 if can_release and slack is not None and slack < 0 else _severity(package, slack),
         (0, 0) if slack is None else (1, slack),
         (0 if critical else 1, (0, total) if total is not None else (1, 0)),
         (0, -cost) if cost is not None else (1, Decimal(0)),

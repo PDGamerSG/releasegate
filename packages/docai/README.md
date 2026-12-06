@@ -52,6 +52,12 @@ result.usage  # a ModelUsage record: model, tokens, cost, latency, prompt id, ve
 
 Anything below 0.6 is `unknown`, never forced into a type. A file with no readable text (a scan or photo before OCR) is `unknown` too. On the dev and calibration sets, every one of the 323 documents with readable text is classified correctly, none is given a wrong type, and without OCR the 15 scans and photos are `unknown`. With OCR on, their recognized words go through the same classifier.
 
+## Model extraction fallback
+
+After deterministic extraction, ingestion can ask the extraction model for missing fields in classified PDFs. It covers purchase order identity, execution and critical configuration, submittal identity and review stamps, transmittal details, and quote duration, clock start and week type. The model receives page text or OCR and returns the printed spans it found. The grounding guard verifies each span and produces a page, bounding box and verbatim quote. Kept values carry the `model_extracted` method and lower confidence. Rejected values appear in extraction issues, and model usage appears in the ingestion envelope.
+
+Set `RG_LLM_MODE=live` and `ANTHROPIC_API_KEY` to enable calls. Use only public or synthetic documents. The default `replay` mode uses an exact matching cassette from `RG_CASSETTE_DIR` when available. Without one, ingestion uses its deterministic results at zero model cost. A timeout or unusable model reply leaves those results in place.
+
 ## Spreadsheets (`releasegate_docai.sheets`)
 
 `read_spreadsheet(name, data, doc_id=...)` reads `.xlsx`/`.xlsm` with openpyxl (values, not formulas) and `.csv`/`.tsv` (delimiter sniffed, UTF-8 with or without BOM) into a `Spreadsheet` of `Sheet`s of `Cell`s. Each cell keeps its document, sheet, 1-based row, column letter and the text it displays, rendered from its number format as Excel shows it. `cell.evidence()` gives an `Evidence` with `sheet`, `row`, `column` and the displayed text as the quote. Merged cells cite their anchor. A formula with no cached result is `CellKind.FORMULA` and is never read as a value; Excel errors are `CellKind.ERROR`. Legacy `.xls` is not read.

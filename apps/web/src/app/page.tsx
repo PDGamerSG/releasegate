@@ -26,7 +26,7 @@ export default function Home() {
               <div>
                 <h2 id="board-title" className="type-display text-[clamp(2.2rem,4.2vw,4rem)]">This morning&apos;s board.</h2>
                 <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-paper/75">
-                  Six long-lead packages on Project Alpha, ranked by what to chase first: blocked work before questions, questions before partial releases, and the tightest windows first.
+                  Six long-lead packages on Project Alpha, ranked by what must move first. Overdue packages that can be released are at the top.
                 </p>
               </div>
               <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-4 md:w-auto md:min-w-[34rem]">

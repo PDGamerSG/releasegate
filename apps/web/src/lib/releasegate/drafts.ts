@@ -13,7 +13,15 @@ export type Locator = string | null;
  * How a value was read from its source. Drives confidence (SPEC §6).
  */
 export type ExtractionMethod =
-  "native_text" | "ocr" | "vision" | "spreadsheet" | "email" | "schedule" | "structured_input" | "manual";
+  | "native_text"
+  | "ocr"
+  | "vision"
+  | "model_extracted"
+  | "spreadsheet"
+  | "email"
+  | "schedule"
+  | "structured_input"
+  | "manual";
 export type Page = number | null;
 export type Quote = string;
 export type Row = number | null;

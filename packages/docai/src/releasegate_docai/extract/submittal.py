@@ -18,8 +18,14 @@ from releasegate_core.records import (
     SubmittalRevision,
 )
 from releasegate_docai.extract.attributes import choose_catalog, read_attributes
+from releasegate_docai.extract.fallback import (
+    ExtractionFallback,
+    explicit_date,
+    identifier,
+    missing_fields,
+)
 from releasegate_docai.extract.labels import Located
-from releasegate_docai.extract.po import normalize_revision
+from releasegate_docai.extract.po import normalize_revision, written_revision
 from releasegate_docai.extract.reader import FieldReader, Signal, date_field, line_signals
 from releasegate_docai.grounding import GroundingReport
 from releasegate_docai.grounding.geometry import rows
@@ -129,6 +135,7 @@ def extract_submittal(
     sha256: str,
     tables: Sequence[Table] = (),
     package_type: PackageType | None = None,
+    fallback: ExtractionFallback | None = None,
 ) -> SubmittalExtraction:
     """Read a native or OCR submittal PDF into a grounded record."""
     reader = FieldReader(
@@ -158,6 +165,23 @@ def extract_submittal(
     if not revision_signals:
         revision_signals += line_signals(reader, _INLINE_REVISION, "revision", normalize_revision)
     revision = reader.agreed("revision", revision_signals)
+    if fallback is not None and (number is None or revision is None):
+        values = fallback.read(
+            reader.source,
+            reader.issues,
+            reader.report,
+            "submittal cover",
+            missing_fields(
+                {
+                    "submittal_number": "Submittal number on the cover; copy only the identifier",
+                    "revision": "Current revision on the cover; copy only the letter or number",
+                },
+                {"submittal_number": number, "revision": revision},
+                reader.issues,
+            ),
+        )
+        number = number or values.get("submittal_number", identifier)
+        revision = revision or values.get("revision", written_revision)
     if number is None or revision is None:
         return SubmittalExtraction(
             record=None, issues=reader.issues, report=reader.report, package_type=package_type
@@ -165,6 +189,24 @@ def extract_submittal(
 
     revision_date = date_field(reader, reader.text.cell_values(DATE_LABELS), "revision_date")
     package_tag, title = _equipment(reader)
+    if fallback is not None:
+        values = fallback.read(
+            reader.source,
+            reader.issues,
+            reader.report,
+            "submittal cover",
+            missing_fields(
+                {
+                    "revision_date": "Issue date of the current cover revision; copy only the date",
+                    "package_tag": "Equipment package tag on the cover; copy only the tag",
+                },
+                {"revision_date": revision_date, "package_tag": package_tag},
+                reader.issues,
+            ),
+            known={"submittal_number": number.value, "revision": revision.value},
+        )
+        revision_date = revision_date or values.get("revision_date", explicit_date)
+        package_tag = package_tag or values.get("package_tag", identifier)
     po_values = [
         value for value in reader.text.cell_values(PO_LABELS) if _PO.match(value.text.strip())
     ]
@@ -226,7 +268,12 @@ def extract_submittal(
 
 
 def read_submittal(
-    data: bytes, *, doc_id: str, sha256: str, package_type: PackageType | None = None
+    data: bytes,
+    *,
+    doc_id: str,
+    sha256: str,
+    package_type: PackageType | None = None,
+    fallback: ExtractionFallback | None = None,
 ) -> SubmittalExtraction:
     pages = read_pdf(data)
     return extract_submittal(
@@ -235,6 +282,7 @@ def read_submittal(
         sha256=sha256,
         tables=extract_tables(data, pages),
         package_type=package_type,
+        fallback=fallback,
     )
 
 

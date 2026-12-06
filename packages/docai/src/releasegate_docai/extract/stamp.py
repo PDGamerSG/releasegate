@@ -8,14 +8,34 @@ from dataclasses import dataclass, field
 
 from releasegate_core.enums import Disposition, ExtractionMethod, Role
 from releasegate_core.records import ExtractionIssue, Grounded, Readability, Stamp
+from releasegate_docai.extract.fallback import (
+    ExtractionFallback,
+    explicit_date,
+    identifier,
+    label_of,
+    labelled_value,
+    missing_fields,
+)
 from releasegate_docai.extract.labels import Line, Located, normalize_label
-from releasegate_docai.extract.po import normalize_revision
+from releasegate_docai.extract.po import normalize_revision, written_revision
 from releasegate_docai.extract.reader import FieldReader, Signal, date_field
-from releasegate_docai.grounding import GroundingReport
+from releasegate_docai.grounding import GroundingReport, SourcePages
 from releasegate_docai.grounding.geometry import block_rows, height
 from releasegate_docai.pages import Page, read_pdf
 
 _HEADING = "shop drawing review"
+REVIEW_STAMP_HEADINGS = frozenset(
+    {
+        _HEADING,
+        "review stamp",
+        "submittal review",
+        "review disposition",
+        "approval stamp",
+        "drawing review",
+        "review decision",
+        "review record",
+    }
+)
 _BOX = re.compile(r"^\[\s*(?P<mark>[xX]?)\s*\]\s*(?P<wording>.+)$")
 _REFERENCE = re.compile(
     r"^submittal(?:\s+no\.?)?\s*[:#]?\s*(?P<number>[A-Z0-9][A-Z0-9 .-]*?)"
@@ -198,6 +218,95 @@ def extract_stamp(pages: Sequence[Page], *, doc_id: str, sha256: str) -> StampEx
         reader.issues,
         reader.report,
     )
+
+
+def fallback_disposition(text: str) -> Disposition | None:
+    if match := _BOX.fullmatch(text):
+        return Disposition.parse(match.group("wording")) if match.group("mark") else None
+    label = label_of(text)
+    if label not in {"review outcome", "review result", "review status", "disposition"}:
+        return None
+    return Disposition.parse(labelled_value(text))
+
+
+_STAMP_FIELDS = {
+    "submittal_number": "Submittal number the review stamp names; copy the identifier only",
+    "applies_to_revision": "Revision explicitly covered by the stamp; copy the full labelled line",
+    "disposition": "Selected review disposition; copy the full labelled or checked line",
+    "reviewer_name": "Person who reviewed the stamp; copy the printed name only",
+    "reviewer_role": "Role of the reviewer on the stamp; copy the role only",
+    "stamp_date": "Date the review stamp was signed; copy only the date",
+}
+
+
+def _scope_stamp(pages: Sequence[Page]) -> Page | None:
+    regions = [
+        page.model_copy(
+            update={"words": [w for line in lines[index + 1 : index + 21] for w in line]}
+        )
+        for page in pages
+        for lines in [page.lines()]
+        for index, line in enumerate(lines)
+        if normalize_label(" ".join(w.text for w in line)) in REVIEW_STAMP_HEADINGS
+    ]
+    return regions[0] if len(regions) == 1 else None
+
+
+def _stamp_revision(text: str) -> str | None:
+    label = label_of(text)
+    if label in {"rev", "revision", "reviewed issue", "reviewed revision", "applies to revision"}:
+        return written_revision(labelled_value(text))
+    match = _REFERENCE.fullmatch(text)
+    return normalize_revision(match.group("revision")) if match is not None else None
+
+
+def recover_stamp(
+    result: StampExtraction | None,
+    pages: Sequence[Page],
+    *,
+    doc_id: str,
+    sha256: str,
+    fallback: ExtractionFallback,
+) -> StampExtraction | None:
+    stamp = result.record if result else Stamp(doc_id=doc_id, readability=Readability.UNREADABLE)
+    issues = result.issues if result else []
+    report = result.report if result else GroundingReport()
+    fields = missing_fields(_STAMP_FIELDS, dict(stamp), issues, prefix="stamp.")
+    page = _scope_stamp(pages) if fields else None
+    if page is None:
+        return result
+    values = fallback.read(
+        SourcePages(doc_id, sha256, [page]), issues, report, "review stamp", fields
+    )
+    recovered = {
+        "submittal_number": values.get(
+            "submittal_number", identifier, field="stamp.submittal_number"
+        ),
+        "applies_to_revision": values.get(
+            "applies_to_revision",
+            _stamp_revision,
+            full_line=True,
+            field="stamp.applies_to_revision",
+        ),
+        "disposition": values.get(
+            "disposition", fallback_disposition, full_line=True, field="stamp.disposition"
+        ),
+        "reviewer_name": values.get("reviewer_name", str, field="stamp.reviewer_name"),
+        "reviewer_role": values.get(
+            "reviewer_role",
+            lambda text: _ROLES.get(normalize_label(text)),
+            field="stamp.reviewer_role",
+        ),
+        "stamp_date": values.get("stamp_date", explicit_date, field="stamp.stamp_date"),
+    }
+    updates: dict[str, object] = {
+        name: value for name, value in recovered.items() if value is not None
+    }
+    if not updates and not values.proposed:
+        return result
+    if recovered["disposition"] is not None:
+        updates["readability"] = Readability.CLEAR
+    return StampExtraction(stamp.model_copy(update=updates), issues, report)
 
 
 def read_stamp(data: bytes, *, doc_id: str, sha256: str) -> StampExtraction:

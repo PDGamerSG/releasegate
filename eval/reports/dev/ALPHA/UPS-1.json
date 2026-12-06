@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M958TZ19AZZC25V6VXRJ4YJQ",
+  "run_id": "run_01M95GRT6SMR2W4QP0W9YVFHXN",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "UPS-1",
@@ -3062,8 +3062,8 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "spreadsheet",
-     "native_text"
+     "native_text",
+     "spreadsheet"
     ],
     "unknown_methods": 0,
     "document_citations": 39,
@@ -3083,13 +3083,13 @@
    "policy_source": "policies/alpha.yaml"
   },
   "model_usage": [],
-  "timing_ms": 10,
+  "timing_ms": 8,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M958TZ1HWJJ3KHM3HCRZ2KX5",
+  "run_id": "run_01M95GRT6ZMEY5H78BX77QA0YT",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "UPS-1",
@@ -4761,7 +4761,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M958TZ1J6YERDGXGXP7KJWRZ",
+  "run_id": "run_01M95GRT704SVT51ZQ5FJ4DDH2",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "UPS-1",

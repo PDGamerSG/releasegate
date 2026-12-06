@@ -1,5 +1,11 @@
 # Generator output must stay byte-identical: no line-ending conversion.
 data/synthetic/** -text
 data/labels/** -text
+# Prompt and answer-key hashes cover the exact bytes on disk.
+packages/docai/prompts/** -text
+data/answer_keys/** -text
+# Dependency locks use LF on every platform.
+/uv.lock text eol=lf
+/apps/web/pnpm-lock.yaml text eol=lf
 # RFC 5545 calendars use CRLF line ends and must reach the browser byte for byte.
 *.ics -text

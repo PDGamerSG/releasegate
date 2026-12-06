@@ -187,6 +187,7 @@
         "native_text",
         "ocr",
         "vision",
+        "model_extracted",
         "spreadsheet",
         "email",
         "schedule",

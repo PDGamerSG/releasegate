@@ -8,7 +8,8 @@ manifests and looks for the quote:
   with the box one point larger on every side, as the extractors ground it, so a box
   rounded to whole points still holds the words on its edge);
 * a spreadsheet row, in any cell of that row on the cited sheet;
-* an email, in one of its headers, its subject or its body.
+* an email, in one of its headers, its subject or its body;
+* a P6 schedule, in the named table, line and field.
 
 Anything else, or a file the manifests do not list, is not checked (``None``), so it
 neither helps nor hurts the score.
@@ -23,7 +24,9 @@ from pathlib import Path
 from releasegate_core.enums import EvidenceKind
 from releasegate_core.evidence import Evidence
 from releasegate_docai.extract.reader import padded
+from releasegate_docai.extract.schedule.xer import XerError, parse_xer
 from releasegate_docai.grounding.guard import is_grounded_in
+from releasegate_docai.grounding.match import find_in_text
 from releasegate_docai.mail import MailError, parse_mail
 from releasegate_docai.pages import read_pdf
 from releasegate_docai.sheets.model import SpreadsheetError
@@ -71,6 +74,19 @@ def _in_mail(evidence: Evidence, path: Path, data: bytes) -> bool:
     return _normal(evidence.quote) in _normal(text)
 
 
+def _in_xer(evidence: Evidence, data: bytes) -> bool | None:
+    if evidence.sheet is None or evidence.row is None or evidence.column is None:
+        return None
+    try:
+        schedule = parse_xer(data)
+    except XerError:
+        return False
+    for row in schedule.rows(evidence.sheet):
+        if row.line == evidence.row:
+            return bool(find_in_text(evidence.quote, row.get(evidence.column)))
+    return False
+
+
 def citation_found(evidence: Evidence, index: dict[str, Path]) -> bool | None:
     """Whether the quote is where the citation says; ``None`` when it cannot be checked."""
     if evidence.kind is not EvidenceKind.DOCUMENT or evidence.sha256 is None:
@@ -87,4 +103,6 @@ def citation_found(evidence: Evidence, index: dict[str, Path]) -> bool | None:
         return _in_sheet(evidence, path, data)
     if suffix in {".eml", ".msg"}:
         return _in_mail(evidence, path, data)
+    if suffix == ".xer":
+        return _in_xer(evidence, data)
     return None

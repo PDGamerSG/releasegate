@@ -181,7 +181,7 @@ Inputs:
 ### 7.2 Priority (`rank_release_priority`)
 
 Packages are sorted by these keys, in order:
-1. Status severity: `blocked` with negative slack, then `blocked`, then `needs_human`, then `ready_partial`, then `ready` (not yet released).
+1. Urgency group: `ready` and `ready_partial` with negative slack come first because they can be released today. Then rank by status severity: `blocked` with negative slack, `blocked`, `needs_human`, `ready_partial`, `ready`.
 2. `slack_days`, ascending.
 3. Total float of the linked schedule activity, ascending. Critical-path items come first.
 4. Cost of delay per day, when available (contract liquidated damages or a policy value).
@@ -362,7 +362,7 @@ The server in `apps/mcp` ([ADR 0006](decisions/0006-mcp-server.md)) registers ea
 
 ## 14. Web application
 
-1. **Release board.** One card per package showing status, days left, blocker and owner, sorted by priority, with project and status filters.
+1. **Release board.** One card per package showing status, days left, blocker and owner, sorted by priority, with project and status filters. Download the visible ranked rows as CSV with their next actions and primary citations.
 2. **Package detail.** The rule-by-rule proof trace. Clicking any evidence opens the PDF at the highlighted bounding box.
 3. **Configuration diff.** The controlling PO and the approved submittal, attribute by attribute.
 4. **Review queue.** Every `needs_human` item, with the exact evidence requested and a resolve action. Filter follow-ups by owner and deadline and download the visible set as a CSV review brief with links to the source evidence.

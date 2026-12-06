@@ -12,7 +12,8 @@ decimals so it is never overstated::
   text layer, the OCR or vision confidence otherwise, lowered when two extraction paths
   disagree (:class:`~releasegate_core.records.Grounded`).
 * **method** (rule determinism): whether the decisive values were read from a text layer
-  or structured file (1.0), by OCR or a vision model (0.95), or entered by hand (0.9).
+  or structured file (1.0), by OCR or a vision model (0.95), or by a text model without
+  an independent extraction or by hand (0.9).
   A value whose method is not recorded counts as 0.95.
 * **ungrounded**: decisive document citations that match no grounded value on file.
 * **dropped**: values the grounding guard dropped (``records.issues``) on a cited document.
@@ -50,6 +51,7 @@ METHOD_FACTOR: Final[dict[ExtractionMethod, float]] = {
     ExtractionMethod.STRUCTURED_INPUT: 1.0,
     ExtractionMethod.OCR: 0.95,
     ExtractionMethod.VISION: 0.95,
+    ExtractionMethod.MODEL_EXTRACTED: 0.9,
     ExtractionMethod.MANUAL: 0.9,
 }
 """How deterministic a value is, by how it was read."""
@@ -66,6 +68,7 @@ METHOD_CODES: Final[dict[ExtractionMethod, str]] = {
     ExtractionMethod.STRUCTURED_INPUT: "structured_input",
     ExtractionMethod.OCR: "ocr_text",
     ExtractionMethod.VISION: "vision_read",
+    ExtractionMethod.MODEL_EXTRACTED: "model_extracted",
     ExtractionMethod.MANUAL: "hand_entered",
 }
 
