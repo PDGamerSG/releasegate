@@ -49,3 +49,11 @@ def test_an_executed_order_with_a_total_confirms_the_price_citing_the_total() ->
 )
 def test_anything_less_confirms_nothing(executed: bool | None, total: Decimal | None) -> None:
     assert commercial_from_po(_po(executed=executed, total=total)) is None
+
+
+def test_legacy_bare_signature_cannot_confirm_price() -> None:
+    record = _po(executed=True, total=Decimal(100))
+    record = record.model_copy(
+        update={"executed": Grounded[bool](value=True, evidence=_cite("/s/ Synthetic Buyer"))}
+    )
+    assert commercial_from_po(record) is None

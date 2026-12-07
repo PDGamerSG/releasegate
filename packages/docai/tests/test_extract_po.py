@@ -63,6 +63,8 @@ def _grounded_values(record: PoRevision) -> list[Grounded[Any]]:
             record.revision,
             record.revision_date,
             record.executed,
+            record.buyer_signature,
+            record.supplier_signature,
             record.status,
             record.supersedes,
             record.change_summary,
@@ -259,9 +261,9 @@ EXPECTED_SERIES = [
     ("0", PoStatus.ACTIVE, True),
     ("1", PoStatus.ACTIVE, True),
     ("2", PoStatus.ACTIVE, False),
-    ("3", PoStatus.ON_HOLD, True),
+    ("3", PoStatus.ON_HOLD, None),
     ("4", PoStatus.ACTIVE, True),
-    ("5", PoStatus.CANCELLED, True),
+    ("5", PoStatus.CANCELLED, None),
 ]
 
 
@@ -278,13 +280,14 @@ def test_a_whole_revision_series_reads_status_execution_and_changes(
         assert record.revision_date.value == order.issued
         assert record.status is not None, (layout, revision, result.issues)
         assert record.status.value is status
-        assert record.executed is not None, (layout, revision, result.issues)
-        assert record.executed.value is executed
+        assert (record.executed.value if record.executed else None) is executed
         assert record.change_summary is not None
         assert record.change_summary.value == order.history[-1].description
         printed = {a.key: a.value for a in order.attributes}
         assert {k: v.value for k, v in record.attributes.items()} == printed
-        assert result.issues == []
+        assert [(i.field, i.reason) for i in result.issues] == (
+            [("executed", "missing")] if executed is None else []
+        )
 
 
 def test_a_plain_text_po_from_an_unknown_form_is_read_by_its_labels() -> None:
@@ -308,8 +311,7 @@ def test_a_plain_text_po_from_an_unknown_form_is_read_by_its_labels() -> None:
     assert record.revision_date.value == date(2026, 3, 16)
     assert record.status is not None
     assert record.status.value is PoStatus.ON_HOLD
-    assert record.executed is not None
-    assert record.executed.value is True
+    assert record.executed is None
     assert record.supersedes is not None
     assert record.supersedes.value == "1"
     assert record.attributes == {}

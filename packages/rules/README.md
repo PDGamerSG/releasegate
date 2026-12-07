@@ -20,7 +20,7 @@ Rules never load a policy themselves; it is injected through the context, so one
 
 | Rule | What it checks |
 |---|---|
-| R1 | The latest PO revision has a readable executed status. An unsigned, held or cancelled revision blocks release. |
+| R1 | The latest PO revision has an explicit execution status or cited signatures from both the buyer and supplier. An explicitly unsigned, held or cancelled revision blocks release. |
 | R2 | The review names the latest submittal revision. A confirmed review of an older revision blocks release after supersession. Ambiguous revision evidence needs clarification. |
 | R3 | The stamp's disposition permits fabrication. Unreadable stamps require a clearer copy. A transmittal dated on or before the decision can surface a discrepancy. |
 

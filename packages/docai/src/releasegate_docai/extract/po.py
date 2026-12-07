@@ -8,9 +8,9 @@ evidence (AGENTS.md, principles 2 and 4).
 
 Execution and status are read from every signal the document prints and must agree:
 
-* ``executed`` is ``True`` for a signature (``/s/ Name``) or a status of "Executed", and
-  ``False`` for "not signed", "unsigned draft", "NOT EXECUTED" or "Issued unsigned". Both
-  kinds of signal on one document leave it ``None``.
+* ``executed`` is ``True`` for an explicit execution status or evidence of both parties'
+  signatures. Explicitly unsigned or pending execution is ``False``. Contradictory
+  execution signals leave it ``None``.
 * ``status`` comes from the status field, the revision history row of this revision and
   any hold or cancellation notice. Disagreement leaves it ``None``.
 """
@@ -140,6 +140,9 @@ _CURRENCY_SYMBOLS = {"$": "USD", "€": "EUR", "₹": "INR", "£": "GBP"}
 _STATUS_WORDS: dict[str, tuple[PoStatus, bool | None]] = {
     "executed": (PoStatus.ACTIVE, True),
     "signed": (PoStatus.ACTIVE, True),
+    "fully executed": (PoStatus.ACTIVE, True),
+    "signed by both parties": (PoStatus.ACTIVE, True),
+    "countersigned": (PoStatus.ACTIVE, True),
     "issued": (PoStatus.ACTIVE, None),
     "active": (PoStatus.ACTIVE, None),
     "open": (PoStatus.ACTIVE, None),
@@ -169,10 +172,19 @@ _NOTICE_STATUS = {
     "CANCELED": PoStatus.CANCELLED,
     "VOID": PoStatus.CANCELLED,
 }
-_UNSIGNED = re.compile(
-    r"(?i:\((?:not signed|unsigned(?: draft)?)\)|\bnot executed\b|\bunsigned\b|\bdraft\b)"
+_UNSIGNED = re.compile(r"\b(?:not signed|not executed|unsigned|draft)\b", re.IGNORECASE)
+_SIGNATURE = re.compile(r"/s/\s*[A-Z][\w.'-]*(?:\s+[A-Z][\w.'-]*)+", re.IGNORECASE)
+_PARTY_SIGNATURE = re.compile(
+    r"^(?:(?:awaiting|pending)\s+(?:the\s+)?)?"
+    r"(?P<party>buyer|purchaser|supplier|seller|vendor)(?:['\u2019]s)?\s+"
+    r"(?:(?:counter[ -]?)?signature|(?:not\s+)?signed)\b",
+    re.IGNORECASE,
 )
-_SIGNATURE = re.compile(r"/s/\s*[A-Z][\w.'-]*(?:\s+[A-Z][\w.'-]*)+")
+_PENDING_SIGNATURE = re.compile(
+    r"\b(?:awaiting|pending)\b.*\b(?:counter[ -]?)?signatures?\b"
+    r"|\b(?:counter[ -]?)?signatures?\s*:?\s*(?:is\s+)?(?:pending|awaited)\b",
+    re.IGNORECASE,
+)
 
 
 @dataclass(slots=True)
@@ -220,8 +232,6 @@ def _fallback_execution(text: str) -> bool | None:
     if label_of(text) not in _MODEL_EXECUTION_LABELS:
         return None
     wording = normalize_label(labelled_value(text))
-    if wording in {"signed by both parties", "fully executed", "countersigned"}:
-        return True
     status = _STATUS_WORDS.get(wording)
     return status[1] if status is not None else None
 
@@ -396,9 +406,11 @@ def _history_rows(reader: FieldReader, revision: str) -> list[tuple[str, str, Lo
 
 def _status_and_execution(
     reader: FieldReader, history: list[tuple[str, str, Located]]
-) -> tuple[Grounded[PoStatus] | None, Grounded[bool] | None]:
+) -> tuple[Grounded[PoStatus] | None, dict[str, Grounded[bool] | None]]:
     statuses: list[Signal[PoStatus]] = []
     executions: list[Signal[bool]] = []
+    buyer_signatures: list[Signal[bool]] = []
+    supplier_signatures: list[Signal[bool]] = []
 
     def word_signal(printed: str, where: Located) -> None:
         meaning = _STATUS_WORDS.get(normalize_label(printed))
@@ -428,14 +440,35 @@ def _status_and_execution(
         if match := _NOTICES.match(line.text):
             printed = match.group("value")
             statuses.append(Signal(_NOTICE_STATUS[printed], printed, line.located))
-        for match in _SIGNATURE.finditer(line.text):
-            executions.append(Signal(True, match.group(0), line.located))
-        for match in _UNSIGNED.finditer(line.text):
-            executions.append(Signal(False, match.group(0), line.located))
+        unsigned = bool(_UNSIGNED.search(line.text) or _PENDING_SIGNATURE.search(line.text))
+        if unsigned:
+            executions.append(Signal(False, line.text, line.located))
+        party = _PARTY_SIGNATURE.match(line.text)
+        if party and (unsigned or _SIGNATURE.search(line.text)):
+            signals = (
+                buyer_signatures
+                if party["party"].lower() in {"buyer", "purchaser"}
+                else supplier_signatures
+            )
+            signals.append(Signal(not unsigned, line.text, line.located))
+
+    buyer = reader.agreed("buyer_signature", buyer_signatures) if buyer_signatures else None
+    supplier = (
+        reader.agreed("supplier_signature", supplier_signatures) if supplier_signatures else None
+    )
+    bilateral = (
+        min((buyer, supplier), key=lambda signature: signature.confidence)
+        if buyer and buyer.value and supplier and supplier.value
+        else None
+    )
+    # Check explicit statuses and the pair of signatures against any negative evidence.
+    if bilateral and any(not s.value for s in executions):
+        signal = buyer_signatures[0]
+        executions.append(signal)
+    executed = reader.agreed("executed", executions) if executions or not bilateral else bilateral
 
     status = reader.agreed("status", statuses)
-    executed = reader.agreed("executed", executions)
-    return status, executed
+    return status, {"executed": executed, "buyer_signature": buyer, "supplier_signature": supplier}
 
 
 def _first_cell(
@@ -567,14 +600,16 @@ def extract_purchase_order(
     if catalog is None:
         reader.issue("attributes", "no_catalog", "no attribute catalog matches the labels")
     history = _history_rows(reader, revision.value)
-    status, executed = _status_and_execution(reader, history)
+    status, execution = _status_and_execution(reader, history)
     summary = next(((d, w) for d, _, w in history if d), None)
     record = PoRevision(
         doc_id=doc_id,
         po_number=po_number,
         revision=revision,
         revision_date=_revision_date(reader),
-        executed=executed,
+        executed=execution["executed"],
+        buyer_signature=execution["buyer_signature"],
+        supplier_signature=execution["supplier_signature"],
         status=status,
         supersedes=_supersedes(reader),
         change_summary=reader.keep(summary[0], summary[0], summary[1], "change_summary")

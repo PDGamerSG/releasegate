@@ -91,9 +91,8 @@ class PoResolution(_Model):
 
     @property
     def latest_is_executed(self) -> bool | None:
-        if self.latest is None or self.latest.executed is None:
-            return None
-        return self.latest.executed.value
+        execution = self.latest.execution if self.latest else None
+        return execution.value if execution is not None else None
 
     @property
     def stopped(self) -> PoStatus | None:
@@ -223,15 +222,23 @@ def resolve_po(records: PackageRecords, as_of: date) -> PoResolution:
     ordered = [revisions[i] for i in order.order]
     latest = ordered[-1]
     controlling = next(
-        (r for r in reversed(ordered) if r.executed is not None and r.executed.value), None
+        (
+            r
+            for r in reversed(ordered)
+            if (execution := r.execution) is not None and execution.value
+        ),
+        None,
     )
-    if latest.executed is None:
+    if latest.execution is None:
+        signature_evidence = [s.evidence for s in latest.party_signatures]
+        if latest.executed is not None:
+            signature_evidence.append(latest.executed.evidence)
         ambiguities.append(
             Ambiguity(
                 code="execution_unknown",
-                detail=f"whether revision {latest.revision.value} of {po_number} is signed "
-                "could not be read",
-                evidence=[latest.revision.evidence],
+                detail=f"execution of revision {latest.revision.value} of {po_number} "
+                "could not be established",
+                evidence=[latest.revision.evidence, *signature_evidence],
                 question=f"Is revision {latest.revision.value} of {po_number} signed by "
                 "both parties? Please send the executed copy.",
             )
@@ -365,8 +372,9 @@ _ROLE_FOR = {
 def _po_finding(po: PoResolution) -> Finding:
     if po.status is ResolutionStatus.RESOLVED and po.latest is not None:
         cited = [po.latest.revision.evidence]
-        if po.latest.executed is not None:
-            cited.append(po.latest.executed.evidence)
+        if (execution := po.latest.execution) is not None:
+            cited.append(execution.evidence)
+        cited.extend(s.evidence for s in po.latest.party_signatures if s.evidence not in cited)
         controlling = po.controlling.revision.value if po.controlling else "none executed"
         return Finding(
             rule="controlling_po",
@@ -449,8 +457,8 @@ def _grounding_floor(result: ControllingRecords) -> float:
     values: list[float] = []
     if result.po.latest is not None:
         values.append(result.po.latest.revision.confidence)
-        if result.po.latest.executed is not None:
-            values.append(result.po.latest.executed.confidence)
+        if (execution := result.po.latest.execution) is not None:
+            values.append(execution.confidence)
     if result.submittal.latest is not None:
         values.append(result.submittal.latest.revision.confidence)
     for stamp in result.submittal.stamps:

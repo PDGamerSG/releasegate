@@ -8,8 +8,8 @@ earlier one, whose configuration may no longer be what the buyer wants.
 is unclear (tool 2's ambiguities), or when the signature block was read below the
 policy's OCR threshold.
 
-**Passes** only when the latest revision is known, signed by both parties, and neither
-on hold nor cancelled.
+**Passes** only when the latest revision is known, execution is established, and the
+order is neither on hold nor cancelled.
 """
 
 from __future__ import annotations
@@ -48,6 +48,7 @@ class ControllingPoExecuted(Rule):
             ]
         results: list[RuleResult] = []
         latest = po.latest
+        execution = latest.execution if latest else None
         number = po.po_number or "the purchase order"
         inputs = {"po_number": number}
         if latest is not None:
@@ -60,7 +61,7 @@ class ControllingPoExecuted(Rule):
                 (field, value)
                 for field, value in (
                     ("revision label", latest.revision),
-                    ("signature block", latest.executed),
+                    ("execution evidence", execution),
                     ("status", latest.status),
                 )
                 if value is not None and low_confidence(value.confidence, ctx)
@@ -103,30 +104,38 @@ class ControllingPoExecuted(Rule):
             )
         if results:
             return results
-        evidence = collect_evidence(
-            [latest.revision.evidence] if latest else [],
-            [latest.executed.evidence] if latest and latest.executed else [],
-            [latest.status.evidence] if latest and latest.status else [],
-        )
-        if (
-            latest is None
-            or latest.executed is None
-            or not latest.executed.value
-            or evidence is None
-        ):
+        if latest is None or execution is None or not execution.value:
             # Tool 2 reports an unread signature as an ambiguity, so this is a safeguard.
             return [
                 self.unresolved(
                     code="R1.execution_unknown",
                     detail=f"Whether the latest revision of {number} is signed is not known.",
+                    evidence=[latest.revision.evidence] if latest else [],
                     inputs=inputs,
+                    handoff=HandoffHint(
+                        role=Role.BUYER,
+                        reason=f"Execution of {number} could not be established.",
+                        evidence_needed=f"The executed copy of the latest revision of {number}.",
+                    ),
                 )
             ]
+        signatures = [s.evidence for s in latest.party_signatures if s.value]
+        basis = (
+            "buyer and supplier signatures"
+            if execution.evidence in signatures
+            else f"execution status ({execution.evidence.quote!r})"
+        )
+        evidence = collect_evidence(
+            [latest.revision.evidence, execution.evidence],
+            signatures,
+            [latest.status.evidence] if latest.status else [],
+        )
+        assert evidence is not None
         return [
             self.passed(
                 code="R1.latest_executed",
-                detail=f"Revision {latest.revision.value} of {number} is the latest on file "
-                "and is signed by both parties; no hold or cancellation is recorded.",
+                detail=f"Revision {latest.revision.value} of {number} is the latest on file. "
+                f"Execution is established by {basis}.",
                 evidence=evidence,
                 inputs=inputs,
             )
@@ -156,25 +165,40 @@ class ControllingPoExecuted(Rule):
                     ),
                 )
             )
-        executed = latest.executed
+        executed = latest.execution
         if executed is not None and not executed.value:
             earlier = po.controlling.revision.value if po.controlling else None
             bound = (
                 f"the supplier is bound only by revision {earlier}"
                 if earlier
-                else "no revision is signed"
+                else "no revision on file establishes execution"
             )
+            unsigned = [
+                party
+                for party, signature in (
+                    ("buyer", latest.buyer_signature),
+                    ("supplier", latest.supplier_signature),
+                )
+                if signature is not None and not signature.value
+            ]
+            missing = " and ".join(unsigned) or "buyer and supplier"
+            evidence = collect_evidence(
+                [executed.evidence, latest.revision.evidence],
+                [s.evidence for s in latest.party_signatures],
+            )
+            assert evidence is not None
             results.append(
                 self.failed(
                     code="R1.latest_unsigned",
                     detail=f"Revision {label} of {number} is not signed by both parties, "
                     f"so {bound}.",
-                    evidence=(executed.evidence, latest.revision.evidence),
+                    evidence=evidence,
                     inputs=inputs,
                     handoff=HandoffHint(
                         role=Role.BUYER,
-                        reason=f"Revision {label} of {number} is unsigned.",
-                        evidence_needed=f"Revision {label} of {number} signed by both parties.",
+                        reason=f"Revision {label} of {number} lacks the {missing} signature.",
+                        evidence_needed=f"Revision {label} of {number} with the {missing} "
+                        "signature evidence.",
                     ),
                 )
             )
