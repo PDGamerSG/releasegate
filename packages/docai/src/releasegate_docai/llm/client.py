@@ -11,7 +11,10 @@ Every call goes through :class:`ModelClient`, which
 - meters tokens, cost and latency into a :class:`~releasegate_core.envelope.ModelUsage`
   record for every call; and
 - records and replays responses (:mod:`releasegate_docai.llm.cassettes`), so tests and
-  evaluation runs need no network and no API key.
+  evaluation runs need no network and no API key; and
+- sends the same request to an open-weight model served locally when
+  ``RG_LLM_PROVIDER=ollama`` (:mod:`releasegate_docai.llm.local`), so a private deployment
+  never contacts the Claude API.
 
 Structured output uses ``output_config.format`` rather than a forced tool call: the
 current Sonnet and Opus models reject a forced ``tool_choice``, and the JSON-schema format
@@ -31,18 +34,20 @@ from typing import TYPE_CHECKING, Any, Literal, Protocol
 
 import anthropic
 from anthropic.types import Message
-from pydantic import BaseModel, ConfigDict, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from releasegate_core.envelope import ModelUsage
 from releasegate_docai.llm.cassettes import Cassette, CassetteStore, RawResponse, request_key
 from releasegate_docai.llm.errors import ModelError
+from releasegate_docai.llm.local import OllamaTransport
 from releasegate_docai.llm.prices import PriceTable, TokenCounts
 
 if TYPE_CHECKING:
     from releasegate_docai.llm.prompts import Prompt
 
 LlmMode = Literal["live", "replay", "record"]
+LlmProvider = Literal["anthropic", "ollama"]
 Effort = Literal["low", "medium", "high"]
 DEFAULT_MAX_TOKENS = 8192
 """Below the size at which the SDK insists on streaming."""
@@ -60,15 +65,23 @@ class LlmSettings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="RG_", extra="ignore", protected_namespaces=())
 
     llm_mode: LlmMode = "replay"
+    llm_provider: LlmProvider = "anthropic"
     model_classify: str = "claude-haiku-5-5"
     model_extract: str = "claude-sonnet-5-5"
     model_adjudicate: str = "claude-opus-5-5"
+    model_local: str = "qwen3:4b"
+    """The Ollama model tag that serves every task when the provider is ``ollama``."""
+    ollama_url: str = "http://127.0.0.1:11434"
+    ollama_num_ctx: int = Field(default=16384, ge=2048)
+    """Context window asked of the local model; a long document must fit with the reply."""
     llm_timeout_s: float = 60.0
     llm_max_retries: int = 3
     cassette_dir: Path = Path("packages/docai/cassettes")
     price_table: Path | None = None
 
     def model_for(self, task: Task) -> str:
+        if self.llm_provider == "ollama":
+            return self.model_local
         return {
             Task.CLASSIFY: self.model_classify,
             Task.EXTRACT: self.model_extract,
@@ -177,10 +190,24 @@ class ModelClient:
 
     def _live(self) -> Transport:
         if self._transport is None:
-            self._transport = AnthropicTransport(
-                self.settings.llm_timeout_s, self.settings.llm_max_retries
-            )
+            settings = self.settings
+            if settings.llm_provider == "ollama":
+                self._transport = OllamaTransport(
+                    settings.ollama_url,
+                    timeout_s=settings.llm_timeout_s,
+                    num_ctx=settings.ollama_num_ctx,
+                )
+            else:
+                self._transport = AnthropicTransport(
+                    settings.llm_timeout_s, settings.llm_max_retries
+                )
         return self._transport
+
+    def _cost_usd(self, model: str, response: RawResponse) -> float:
+        """API spend of one call. A model on the operator's own hardware has none."""
+        if self.settings.llm_provider == "ollama":
+            return 0.0
+        return self.prices.cost_usd(model, response.tokens)
 
     def params(
         self,
@@ -257,7 +284,7 @@ class ModelClient:
             purpose=purpose,
             input_tokens=_all_input(response.tokens),
             output_tokens=response.tokens.output_tokens,
-            cost_usd=self.prices.cost_usd(params["model"], response.tokens),
+            cost_usd=self._cost_usd(params["model"], response),
             latency_ms=latency_ms,
             cached=cached,
             prompt_id=prompt.id,
