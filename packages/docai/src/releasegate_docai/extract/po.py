@@ -8,9 +8,9 @@ evidence (AGENTS.md, principles 2 and 4).
 
 Execution and status are read from every signal the document prints and must agree:
 
-* ``executed`` is ``True`` for a signature (``/s/ Name``) or a status of "Executed", and
-  ``False`` for "not signed", "unsigned draft", "NOT EXECUTED" or "Issued unsigned". Both
-  kinds of signal on one document leave it ``None``.
+* ``executed`` is ``True`` for an explicit execution status or evidence of both parties'
+  signatures. Explicitly unsigned or pending execution is ``False``. Contradictory
+  execution signals leave it ``None``.
 * ``status`` comes from the status field, the revision history row of this revision and
   any hold or cancellation notice. Disagreement leaves it ``None``.
 """
@@ -74,6 +74,7 @@ DATE_LABELS = (
     "Dated",
     "Date",
 )
+EFFECTIVE_DATE_LABELS = ("Effective date", "Date effective")
 STATUS_LABELS = ("Status", "PO status", "Order status")
 SUPPLIER_LABELS = ("Vendor", "Seller", "Supplier", "Vendor name", "Supplier name", "Manufacturer")
 PACKAGE_LABELS = ("Package", "Equipment", "Package tag", "Equipment tag")
@@ -100,6 +101,7 @@ OTHER_LABELS = (
 KNOWN_LABELS = (
     *PO_NUMBER_LABELS,
     *REVISION_LABELS,
+    *EFFECTIVE_DATE_LABELS,
     *DATE_LABELS,
     *STATUS_LABELS,
     *SUPPLIER_LABELS,
@@ -118,10 +120,15 @@ _INLINE_REVISION = re.compile(
     + r"\s*(?P<value>\d{1,3}|[A-Z])\b(?![\w-])"
 )
 _INLINE_DATED = re.compile(
-    _LABEL.format(r"\b(?:dated|date issued|issue date)\s*:?") + r"\s*(?P<value>.+)"
+    _LABEL.format(r"\b(?:dated|date issued|issue date|revision date|amendment date)\s*:?")
+    + r"\s*(?P<value>.+)"
+)
+_INLINE_EFFECTIVE = re.compile(
+    _LABEL.format(r"^(?:effective date|date effective)\s*:?") + r"\s*(?P<value>.+)"
 )
 _INLINE_STATUS = re.compile(
-    _LABEL.format(r"^(?:po\s+|order\s+)?status\s*:") + r"\s*(?P<value>[A-Za-z][A-Za-z ]*?)\s*$"
+    _LABEL.format(r"^(?:po\s+|order\s+)?status\s*:")
+    + r"\s*(?P<value>[A-Za-z][A-Za-z ]*?)[\s.,;:]*$"
 )
 _SUPERSEDES = re.compile(
     _LABEL.format(r"\bsupersed(?:es|ing)\s+(?:revision|rev\.?|amendment)(?:\s*no\.?)?\s*")
@@ -140,6 +147,9 @@ _CURRENCY_SYMBOLS = {"$": "USD", "€": "EUR", "₹": "INR", "£": "GBP"}
 _STATUS_WORDS: dict[str, tuple[PoStatus, bool | None]] = {
     "executed": (PoStatus.ACTIVE, True),
     "signed": (PoStatus.ACTIVE, True),
+    "fully executed": (PoStatus.ACTIVE, True),
+    "signed by both parties": (PoStatus.ACTIVE, True),
+    "countersigned": (PoStatus.ACTIVE, True),
     "issued": (PoStatus.ACTIVE, None),
     "active": (PoStatus.ACTIVE, None),
     "open": (PoStatus.ACTIVE, None),
@@ -148,6 +158,7 @@ _STATUS_WORDS: dict[str, tuple[PoStatus, bool | None]] = {
     "unsigned": (PoStatus.ACTIVE, False),
     "draft": (PoStatus.ACTIVE, False),
     "not executed": (PoStatus.ACTIVE, False),
+    "not fully executed": (PoStatus.ACTIVE, False),
     "on hold": (PoStatus.ON_HOLD, None),
     "hold": (PoStatus.ON_HOLD, None),
     "suspended": (PoStatus.ON_HOLD, None),
@@ -157,6 +168,13 @@ _STATUS_WORDS: dict[str, tuple[PoStatus, bool | None]] = {
     "voided": (PoStatus.CANCELLED, None),
 }
 """Status words: the commercial state they print and what they say about execution."""
+
+_HISTORY_STATUS = re.compile(
+    r"(?<!\S)(?P<value>"
+    + "|".join(map(re.escape, sorted(_STATUS_WORDS, key=len, reverse=True)))
+    + r")[\s.,;:]*$",
+    re.IGNORECASE,
+)
 
 _NOTICES = re.compile(
     r"^(?P<value>NOTICE OF HOLD|ON HOLD|NOTICE OF CANCELLATION|CANCELLED|CANCELED|VOID)\b"
@@ -169,10 +187,19 @@ _NOTICE_STATUS = {
     "CANCELED": PoStatus.CANCELLED,
     "VOID": PoStatus.CANCELLED,
 }
-_UNSIGNED = re.compile(
-    r"(?i:\((?:not signed|unsigned(?: draft)?)\)|\bnot executed\b|\bunsigned\b|\bdraft\b)"
+_UNSIGNED = re.compile(r"\b(?:not signed|not executed|unsigned|draft)\b", re.IGNORECASE)
+_SIGNATURE = re.compile(r"/s/\s*[A-Z][\w.'-]*(?:\s+[A-Z][\w.'-]*)+", re.IGNORECASE)
+_PARTY_SIGNATURE = re.compile(
+    r"^(?:(?:awaiting|pending)\s+(?:the\s+)?)?"
+    r"(?P<party>buyer|purchaser|supplier|seller|vendor)(?:['\u2019]s)?\s+"
+    r"(?:(?:counter[ -]?)?signature|(?:not\s+)?signed)\b",
+    re.IGNORECASE,
 )
-_SIGNATURE = re.compile(r"/s/\s*[A-Z][\w.'-]*(?:\s+[A-Z][\w.'-]*)+")
+_PENDING_SIGNATURE = re.compile(
+    r"\b(?:awaiting|pending)\b.*\b(?:counter[ -]?)?signatures?\b"
+    r"|\b(?:counter[ -]?)?signatures?\s*:?\s*(?:is\s+)?(?:pending|awaited)\b",
+    re.IGNORECASE,
+)
 
 
 @dataclass(slots=True)
@@ -220,8 +247,6 @@ def _fallback_execution(text: str) -> bool | None:
     if label_of(text) not in _MODEL_EXECUTION_LABELS:
         return None
     wording = normalize_label(labelled_value(text))
-    if wording in {"signed by both parties", "fully executed", "countersigned"}:
-        return True
     status = _STATUS_WORDS.get(wording)
     return status[1] if status is not None else None
 
@@ -322,31 +347,60 @@ def _revisions(reader: FieldReader) -> list[Signal[str]]:
     return signals
 
 
-def _first_date(where: Located) -> Signal[date] | None:
-    for printed, value in find_dates(where.text):
-        if isinstance(value, date):
-            return Signal(value, printed, where)
-    return None
+def _date_values(
+    reader: FieldReader, labels: tuple[str, ...], inline: re.Pattern[str]
+) -> list[Located]:
+    return reader.text.cell_values(labels) + [
+        Located(m["value"], line.page, line.located.bbox)
+        for m, line in reader.text.line_matches(inline)
+    ]
 
 
 def _revision_date(reader: FieldReader) -> Grounded[date] | None:
-    candidates = [_first_date(v) for v in reader.text.cell_values(DATE_LABELS)]
-    candidates += [
-        _first_date(Located(m.group("value"), line.page, line.located.bbox))
-        for m, line in reader.text.line_matches(_INLINE_DATED)
-    ]
-    found = [c for c in candidates if c is not None]
-    if not found:
+    effective = _date_values(reader, EFFECTIVE_DATE_LABELS, _INLINE_EFFECTIVE)
+    values = effective or _date_values(reader, DATE_LABELS, _INLINE_DATED)
+    signals: list[Signal[date | str]] = []
+    for where in values:
+        dates = find_dates(where.text)
+        if dates:
+            printed, day = dates[0]
+            signals.append(Signal(day, printed, where))
+        elif effective:
+            signals.append(Signal("not a date", where.text, where))
+    signals = reader.legible(signals)
+    date_signals: list[Signal[date]] = []
+    for signal in signals:
+        if isinstance(signal.value, date):
+            date_signals.append(Signal(signal.value, signal.printed, signal.where))
+        else:
+            observation = reader.keep(signal.printed, signal.printed, signal.where, "revision_date")
+            if observation is not None:
+                reader.issues.append(
+                    ExtractionIssue(
+                        doc_id=reader.doc_id,
+                        field="revision_date",
+                        reason="ambiguous"
+                        if signal.value.startswith("ambiguous:")
+                        else "unreadable",
+                        detail=f"{observation.value}: {signal.value}",
+                        page=observation.evidence.page,
+                        evidence=(observation.evidence,),
+                    )
+                )
+            # The labelled date is present. A fallback must preserve the issue.
+            return None
+    if not date_signals:
         reader.issue("revision_date", "missing")
         return None
-    first = found[0]
+    first = date_signals[0]
     return reader.keep(first.value, first.printed, first.where, "revision_date")
 
 
-def _history_rows(reader: FieldReader, revision: str) -> list[tuple[str, str, Located]]:
-    """``(description, status word, where)`` for this revision's row in the revision
-    history, from a revisions table or from history lines (``Amendment 00 ...``)."""
-    rows: list[tuple[str, str, Located]] = []
+def _history_rows(
+    reader: FieldReader, revision: str
+) -> list[tuple[Located | None, Located | None]]:
+    """The description and status of this revision, each at its printed location."""
+    rows: list[tuple[Located | None, Located | None]] = []
     for table in reader.text.tables:
         rev_col = next(
             (c.index for c in table.columns if c.role and c.role.value == "revision"), None
@@ -365,12 +419,9 @@ def _history_rows(reader: FieldReader, revision: str) -> list[tuple[str, str, Lo
                 continue
             desc = row[desc_col] if desc_col is not None else None
             status = row[status_col] if status_col is not None else None
-            where = Located(
-                desc.text if desc else "",
-                table.page,
-                (desc.text_bbox or desc.bbox) if desc else rev.bbox,
+            rows.append(
+                (located(table, desc) if desc else None, located(table, status) if status else None)
             )
-            rows.append((desc.text if desc else "", status.text if status else "", where))
     for line in reader.text.lines:
         match = _HISTORY_LINE.match(line.text)
         if match is None or normalize_revision(match.group("rev")) != revision:
@@ -380,25 +431,35 @@ def _history_rows(reader: FieldReader, revision: str) -> list[tuple[str, str, Lo
         if not dates or not rest.startswith(dates[0][0]):
             continue
         body = rest[len(dates[0][0]) :].strip(" ,")
-        word = next(
+        status_match = _HISTORY_STATUS.search(body)
+        description = body[: status_match.start()].strip() if status_match else body
+        # With terminal punctuation, separate the status from a sentence ending in
+        # a status word, such as "Once this amendment is executed."
+        if (
+            status_match
+            and body[status_match.end("value") :].strip()
+            and description
+            and not description.endswith(("-", "\N{EN DASH}", "—", "|", ":", ";"))
+        ):
+            status_match = None
+            description = body
+        where = line.located
+        rows.append(
             (
-                w
-                for w in sorted(_STATUS_WORDS, key=len, reverse=True)
-                if body.lower().endswith(" " + w)
-            ),
-            None,
+                Located(description, where.page, where.bbox) if description else None,
+                Located(status_match["value"], where.page, where.bbox) if status_match else None,
+            )
         )
-        description = body[: len(body) - len(word)].strip() if word else body
-        status = body[len(body) - len(word) :] if word else ""
-        rows.append((description, status, line.located))
     return rows
 
 
 def _status_and_execution(
-    reader: FieldReader, history: list[tuple[str, str, Located]]
-) -> tuple[Grounded[PoStatus] | None, Grounded[bool] | None]:
+    reader: FieldReader, history: list[tuple[Located | None, Located | None]]
+) -> tuple[Grounded[PoStatus] | None, dict[str, Grounded[bool] | None]]:
     statuses: list[Signal[PoStatus]] = []
     executions: list[Signal[bool]] = []
+    buyer_signatures: list[Signal[bool]] = []
+    supplier_signatures: list[Signal[bool]] = []
 
     def word_signal(printed: str, where: Located) -> None:
         meaning = _STATUS_WORDS.get(normalize_label(printed))
@@ -413,9 +474,9 @@ def _status_and_execution(
         word_signal(value.text.strip(), value)
     for match, line in reader.text.line_matches(_INLINE_STATUS):
         word_signal(match.group("value"), line.located)
-    for _, status_word, where in history:
+    for _, status_word in history:
         if status_word:
-            word_signal(status_word, Located(status_word, where.page, where.bbox))
+            word_signal(status_word.text, status_word)
     history_regions = [
         (table.page, table.bbox)
         for table in reader.text.tables
@@ -428,14 +489,35 @@ def _status_and_execution(
         if match := _NOTICES.match(line.text):
             printed = match.group("value")
             statuses.append(Signal(_NOTICE_STATUS[printed], printed, line.located))
-        for match in _SIGNATURE.finditer(line.text):
-            executions.append(Signal(True, match.group(0), line.located))
-        for match in _UNSIGNED.finditer(line.text):
-            executions.append(Signal(False, match.group(0), line.located))
+        unsigned = bool(_UNSIGNED.search(line.text) or _PENDING_SIGNATURE.search(line.text))
+        if unsigned:
+            executions.append(Signal(False, line.text, line.located))
+        party = _PARTY_SIGNATURE.match(line.text)
+        if party and (unsigned or _SIGNATURE.search(line.text)):
+            signals = (
+                buyer_signatures
+                if party["party"].lower() in {"buyer", "purchaser"}
+                else supplier_signatures
+            )
+            signals.append(Signal(not unsigned, line.text, line.located))
+
+    buyer = reader.agreed("buyer_signature", buyer_signatures) if buyer_signatures else None
+    supplier = (
+        reader.agreed("supplier_signature", supplier_signatures) if supplier_signatures else None
+    )
+    bilateral = (
+        min((buyer, supplier), key=lambda signature: signature.confidence)
+        if buyer and buyer.value and supplier and supplier.value
+        else None
+    )
+    # Check explicit statuses and the pair of signatures against any negative evidence.
+    if bilateral and any(not s.value for s in executions):
+        signal = buyer_signatures[0]
+        executions.append(signal)
+    executed = reader.agreed("executed", executions) if executions or not bilateral else bilateral
 
     status = reader.agreed("status", statuses)
-    executed = reader.agreed("executed", executions)
-    return status, executed
+    return status, {"executed": executed, "buyer_signature": buyer, "supplier_signature": supplier}
 
 
 def _first_cell(
@@ -567,17 +649,19 @@ def extract_purchase_order(
     if catalog is None:
         reader.issue("attributes", "no_catalog", "no attribute catalog matches the labels")
     history = _history_rows(reader, revision.value)
-    status, executed = _status_and_execution(reader, history)
-    summary = next(((d, w) for d, _, w in history if d), None)
+    status, execution = _status_and_execution(reader, history)
+    summary = next((desc for desc, _ in history if desc and desc.text), None)
     record = PoRevision(
         doc_id=doc_id,
         po_number=po_number,
         revision=revision,
         revision_date=_revision_date(reader),
-        executed=executed,
+        executed=execution["executed"],
+        buyer_signature=execution["buyer_signature"],
+        supplier_signature=execution["supplier_signature"],
         status=status,
         supersedes=_supersedes(reader),
-        change_summary=reader.keep(summary[0], summary[0], summary[1], "change_summary")
+        change_summary=reader.keep(summary.text, summary.text, summary, "change_summary")
         if summary
         else None,
         supplier_name=_first_cell(

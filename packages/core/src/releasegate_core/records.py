@@ -134,7 +134,9 @@ class PoRevision(_Record):
     revision: Grounded[str]
     revision_date: Grounded[date] | None = None
     executed: Grounded[bool] | None = None
-    """Signed by both parties. ``None`` when the signature block could not be read."""
+    """Execution evidenced by both parties' signatures or an explicit execution status."""
+    buyer_signature: Grounded[bool] | None = None
+    supplier_signature: Grounded[bool] | None = None
     status: Grounded[PoStatus] | None = None
     supersedes: Grounded[str] | None = None
     """The revision this one names as superseded, when it says so explicitly."""
@@ -145,6 +147,26 @@ class PoRevision(_Record):
     lines: list[PoLine] = Field(default_factory=list[PoLine])
     attributes: dict[str, Grounded[str]] = Field(default_factory=dict[str, Grounded[str]])
     """Release-critical attributes for the package, merged across lines."""
+
+    @property
+    def party_signatures(self) -> tuple[Grounded[bool], ...]:
+        return tuple(s for s in (self.buyer_signature, self.supplier_signature) if s is not None)
+
+    @property
+    def execution(self) -> Grounded[bool] | None:
+        """Return the supported execution status, including for saved PO records."""
+        executed = self.executed
+        if executed is None or not executed.value:
+            return executed
+        signatures = self.party_signatures
+        if any(not s.value for s in signatures):
+            return None
+        # Older extractions saved a bare signature mark as execution evidence.
+        if executed.evidence.quote.lower().startswith("/s/") or any(
+            executed.evidence == s.evidence for s in signatures
+        ):
+            return executed if len(signatures) == 2 else None
+        return executed
 
 
 class SubmittalRevision(_Record):
