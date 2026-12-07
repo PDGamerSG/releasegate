@@ -70,6 +70,7 @@ A package is decided under its project's policy in [`policies/`](policies). Uplo
 | Read PDFs (text layer and Tesseract OCR), emails, spreadsheets, P6 and MS Project schedules, with cited values | Live | `assess_package`, `ingest_documents`, `/try` |
 | Release decision from files: controlling revisions, configuration match, signer authority, review notes, rules R1 to R10 | Live | `assess_package`, `POST /v1/assess` |
 | Release window and priority ranking | Live | `compute_release_window`, `rank_release_priority`, `POST /v1/assess` |
+| Lead-time ranges by equipment type from past quotes, each number a value a cited quote prints; a new quote is checked against them | Live | `estimate_lead_time`, `POST /v1/lead-time`, `releasegate_worker lead-times` |
 | Cited drafts (resubmittal, approval request, RFI, release letter) for a person to send | Live | `draft_actions`, `/drafts` |
 | Release board, package review, evidence viewer, calendar, analytics | Live, on the engine's own output for synthetic Project Alpha | `/board`, `/packages/swgr-a` |
 | Evidence graph and vendor scorecard | Live | `/graph`, `/vendors`, graph MCP tools |
@@ -94,6 +95,7 @@ The Track 01 brief gives Amber the goal of getting the 480 V switchgear package 
 | Approval and review checks | Verifies a signer's authority on the date of approval and finds open review notes that block release. |
 | Release decisions | Runs rules R1–R10 and returns `ready`, `ready_partial`, `blocked` or `needs_human` with a proof trace. For a block or unresolved check, it identifies who must act and the evidence they need. |
 | Release dates and priority | Calculates the latest safe and optimistic release dates from supplier lead times and site requirements. Ranks packages by readiness, days left and schedule impact. |
+| Lead-time ranges | Pools past supplier quotes by equipment type, clock basis and week type. Each number of a range is a value a cited quote prints, and fewer than five quotes give a hand-off, not a number. Flags a new quote that is shorter than nine in ten past ones. |
 | Evidence viewer and graph | Opens highlighted source passages from the release board and traces document revisions, vendors and correspondence across the synthetic projects. |
 | Drafts and calendar | Prepares cited release letters, approval requests, resubmittal requests and RFIs for human review. Publishes release and follow-up dates as an iCalendar feed. |
 

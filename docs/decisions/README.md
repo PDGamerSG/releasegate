@@ -57,3 +57,4 @@ The cases or measurements that will show the decision was right, or wrong.
 | [0012](0012-release-evidence-packet.md) | Release evidence packet | Accepted |
 | [0013](0013-ocr-tesseract.md) | OCR through Tesseract, not PaddleOCR | Accepted |
 | [0014](0014-private-model-provider.md) | A local model provider through Ollama | Accepted |
+| [0015](0015-lead-time-ranges.md) | Lead-time ranges from past quotes, as cited order statistics | Accepted |

@@ -31,6 +31,6 @@ Property tests (`hypothesis`) check that adding then subtracting workdays is the
 - With `target`, that package's own quote is left out of the ranges and compared with the others. When at least nine in ten state a longer lead time, the buyer gets a hand-off to confirm the quote with the supplier. The release window still uses the package's own quote.
 - Confidence is the lowest reading confidence of the values used, times the extraction-method factor, times `(n - 1) / (n + 1)`: a lower bound, for any distribution, on the chance that one more quote falls between the shortest and the longest of `n`.
 
-`back_test(LeadTimeRequest)` leaves each quote out in turn and reports how often the range of the others held for it (`lead-times --back-test`).
+`back_test(LeadTimeRequest)` holds each project out in turn and reports how often the range built from the other projects held for its quotes (`lead-times --back-test`). On the six synthetic projects, 26 of 36 held-out quotes were inside the range and 30 were at or under the plan-for figure ([ADR 0015](../../docs/decisions/0015-lead-time-ranges.md)).
 
 Property tests check that the five points are ordered, are printed values and do not depend on input order, and that adding a quote never lowers confidence.
