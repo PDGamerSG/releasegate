@@ -210,3 +210,74 @@ def test_r1_names_the_source_of_execution(annex: Path, bilateral: bool) -> None:
     finding = next(f for f in result.readiness.findings if f.code == "R1.latest_executed")
     assert description in finding.detail.lower()
     assert expected <= {e.quote for e in finding.evidence if e.page == 1 and e.bbox}
+
+
+@pytest.mark.parametrize(
+    ("printed", "revision"),
+    [("03/04/2027", "1"), ("04/08/2026", "0"), ("12/08/2026", "1")],
+)
+def test_ambiguous_po_date_requires_buyer_confirmation(
+    annex: Path, printed: str, revision: str
+) -> None:
+    _order(
+        annex / "order.pdf",
+        revision=revision,
+        issue_date=printed,
+        signatures=("Authorized signature: /s/ Evan Alder", "Supersedes revision 0")
+        if revision == "1"
+        else ("Authorized signature: /s/ Evan Alder",),
+    )
+    result = _assess(annex)
+    assert result.decision is EnvelopeStatus.NEEDS_HUMAN
+    [issue] = [i for i in result.issues if i.field == "revision_date"]
+    assert issue.reason == "ambiguous"
+    assert issue.evidence is not None
+    assert issue.evidence.quote == printed
+    assert issue.evidence.page == 1
+    assert issue.evidence.bbox is not None
+    assert len(issue.evidence.sha256 or "") == 64
+    finding = next(f for f in result.readiness.findings if f.code == "R1.effective_date_ambiguous")
+    assert issue.evidence in finding.evidence
+    assert any(
+        h.rule == "R1" and h.role is Role.BUYER and printed in h.evidence_needed
+        for h in result.readiness.handoffs
+    )
+
+
+def test_future_iso_po_remains_outside_the_as_of_date(annex: Path) -> None:
+    _order(annex / "order.pdf", revision="1", issue_date="2027-04-03")
+    result = _assess(annex)
+    assert result.decision is EnvelopeStatus.NEEDS_HUMAN
+    assert any(f.code == "R1.po_missing" for f in result.readiness.findings)
+
+
+def test_ambiguous_effective_date_is_not_replaced_by_the_issue_date(annex: Path) -> None:
+    _order(annex / "order.pdf", signatures=("Effective date: 12/08/2026",))
+    result = _assess(annex)
+    assert result.decision is EnvelopeStatus.NEEDS_HUMAN
+    finding = next(f for f in result.readiness.findings if f.code == "R1.effective_date_ambiguous")
+    assert any(e.quote == "12/08/2026" and e.bbox for e in finding.evidence)
+
+
+def test_undated_newer_revision_cannot_control(annex: Path) -> None:
+    _order(annex / "order.pdf")
+    _order(annex / "amendment.pdf", revision="1", issue_date=None)
+    result = _assess(annex)
+    assert result.decision is EnvelopeStatus.NEEDS_HUMAN
+    finding = next(f for f in result.readiness.findings if f.code == "R1.effective_date_missing")
+    assert any(e.quote == "1" and e.bbox for e in finding.evidence)
+    assert any(
+        h.rule == "R1"
+        and h.role is Role.BUYER
+        and "effective date of revision 1" in h.evidence_needed
+        for h in result.readiness.handoffs
+    )
+
+
+def test_older_revision_can_lack_date_when_later_dated_order_controls(annex: Path) -> None:
+    _order(annex / "order.pdf", issue_date=None)
+    _order(annex / "amendment.pdf", revision="1")
+    result = _assess(annex)
+    assert result.decision is EnvelopeStatus.READY
+    finding = next(f for f in result.readiness.findings if f.code == "R1.latest_executed")
+    assert "Revision 1" in finding.detail

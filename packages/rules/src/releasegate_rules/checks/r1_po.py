@@ -127,6 +127,7 @@ class ControllingPoExecuted(Rule):
         )
         evidence = collect_evidence(
             [latest.revision.evidence, execution.evidence],
+            [latest.revision_date.evidence] if latest.revision_date else [],
             signatures,
             [latest.status.evidence] if latest.status else [],
         )

@@ -114,6 +114,7 @@ class ExtractionIssue(_Record):
     """For example ``not_grounded``, ``ambiguous``, ``unreadable`` or ``low_confidence``."""
     detail: str | None = None
     page: Annotated[int, Field(ge=1)] | None = None
+    evidence: Evidence | None = None
 
 
 class PoLine(_Record):

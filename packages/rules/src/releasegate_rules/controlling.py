@@ -181,16 +181,43 @@ def _po_keys(revisions: Sequence[PoRevision]) -> list[RevisionKey]:
     ]
 
 
+def _po_date_problems(records: PackageRecords, revision: PoRevision) -> list[Ambiguity]:
+    if revision.revision_date is not None:
+        return []
+    label = f"revision {revision.revision.value} of {revision.po_number.value}"
+    issue = next(
+        (
+            i
+            for i in records.issues
+            if i.doc_id == revision.doc_id and i.field == "revision_date" and i.reason != "missing"
+        ),
+        None,
+    )
+    evidence = [revision.revision.evidence]
+    code = "effective_date_missing" if issue is None else "effective_date_ambiguous"
+    question = f"Please provide a dated copy confirming the effective date of {label}."
+    if issue is None:
+        detail = f"the effective date of {label} is missing from the available evidence"
+    elif issue.evidence is None:
+        detail = f"the effective date of {label} could not be established"
+    else:
+        evidence.append(issue.evidence)
+        quote = issue.evidence.quote
+        detail = f"the effective date of {label} is unclear ({issue.detail or quote})"
+        question = (
+            f"Please confirm the effective date of {label} printed as {quote!r}, using YYYY-MM-DD."
+        )
+    return [Ambiguity(code=code, detail=detail, evidence=evidence, question=question)]
+
+
 def resolve_po(records: PackageRecords, as_of: date) -> PoResolution:
-    known = [
-        r
-        for r in records.po_revisions
-        if _known(r.revision_date.value if r.revision_date else None, as_of)
+    candidates = [
+        r for r in records.po_revisions if r.revision_date is None or r.revision_date.value <= as_of
     ]
-    if not known:
+    if not candidates:
         return PoResolution(status=ResolutionStatus.MISSING)
     numbers: dict[str, list[PoRevision]] = {}
-    for revision in known:
+    for revision in candidates:
         numbers.setdefault(" ".join(revision.po_number.value.upper().split()), []).append(revision)
     active = {
         number: revs
@@ -216,11 +243,19 @@ def resolve_po(records: PackageRecords, as_of: date) -> PoResolution:
         order, f"Which revision of {po_number} is current, and when was each issued?"
     )
     if not order.order:
+        for revision in revisions:
+            ambiguities.extend(_po_date_problems(records, revision))
         return PoResolution(
             status=ResolutionStatus.AMBIGUOUS, po_number=po_number, ambiguities=ambiguities
         )
     ordered = [revisions[i] for i in order.order]
     latest = ordered[-1]
+    if date_problems := _po_date_problems(records, latest):
+        return PoResolution(
+            status=ResolutionStatus.AMBIGUOUS,
+            po_number=po_number,
+            ambiguities=[*ambiguities, *date_problems],
+        )
     controlling = next(
         (
             r
@@ -229,6 +264,9 @@ def resolve_po(records: PackageRecords, as_of: date) -> PoResolution:
         ),
         None,
     )
+    if controlling is not None and (date_problems := _po_date_problems(records, controlling)):
+        ambiguities.extend(date_problems)
+        controlling = None
     if latest.execution is None:
         signature_evidence = [s.evidence for s in latest.party_signatures]
         if latest.executed is not None:
@@ -364,6 +402,8 @@ def resolve_controlling_records(records: PackageRecords, policy: Policy) -> Cont
 _ROLE_FOR = {
     "several_purchase_orders": Role.BUYER,
     "execution_unknown": Role.BUYER,
+    "effective_date_missing": Role.BUYER,
+    "effective_date_ambiguous": Role.BUYER,
     "stamp_revision_unknown": Role.ENGINEER_OF_RECORD,
     "several_submittals": Role.DOCUMENT_CONTROLLER,
 }

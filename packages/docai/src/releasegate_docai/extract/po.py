@@ -74,6 +74,7 @@ DATE_LABELS = (
     "Dated",
     "Date",
 )
+EFFECTIVE_DATE_LABELS = ("Effective date", "Date effective")
 STATUS_LABELS = ("Status", "PO status", "Order status")
 SUPPLIER_LABELS = ("Vendor", "Seller", "Supplier", "Vendor name", "Supplier name", "Manufacturer")
 PACKAGE_LABELS = ("Package", "Equipment", "Package tag", "Equipment tag")
@@ -100,6 +101,7 @@ OTHER_LABELS = (
 KNOWN_LABELS = (
     *PO_NUMBER_LABELS,
     *REVISION_LABELS,
+    *EFFECTIVE_DATE_LABELS,
     *DATE_LABELS,
     *STATUS_LABELS,
     *SUPPLIER_LABELS,
@@ -118,7 +120,11 @@ _INLINE_REVISION = re.compile(
     + r"\s*(?P<value>\d{1,3}|[A-Z])\b(?![\w-])"
 )
 _INLINE_DATED = re.compile(
-    _LABEL.format(r"\b(?:dated|date issued|issue date)\s*:?") + r"\s*(?P<value>.+)"
+    _LABEL.format(r"\b(?:dated|date issued|issue date|revision date|amendment date)\s*:?")
+    + r"\s*(?P<value>.+)"
+)
+_INLINE_EFFECTIVE = re.compile(
+    _LABEL.format(r"^(?:effective date|date effective)\s*:?") + r"\s*(?P<value>.+)"
 )
 _INLINE_STATUS = re.compile(
     _LABEL.format(r"^(?:po\s+|order\s+)?status\s*:") + r"\s*(?P<value>[A-Za-z][A-Za-z ]*?)\s*$"
@@ -332,24 +338,52 @@ def _revisions(reader: FieldReader) -> list[Signal[str]]:
     return signals
 
 
-def _first_date(where: Located) -> Signal[date] | None:
-    for printed, value in find_dates(where.text):
-        if isinstance(value, date):
-            return Signal(value, printed, where)
-    return None
+def _date_values(
+    reader: FieldReader, labels: tuple[str, ...], inline: re.Pattern[str]
+) -> list[Located]:
+    return reader.text.cell_values(labels) + [
+        Located(m["value"], line.page, line.located.bbox)
+        for m, line in reader.text.line_matches(inline)
+    ]
 
 
 def _revision_date(reader: FieldReader) -> Grounded[date] | None:
-    candidates = [_first_date(v) for v in reader.text.cell_values(DATE_LABELS)]
-    candidates += [
-        _first_date(Located(m.group("value"), line.page, line.located.bbox))
-        for m, line in reader.text.line_matches(_INLINE_DATED)
-    ]
-    found = [c for c in candidates if c is not None]
-    if not found:
+    effective = _date_values(reader, EFFECTIVE_DATE_LABELS, _INLINE_EFFECTIVE)
+    values = effective or _date_values(reader, DATE_LABELS, _INLINE_DATED)
+    signals: list[Signal[date | str]] = []
+    for where in values:
+        dates = find_dates(where.text)
+        if dates:
+            printed, day = dates[0]
+            signals.append(Signal(day, printed, where))
+        elif effective:
+            signals.append(Signal("not a date", where.text, where))
+    signals = reader.legible(signals)
+    date_signals: list[Signal[date]] = []
+    for signal in signals:
+        if isinstance(signal.value, date):
+            date_signals.append(Signal(signal.value, signal.printed, signal.where))
+        else:
+            observation = reader.keep(signal.printed, signal.printed, signal.where, "revision_date")
+            if observation is not None:
+                reader.issues.append(
+                    ExtractionIssue(
+                        doc_id=reader.doc_id,
+                        field="revision_date",
+                        reason="ambiguous"
+                        if signal.value.startswith("ambiguous:")
+                        else "unreadable",
+                        detail=f"{observation.value}: {signal.value}",
+                        page=observation.evidence.page,
+                        evidence=observation.evidence,
+                    )
+                )
+            # The labelled date is present. A fallback must preserve the issue.
+            return None
+    if not date_signals:
         reader.issue("revision_date", "missing")
         return None
-    first = found[0]
+    first = date_signals[0]
     return reader.keep(first.value, first.printed, first.where, "revision_date")
 
 

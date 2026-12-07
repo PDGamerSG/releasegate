@@ -809,6 +809,17 @@
           "title": "Doc Id",
           "type": "string"
         },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "field": {
           "minLength": 1,
           "title": "Field",
