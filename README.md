@@ -27,7 +27,7 @@ The repository contains a release board, a deterministic rules engine, a REST AP
 
 Use any of these four paths to ask *"What changed, can I release it, and which pages prove it?"*
 
-1. **In the browser.** Open [Try your own package](https://releasegate.pallabdas.me/try), pick a project policy, give the package tag and upload the package's files with its project's files (contract, authority matrix, schedule). The page shows the decision, every failing or unresolved rule with the quoted text and page that prove it, who must act, the release window and the drafted requests. Nothing is stored or sent. The hosted API sleeps when idle, so the first upload can take about a minute.
+1. **In the browser.** Open [Try your own package](https://releasegate.pallabdas.me/try), pick a project policy, give the package tag and upload the package's files with its project's files (contract, authority matrix, schedule). With no documents to hand, choose a synthetic sample package and press **Load sample files**, then remove a file, such as the latest purchase order revision or the reviewed submittal, and decide again. The page shows the decision, every failing or unresolved rule with the quoted text and page that prove it, who must act, the release window and the drafted requests. Nothing is stored or sent. The hosted API sleeps when idle, so the first upload can take about a minute.
 2. **From a local folder.** Run this command from the repository root with `uv` installed.
 
    ```bash
