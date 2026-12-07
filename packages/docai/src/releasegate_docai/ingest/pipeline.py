@@ -553,7 +553,7 @@ def _schedule(
                     reason="conflicting",
                     detail=f"Activity {code} ({first.name.value}) has conflicting required-on-site "
                     f"dates ({shown}). {dates[0].isoformat()} is used provisionally.",
-                    evidence=list(dict.fromkeys(ros.evidence for ros in dated)),
+                    evidence=tuple(dict.fromkeys(ros.evidence for ros in dated)),
                 )
             )
             continue
@@ -837,7 +837,7 @@ def ingest_envelope(result: IngestResult, *, run_id: str, timing_ms: int = 0) ->
                 status=RuleStatus.UNRESOLVED,
                 code="ingest.schedule_ros_conflict",
                 detail=detail,
-                evidence=conflict.evidence,
+                evidence=list(conflict.evidence),
             )
         )
         handoffs.append(
