@@ -178,6 +178,7 @@ Inputs:
 - `slack_days = latest_release − as_of`. Negative slack means the window has already closed, and the output says by how many days.
 - Every input in the output carries its source. Policy defaults are labeled as `assumption`.
 - An expired quote or a quote with no confirmed validity makes any calculated date provisional. The window returns `needs_human` with a cited buyer hand-off for written supplier confirmation.
+- Conflicting required-on-site dates for the same package activity make the window provisional. Use the earlier date for the estimate, cite the conflicting dates, and ask the scheduler to confirm the current schedule.
 
 ### 7.2 Priority (`rank_release_priority`)
 
