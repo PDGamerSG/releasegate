@@ -11,7 +11,7 @@ These instructions are for anyone writing code here, whether a person or a codin
   4. [`docs/PROGRESS.md`](docs/PROGRESS.md): where the last session stopped. Read it at the start of every session.
   5. [`docs/EXPANSION.md`](docs/EXPANSION.md): how to grow the product once the core is built.
 - **[`docs/SPEC.md`](docs/SPEC.md) is the source of truth.** Read it in full before writing code. If your change conflicts with the spec, either follow the spec or update the spec in the same change and say why in the commit message. Never let them drift apart silently.
-- **The deadline is fixed.** Round 1 closes on **6 December 2026 at 23:45 IST**. Plan to submit by 20:00 IST. Work follows the day plan in [SPEC §20](docs/SPEC.md#20-build-plan). Finish the current day's items before starting later ones.
+- **The deadline is fixed.** Round 1 closes on **8 December 2026 at 11:59 PM** (extended from 6 December; the Devpost update gives no time zone). Plan to submit by 20:00 IST. Work follows the day plan in [SPEC §20](docs/SPEC.md#20-build-plan). Finish the current day's items before starting later ones.
 - **Do not start a later item while an earlier item is broken.** If time runs short, cut features in the order given in SPEC §20. Never cut these:
   - the rules engine
   - citations

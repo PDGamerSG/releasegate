@@ -182,7 +182,7 @@ See [Third-party software](#third-party-software) for the full dependency credit
 |---|---|
 | Challenge | [The Dawn of Superintelligence · Kaya AI Grand Challenge](https://kaya-ai-grand-challenge.devpost.com/) (Edition 2) |
 | Track | **Track 03, Vertical Agents** (a suite of Amber specialists). See [Track 03 coverage](#track-03-coverage). |
-| Round 1 deadline | 6 December 2026, 23:45 IST. Top 10 are announced on 12 December. The live finale is in Mumbai on 17 December. |
+| Round 1 deadline | 8 December 2026, 11:59 PM, extended from 6 December ([Devpost update](https://kaya-ai-grand-challenge.devpost.com/updates)). Top 10 are announced on 12 December. The live finale is in Mumbai on 17 December. |
 | Judging (Round 1) | Accuracy 40%, Customer value 30%, Trustworthiness 20%, Build quality 10%. Judges test with their own realistic inputs. |
 | Full brief | [`research/challenge_brief.md`](research/challenge_brief.md) |
 
