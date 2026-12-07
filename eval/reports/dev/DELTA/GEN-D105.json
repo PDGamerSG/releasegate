@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GS5N8P4DAN580N7X7QWCD",
+  "run_id": "run_01M982AKPGRF179TN00EFWY8TZ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "GEN-D105",
@@ -25,7 +25,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of PO-DEL-2315 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of PO-DEL-2315 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -63,6 +63,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_a68976d1f55237162353eb14",
+      "sha256": "a68976d1f55237162353eb146c2924fd6fdc2a084f592658fd9d3be768fc9ce4",
+      "page": 1,
+      "bbox": [
+       136.89093017578125,
+       127.09968566894531,
+       180.3599395751953,
+       138.7786865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2026-04-20",
       "source": null,
       "method": "native_text"
      }
@@ -1413,7 +1432,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of PO-DEL-2315 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of PO-DEL-2315 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1450,6 +1469,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_a68976d1f55237162353eb14",
+         "sha256": "a68976d1f55237162353eb146c2924fd6fdc2a084f592658fd9d3be768fc9ce4",
+         "page": 1,
+         "bbox": [
+          136.89093017578125,
+          127.09968566894531,
+          180.3599395751953,
+          138.7786865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2026-04-20",
          "source": null,
          "method": "native_text"
         }
@@ -3171,17 +3209,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "e3cd31c7c3b4ed5bf329689663e750814c20b197bb5a02e245d071b765a013ca",
+   "input_hash": "06feeaeccbfa368fc0d446d6b08f7098a0e9215a0de95761975b39595ebfe88d",
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 11,
+  "timing_ms": 14,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GS5NHBRRQZ16JSST94NYW",
+  "run_id": "run_01M982AKPT98DYJWK916TF19E9",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "GEN-D105",
@@ -4961,19 +4999,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GS5NHBRRQZ16JSST94NYX",
+  "run_id": "run_01M982AKQ3JJ0P6N651F7W1R1N",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "GEN-D105",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for GEN-D105 is 23 April 2027, 137 days after 7 December 2026.",
+  "summary": "Provisional deadline 23 April 2027 for GEN-D105. Quote QT-4835 was valid until 29 June 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -5194,19 +5233,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote QT-4835 was valid until 29 June 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 32-38 week lead time in quote QT-4835 still valid?",
-   "rule": null,
-   "due_date": "2027-04-21"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote QT-4835 was valid until 29 June 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 32-38 week lead time in quote QT-4835 still valid?",
-    "rule": null,
-    "due_date": "2027-04-21"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -5265,6 +5304,27 @@
    "factory_calendar": "Delta factory (synthetic)",
    "site_calendar": "Delta site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "06feeaeccbfa368fc0d446d6b08f7098a0e9215a0de95761975b39595ebfe88d",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "06feeaeccbfa368fc0d446d6b08f7098a0e9215a0de95761975b39595ebfe88d",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-02-07",
@@ -5456,7 +5516,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 8,
   "warnings": [
    "Quote QT-4835 was valid until 29 June 2026, so its lead time is no longer confirmed."
   ]

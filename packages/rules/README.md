@@ -20,7 +20,7 @@ Rules never load a policy themselves; it is injected through the context, so one
 
 | Rule | What it checks |
 |---|---|
-| R1 | The latest PO revision has a readable executed status. An unsigned, held or cancelled revision blocks release. |
+| R1 | The latest PO revision has an explicit execution status or cited signatures from both the buyer and supplier. An explicitly unsigned, held or cancelled revision blocks release. |
 | R2 | The review names the latest submittal revision. A confirmed review of an older revision blocks release after supersession. Ambiguous revision evidence needs clarification. |
 | R3 | The stamp's disposition permits fabrication. Unreadable stamps require a clearer copy. A transmittal dated on or before the decision can surface a discrepancy. |
 
@@ -145,7 +145,8 @@ Dates always check the order. When a later revision is dated before an earlier o
 
 **Purchase order.**
 - The *latest* revision is the last in order.
-- The *controlling* revision is the latest *executed* one (SPEC §4.2). When the latest revision is unsigned, an earlier revision controls and R1 fails. When the latest revision's signature could not be read, the chain is ambiguous.
+- The *controlling* revision is the latest executed revision in force (SPEC §4.2). A future date excludes a revision as of the review date. An ambiguous or missing date on a revision that could govern release goes to the buyer for confirmation. An older revision with no date can stay in the history when a later dated revision controls.
+- When the latest revision is unsigned, an earlier executed revision may control and R1 fails. When execution cannot be established, the chain is ambiguous.
 - Revisions dated after `as_of` are not known yet.
 - Two live PO numbers for one package are ambiguous. A fully cancelled PO does not compete.
 - `stopped` reports `on_hold` or `cancelled`.
@@ -324,7 +325,7 @@ The envelope:
 - `result.rules_registered`, `result.confidence_signals`, `result.input_hash` (sha256 of the canonical records, policy and supplied outputs) and `result.policy_source` are included too.
 - `synthetic_data` is true when the records or the policy are synthetic. No model is called, so `model_usage` is empty. The same inputs give the same envelope apart from `run_id` and `timing_ms`, which is what `releasegate_core.replay` checks.
 
-The MCP tool `check_release_readiness` and `POST /v1/readiness` take a `PackageRecords` snapshot and load the project's policy from `policies/`.
+Use MCP `assess_package` or `POST /v1/assess` to run the rules on server-ingested source files. The standalone MCP `check_release_readiness` and `POST /v1/readiness` accept caller snapshots and ask for the original files so the server can verify their citations.
 
 ### Decision (`decision.py`)
 

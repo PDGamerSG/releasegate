@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GV24NCWH50KV7M8YQNGT7",
+  "run_id": "run_01M9828YM65TBCNRMTGEVRQ91N",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E109",
@@ -25,7 +25,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of EPO-2328 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of EPO-2328 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -63,6 +63,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_5e5f8c09395acf174c07af98",
+      "sha256": "5e5f8c09395acf174c07af98dba2cd3fb70d588bbab3286a36039ddef807fbbe",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       216.26327514648438,
+       240.81427001953125,
+       229.603271484375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "June 11, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -1193,7 +1212,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of EPO-2328 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of EPO-2328 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1230,6 +1249,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_5e5f8c09395acf174c07af98",
+         "sha256": "5e5f8c09395acf174c07af98dba2cd3fb70d588bbab3286a36039ddef807fbbe",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          216.26327514648438,
+          240.81427001953125,
+          229.603271484375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "June 11, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -2716,13 +2754,13 @@
     "R10"
    ],
    "confidence_signals": {
-    "reading": 0.89568382,
+    "reading": 0.89658775,
     "methods": [
      "ocr",
      "native_text"
     ],
     "unknown_methods": 0,
-    "document_citations": 32,
+    "document_citations": 33,
     "ungrounded": 0,
     "dropped": 3,
     "assumptions": 0,
@@ -2735,7 +2773,7 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "641c497f05a7ac29a10c56e2b57266441b20bd1f955e1d301e5c6a9270c73602",
+   "input_hash": "32a9ee63f1e22ed9138d05c71482f15226408969b423ded48e97219669b99515",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
@@ -2745,7 +2783,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GV24YS20HJEZ7G35YHQEZ",
+  "run_id": "run_01M9828YMGYXHGJCTAB1CPW0FS",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E109",
@@ -4136,7 +4174,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.90071693,
+      "confidence": 0.91228065,
       "problem": null
      },
      "detail": "Temperature rise match: PO Rev 0 = 65 C average winding rise; approved submittal Rev A = 65 C average winding rise"
@@ -4199,7 +4237,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.8961016100000001,
+      "confidence": 0.9483757,
       "problem": null
      },
      "detail": "BIL match: PO Rev 0 needs at least 95 kV; approved submittal Rev A = 95 kV"
@@ -4325,7 +4363,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.89605896,
+      "confidence": 0.89658775,
       "problem": null
      },
      "detail": "Enclosure match: PO Rev 0 = NEMA 3R; approved submittal Rev A = NEMA 3R"
@@ -4388,7 +4426,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.95819901,
+      "confidence": 0.96643478,
       "problem": null
      },
      "detail": "UL listing match: PO Rev 0 = UL 1062; approved submittal Rev A = UL 1062"
@@ -4577,7 +4615,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.9129689000000001,
+      "confidence": 0.92260612,
       "problem": null
      },
      "detail": "Ship to match: PO Rev 0 = Pad T2, north yard; approved submittal Rev A = Pad T2, north yard"
@@ -4640,7 +4678,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.96454689,
+      "confidence": 0.9654306800000001,
       "problem": null
      },
      "detail": "Documentation match: PO Rev 0 = Certified factory test report copies; approved submittal Rev A = Certified factory test report copies"
@@ -4658,19 +4696,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GV24ZPN4RPD2SGP3JVMKG",
+  "run_id": "run_01M9828YMS16R2PR2M47NBS8MK",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E109",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "The conservative window for XFMR-E109 closed on 13 November 2026, 24 days before 7 December 2026. The optimistic latest safe release, 8 January 2027, is still open.",
+  "summary": "Provisional deadline 13 November 2026 for XFMR-E109. Quote PQ-4864 was valid until 20 August 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -4890,27 +4929,19 @@
   ],
   "handoff": {
    "role": "buyer",
-   "reason": "The conservative window closed: the latest safe release was 13 November 2026, 24 days before 7 December 2026; the shortest quoted lead time still works if the latest safe release is 8 January 2027 or earlier",
-   "evidence_needed": "Written confirmation from the supplier that XFMR-E109 can leave the factory by 2027-07-23, or a revised required-on-site date",
-   "question": "Can XFMR-E109 still leave your factory by 2027-07-23 if we act today (quote PQ-4864)?",
-   "rule": null,
+   "reason": "Quote PQ-4864 was valid until 20 August 2026, so its lead time is no longer confirmed",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
+   "question": "Is the 28-36 week lead time in quote PQ-4864 still valid?",
+   "rule": "quote_validity",
    "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
-    "reason": "The conservative window closed: the latest safe release was 13 November 2026, 24 days before 7 December 2026; the shortest quoted lead time still works if the latest safe release is 8 January 2027 or earlier",
-    "evidence_needed": "Written confirmation from the supplier that XFMR-E109 can leave the factory by 2027-07-23, or a revised required-on-site date",
-    "question": "Can XFMR-E109 still leave your factory by 2027-07-23 if we act today (quote PQ-4864)?",
-    "rule": null,
-    "due_date": "2026-12-07"
-   },
-   {
-    "role": "buyer",
     "reason": "Quote PQ-4864 was valid until 20 August 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 28-36 week lead time in quote PQ-4864 still valid?",
-    "rule": null,
+    "rule": "quote_validity",
     "due_date": "2026-12-07"
    }
   ],
@@ -4970,6 +5001,27 @@
    "factory_calendar": "Epsilon factory (synthetic)",
    "site_calendar": "Epsilon site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "32a9ee63f1e22ed9138d05c71482f15226408969b423ded48e97219669b99515",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "32a9ee63f1e22ed9138d05c71482f15226408969b423ded48e97219669b99515",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2027-08-25",
@@ -5161,7 +5213,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 8,
   "warnings": [
    "Quote PQ-4864 was valid until 20 August 2026, so its lead time is no longer confirmed."
   ]

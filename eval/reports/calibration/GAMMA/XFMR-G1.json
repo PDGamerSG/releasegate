@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GT0E7AFESBJ833827JW6C",
+  "run_id": "run_01M98272DYDYX6J3H3FM58RGG8",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "XFMR-G1",
@@ -24,7 +24,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of OPO-G-0415 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of OPO-G-0415 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -62,6 +62,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_5c5f94b53c91af58d6d4ca83",
+      "sha256": "5c5f94b53c91af58d6d4ca83bdd2277bd53a1abb99dd154181ab5eb6b847d6a8",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       231.76327514648438,
+       235.81427001953125,
+       245.103271484375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "May 4, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -1452,7 +1471,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of OPO-G-0415 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of OPO-G-0415 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1489,6 +1508,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_5c5f94b53c91af58d6d4ca83",
+         "sha256": "5c5f94b53c91af58d6d4ca83bdd2277bd53a1abb99dd154181ab5eb6b847d6a8",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          231.76327514648438,
+          235.81427001953125,
+          245.103271484375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "May 4, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -3274,17 +3312,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "77f5d092a11989edee11fa6d4c9b1e3f4c7c0ac4829ea7c0a63deec823e6ba6d",
+   "input_hash": "4e67b55fb7b2c416b25f8887c74c55bbc0d81a9bc75942a3afc688c6fabf55e1",
    "policy_source": "policies/gamma.yaml"
   },
   "model_usage": [],
-  "timing_ms": 6,
+  "timing_ms": 7,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GT0ECC4ZVKBVZKDRWGXVD",
+  "run_id": "run_01M98272E40FRVDBJQGBD41JME",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "XFMR-G1",
@@ -5236,19 +5274,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GT0ECC4ZVKBVZKDRWGXVE",
+  "run_id": "run_01M98272E9DZ5D6PX5GARTHE8R",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "XFMR-G1",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "The conservative window for XFMR-G1 closed on 10 November 2026, 27 days before 7 December 2026. The optimistic latest safe release, 8 December 2026, is still open.",
+  "summary": "Provisional deadline 10 November 2026 for XFMR-G1. Quote TR-6620 was valid until 6 July 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -5468,27 +5507,19 @@
   ],
   "handoff": {
    "role": "buyer",
-   "reason": "The conservative window closed: the latest safe release was 10 November 2026, 27 days before 7 December 2026; the shortest quoted lead time still works if the latest safe release is 8 December 2026 or earlier",
-   "evidence_needed": "Written confirmation from the supplier that XFMR-G1 can leave the factory by 2027-05-17, or a revised required-on-site date",
-   "question": "Can XFMR-G1 still leave your factory by 2027-05-17 if we act today (quote TR-6620)?",
-   "rule": null,
+   "reason": "Quote TR-6620 was valid until 6 July 2026, so its lead time is no longer confirmed",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
+   "question": "Is the 22-26 week lead time in quote TR-6620 still valid?",
+   "rule": "quote_validity",
    "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
-    "reason": "The conservative window closed: the latest safe release was 10 November 2026, 27 days before 7 December 2026; the shortest quoted lead time still works if the latest safe release is 8 December 2026 or earlier",
-    "evidence_needed": "Written confirmation from the supplier that XFMR-G1 can leave the factory by 2027-05-17, or a revised required-on-site date",
-    "question": "Can XFMR-G1 still leave your factory by 2027-05-17 if we act today (quote TR-6620)?",
-    "rule": null,
-    "due_date": "2026-12-07"
-   },
-   {
-    "role": "buyer",
     "reason": "Quote TR-6620 was valid until 6 July 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 22-26 week lead time in quote TR-6620 still valid?",
-    "rule": null,
+    "rule": "quote_validity",
     "due_date": "2026-12-07"
    }
   ],
@@ -5548,6 +5579,27 @@
    "factory_calendar": "Gamma factory (synthetic)",
    "site_calendar": "Gamma site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "4e67b55fb7b2c416b25f8887c74c55bbc0d81a9bc75942a3afc688c6fabf55e1",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "4e67b55fb7b2c416b25f8887c74c55bbc0d81a9bc75942a3afc688c6fabf55e1",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2027-06-21",
@@ -5739,7 +5791,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 4,
   "warnings": [
    "Quote TR-6620 was valid until 6 July 2026, so its lead time is no longer confirmed."
   ]

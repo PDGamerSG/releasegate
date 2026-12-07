@@ -73,3 +73,51 @@ def test_a_failed_reading_is_not_cached(monkeypatch: pytest.MonkeyPatch) -> None
     assert ocr.recognize_page("f" * 64, 1, 300, lambda: b"one") == []
     assert ocr.recognize_page("f" * 64, 1, 300, lambda: b"two") == []
     assert calls == [b"one", b"two"]
+
+
+def _word(text: str, confidence: float, left: int = 100, width: int = 60) -> ocr.OcrWord:
+    return ocr.OcrWord(
+        left=left,
+        top=200,
+        width=width,
+        height=20,
+        text=text,
+        confidence=confidence,
+        block=0,
+        line=0,
+    )
+
+
+def test_an_agreeing_second_reading_raises_confidence() -> None:
+    (merged,) = ocr.merge_agreeing([_word("3125", 0.63)], [_word("3125", 0.91, left=102)])
+    assert merged.text == "3125"
+    assert merged.confidence == 0.91
+    assert (merged.left, merged.width) == (100, 60)
+
+
+@pytest.mark.parametrize(
+    "second",
+    [
+        [_word("3126", 0.99)],  # different text
+        [_word("3125", 0.99, left=400)],  # different place
+        [_word("3125", 0.40)],  # less certain
+        [],  # nothing read
+    ],
+    ids=["other-text", "other-box", "lower", "empty"],
+)
+def test_a_disagreeing_second_reading_changes_nothing(second: list[ocr.OcrWord]) -> None:
+    first = _word("3125", 0.63)
+    assert ocr.merge_agreeing([first], second) == [first]
+
+
+def test_a_failed_second_reading_keeps_the_first(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[str] = []
+
+    def fake(binary: str, png: bytes, psm: str) -> list[ocr.OcrWord] | None:
+        calls.append(psm)
+        return [_word("3125", 0.63)] if psm == ocr.PRIMARY_PSM else None
+
+    monkeypatch.setattr(ocr, "tesseract_path", lambda: "tesseract")
+    monkeypatch.setattr(ocr, "_run", fake)
+    assert ocr.recognize(b"png") == [_word("3125", 0.63)]
+    assert calls == [ocr.PRIMARY_PSM, ocr.AGREEMENT_PSM]

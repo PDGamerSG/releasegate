@@ -29,6 +29,7 @@ def make_engine(
     return create_engine(
         target,
         echo=settings.database_echo if echo is None else echo,
+        hide_parameters=True,
         pool_pre_ping=True,
         future=True,
         connect_args=connect_args,

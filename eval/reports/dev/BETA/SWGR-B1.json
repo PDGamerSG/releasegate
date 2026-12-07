@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GS181AF1CW3SB6VJZ49S3",
+  "run_id": "run_01M982AEMWWJFADFM65Z7FS9DV",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "SWGR-B1",
@@ -26,7 +26,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of PO-BETA-2002 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of PO-BETA-2002 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -64,6 +64,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_cba697ce0f9f18235b6736c9",
+      "sha256": "cba697ce0f9f18235b6736c937d06944159e9c7c74696f96b2d223185cecb631",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       282.9365539550781,
+       240.81427001953125,
+       296.27655029296875
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "May 18, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -1603,7 +1622,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of PO-BETA-2002 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of PO-BETA-2002 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1640,6 +1659,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_cba697ce0f9f18235b6736c9",
+         "sha256": "cba697ce0f9f18235b6736c937d06944159e9c7c74696f96b2d223185cecb631",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          282.9365539550781,
+          240.81427001953125,
+          296.27655029296875
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "May 18, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -3622,7 +3660,7 @@
      "email"
     ],
     "unknown_methods": 0,
-    "document_citations": 50,
+    "document_citations": 51,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
@@ -3635,17 +3673,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "350fd66c16ea0dca21001dcd6fa978b9067944826b2af6d3c537e7e2f04d9fcf",
+   "input_hash": "7c1de3673e1fe9c1c99997860fa9df6c76e051fb0ff392e6bc3206c2b1231440",
    "policy_source": "policies/beta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 48,
+  "timing_ms": 9,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GS19FWJQ4F73S4WBFC78M",
+  "run_id": "run_01M982AEN3E6FWRWJS3SPGQ6S4",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "SWGR-B1",
@@ -5987,19 +6025,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GS19FWJQ4F73S4WBFC78N",
+  "run_id": "run_01M982AEN93WYHEBTP484XDQRN",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "SWGR-B1",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for SWGR-B1 is 12 December 2026, 5 days after 7 December 2026.",
+  "summary": "Provisional deadline 12 December 2026 for SWGR-B1. Quote SG-24-1180 was valid until 20 July 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -6220,19 +6259,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote SG-24-1180 was valid until 20 July 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 36-40 week lead time in quote SG-24-1180 still valid?",
-   "rule": null,
-   "due_date": "2026-12-09"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote SG-24-1180 was valid until 20 July 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 36-40 week lead time in quote SG-24-1180 still valid?",
-    "rule": null,
-    "due_date": "2026-12-09"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -6291,6 +6330,27 @@
    "factory_calendar": "Beta factory (synthetic)",
    "site_calendar": "Beta site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "7c1de3673e1fe9c1c99997860fa9df6c76e051fb0ff392e6bc3206c2b1231440",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "7c1de3673e1fe9c1c99997860fa9df6c76e051fb0ff392e6bc3206c2b1231440",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2027-10-04",
@@ -6482,7 +6542,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 5,
   "warnings": [
    "Quote SG-24-1180 was valid until 20 July 2026, so its lead time is no longer confirmed."
   ]

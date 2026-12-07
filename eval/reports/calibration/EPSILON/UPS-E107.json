@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GTTG84RBARH9FAY3DDBCX",
+  "run_id": "run_01M9828HN89A2GMEV52SS631RC",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E107",
@@ -25,7 +25,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of EPO-2322 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of EPO-2322 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -63,6 +63,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bac3895fc5af5fa1a5a64be7",
+      "sha256": "bac3895fc5af5fa1a5a64be7d6b8f78be43a02a510e45b0028565210aada342d",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       77.66287231445312,
+       240.81427001953125,
+       91.00286865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "June 18, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -1249,7 +1268,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of EPO-2322 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of EPO-2322 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1286,6 +1305,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bac3895fc5af5fa1a5a64be7",
+         "sha256": "bac3895fc5af5fa1a5a64be7d6b8f78be43a02a510e45b0028565210aada342d",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          77.66287231445312,
+          240.81427001953125,
+          91.00286865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "June 18, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -2809,7 +2847,7 @@
      "spreadsheet"
     ],
     "unknown_methods": 0,
-    "document_citations": 33,
+    "document_citations": 34,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
@@ -2822,17 +2860,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "858264a0e024c66d8ab34ee0462dc7b21e3b1715bbc65d1b0a3ff19d6f608975",
+   "input_hash": "e634d4758539481479e8bbf094ffd313caa0448552ef03aec9a49c0beeeb4321",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 10,
+  "timing_ms": 12,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GTTGHV4E60TARH17FH186",
+  "run_id": "run_01M9828HNJ3VC32FTAN8DN7ZBC",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E107",
@@ -4240,19 +4278,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GTTGHV4E60TARH17FH187",
+  "run_id": "run_01M9828HNVA1Z8PABN6C0GP5G1",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E107",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for UPS-E107 is 19 July 2027, 224 days after 7 December 2026.",
+  "summary": "Provisional deadline 19 July 2027 for UPS-E107. Quote OFFER-4850 was valid until 27 August 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -4473,19 +4512,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote OFFER-4850 was valid until 27 August 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 30-34 week lead time in quote OFFER-4850 still valid?",
-   "rule": null,
-   "due_date": "2027-07-16"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote OFFER-4850 was valid until 27 August 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 30-34 week lead time in quote OFFER-4850 still valid?",
-    "rule": null,
-    "due_date": "2027-07-16"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -4544,6 +4583,27 @@
    "factory_calendar": "Epsilon factory (synthetic)",
    "site_calendar": "Epsilon site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "e634d4758539481479e8bbf094ffd313caa0448552ef03aec9a49c0beeeb4321",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "e634d4758539481479e8bbf094ffd313caa0448552ef03aec9a49c0beeeb4321",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-04-05",
@@ -4735,7 +4795,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 8,
   "warnings": [
    "Quote OFFER-4850 was valid until 27 August 2026, so its lead time is no longer confirmed."
   ]

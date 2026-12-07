@@ -34,13 +34,13 @@ Use any of these four paths to ask *"What changed, can I release it, and which p
    uv run releasegate check data/synthetic/ALPHA/SWGR-A --project-id ALPHA --package-id SWGR-A --as-of 2026-12-07
    ```
 
-   The sample returns `blocked` with the R5 citations, the hand-off to the engineer of record, the release window and unsent drafts. For your own package, supply its folder and put any shared contract, authority or schedule files in a sibling `project/` folder, or include them directly in the package folder. Omit `--as-of` to use today. Add `--json` for the full assessment, `--package-type` if the equipment type needs to be specified, or `--synthetic-data` to label copied sample files. `just check` accepts the same arguments. The exit code is 0 for `ready`, 1 for `blocked`, `needs_human` or `ready_partial`, and 2 for a usage error.
+   The sample returns `blocked` with the R5 citations, the hand-off to the engineer of record, the release window and unsent drafts. For your own package, supply its folder and put any shared contract, authority or schedule files in a sibling `project/` folder, or include them directly in the package folder. Omit `--as-of` to use today. Add `--json` for the full assessment, `--package-type` if the equipment type needs to be specified, or `--synthetic-data` to label copied sample files. `just check` accepts the same arguments. The exit code is 0 for `ready` with a firm release window, 1 for any other assessment result (including a provisional window), and 2 for a usage error.
 3. **Through MCP, with one command.** `just demo` (or `uv run python scripts/demo_switchgear.py`) starts the MCP server over stdio and calls `assess_package` three times on switchgear SWGR-A. Expected output, abridged:
 
    ```text
    [approved] PO Rev 0 to Rev 2 match the approved 3200 A submittal
      decision: READY  (expected ready)  model cost: $0.0000
-     release window: latest 2026-12-16, slack 9 days
+     release window: Provisional deadline 16 December 2026 for SWGR-A. Quote Q-SG-2231 was valid until 10 July 2026, so its lead time is no longer confirmed.
    [changed] PO Rev 3 raises the rating to 4000 A after approval
      decision: BLOCKED  (expected blocked)  time: 749 ms  model cost: $0.0000
      R5 fail: Main bus ampacity changed from 3200 A to 4000 A by PO Rev 3 after the 2026-08-14 approval; ...
@@ -59,6 +59,8 @@ Use any of these four paths to ask *"What changed, can I release it, and which p
    The script sends the files unchanged, except that it leaves out the scanned duplicate of submittal Rev B (the native copy is sent), and exits 1 if any decision differs. A test runs it in CI.
 4. **From your own agent.** Call the MCP tool `assess_package` (or `POST /v1/assess`) with `project_id`, `package_id`, `as_of` and the files. It returns the decision and the `releasegate/1.0` envelopes for ingestion, readiness, configuration match, release window and drafts. To use the hosted MCP endpoint, ask the team for a bearer token; or run `docker compose -f deploy/docker-compose.yml up` and use `http://localhost:8001/mcp` with the local development token (see [Quick start](#quick-start)).
 
+   Set `owner_furnished` for OFCI equipment (`--owner-furnished` with `releasegate check`). If omitted, the assessment looks for OFCI or owner-furnished wording in the package's purchase orders, submittals and tagged quotes and cites the wording it uses.
+
 A package is decided under its project's policy in [`policies/`](policies). Uploads for a project with no policy are refused rather than judged under a default.
 
 ### What is live, preview or planned
@@ -66,7 +68,7 @@ A package is decided under its project's policy in [`policies/`](policies). Uplo
 | Capability | Status | Where |
 |---|---|---|
 | Read PDFs (text layer and Tesseract OCR), emails, spreadsheets, P6 and MS Project schedules, with cited values | Live | `assess_package`, `ingest_documents`, `/try` |
-| Release decision from files: controlling revisions, configuration match, signer authority, review notes, rules R1 to R10 | Live | `assess_package`, `check_release_readiness`, `POST /v1/assess` |
+| Release decision from files: controlling revisions, configuration match, signer authority, review notes, rules R1 to R10 | Live | `assess_package`, `POST /v1/assess` |
 | Release window and priority ranking | Live | `compute_release_window`, `rank_release_priority`, `POST /v1/assess` |
 | Cited drafts (resubmittal, approval request, RFI, release letter) for a person to send | Live | `draft_actions`, `/drafts` |
 | Release board, package review, evidence viewer, calendar, analytics | Live, on the engine's own output for synthetic Project Alpha | `/board`, `/packages/swgr-a` |
@@ -120,7 +122,7 @@ flowchart TB
   mcp --> evidence_db
 ```
 
-The web app in this checkout reads engine exports for Project Alpha. The graph view queries Neo4j through the REST API and falls back to a bundled snapshot. MCP clients can decide a package from its files in one call with `assess_package`, or call the document, readiness and scheduling tools one at a time. See the [architecture specification](docs/SPEC.md#10-architecture) and [MCP tool reference](apps/mcp/README.md#tools).
+The web app in this checkout reads engine exports for Project Alpha. The graph view queries Neo4j through the REST API and falls back to a bundled snapshot. MCP clients call `assess_package` for a readiness verdict from source files and can also call the document and scheduling tools individually. The snapshot-only readiness endpoint and tool ask for the original files. See the [architecture specification](docs/SPEC.md#10-architecture) and [MCP tool reference](apps/mcp/README.md#tools).
 
 ## Screenshots
 
@@ -235,8 +237,8 @@ The engine's decisions are scored against 43 frozen answer keys: every case of t
 
 | Split | Cases | Decision accuracy | False `ready` | Sent to a person | Hand-off to the right role | Citations found where they point |
 |---|---:|---:|---:|---:|---:|---:|
-| [dev](eval/reports/dev.md) | 25 | **100.0%** (25/25) | **0** | 3 (12%) | 100% | 2,359 / 2,359 |
-| [calibration](eval/reports/calibration.md) | 18 | **72.2%** (13/18) | **0** | 7 (39%) | 100% | 1,519 / 1,519 |
+| [dev](eval/reports/dev.md) | 25 | **100.0%** (25/25) | **0** | 3 (12.0%) | 100.0% | 2,391 / 2,391 |
+| [calibration](eval/reports/calibration.md) | 18 | **83.3%** (15/18) | **0** | 5 (27.8%) | 100.0% | 1,540 / 1,540 |
 
 **976/976 tampered values stopped** in a separate Project Alpha benchmark. The verifier also found all 976 original citations at their cited locations. Rerun it with `uv run python -m eval.tamper`. [Citation tamper report](eval/reports/tamper.md)
 
@@ -258,7 +260,7 @@ With `RG_LLM_MODE=live`, ingestion asks `claude-sonnet-5-5` for purchase order, 
 
 Measured on the demo path (`just demo` on a developer Mac): each SWGR-A variant is decided in under 2 s, and the whole demo, including the MCP server start, takes about 6 s. With the scanned copy of submittal Rev B included, OCR adds about 15 s the first time that page is read; on a heavily loaded machine Tesseract can hit its 60 s page limit, and the engine then answers `needs_human` for the unread page rather than guessing.
 
-Per-case latency in the dev run was 313 ms at p50 and 5,347 ms at p95; scanned and faxed calibration cases took 2,397 ms at p50 and 6,460 ms at p95. See [Accuracy](#accuracy) for the scores.
+Per-case latency in the dev run was 382 ms at p50 and 19,447 ms at p95. The calibration run took 4,777 ms at p50 and 15,640 ms at p95. Scanned pages are read twice by Tesseract (see [OCR](packages/docai/README.md#ocr-releasegate_docaiocr)), so cases with scans take longer. See [Accuracy](#accuracy) for the scores.
 
 ## Data
 

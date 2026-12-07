@@ -14,7 +14,7 @@ PyMuPDF (AGPL-3.0) does the PDF work, behind the small typed module `releasegate
 
 ## OCR (`releasegate_docai.ocr`)
 
-A page with no text layer (a scan, a fax, a photo saved as PDF) is rendered at 300 dpi and read by the Tesseract command-line tool ([ADR 0013](../../docs/decisions/0013-ocr-tesseract.md)). Its words enter the same `Page` model as a text layer, each with its box and Tesseract's confidence (0 to 1), and the extraction method `ocr`, so every extractor, the grounding guard and every citation work on them unchanged. The rules refuse to decide on a value read below the policy's `confidence.min_ocr_confidence`.
+A page with no text layer (a scan, a fax, a photo saved as PDF) is rendered at 300 dpi and read by the Tesseract command-line tool ([ADR 0013](../../docs/decisions/0013-ocr-tesseract.md)). Its words enter the same `Page` model as a text layer, each with its box and Tesseract's confidence (0 to 1), and the extraction method `ocr`, so every extractor, the grounding guard and every citation work on them unchanged. The rules refuse to decide on a value read below the policy's `confidence.min_ocr_confidence`. Each page is read twice: with automatic page segmentation (`--psm 3`), which gives the words, boxes and reading order, and again as one block of text (`--psm 6`). A word's confidence rises to the second reading's only when that reading covers the same box with exactly the same text; a disagreement changes nothing. A fax that confuses one segmentation and not the other is no longer held for a value both readings print.
 
 Tesseract runs when its binary is on the `PATH` or named by `RG_TESSERACT`; `RG_OCR=off` turns OCR off. When OCR is off, missing or fails, the page keeps no words: the document is classified `unknown` and R10 holds the package (`R10.document_unread`) until a person supplies a legible copy. OCR never makes a page look more certain than it is. Readings of one field that disagree because of OCR noise are set aside, never averaged. The API and MCP images and CI install `tesseract-ocr`.
 
@@ -144,6 +144,7 @@ Each reader below finds facts by their wording, keeps only what the document pri
 | `deposit` | Deposit confirmations naming the purchase order, amount and date. | Counts a request, a reminder or a deposit still owed; ingestion drops a confirmation for another package's order. |
 | `addendum` | Addendum number, issue date, the package types it applies to, and its table of changed requirements mapped to catalog attributes. | Guesses the package types: an unknown word leaves them unstated, and R7 decides relevance from the changes. |
 | `written_approval` | An owner's or engineer's written approval of a submittal revision, read as a stamp with `method = email`, so R6 checks the signer's authority on that date. | Counts an approval that is withheld, conditioned or deferred, or a question. |
+| `contract_release` | Explicit withholding in contracts and stop, hold or cancellation notices in new email text. R10 asks the buyer for confirmation when the notice or its thread names the package or controlling PO. | Ignores email directives in quoted replies, forwarded text and signatures identified by the mail parser. |
 | `schedule` | P6 XER and Microsoft Project XML schedules into the same activity records, with every value citing the field it was read from. | Keeps a conversion or a lag that is not whole days: it is dropped with an issue. |
 
 ## Ingestion pipeline (`releasegate_docai.ingest`)
@@ -154,9 +155,11 @@ Each reader below finds facts by their wording, keeps only what the document pri
 2. **Classify.** Rules only, unless a model client is passed. An `unknown` document is listed and reported, never forced into a type.
 3. **Route.** The readers registered for the type run (`readers.py`); an email also runs every email reader, and its attachments are queued as files of their own. A type with no reader gets a `no_reader` issue, so a missing reader is never mistaken for a document that says nothing.
 4. **Extract and ground.** Each reader keeps only values the document prints.
-5. **Assemble.** A purchase order or submittal that names another package is left out with an issue. A scan of a revision that a text-layer document also gives is set aside for the text-layer copy, with an issue naming it, and its stamp is dropped only when it reads the same disposition as the original's; a scan whose stamp differs keeps it, so the rules see both. A deposit confirmation for another order is dropped with an issue.
+5. **Assemble.** A purchase order or submittal with a different printed package tag is left out with an issue. Tag matching ignores case, whitespace, hyphens, and en dashes. A document with no readable tag stays in the package's records. A PO scan and a native copy of the same revision are both kept when their grounded status, execution, or configuration readings differ. Otherwise, the scan is set aside with an issue naming the native copy. For submittal copies, the scan's stamp is dropped only if the original reads the same disposition. A deposit confirmation for another order is dropped with an issue.
 
 The package type comes from the caller, else from the package tag, else from the attribute catalogs the orders and submittals matched; when none settles it, `PackageTypeError` is raised rather than a guess. Ingesting the same files twice gives identical records. Nothing here logs document contents.
+
+When schedule exports give an activity ID different required-on-site dates, ingestion keeps the earliest date for planning. Its unresolved finding cites the dates in the exports and asks the scheduler to confirm the governing date.
 
 ```bash
 uv run python -m releasegate_docai.ingest data/synthetic/ALPHA/SWGR-A \

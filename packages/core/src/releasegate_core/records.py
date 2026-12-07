@@ -114,6 +114,9 @@ class ExtractionIssue(_Record):
     """For example ``not_grounded``, ``ambiguous``, ``unreadable`` or ``low_confidence``."""
     detail: str | None = None
     page: Annotated[int, Field(ge=1)] | None = None
+    evidence: tuple[Evidence, ...] = Field(default=(), exclude_if=lambda evidence: not evidence)
+    """Source text that identifies the issue when the extractor could cite it, for example
+    the readings behind a reported conflict."""
 
 
 class PoLine(_Record):
@@ -131,7 +134,9 @@ class PoRevision(_Record):
     revision: Grounded[str]
     revision_date: Grounded[date] | None = None
     executed: Grounded[bool] | None = None
-    """Signed by both parties. ``None`` when the signature block could not be read."""
+    """Execution evidenced by both parties' signatures or an explicit execution status."""
+    buyer_signature: Grounded[bool] | None = None
+    supplier_signature: Grounded[bool] | None = None
     status: Grounded[PoStatus] | None = None
     supersedes: Grounded[str] | None = None
     """The revision this one names as superseded, when it says so explicitly."""
@@ -142,6 +147,26 @@ class PoRevision(_Record):
     lines: list[PoLine] = Field(default_factory=list[PoLine])
     attributes: dict[str, Grounded[str]] = Field(default_factory=dict[str, Grounded[str]])
     """Release-critical attributes for the package, merged across lines."""
+
+    @property
+    def party_signatures(self) -> tuple[Grounded[bool], ...]:
+        return tuple(s for s in (self.buyer_signature, self.supplier_signature) if s is not None)
+
+    @property
+    def execution(self) -> Grounded[bool] | None:
+        """Return the supported execution status, including for saved PO records."""
+        executed = self.executed
+        if executed is None or not executed.value:
+            return executed
+        signatures = self.party_signatures
+        if any(not s.value for s in signatures):
+            return None
+        # Older extractions saved a bare signature mark as execution evidence.
+        if executed.evidence.quote.lower().startswith("/s/") or any(
+            executed.evidence == s.evidence for s in signatures
+        ):
+            return executed if len(signatures) == 2 else None
+        return executed
 
 
 class SubmittalRevision(_Record):
@@ -182,6 +207,21 @@ class Transmittal(_Record):
     """Disposition stated in the transmittal body, when it states one."""
     sender: Grounded[str] | None = None
     recipient: Grounded[str] | None = None
+
+    @property
+    def has_evidence(self) -> bool:
+        """An empty extraction has no grounded fields beyond its document ID."""
+        return any(
+            (
+                self.transmittal_number,
+                self.transmittal_date,
+                self.submittal_number,
+                self.revision,
+                self.disposition,
+                self.sender,
+                self.recipient,
+            )
+        )
 
 
 class ReviewNote(_Record):

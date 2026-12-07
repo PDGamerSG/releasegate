@@ -12,6 +12,13 @@ When OCR is off, missing or failing, the page keeps no words: the document is th
 classified ``unknown`` and R10 holds the package until a person supplies a legible copy.
 OCR never makes a page look more certain than it is.
 
+Each page is read twice, with Tesseract's automatic page segmentation and again as one
+uniform block of text (:data:`AGREEMENT_PSM`). A fax or a stamp often confuses one
+segmentation and not the other. A word keeps its first reading; its confidence rises to
+the second reading's only when that reading covers the same box and prints exactly the
+same text (:func:`merge_agreeing`). Two independent readings that agree are stronger
+evidence than either alone; a disagreement never raises anything.
+
 Results are cached per document hash, page and resolution for the life of the process,
 because each extractor reads the document again.
 """
@@ -135,24 +142,81 @@ def parse_tsv(tsv: str) -> list[OcrWord]:
     return _segments(words)
 
 
-def recognize(png: bytes) -> list[OcrWord]:
-    """The words Tesseract reads in a PNG image; empty when OCR is off or fails."""
-    binary = tesseract_path()
-    if binary is None or not png:
-        return []
+PRIMARY_PSM: Final = "3"
+"""Fully automatic page segmentation: the reading order and the words that are kept."""
+AGREEMENT_PSM: Final = "6"
+"""A single uniform block of text: the independent second reading of the same image."""
+MIN_BOX_OVERLAP: Final = 0.6
+"""Two readings describe the same word when their boxes overlap by at least this share
+of the larger box (intersection over union)."""
+
+
+def _overlap(a: OcrWord, b: OcrWord) -> float:
+    width = min(a.left + a.width, b.left + b.width) - max(a.left, b.left)
+    height = min(a.top + a.height, b.top + b.height) - max(a.top, b.top)
+    if width <= 0 or height <= 0:
+        return 0.0
+    shared = width * height
+    union = a.width * a.height + b.width * b.height - shared
+    return shared / union if union > 0 else 0.0
+
+
+def merge_agreeing(primary: list[OcrWord], second: list[OcrWord]) -> list[OcrWord]:
+    """``primary`` with each word's confidence raised to ``second``'s where a word of
+    ``second`` covers the same box (:data:`MIN_BOX_OVERLAP`) with exactly the same text.
+    Text, boxes, order and lines always come from ``primary``; nothing is lowered."""
+    merged: list[OcrWord] = []
+    for word in primary:
+        agreeing = [
+            other.confidence
+            for other in second
+            if other.text == word.text and _overlap(word, other) >= MIN_BOX_OVERLAP
+        ]
+        best = max(agreeing, default=word.confidence)
+        merged.append(
+            word
+            if best <= word.confidence
+            else OcrWord(
+                left=word.left,
+                top=word.top,
+                width=word.width,
+                height=word.height,
+                text=word.text,
+                confidence=best,
+                block=word.block,
+                line=word.line,
+            )
+        )
+    return merged
+
+
+def _run(binary: str, png: bytes, psm: str) -> list[OcrWord] | None:
     try:
         completed = subprocess.run(
-            [binary, "stdin", "stdout", "-l", LANGUAGE, "--psm", "3", "tsv"],
+            [binary, "stdin", "stdout", "-l", LANGUAGE, "--psm", psm, "tsv"],
             input=png,
             capture_output=True,
             timeout=TIMEOUT_SECONDS,
             check=False,
         )
     except (OSError, subprocess.SubprocessError):
-        return []
+        return None
     if completed.returncode != 0:
-        return []
+        return None
     return parse_tsv(completed.stdout.decode("utf-8", errors="replace"))
+
+
+def recognize(png: bytes) -> list[OcrWord]:
+    """The words Tesseract reads in a PNG image; empty when OCR is off or fails. A failed
+    second reading leaves the first one unchanged."""
+    binary = tesseract_path()
+    if binary is None or not png:
+        return []
+    primary = _run(binary, png, PRIMARY_PSM)
+    if not primary:
+        return []
+    second = _run(binary, png, AGREEMENT_PSM)
+    return merge_agreeing(primary, second) if second else primary
 
 
 _lock = Lock()
@@ -182,6 +246,7 @@ def recognize_page(
 __all__ = [
     "DPI",
     "OcrWord",
+    "merge_agreeing",
     "ocr_available",
     "parse_tsv",
     "recognize",

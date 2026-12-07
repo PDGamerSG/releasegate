@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date
 
 from releasegate_core.enums import DocType, PackageType, Role, RuleStatus
-from releasegate_core.records import Addendum, ExtractionIssue, SourceDocument
+from releasegate_core.records import Addendum, ExtractionIssue, SourceDocument, Stamp
 
 from .test_controlling import g
 from .test_r7_r10 import r10, r10_results
@@ -76,6 +76,12 @@ def test_an_addendum_that_gave_no_record_is_held() -> None:
     (result,) = r10_results(documents=[fax])
     assert (result.status, result.code) == (RuleStatus.UNRESOLVED, "R10.document_unread")
     assert "looks like an addendum" in result.detail
+
+
+def test_a_transmittal_with_an_empty_stamp_record_is_held() -> None:
+    cover = document("cover", DocType.TRANSMITTAL, name="cover.pdf")
+    codes = r10(documents=[cover], stamps=[Stamp(doc_id=cover.doc_id)])
+    assert (RuleStatus.UNRESOLVED, "R10.document_unread") in codes
 
 
 def test_a_name_is_used_when_the_file_has_none() -> None:

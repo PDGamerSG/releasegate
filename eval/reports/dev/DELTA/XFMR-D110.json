@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GSM5NXWE8STQPB73X5S1V",
+  "run_id": "run_01M982C3T32Y8QVK4X36RAQBEJ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "XFMR-D110",
@@ -25,7 +25,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of PO-DEL-2330 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of PO-DEL-2330 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -63,6 +63,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_7c0ce84242d9be3e8ef96514",
+      "sha256": "7c0ce84242d9be3e8ef96514e85ebe7a50738a1d02bb30f934c1674ac16ff0ba",
+      "page": 1,
+      "bbox": [
+       136.89093017578125,
+       127.09968566894531,
+       180.3599395751953,
+       138.7786865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2026-05-18",
       "source": null,
       "method": "native_text"
      }
@@ -1284,7 +1303,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of PO-DEL-2330 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of PO-DEL-2330 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1321,6 +1340,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_7c0ce84242d9be3e8ef96514",
+         "sha256": "7c0ce84242d9be3e8ef96514e85ebe7a50738a1d02bb30f934c1674ac16ff0ba",
+         "page": 1,
+         "bbox": [
+          136.89093017578125,
+          127.09968566894531,
+          180.3599395751953,
+          138.7786865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2026-05-18",
          "source": null,
          "method": "native_text"
         }
@@ -2919,7 +2957,7 @@
      "spreadsheet"
     ],
     "unknown_methods": 0,
-    "document_citations": 40,
+    "document_citations": 41,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
@@ -2932,17 +2970,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "86de9ac2ea655334db5cec12055a9e77c224d7f743e057e2f4557314c965afd4",
+   "input_hash": "42e64bbbc421e617b8a0c20b6afc4ce11bc30b3d2542f54d9cfd00c4da9e555a",
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 11,
+  "timing_ms": 12,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GSM5YHAXRVTK62Z51XTVX",
+  "run_id": "run_01M982C3TCDGBJTGZ2F517SNGE",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "XFMR-D110",
@@ -4894,7 +4932,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GSM5ZPQP60DJQ53E9Z3VJ",
+  "run_id": "run_01M982C3TN4RDP1FQM1S0TXSNJ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "XFMR-D110",
@@ -5042,6 +5080,25 @@
       "quote": "SQ-4870",
       "source": null,
       "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_dc3d5edd36d08acd70e28b57",
+      "sha256": "dc3d5edd36d08acd70e28b57546ee821d57a63a0431c71fe7ec22f7cdf7e1c0e",
+      "page": 1,
+      "bbox": [
+       390.5924072265625,
+       114.09861755371094,
+       436.618408203125,
+       126.4646224975586
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2026-07-27",
+      "source": null,
+      "method": "native_text"
      }
     ]
    },
@@ -5134,6 +5191,33 @@
       "method": null
      }
     ]
+   },
+   {
+    "rule": "quote_validity",
+    "status": "unresolved",
+    "detail": "Quote SQ-4870 was valid until 27 July 2026, so its lead time is no longer confirmed.",
+    "code": "quote_expired",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_dc3d5edd36d08acd70e28b57",
+      "sha256": "dc3d5edd36d08acd70e28b57546ee821d57a63a0431c71fe7ec22f7cdf7e1c0e",
+      "page": 1,
+      "bbox": [
+       390.5924072265625,
+       114.09861755371094,
+       436.618408203125,
+       126.4646224975586
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2026-07-27",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
    }
   ],
   "handoff": {
@@ -5152,6 +5236,14 @@
     "question": "For quote SQ-4870 (XFMR-D110), please confirm in writing which event starts the lead time of 30-38 calendar weeks: receipt of the purchase order (ARO), approval of the shop drawings, or release to manufacture.",
     "rule": null,
     "due_date": null
+   },
+   {
+    "role": "buyer",
+    "reason": "Quote SQ-4870 was valid until 27 July 2026, so its lead time is no longer confirmed",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
+    "question": "Is the 30-38 week lead time in quote SQ-4870 still valid?",
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -5210,6 +5302,27 @@
    "factory_calendar": "Delta factory (synthetic)",
    "site_calendar": "Delta site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "42e64bbbc421e617b8a0c20b6afc4ce11bc30b3d2542f54d9cfd00c4da9e555a",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "42e64bbbc421e617b8a0c20b6afc4ce11bc30b3d2542f54d9cfd00c4da9e555a",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-03-06",
@@ -5339,6 +5452,25 @@
        "quote": "SQ-4870",
        "source": null,
        "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_dc3d5edd36d08acd70e28b57",
+       "sha256": "dc3d5edd36d08acd70e28b57546ee821d57a63a0431c71fe7ec22f7cdf7e1c0e",
+       "page": 1,
+       "bbox": [
+        390.5924072265625,
+        114.09861755371094,
+        436.618408203125,
+        126.4646224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "2026-07-27",
+       "source": null,
+       "method": "native_text"
       }
      ]
     },
@@ -5439,8 +5571,10 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
-  "warnings": []
+  "timing_ms": 8,
+  "warnings": [
+   "Quote SQ-4870 was valid until 27 July 2026, so its lead time is no longer confirmed."
+  ]
  },
  "window_error": null
 }

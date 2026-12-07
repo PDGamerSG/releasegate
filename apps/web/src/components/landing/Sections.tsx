@@ -273,7 +273,7 @@ export function AmberSection({ packages }: { packages: PackageView[] }) {
           <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
             <div className="rounded-xl border border-white/10 bg-[#1c2024]">
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-3 text-[13px] text-ansi61">
-                <span className="font-mono">check_release_readiness(project_id=&quot;ALPHA&quot;, package_id=&quot;SWGR-A&quot;)</span>
+                <span className="font-mono">assess_package(project_id=&quot;ALPHA&quot;, package_id=&quot;SWGR-A&quot;, as_of=…, files=[…]).readiness</span>
               </div>
               <JsonBlock value={envelope} className="max-h-[560px] overflow-auto p-5" />
             </div>

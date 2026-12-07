@@ -1,10 +1,8 @@
 """Release readiness of one package over a records snapshot (``POST /v1/readiness``).
 
-The route runs ``check_release_readiness`` (SPEC §5, tool 6) on a ``PackageRecords``
-snapshot under the project's release policy from ``RG_POLICIES_DIR``, exactly as the
-MCP tool does, and returns its ``releasegate/1.0`` envelope. It stores nothing and
-calls no model. Reading stored records by package id is RG-064's
-``POST /v1/packages/{id}/readiness``.
+Caller-supplied records cannot prove what was printed in their cited files. This
+route returns a hand-off to submit the files to ``POST /v1/assess``, where the server
+can ingest them and calculate a grounded readiness verdict.
 """
 
 from __future__ import annotations
@@ -19,7 +17,7 @@ from releasegate_api.settings import ApiSettings
 from releasegate_core.envelope import Envelope
 from releasegate_core.policy import Policy, PolicyError, load_policy
 from releasegate_core.records import PackageRecords
-from releasegate_rules.readiness import check_release_readiness
+from releasegate_worker.readiness import unverified_readiness
 
 router = APIRouter(prefix="/readiness", tags=["readiness"])
 
@@ -54,19 +52,16 @@ def project_policy(settings: ApiSettings, project_id: str) -> Policy:
 
 @router.post(
     "",
-    summary="Decide whether one package may be released to manufacture",
-    description="Takes a `PackageRecords` snapshot of one package. Runs tools 2 to 5 and "
-    "the release rules R1 to R10 under the project's policy and returns the "
-    "`check_release_readiness` envelope: `blocked` lists every failing rule, "
-    "`needs_human` names the role, evidence and question for each unresolved rule, "
-    "`ready_partial` states the released scope, and `ready` appears only when every rule "
-    "passes with cited evidence. `result.proof_trace` holds each rule's results.",
+    summary="Check whether a submitted readiness snapshot can be verified",
+    description="Takes a caller-supplied `PackageRecords` snapshot and returns a "
+    "`needs_human` envelope requesting the original files. Submit the files to "
+    "`POST /v1/assess` for server-side ingestion and a readiness verdict.",
 )
 def readiness(
     records: PackageRecords, resources: Annotated[Resources, Depends(get_resources)]
 ) -> Envelope:
     policy = project_policy(resources.settings, records.project_id)
     try:
-        return check_release_readiness(records, policy)
+        return unverified_readiness(records, policy)
     except ValueError as error:
         raise ProblemError(422, "readiness-input", str(error)) from error

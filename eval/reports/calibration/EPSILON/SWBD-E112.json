@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GTGJGH6RVSHSRNH2H0T7H",
+  "run_id": "run_01M98281TDMG0EVTX1XVE545J1",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWBD-E112",
@@ -24,7 +24,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of EPO-2337 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of EPO-2337 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -62,6 +62,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_e87a6b8f0df092f3dc5182d5",
+      "sha256": "e87a6b8f0df092f3dc5182d52bac3172da2cfdccb487106b1d76e3b4c938cc0a",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       231.76327514648438,
+       235.81427001953125,
+       245.103271484375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "June 4, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -288,8 +307,8 @@
    },
    {
     "role": "document_controller",
-    "reason": "262413-112_RevA_reviewed_fax.pdf could not be read.",
-    "evidence_needed": "A native PDF or a legible rescan of 262413-112_RevA_reviewed_fax.pdf, or a note saying what the document is.",
+    "reason": "262413-112_RevA_reviewed_fax.pdf could not be read (cues are weak (confidence 0.00) and no model fallback is set).",
+    "evidence_needed": "A native PDF or a legible rescan of 262413-112_RevA_reviewed_fax.pdf, or a note saying what it is.",
     "question": "Evidence completeness: Which documents support each prerequisite of SWBD-E112?",
     "rule": "R10",
     "due_date": null
@@ -325,7 +344,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of EPO-2337 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of EPO-2337 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -362,6 +381,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_e87a6b8f0df092f3dc5182d5",
+         "sha256": "e87a6b8f0df092f3dc5182d52bac3172da2cfdccb487106b1d76e3b4c938cc0a",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          231.76327514648438,
+          235.81427001953125,
+          245.103271484375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "June 4, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -679,8 +717,8 @@
        },
        "handoff": {
         "role": "document_controller",
-        "reason": "262413-112_RevA_reviewed_fax.pdf could not be read.",
-        "evidence_needed": "A native PDF or a legible rescan of 262413-112_RevA_reviewed_fax.pdf, or a note saying what the document is.",
+        "reason": "262413-112_RevA_reviewed_fax.pdf could not be read (cues are weak (confidence 0.00) and no model fallback is set).",
+        "evidence_needed": "A native PDF or a legible rescan of 262413-112_RevA_reviewed_fax.pdf, or a note saying what it is.",
         "question": null
        }
       }
@@ -764,7 +802,7 @@
      "native_text"
     ],
     "unknown_methods": 0,
-    "document_citations": 3,
+    "document_citations": 4,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
@@ -777,17 +815,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "43c5a59538440bd11f61733f24209202cdeebcc66441c29bde0c71cdb8e4ec48",
+   "input_hash": "8b5100a326036287b506d3d4220360741d8fcec46611b2fb48842a8360872077",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 9,
+  "timing_ms": 12,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GTGJRBY8NP5HY3DA60JM9",
+  "run_id": "run_01M98281TP103KB1DEYZ9KK3JJ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWBD-E112",
@@ -873,19 +911,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GTGJRBY8NP5HY3DA60JMA",
+  "run_id": "run_01M98281TZNJCNX0JQ96D7JKDA",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWBD-E112",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for SWBD-E112 is 13 July 2027, 218 days after 7 December 2026.",
+  "summary": "Provisional deadline 13 July 2027 for SWBD-E112. Quote QTN-4885 was valid until 13 August 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -1106,19 +1145,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote QTN-4885 was valid until 13 August 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 26-32 week lead time in quote QTN-4885 still valid?",
-   "rule": null,
-   "due_date": "2027-07-10"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote QTN-4885 was valid until 13 August 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 26-32 week lead time in quote QTN-4885 still valid?",
-    "rule": null,
-    "due_date": "2027-07-10"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -1177,6 +1216,27 @@
    "factory_calendar": "Epsilon factory (synthetic)",
    "site_calendar": "Epsilon site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "8b5100a326036287b506d3d4220360741d8fcec46611b2fb48842a8360872077",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "8b5100a326036287b506d3d4220360741d8fcec46611b2fb48842a8360872077",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-03-22",
@@ -1368,7 +1428,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 8,
   "warnings": [
    "Quote QTN-4885 was valid until 13 August 2026, so its lead time is no longer confirmed."
   ]

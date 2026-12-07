@@ -1,5 +1,6 @@
 import pytest
-from sqlalchemy import String, select
+from sqlalchemy import String, select, text
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 from releasegate_core.db.base import NAMING_CONVENTION, Base
@@ -37,6 +38,18 @@ def test_session_scope_commits_and_rolls_back() -> None:
         add_then_fail()
     with session_scope(engine) as session:
         assert session.scalars(select(_Probe.id)).all() == ["kept"]
+
+
+def test_engine_hides_document_parameters(caplog: pytest.LogCaptureFixture) -> None:
+    sentinel = "SYNTHETIC_PRIVATE_DOCUMENT_SENTINEL"
+    engine = make_engine("sqlite+pysqlite:///:memory:", echo=True)
+    with engine.connect() as conn:
+        assert conn.scalar(text("SELECT :value"), {"value": sentinel}) == sentinel
+        with pytest.raises(DBAPIError) as exc:
+            conn.execute(text("SELECT :value FROM missing_table"), {"value": sentinel})
+    assert "SELECT" in caplog.text
+    assert sentinel not in caplog.text
+    assert sentinel not in str(exc.value)
 
 
 def test_constraint_names_follow_the_convention() -> None:

@@ -809,6 +809,14 @@
           "title": "Doc Id",
           "type": "string"
         },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
         "field": {
           "minLength": 1,
           "title": "Field",
@@ -1843,6 +1851,17 @@
           "title": "Attributes",
           "type": "object"
         },
+        "buyer_signature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Grounded_bool_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "change_summary": {
           "anyOf": [
             {
@@ -1931,6 +1950,17 @@
           "anyOf": [
             {
               "$ref": "#/$defs/Grounded_str_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "supplier_signature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Grounded_bool_"
             },
             {
               "type": "null"

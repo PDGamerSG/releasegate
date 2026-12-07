@@ -22,8 +22,9 @@ purchase orders and submittals matched, when they all match the same one. When n
 these settles it, :class:`PackageTypeError` is raised: the type picks the attribute
 catalog, so a guess would compare the wrong attributes.
 
-**Other packages.** A purchase order or submittal whose printed package tag names a
-different package is a misfiled document: its records are left out and an issue says so.
+**Package binding.** A purchase order or submittal with a grounded tag for a different
+package is left out. Documents with no readable tag stay in the supplied package's
+records so they can contribute evidence about its revisions.
 
 Nothing here logs document contents.
 """
@@ -34,9 +35,10 @@ import hashlib
 import logging
 import re
 import time
+from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import PurePath
 from typing import Annotated
 
@@ -66,6 +68,7 @@ from releasegate_core.records import (
     SubmittalRevision,
 )
 from releasegate_docai.classify import Classification, Classifier
+from releasegate_docai.extract.contract_release import read_email_release_notices
 from releasegate_docai.extract.deposit import DepositConfirmation
 from releasegate_docai.extract.fallback import ExtractionFallback
 from releasegate_docai.ingest.readers import (
@@ -76,7 +79,7 @@ from releasegate_docai.ingest.readers import (
     ReaderRegistry,
 )
 from releasegate_docai.llm.client import ModelClient
-from releasegate_docai.mail import MailError, parse_mail
+from releasegate_docai.mail import MailError, MailMessage, parse_mail
 
 log = logging.getLogger(__name__)
 
@@ -99,6 +102,7 @@ TAG_WORDS: dict[str, PackageType] = {
 """Package tag words that name a package type, by industry convention."""
 
 _EMAIL_SUFFIXES = frozenset({".eml", ".msg"})
+_SCHEDULE_ROS_FIELD = "schedule.ros_date"
 _METHODS: dict[str, ExtractionMethod] = {
     ".eml": ExtractionMethod.EMAIL,
     ".msg": ExtractionMethod.EMAIL,
@@ -190,12 +194,12 @@ def package_type_from_tag(tag: str) -> PackageType | None:
 
 
 def _tag_key(tag: str) -> str:
-    return re.sub(r"[^A-Z0-9]", "", tag.upper())
+    return re.sub(r"[\s\-\u2013]", "", tag.upper())
 
 
 def _same_package(printed: str, package_id: str) -> bool:
-    a, b = _tag_key(printed), _tag_key(package_id)
-    return bool(a) and bool(b) and (a in b or b in a)
+    key = _tag_key(printed)
+    return bool(key) and key == _tag_key(package_id)
 
 
 # --- Reading one file ----------------------------------------------------------------
@@ -246,6 +250,7 @@ class _Run:
     files: list[FileReport] = field(default_factory=list[FileReport])
     unknown: list[UnknownDocument] = field(default_factory=list[UnknownDocument])
     issues: list[ExtractionIssue] = field(default_factory=list[ExtractionIssue])
+    messages: list[MailMessage] = field(default_factory=list[MailMessage])
     extracted: Extracted = field(default_factory=Extracted)
     usage: list[ModelUsage] = field(default_factory=list[ModelUsage])
 
@@ -363,6 +368,8 @@ class _Run:
             self.issues.append(_issue(doc_id, "email", "unreadable", str(error)))
             return None
         self.issues.extend(message.issues)
+        if item.parent_doc_id is None:
+            self.messages.append(message)
         for number, attachment in enumerate(message.attachments, start=1):
             name = attachment.file_name or f"attachment-{number}"
             self.queue.append(InputFile(name=name, data=attachment.data, parent_doc_id=doc_id))
@@ -371,26 +378,21 @@ class _Run:
     def _keep(self, found: Extracted, doc_id: str) -> None:
         self.usage.extend(found.model_usage)
         found.model_usage = []
-        printed = [
-            record.package_tag.value
-            for record in (*found.po_revisions, *found.submittal_revisions)
-            if record.package_tag is not None
-        ]
-        other = [tag for tag in printed if not _same_package(tag, self.package_id)]
-        if other:
-            self.issues.append(
-                _issue(
-                    doc_id,
-                    "package_tag",
-                    "other_package",
-                    f"the document is for {other[0]}, not {self.package_id}; "
-                    "its records are left out",
-                )
-            )
-            self.issues.extend(found.issues)
-            return
         self.issues.extend(found.issues)
         found.issues = []
+        for record in (*found.po_revisions, *found.submittal_revisions):
+            tag = record.package_tag
+            if tag is not None and not _same_package(tag.value, self.package_id):
+                self.issues.append(
+                    _issue(
+                        doc_id,
+                        "package_tag",
+                        "other_package",
+                        f"the document is for {tag.value}, not {self.package_id}; "
+                        "its records are left out",
+                    )
+                )
+                return
         self.extracted.extend(found)
 
 
@@ -517,35 +519,62 @@ def _own_deposits(
     return kept
 
 
+def _schedule_key(activity: ScheduleActivity) -> tuple[bool, date, bool, str, int, str]:
+    ros = _grounded_value(activity.ros_date)
+    source = activity.name.evidence
+    # When the dates agree, prefer the row-based source (XER) over its XML export.
+    return (
+        ros is None,
+        ros or date.max,
+        source.row is None,
+        activity.doc_id,
+        source.row or 0,
+        source.locator or "",
+    )
+
+
 def _schedule(
     found: Sequence[ScheduleActivity], issues: list[ExtractionIssue]
 ) -> list[ScheduleActivity]:
-    """Activities from every schedule file, each activity code once.
-
-    The same schedule is often filed twice (a P6 XER and its Microsoft Project XML). An
-    activity whose code an earlier file already gave is left out, and each file that
-    repeats codes gets one issue naming how many and the file kept, so a person can see
-    which copy was read.
-    """
-    kept: dict[str, ScheduleActivity] = {}
-    repeated: dict[str, tuple[str, int]] = {}
+    """Compare schedule exports within a package and cite conflicting on-site dates."""
+    groups: dict[tuple[str, str], list[ScheduleActivity]] = {}
     for activity in found:
-        first = kept.get(activity.activity_code)
-        if first is None:
-            kept[activity.activity_code] = activity
-        elif first.doc_id != activity.doc_id:
-            _, count = repeated.get(activity.doc_id, (first.doc_id, 0))
-            repeated[activity.doc_id] = (first.doc_id, count + 1)
-        else:
+        package = _tag_key(activity.package_tag.value) if activity.package_tag else ""
+        groups.setdefault((activity.activity_code, package), []).append(activity)
+    kept: list[ScheduleActivity] = []
+    repeated: Counter[tuple[str, str]] = Counter()
+    for (code, _), copies in sorted(groups.items()):
+        ordered = sorted(copies, key=_schedule_key)
+        first, *others = ordered
+        kept.append(first)
+        dated = [ros for activity in ordered if (ros := activity.ros_date) is not None]
+        dates = sorted({ros.value for ros in dated})
+        if len(dates) > 1:
+            shown = ", ".join(day.isoformat() for day in dates)
             issues.append(
-                _issue(
-                    activity.doc_id,
-                    "schedule.activity_code",
-                    "duplicate",
-                    f"activity {activity.activity_code} is listed twice; the first is kept",
+                ExtractionIssue(
+                    doc_id=first.doc_id,
+                    field=_SCHEDULE_ROS_FIELD,
+                    reason="conflicting",
+                    detail=f"Activity {code} ({first.name.value}) has conflicting required-on-site "
+                    f"dates ({shown}). {dates[0].isoformat()} is used provisionally.",
+                    evidence=tuple(dict.fromkeys(ros.evidence for ros in dated)),
                 )
             )
-    for doc_id, (first_doc, count) in repeated.items():
+            continue
+        for activity in others:
+            if first.doc_id == activity.doc_id:
+                issues.append(
+                    _issue(
+                        activity.doc_id,
+                        "schedule.activity_code",
+                        "duplicate",
+                        f"activity {code} is listed more than once in this document",
+                    )
+                )
+            else:
+                repeated[activity.doc_id, first.doc_id] += 1
+    for (doc_id, first_doc), count in sorted(repeated.items()):
         issues.append(
             _issue(
                 doc_id,
@@ -554,16 +583,42 @@ def _schedule(
                 f"{count} activities are also in {first_doc}; that copy is used",
             )
         )
-    return list(kept.values())
+    return kept
 
 
 def _key(*values: str) -> tuple[str, ...]:
     return tuple(" ".join(value.split()).casefold() for value in values)
 
 
+def _revision_identity(record: PoRevision | SubmittalRevision) -> tuple[str, ...]:
+    if isinstance(record, PoRevision):
+        return _key("purchase_order", record.po_number.value, record.revision.value)
+    return _key("submittal", record.submittal_number.value, record.revision.value)
+
+
+def _grounded_value[T](field: Grounded[T] | None) -> T | None:
+    return field.value if field is not None else None
+
+
+def _po_copy_differences(scan: PoRevision, original: PoRevision) -> list[str]:
+    def values(order: PoRevision) -> dict[str, object]:
+        return {
+            "status": _grounded_value(order.status),
+            "execution": _grounded_value(order.executed),
+            **{
+                f"attributes.{key}": (_key(field.value), field.unit)
+                for key, field in order.attributes.items()
+            },
+        }
+
+    scanned, native = values(scan), values(original)
+    return sorted(
+        key for key in scanned.keys() | native.keys() if scanned.get(key) != native.get(key)
+    )
+
+
 def _prefer_text_layer[R: SubmittalRevision | PoRevision](
     found: Sequence[R],
-    identity: Callable[[R], tuple[str, ...]],
     describe: Callable[[R], str],
     field_name: str,
     issues: list[ExtractionIssue],
@@ -571,35 +626,56 @@ def _prefer_text_layer[R: SubmittalRevision | PoRevision](
 ) -> list[R]:
     """``found`` without OCR copies of a revision that a text-layer document also gives.
 
-    A scan of a document that is also filed as a native PDF reads as a second copy of the
-    same revision, with OCR's errors. The text-layer copy is used and the scan gets an
-    issue naming it. Two copies read the same way (both native or both OCR) are both kept,
-    so the rules see the repeat and ask a person. ``originals`` collects, for each scan set
-    aside, the document used instead.
+    Preserve both PO records when their grounded release fields disagree or one copy
+    leaves a field unread. Two copies read the same way (both native or both OCR) are
+    kept so the rules see the repeat. ``originals`` maps each scan set aside to the
+    document used instead.
     """
-    native = {
-        identity(r): r
-        for r in found
-        if r.revision.evidence.method
-        not in {ExtractionMethod.OCR, ExtractionMethod.MODEL_EXTRACTED}
-    }
+    native: dict[tuple[str, ...], list[R]] = {}
+    for record in found:
+        if record.revision.evidence.method not in {
+            ExtractionMethod.OCR,
+            ExtractionMethod.MODEL_EXTRACTED,
+        }:
+            native.setdefault(_revision_identity(record), []).append(record)
     kept: list[R] = []
     for record in found:
-        original = native.get(identity(record))
-        if record.revision.evidence.method is ExtractionMethod.OCR and original is not None:
+        candidates = native.get(_revision_identity(record), [])
+        if record.revision.evidence.method is not ExtractionMethod.OCR or not candidates:
+            kept.append(record)
+            continue
+        disagreements = sorted(
+            {
+                field
+                for candidate in candidates
+                if isinstance(record, PoRevision) and isinstance(candidate, PoRevision)
+                for field in _po_copy_differences(record, candidate)
+            }
+        )
+        if disagreements:
+            kept.append(record)
             issues.append(
                 _issue(
                     record.doc_id,
                     field_name,
-                    "copy",
-                    f"{describe(record)} is also on file with a text layer in "
-                    f"{original.doc_id}; that copy is used",
+                    "conflicting",
+                    f"{describe(record)} does not agree with the text-layer copy on "
+                    f"{', '.join(disagreements)}; both readings are kept",
                 )
             )
-            if originals is not None:
-                originals[record.doc_id] = original.doc_id
             continue
-        kept.append(record)
+        original = candidates[-1]
+        issues.append(
+            _issue(
+                record.doc_id,
+                field_name,
+                "copy",
+                f"{describe(record)} is also on file with a text layer in "
+                f"{original.doc_id}; that copy is used",
+            )
+        )
+        if originals is not None:
+            originals[record.doc_id] = original.doc_id
     return kept
 
 
@@ -650,7 +726,6 @@ def ingest_package(
     originals: dict[str, str] = {}
     submittal_revisions = _prefer_text_layer(
         found.submittal_revisions,
-        lambda r: _key(r.submittal_number.value, r.revision.value),
         lambda r: f"revision {r.revision.value} of {r.submittal_number.value}",
         "submittal_revision",
         issues,
@@ -658,10 +733,15 @@ def ingest_package(
     )
     po_revisions = _prefer_text_layer(
         found.po_revisions,
-        lambda r: _key(r.po_number.value, r.revision.value),
         lambda r: f"revision {r.revision.value} of {r.po_number.value}",
         "po_revision",
         issues,
+    )
+    issues.extend(
+        read_email_release_notices(
+            [m for m in run.messages if m.sent is None or m.sent <= as_of],
+            identifiers=[package_id, *(po.po_number.value for po in po_revisions)],
+        )
     )
     commercial = _commercial(
         [*found.commercial, *_own_deposits(found.deposits, po_revisions, issues)], issues
@@ -724,9 +804,9 @@ def _record_counts(result: IngestResult) -> dict[str, int]:
 def ingest_envelope(result: IngestResult, *, run_id: str, timing_ms: int = 0) -> Envelope:
     """The ``releasegate/1.0`` envelope of an ingestion run.
 
-    ``needs_human`` when any file could not be classified (a person must supply a
-    readable copy or say what it is); ``ok`` otherwise. Confidence is the share of
-    distinct files that were classified from their own text.
+    ``needs_human`` when a file could not be classified or schedule copies disagree on
+    a required-on-site date. Confidence is the share of distinct files classified from
+    their own text.
     """
     records = result.records
     distinct = [f for f in result.files if f.duplicate_of is None]
@@ -743,17 +823,42 @@ def ingest_envelope(result: IngestResult, *, run_id: str, timing_ms: int = 0) ->
         )
         for doc in result.unknown
     ]
-    handoff = None
-    status = EnvelopeStatus.OK
+    handoffs: list[Handoff] = []
     if result.unknown:
-        status = EnvelopeStatus.NEEDS_HUMAN
         names = ", ".join(doc.file_name for doc in result.unknown)
-        handoff = Handoff(
-            role=Role.DOCUMENT_CONTROLLER,
-            reason=f"{len(result.unknown)} file(s) could not be classified: {names}",
-            evidence_needed="A readable copy of each file (a native PDF or a clear rescan), "
-            "or a note saying what each document is.",
-            question=f"What are {names}, and is there a readable copy?",
+        handoffs.append(
+            Handoff(
+                role=Role.DOCUMENT_CONTROLLER,
+                reason=f"{len(result.unknown)} file(s) could not be classified: {names}",
+                evidence_needed="A readable copy of each file (a native PDF or a clear rescan), "
+                "or a note saying what each document is.",
+                question=f"What are {names}, and is there a readable copy?",
+            )
+        )
+    schedule_conflicts = [
+        issue
+        for issue in result.issues
+        if issue.field == _SCHEDULE_ROS_FIELD and issue.reason == "conflicting"
+    ]
+    for conflict in schedule_conflicts:
+        detail = conflict.detail or "Schedule copies disagree on a required-on-site date."
+        findings.append(
+            Finding(
+                rule="ingest.schedule",
+                status=RuleStatus.UNRESOLVED,
+                code="ingest.schedule_ros_conflict",
+                detail=detail,
+                evidence=list(conflict.evidence),
+            )
+        )
+        handoffs.append(
+            Handoff(
+                role=Role.SCHEDULER,
+                reason=detail,
+                evidence_needed="The current schedule export showing the governing "
+                "required-on-site date for the cited activity.",
+                rule="ingest.schedule",
+            )
         )
     read = ", ".join(f"{count} {kind.replace('_', ' ')}" for kind, count in sorted(counts.items()))
     summary = (
@@ -765,6 +870,10 @@ def ingest_envelope(result: IngestResult, *, run_id: str, timing_ms: int = 0) ->
         summary += f" {len(duplicates)} duplicate upload(s) were recognized by hash."
     if result.unknown:
         summary += f" {len(result.unknown)} file(s) need a person."
+    if schedule_conflicts:
+        summary += (
+            f" {len(schedule_conflicts)} required-on-site date conflict(s) need confirmation."
+        )
     return Envelope(
         tool=ToolName.INGEST_DOCUMENTS,
         run_id=run_id,
@@ -772,7 +881,7 @@ def ingest_envelope(result: IngestResult, *, run_id: str, timing_ms: int = 0) ->
         project_id=records.project_id,
         package_id=records.package_id,
         synthetic_data=records.synthetic_data,
-        status=status,
+        status=EnvelopeStatus.NEEDS_HUMAN if handoffs else EnvelopeStatus.OK,
         confidence=confidence,
         confidence_basis=[
             f"{len(classified)} of {len(distinct)} distinct files classified from their own text",
@@ -780,8 +889,8 @@ def ingest_envelope(result: IngestResult, *, run_id: str, timing_ms: int = 0) ->
         ],
         summary=summary,
         findings=findings,
-        handoff=handoff,
-        handoffs=[handoff] if handoff else [],
+        handoff=handoffs[0] if handoffs else None,
+        handoffs=handoffs,
         result={
             "package_type": records.package_type.value,
             "package_type_basis": result.package_type_basis,

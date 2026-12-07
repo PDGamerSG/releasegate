@@ -63,7 +63,7 @@ def quote(
     transit: int | None = 12,
     package: str | None = "SWGR-A",
     quote_date: date | None = date(2026, 4, 10),
-    validity: date | None = None,
+    validity: date | None = date(2027, 1, 31),
     ambiguities: tuple[str, ...] = (),
     number: str | None = "Q-SG-2231",
 ) -> Quote:

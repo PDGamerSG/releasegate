@@ -91,12 +91,14 @@ def _report(name: str, story: str, expected: str, out: dict[str, Any]) -> list[s
     for handoff in readiness["handoffs"][:3]:
         lines.append(f"  hand-off to {handoff['role']}: {handoff['evidence_needed']}")
     window = out.get("window")
-    if window and window.get("result", {}).get("latest_release"):
+    if window and window["status"] == "ok" and window["result"].get("latest_release"):
         result = window["result"]
         lines.append(
             f"  release window: latest {result['latest_release']}, "
             f"slack {result.get('slack_days')} days"
         )
+    elif window:
+        lines.append(f"  release window: {window['summary']}")
     drafts = (out.get("drafts") or {}).get("result", {}).get("drafts", [])
     if drafts:
         kinds = ", ".join(f"{d['kind']} to {d['to_role']}" for d in drafts)

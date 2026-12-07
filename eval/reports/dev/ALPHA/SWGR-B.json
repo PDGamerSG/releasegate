@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GRRX8K9FT14Y4QPGN1Q13",
+  "run_id": "run_01M982A39WRBW184RXZ1DFESBS",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWGR-B",
@@ -26,7 +26,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of PO-ALPHA-1004 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of PO-ALPHA-1004 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -64,6 +64,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_aa98bbd083e534cabaebc7e9",
+      "sha256": "aa98bbd083e534cabaebc7e94e4d3bc87a8038edcdba39f78faa89e5d151e25c",
+      "page": 1,
+      "bbox": [
+       136.89093017578125,
+       127.09968566894531,
+       180.3599395751953,
+       138.7786865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2026-05-11",
       "source": null,
       "method": "native_text"
      }
@@ -1900,7 +1919,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of PO-ALPHA-1004 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of PO-ALPHA-1004 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1937,6 +1956,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_aa98bbd083e534cabaebc7e9",
+         "sha256": "aa98bbd083e534cabaebc7e94e4d3bc87a8038edcdba39f78faa89e5d151e25c",
+         "page": 1,
+         "bbox": [
+          136.89093017578125,
+          127.09968566894531,
+          180.3599395751953,
+          138.7786865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2026-05-11",
          "source": null,
          "method": "native_text"
         }
@@ -4052,7 +4090,7 @@
      "email"
     ],
     "unknown_methods": 0,
-    "document_citations": 58,
+    "document_citations": 59,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
@@ -4065,17 +4103,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "9747ecb0fe6d7f67cbec1aca5b1bd0390b30df15ea0cee791dc7da77438d25cb",
+   "input_hash": "ac2f7af6490e40ec8e3d1ff39ee184b74e16abd44f894d5a0055b370e15570db",
    "policy_source": "policies/alpha.yaml"
   },
   "model_usage": [],
-  "timing_ms": 8,
+  "timing_ms": 9,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GRRXFQNZMW69HNGHK051B",
+  "run_id": "run_01M982A3A4VRR2DW9MBVR6AGT4",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWGR-B",
@@ -6417,19 +6455,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GRRXFQNZMW69HNGHK051C",
+  "run_id": "run_01M982A3AAS995AW7V481NHV0A",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWGR-B",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for SWGR-B is 10 December 2026, 3 days after 7 December 2026.",
+  "summary": "Provisional deadline 10 December 2026 for SWGR-B. Quote Q-SG-2240 was valid until 24 July 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -6650,19 +6689,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote Q-SG-2240 was valid until 24 July 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 46-52 week lead time in quote Q-SG-2240 still valid?",
-   "rule": null,
-   "due_date": "2026-12-08"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote Q-SG-2240 was valid until 24 July 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 46-52 week lead time in quote Q-SG-2240 still valid?",
-    "rule": null,
-    "due_date": "2026-12-08"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -6721,6 +6760,27 @@
    "factory_calendar": "Alpha factory (synthetic)",
    "site_calendar": "Alpha site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "ac2f7af6490e40ec8e3d1ff39ee184b74e16abd44f894d5a0055b370e15570db",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "ac2f7af6490e40ec8e3d1ff39ee184b74e16abd44f894d5a0055b370e15570db",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-01-03",
@@ -6912,7 +6972,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 5,
   "warnings": [
    "Quote Q-SG-2240 was valid until 24 July 2026, so its lead time is no longer confirmed."
   ]

@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GRT6SMR2W4QP0W9YVFHXN",
+  "run_id": "run_01M982A4PG0MBFYHM5MWC2SAV8",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "UPS-1",
@@ -25,7 +25,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 1 of PO-ALPHA-1012 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 1 of PO-ALPHA-1012 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -63,6 +63,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_43c4f3040832fa03377e5292",
+      "sha256": "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f",
+      "page": 1,
+      "bbox": [
+       136.89093017578125,
+       127.09968566894531,
+       180.3599395751953,
+       138.7786865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2026-09-21",
       "source": null,
       "method": "native_text"
      }
@@ -1358,7 +1377,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 1 of PO-ALPHA-1012 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 1 of PO-ALPHA-1012 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1395,6 +1414,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_43c4f3040832fa03377e5292",
+         "sha256": "43c4f3040832fa03377e52920e6b100baaaa8a2fbe52e70eea2283804996131f",
+         "page": 1,
+         "bbox": [
+          136.89093017578125,
+          127.09968566894531,
+          180.3599395751953,
+          138.7786865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2026-09-21",
          "source": null,
          "method": "native_text"
         }
@@ -3066,7 +3104,7 @@
      "spreadsheet"
     ],
     "unknown_methods": 0,
-    "document_citations": 39,
+    "document_citations": 40,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
@@ -3079,17 +3117,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "92414ca10cb6530f1d50856fbfd6342c1f8d870c59b2cf0c1183f3cac24a4e6f",
+   "input_hash": "24116e3171f806dbc5608ea5b297b0bb9eb0704c88e122ee3a4b1a63603678ee",
    "policy_source": "policies/alpha.yaml"
   },
   "model_usage": [],
-  "timing_ms": 8,
+  "timing_ms": 7,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GRT6ZMEY5H78BX77QA0YT",
+  "run_id": "run_01M982A4PPNDQ3HZSZPW5PFM6H",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "UPS-1",
@@ -4761,19 +4799,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GRT704SVT51ZQ5FJ4DDH2",
+  "run_id": "run_01M982A4PWCJSAJT41S0DVSXBH",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "UPS-1",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for UPS-1 is 6 January 2027, 30 days after 7 December 2026.",
+  "summary": "Provisional deadline 6 January 2027 for UPS-1. Quote Q-UPS-0418 was valid until 12 August 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -4994,19 +5033,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote Q-UPS-0418 was valid until 12 August 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 24-28 week lead time in quote Q-UPS-0418 still valid?",
-   "rule": null,
-   "due_date": "2027-01-04"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote Q-UPS-0418 was valid until 12 August 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 24-28 week lead time in quote Q-UPS-0418 still valid?",
-    "rule": null,
-    "due_date": "2027-01-04"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -5065,6 +5104,27 @@
    "factory_calendar": "Alpha factory (synthetic)",
    "site_calendar": "Alpha site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "24116e3171f806dbc5608ea5b297b0bb9eb0704c88e122ee3a4b1a63603678ee",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "24116e3171f806dbc5608ea5b297b0bb9eb0704c88e122ee3a4b1a63603678ee",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2027-08-11",
@@ -5256,7 +5316,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 5,
   "warnings": [
    "Quote Q-UPS-0418 was valid until 12 August 2026, so its lead time is no longer confirmed."
   ]

@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GRAF9SS6HPGQZQKT9T9N9",
+  "run_id": "run_01M9829C9AD4NBYS47FRDGH5QS",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "GEN-1",
@@ -26,7 +26,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of PO-ALPHA-1015 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of PO-ALPHA-1015 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -64,6 +64,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_fedee818a1a4a1011c9b2273",
+      "sha256": "fedee818a1a4a1011c9b22732ef680dc694984fd6ddad4e529bbd628e12eadcb",
+      "page": 1,
+      "bbox": [
+       136.89093017578125,
+       127.09968566894531,
+       180.3599395751953,
+       138.7786865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2026-04-20",
       "source": null,
       "method": "native_text"
      }
@@ -1434,7 +1453,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of PO-ALPHA-1015 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of PO-ALPHA-1015 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1471,6 +1490,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_fedee818a1a4a1011c9b2273",
+         "sha256": "fedee818a1a4a1011c9b22732ef680dc694984fd6ddad4e529bbd628e12eadcb",
+         "page": 1,
+         "bbox": [
+          136.89093017578125,
+          127.09968566894531,
+          180.3599395751953,
+          138.7786865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2026-04-20",
          "source": null,
          "method": "native_text"
         }
@@ -3221,7 +3259,7 @@
      "email"
     ],
     "unknown_methods": 0,
-    "document_citations": 43,
+    "document_citations": 44,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
@@ -3234,7 +3272,7 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "f9d3edb21fda7cf9c0b322dc41cd3d7bf364fb3cded4a81e0e246bdde1502305",
+   "input_hash": "ba778f5f3e9ce71670997250682dac709e708045038f24994d7248f8d42f0f34",
    "policy_source": "policies/alpha.yaml"
   },
   "model_usage": [],
@@ -3244,7 +3282,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GRAFF1DK345YR6NGG9RSS",
+  "run_id": "run_01M9829C9HNMYE4HFDT04F92PV",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "GEN-1",
@@ -5024,19 +5062,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GRAFF1DK345YR6NGG9RST",
+  "run_id": "run_01M9829C9PDEDDCV0QFVN77Z7E",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "GEN-1",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "The conservative window for GEN-1 closed on 1 December 2026, 6 days before 7 December 2026. The optimistic latest safe release, 12 January 2027, is still open.",
+  "summary": "Provisional deadline 1 December 2026 for GEN-1. Quote Q-GN-5502 was valid until 30 June 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -5256,27 +5295,19 @@
   ],
   "handoff": {
    "role": "buyer",
-   "reason": "The conservative window closed: the latest safe release was 1 December 2026, 6 days before 7 December 2026; the shortest quoted lead time still works if the latest safe release is 12 January 2027 or earlier",
-   "evidence_needed": "Written confirmation from the supplier that GEN-1 can leave the factory by 2027-12-28, or a revised required-on-site date",
-   "question": "Can GEN-1 still leave your factory by 2027-12-28 if we act today (quote Q-GN-5502)?",
-   "rule": null,
+   "reason": "Quote Q-GN-5502 was valid until 30 June 2026, so its lead time is no longer confirmed",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
+   "question": "Is the 50-56 week lead time in quote Q-GN-5502 still valid?",
+   "rule": "quote_validity",
    "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
-    "reason": "The conservative window closed: the latest safe release was 1 December 2026, 6 days before 7 December 2026; the shortest quoted lead time still works if the latest safe release is 12 January 2027 or earlier",
-    "evidence_needed": "Written confirmation from the supplier that GEN-1 can leave the factory by 2027-12-28, or a revised required-on-site date",
-    "question": "Can GEN-1 still leave your factory by 2027-12-28 if we act today (quote Q-GN-5502)?",
-    "rule": null,
-    "due_date": "2026-12-07"
-   },
-   {
-    "role": "buyer",
     "reason": "Quote Q-GN-5502 was valid until 30 June 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 50-56 week lead time in quote Q-GN-5502 still valid?",
-    "rule": null,
+    "rule": "quote_validity",
     "due_date": "2026-12-07"
    }
   ],
@@ -5336,6 +5367,27 @@
    "factory_calendar": "Alpha factory (synthetic)",
    "site_calendar": "Alpha site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "ba778f5f3e9ce71670997250682dac709e708045038f24994d7248f8d42f0f34",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "ba778f5f3e9ce71670997250682dac709e708045038f24994d7248f8d42f0f34",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-01-25",
@@ -5527,7 +5579,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 5,
   "warnings": [
    "Quote Q-GN-5502 was valid until 30 June 2026, so its lead time is no longer confirmed."
   ]

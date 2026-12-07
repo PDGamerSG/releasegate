@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GRWPT46BA5QCE3H3H67WG",
+  "run_id": "run_01M982A7MWWD294AXWY50PT1S7",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "GEN-B1",
@@ -24,7 +24,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of PO-BETA-2004 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of PO-BETA-2004 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -62,6 +62,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_a3138c697e4107de76a61c4f",
+      "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       156.84005737304688,
+       240.81427001953125,
+       170.1800537109375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "May 11, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -1439,7 +1458,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of PO-BETA-2004 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of PO-BETA-2004 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1476,6 +1495,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_a3138c697e4107de76a61c4f",
+         "sha256": "a3138c697e4107de76a61c4f99e28e7203d82a3986826f2e6f8c7228357dd08d",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          156.84005737304688,
+          240.81427001953125,
+          170.1800537109375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "May 11, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -3237,17 +3275,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "29aaf15483580e248bea458bd7e310405aa75a54041bd726dba84536b1c05d7f",
+   "input_hash": "023b8d0ac1e681c371c803bc7c58edd34b60106a72ec3fed9e8f0badbfc73ebe",
    "policy_source": "policies/beta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 7,
+  "timing_ms": 10,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GRWQ09JN8ZT7D5EWRNDSK",
+  "run_id": "run_01M982A7N6Z9KC135DRKC82VNZ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "GEN-B1",
@@ -5027,19 +5065,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GRWQ09JN8ZT7D5EWRNDSM",
+  "run_id": "run_01M982A7NBSX0KTB7MKB6B2SWZ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "GEN-B1",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "The conservative window for GEN-B1 closed on 13 November 2026, 24 days before 7 December 2026. The optimistic latest safe release, 11 December 2026, is still open.",
+  "summary": "Provisional deadline 13 November 2026 for GEN-B1. Quote GS-77120 was valid until 14 July 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -5259,27 +5298,19 @@
   ],
   "handoff": {
    "role": "buyer",
-   "reason": "The conservative window closed: the latest safe release was 13 November 2026, 24 days before 7 December 2026; the shortest quoted lead time still works if the latest safe release is 11 December 2026 or earlier",
-   "evidence_needed": "Written confirmation from the supplier that GEN-B1 can leave the factory by 2027-11-17, or a revised required-on-site date",
-   "question": "Can GEN-B1 still leave your factory by 2027-11-17 if we act today (quote GS-77120)?",
-   "rule": null,
+   "reason": "Quote GS-77120 was valid until 14 July 2026, so its lead time is no longer confirmed",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
+   "question": "Is the 48-52 week lead time in quote GS-77120 still valid?",
+   "rule": "quote_validity",
    "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
-    "reason": "The conservative window closed: the latest safe release was 13 November 2026, 24 days before 7 December 2026; the shortest quoted lead time still works if the latest safe release is 11 December 2026 or earlier",
-    "evidence_needed": "Written confirmation from the supplier that GEN-B1 can leave the factory by 2027-11-17, or a revised required-on-site date",
-    "question": "Can GEN-B1 still leave your factory by 2027-11-17 if we act today (quote GS-77120)?",
-    "rule": null,
-    "due_date": "2026-12-07"
-   },
-   {
-    "role": "buyer",
     "reason": "Quote GS-77120 was valid until 14 July 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 48-52 week lead time in quote GS-77120 still valid?",
-    "rule": null,
+    "rule": "quote_validity",
     "due_date": "2026-12-07"
    }
   ],
@@ -5339,6 +5370,27 @@
    "factory_calendar": "Beta factory (synthetic)",
    "site_calendar": "Beta site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "023b8d0ac1e681c371c803bc7c58edd34b60106a72ec3fed9e8f0badbfc73ebe",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "023b8d0ac1e681c371c803bc7c58edd34b60106a72ec3fed9e8f0badbfc73ebe",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2027-12-06",
@@ -5530,7 +5582,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 5,
   "warnings": [
    "Quote GS-77120 was valid until 14 July 2026, so its lead time is no longer confirmed."
   ]

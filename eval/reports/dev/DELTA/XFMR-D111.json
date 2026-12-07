@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GSNDNCB7APJ13SHHAZGF0",
+  "run_id": "run_01M982C58XQ6WARTYQR7KSDGMD",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "XFMR-D111",
@@ -24,7 +24,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of PO-DEL-2333 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of PO-DEL-2333 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -62,6 +62,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_46fa9d8d60d227b6ac92536c",
+      "sha256": "46fa9d8d60d227b6ac92536ca82e046669a3c3471d80b26269d5f2bcb7c205e7",
+      "page": 1,
+      "bbox": [
+       136.89093017578125,
+       127.09968566894531,
+       180.3599395751953,
+       138.7786865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2026-04-13",
       "source": null,
       "method": "native_text"
      }
@@ -1449,7 +1468,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of PO-DEL-2333 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of PO-DEL-2333 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1486,6 +1505,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_46fa9d8d60d227b6ac92536c",
+         "sha256": "46fa9d8d60d227b6ac92536ca82e046669a3c3471d80b26269d5f2bcb7c205e7",
+         "page": 1,
+         "bbox": [
+          136.89093017578125,
+          127.09968566894531,
+          180.3599395751953,
+          138.7786865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2026-04-13",
          "source": null,
          "method": "native_text"
         }
@@ -3262,17 +3300,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "bfaef0fdd7659f88d4ef848e24721deef0185c59dca528ec5d573085c460ee87",
+   "input_hash": "6487cec102b25aa943ee3892b6af3744c4372a18de7941dacf88aa455ef57d5e",
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 12,
+  "timing_ms": 15,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GSNDZNWXRMS5WAW517650",
+  "run_id": "run_01M982C59A3KMDQFZH3MBKBNGF",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "XFMR-D111",
@@ -5224,19 +5262,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GSNE025XD0VMCR20RFY9M",
+  "run_id": "run_01M982C59NFCH4EQGP4EZJA8YA",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "XFMR-D111",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for XFMR-D111 is 7 May 2027, 151 days after 7 December 2026.",
+  "summary": "Provisional deadline 7 May 2027 for XFMR-D111. Quote Q-4877 was valid until 22 June 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -5457,19 +5496,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote Q-4877 was valid until 22 June 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 30-34 week lead time in quote Q-4877 still valid?",
-   "rule": null,
-   "due_date": "2027-05-05"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote Q-4877 was valid until 22 June 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 30-34 week lead time in quote Q-4877 still valid?",
-    "rule": null,
-    "due_date": "2027-05-05"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -5528,6 +5567,27 @@
    "factory_calendar": "Delta factory (synthetic)",
    "site_calendar": "Delta site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "6487cec102b25aa943ee3892b6af3744c4372a18de7941dacf88aa455ef57d5e",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "6487cec102b25aa943ee3892b6af3744c4372a18de7941dacf88aa455ef57d5e",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-01-31",
@@ -5719,7 +5779,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 10,
   "warnings": [
    "Quote Q-4877 was valid until 22 June 2026, so its lead time is no longer confirmed."
   ]

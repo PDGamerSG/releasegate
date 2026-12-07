@@ -1,8 +1,8 @@
 """Commercial status from an executed purchase order (input to R8).
 
-A purchase order signed by both parties that prints its total order value is the
-written agreement on price, so it confirms the price. The confirmation cites the printed
-total, and its reading confidence is the lower of the total's and the signature block's.
+A purchase order with established execution that prints its total order value confirms
+the price. The confirmation cites the printed total, and its reading confidence is the
+lower of the total's and the execution evidence's.
 
 An order that is not executed, whose signature block could not be read, or that prints
 no total confirms nothing: no status is returned, never ``price_confirmed=False``, since
@@ -17,7 +17,7 @@ from releasegate_core.records import CommercialStatus, Grounded, PoRevision
 
 def commercial_from_po(record: PoRevision) -> CommercialStatus | None:
     """The price confirmation an executed purchase order gives, or ``None``."""
-    executed, total = record.executed, record.total_value
+    executed, total = record.execution, record.total_value
     if executed is None or not executed.value or total is None or total.value <= 0:
         return None
     confirmed = Grounded[bool](

@@ -5,7 +5,7 @@
     "BETA",
     "DELTA"
   ],
-  "run_at": "2026-12-06T11:11:02.797350Z",
+  "run_at": "2026-12-07T10:56:43.640472Z",
   "synthetic_data": true,
   "cases": [
     {
@@ -22,11 +22,11 @@
       "handoff_roles": [],
       "confidence": 1.0,
       "latest_release": "2026-12-01",
-      "citations_checked": 95,
-      "citations_found": 95,
+      "citations_checked": 96,
+      "citations_found": 96,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 317.9,
+      "latency_ms": 375.1,
       "envelopes": "dev/ALPHA/GEN-1.json"
     },
     {
@@ -50,11 +50,11 @@
       ],
       "confidence": 1.0,
       "latest_release": "2026-12-22",
-      "citations_checked": 99,
-      "citations_found": 99,
+      "citations_checked": 100,
+      "citations_found": 100,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 311.9,
+      "latency_ms": 416.4,
       "envelopes": "dev/ALPHA/SWBD-1.json"
     },
     {
@@ -77,11 +77,11 @@
       ],
       "confidence": 1.0,
       "latest_release": "2026-12-16",
-      "citations_checked": 120,
-      "citations_found": 120,
+      "citations_checked": 121,
+      "citations_found": 121,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 11409.3,
+      "latency_ms": 19447.4,
       "envelopes": "dev/ALPHA/SWGR-A.json"
     },
     {
@@ -98,11 +98,11 @@
       "handoff_roles": [],
       "confidence": 1.0,
       "latest_release": "2026-12-10",
-      "citations_checked": 119,
-      "citations_found": 119,
+      "citations_checked": 120,
+      "citations_found": 120,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 427.4,
+      "latency_ms": 537.0,
       "envelopes": "dev/ALPHA/SWGR-B.json"
     },
     {
@@ -119,11 +119,11 @@
       "handoff_roles": [],
       "confidence": 1.0,
       "latest_release": "2027-01-06",
-      "citations_checked": 87,
-      "citations_found": 87,
+      "citations_checked": 88,
+      "citations_found": 88,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 339.7,
+      "latency_ms": 382.1,
       "envelopes": "dev/ALPHA/UPS-1.json"
     },
     {
@@ -144,11 +144,11 @@
       ],
       "confidence": 0.9,
       "latest_release": null,
-      "citations_checked": 89,
-      "citations_found": 89,
+      "citations_checked": 93,
+      "citations_found": 93,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 306.9,
+      "latency_ms": 312.0,
       "envelopes": "dev/ALPHA/XFMR-2.json"
     },
     {
@@ -169,11 +169,11 @@
       ],
       "confidence": 1.0,
       "latest_release": null,
-      "citations_checked": 78,
-      "citations_found": 78,
+      "citations_checked": 79,
+      "citations_found": 79,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 229.2,
+      "latency_ms": 309.7,
       "envelopes": "dev/BETA/ATS-B1.json"
     },
     {
@@ -194,11 +194,11 @@
       ],
       "confidence": 1.0,
       "latest_release": "2026-11-13",
-      "citations_checked": 93,
-      "citations_found": 93,
+      "citations_checked": 94,
+      "citations_found": 94,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 229.4,
+      "latency_ms": 276.5,
       "envelopes": "dev/BETA/GEN-B1.json"
     },
     {
@@ -215,11 +215,11 @@
       "handoff_roles": [],
       "confidence": 1.0,
       "latest_release": null,
-      "citations_checked": 107,
-      "citations_found": 107,
+      "citations_checked": 108,
+      "citations_found": 108,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 238.6,
+      "latency_ms": 283.2,
       "envelopes": "dev/BETA/SWBD-B1.json"
     },
     {
@@ -236,11 +236,11 @@
       "handoff_roles": [],
       "confidence": 1.0,
       "latest_release": "2026-12-12",
-      "citations_checked": 108,
-      "citations_found": 108,
+      "citations_checked": 109,
+      "citations_found": 109,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 3163.2,
+      "latency_ms": 5181.1,
       "envelopes": "dev/BETA/SWGR-B1.json"
     },
     {
@@ -257,11 +257,11 @@
       "handoff_roles": [],
       "confidence": 1.0,
       "latest_release": "2027-01-16",
-      "citations_checked": 92,
-      "citations_found": 92,
+      "citations_checked": 93,
+      "citations_found": 93,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 305.7,
+      "latency_ms": 372.6,
       "envelopes": "dev/BETA/UPS-B1.json"
     },
     {
@@ -285,11 +285,11 @@
       ],
       "confidence": 1.0,
       "latest_release": null,
-      "citations_checked": 93,
-      "citations_found": 93,
+      "citations_checked": 96,
+      "citations_found": 96,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 252.2,
+      "latency_ms": 303.9,
       "envelopes": "dev/BETA/XFMR-B1.json"
     },
     {
@@ -306,11 +306,11 @@
       "handoff_roles": [],
       "confidence": 1.0,
       "latest_release": "2027-07-30",
-      "citations_checked": 76,
-      "citations_found": 76,
+      "citations_checked": 77,
+      "citations_found": 77,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 271.8,
+      "latency_ms": 336.7,
       "envelopes": "dev/DELTA/ATS-D102.json"
     },
     {
@@ -337,11 +337,11 @@
       ],
       "confidence": 1.0,
       "latest_release": "2027-06-28",
-      "citations_checked": 84,
-      "citations_found": 84,
+      "citations_checked": 85,
+      "citations_found": 85,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 446.9,
+      "latency_ms": 467.0,
       "envelopes": "dev/DELTA/ATS-D108.json"
     },
     {
@@ -363,11 +363,11 @@
       ],
       "confidence": 1.0,
       "latest_release": "2027-04-23",
-      "citations_checked": 91,
-      "citations_found": 91,
+      "citations_checked": 92,
+      "citations_found": 92,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 298.3,
+      "latency_ms": 347.9,
       "envelopes": "dev/DELTA/GEN-D105.json"
     },
     {
@@ -399,11 +399,11 @@
       ],
       "confidence": 0.4,
       "latest_release": "2027-07-26",
-      "citations_checked": 10,
-      "citations_found": 10,
+      "citations_checked": 11,
+      "citations_found": 11,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 5347.1,
+      "latency_ms": 37577.5,
       "envelopes": "dev/DELTA/GEN-D109.json"
     },
     {
@@ -420,11 +420,11 @@
       "handoff_roles": [],
       "confidence": 1.0,
       "latest_release": "2027-05-13",
-      "citations_checked": 112,
-      "citations_found": 112,
+      "citations_checked": 113,
+      "citations_found": 113,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 364.8,
+      "latency_ms": 419.6,
       "envelopes": "dev/DELTA/SWBD-D103.json"
     },
     {
@@ -445,11 +445,11 @@
       ],
       "confidence": 1.0,
       "latest_release": "2027-06-04",
-      "citations_checked": 112,
-      "citations_found": 112,
+      "citations_checked": 113,
+      "citations_found": 113,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 312.5,
+      "latency_ms": 369.1,
       "envelopes": "dev/DELTA/SWBD-D113.json"
     },
     {
@@ -466,11 +466,11 @@
       "handoff_roles": [],
       "confidence": 1.0,
       "latest_release": "2027-06-10",
-      "citations_checked": 119,
-      "citations_found": 119,
+      "citations_checked": 120,
+      "citations_found": 120,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 462.4,
+      "latency_ms": 627.3,
       "envelopes": "dev/DELTA/SWGR-D101.json"
     },
     {
@@ -493,11 +493,11 @@
       ],
       "confidence": 1.0,
       "latest_release": "2027-06-04",
-      "citations_checked": 120,
-      "citations_found": 120,
+      "citations_checked": 121,
+      "citations_found": 121,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 434.6,
+      "latency_ms": 483.0,
       "envelopes": "dev/DELTA/SWGR-D107.json"
     },
     {
@@ -514,11 +514,11 @@
       "handoff_roles": [],
       "confidence": 1.0,
       "latest_release": "2027-06-10",
-      "citations_checked": 108,
-      "citations_found": 108,
+      "citations_checked": 109,
+      "citations_found": 109,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 317.4,
+      "latency_ms": 434.0,
       "envelopes": "dev/DELTA/SWGR-D112.json"
     },
     {
@@ -535,11 +535,11 @@
       "handoff_roles": [],
       "confidence": 1.0,
       "latest_release": "2026-11-27",
-      "citations_checked": 80,
-      "citations_found": 80,
+      "citations_checked": 81,
+      "citations_found": 81,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 313.2,
+      "latency_ms": 394.9,
       "envelopes": "dev/DELTA/UPS-D104.json"
     },
     {
@@ -556,11 +556,11 @@
       "handoff_roles": [],
       "confidence": 1.0,
       "latest_release": "2027-04-19",
-      "citations_checked": 83,
-      "citations_found": 83,
+      "citations_checked": 84,
+      "citations_found": 84,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 312.3,
+      "latency_ms": 381.8,
       "envelopes": "dev/DELTA/UPS-D106.json"
     },
     {
@@ -581,11 +581,11 @@
       ],
       "confidence": 0.9,
       "latest_release": null,
-      "citations_checked": 88,
-      "citations_found": 88,
+      "citations_checked": 91,
+      "citations_found": 91,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 294.2,
+      "latency_ms": 342.9,
       "envelopes": "dev/DELTA/XFMR-D110.json"
     },
     {
@@ -606,11 +606,11 @@
       ],
       "confidence": 1.0,
       "latest_release": "2027-05-07",
-      "citations_checked": 96,
-      "citations_found": 96,
+      "citations_checked": 97,
+      "citations_found": 97,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 590.7,
+      "latency_ms": 703.7,
       "envelopes": "dev/DELTA/XFMR-D111.json"
     }
   ],
@@ -623,7 +623,7 @@
     "decisive_coverage": 0.88,
     "handoff_rate": 1.0,
     "citation_accuracy": 1.0,
-    "citations_checked": 2359,
+    "citations_checked": 2391,
     "release_date_error_days": null,
     "release_dates_scored": 0,
     "calibration": [
@@ -665,8 +665,8 @@
     ],
     "cost_usd_p50": 0.0,
     "cost_usd_p95": 0.0,
-    "latency_ms_p50": 313.23441700078547,
-    "latency_ms_p95": 5347.065625013784
+    "latency_ms_p50": 382.0645840605721,
+    "latency_ms_p95": 19447.43791699875
   },
   "decisions": {
     "ready": 9,
@@ -676,8 +676,8 @@
   },
   "decisive_coverage": 0.88,
   "citation_accuracy": 1.0,
-  "citations_checked": 2359,
-  "latency_ms_p50": 313.2,
-  "latency_ms_p95": 5347.1,
+  "citations_checked": 2391,
+  "latency_ms_p50": 382.1,
+  "latency_ms_p95": 19447.4,
   "cost_usd_total": 0.0
 }

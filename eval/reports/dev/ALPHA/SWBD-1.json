@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GRBF3TSY4RFV7HG8QPS85",
+  "run_id": "run_01M9829DGCD7CKD9MMYYZKTH7G",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWBD-1",
@@ -26,7 +26,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of PO-ALPHA-1009 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of PO-ALPHA-1009 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -64,6 +64,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_90f1c818f7d4cee57d8b815d",
+      "sha256": "90f1c818f7d4cee57d8b815d099a843822e2bd5e88f52f483ed5f5cb5606c2ac",
+      "page": 1,
+      "bbox": [
+       136.89093017578125,
+       127.09968566894531,
+       180.3599395751953,
+       138.7786865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2026-06-08",
       "source": null,
       "method": "native_text"
      }
@@ -1414,8 +1433,8 @@
    },
    {
     "role": "document_controller",
-    "reason": "262413-001_RevA_reviewed_photo.jpg could not be read.",
-    "evidence_needed": "A native PDF or a legible rescan of 262413-001_RevA_reviewed_photo.jpg, or a note saying what the document is.",
+    "reason": "262413-001_RevA_reviewed_photo.jpg could not be read (no readable text in this image; it needs OCR or a person).",
+    "evidence_needed": "A native PDF or a legible rescan of 262413-001_RevA_reviewed_photo.jpg, or a note saying what it is.",
     "question": "Evidence completeness: Which documents support each prerequisite of SWBD-1?",
     "rule": "R10",
     "due_date": null
@@ -1452,7 +1471,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of PO-ALPHA-1009 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of PO-ALPHA-1009 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1489,6 +1508,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_90f1c818f7d4cee57d8b815d",
+         "sha256": "90f1c818f7d4cee57d8b815d099a843822e2bd5e88f52f483ed5f5cb5606c2ac",
+         "page": 1,
+         "bbox": [
+          136.89093017578125,
+          127.09968566894531,
+          180.3599395751953,
+          138.7786865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2026-06-08",
          "source": null,
          "method": "native_text"
         }
@@ -3211,8 +3249,8 @@
        },
        "handoff": {
         "role": "document_controller",
-        "reason": "262413-001_RevA_reviewed_photo.jpg could not be read.",
-        "evidence_needed": "A native PDF or a legible rescan of 262413-001_RevA_reviewed_photo.jpg, or a note saying what the document is.",
+        "reason": "262413-001_RevA_reviewed_photo.jpg could not be read (no readable text in this image; it needs OCR or a person).",
+        "evidence_needed": "A native PDF or a legible rescan of 262413-001_RevA_reviewed_photo.jpg, or a note saying what it is.",
         "question": null
        }
       }
@@ -3315,17 +3353,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "0bc41f726c9e0f3e171842c3dba52061cce1496b5c2bbb32014a5228aadb1c2f",
+   "input_hash": "bf719a623f67b1d7d56fe3cc49a7e53211919483cf53517d00326e05619fdea4",
    "policy_source": "policies/alpha.yaml"
   },
   "model_usage": [],
-  "timing_ms": 7,
+  "timing_ms": 9,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GRBF96DJEVSGCEGP2NHP3",
+  "run_id": "run_01M9829DGM0S24XKQ8MD437PMC",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWBD-1",
@@ -5595,19 +5633,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GRBF96DJEVSGCEGP2NHP4",
+  "run_id": "run_01M9829DGT28YNCXPM3M1MM20A",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWBD-1",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for SWBD-1 is 22 December 2026, 15 days after 7 December 2026.",
+  "summary": "Provisional deadline 22 December 2026 for SWBD-1. Quote Q-SB-1190 was valid until 2 August 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -5828,19 +5867,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote Q-SB-1190 was valid until 2 August 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 26-30 week lead time in quote Q-SB-1190 still valid?",
-   "rule": null,
-   "due_date": "2026-12-19"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote Q-SB-1190 was valid until 2 August 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 26-30 week lead time in quote Q-SB-1190 still valid?",
-    "rule": null,
-    "due_date": "2026-12-19"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -5899,6 +5938,27 @@
    "factory_calendar": "Alpha factory (synthetic)",
    "site_calendar": "Alpha site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "bf719a623f67b1d7d56fe3cc49a7e53211919483cf53517d00326e05619fdea4",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "bf719a623f67b1d7d56fe3cc49a7e53211919483cf53517d00326e05619fdea4",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2027-08-10",
@@ -6090,7 +6150,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 6,
   "warnings": [
    "Quote Q-SB-1190 was valid until 2 August 2026, so its lead time is no longer confirmed."
   ]

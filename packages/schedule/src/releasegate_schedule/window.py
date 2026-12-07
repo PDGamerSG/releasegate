@@ -70,6 +70,7 @@ from releasegate_core.release_window import (
     TransitSource,
     WindowInput,
 )
+from releasegate_core.snapshot import snapshot_hash
 from releasegate_schedule.calendars import BasisNeeded, CalendarError, WorkCalendar
 from releasegate_schedule.critical_path import critical_path
 
@@ -79,6 +80,7 @@ APPROVAL_RULES: Final = frozenset({"R2", "R3", "R5", "R6", "R7"})
 """Readiness rules that must all be settled for the drawings to count as approved."""
 DOCUMENT_INPUTS: Final = ("ros_date", "lead_time", "clock_basis", "week_type", "transit")
 """Inputs that should come from documents. Each one that does not lowers confidence."""
+QUOTE_VALIDITY_RULE: Final = "quote_validity"
 
 BINDING_LABELS: Final[dict[BindingEvent, str]] = {
     BindingEvent.RELEASE_TO_MANUFACTURE: "latest safe release",
@@ -180,11 +182,23 @@ def compute_release_window(
     is still needed and whether release is still gated by drawings.
     """
     started = time.perf_counter()
-    _check_readiness(records, readiness)
+    # Same canonical records-and-policy input used by check_release_readiness.
+    input_hash = snapshot_hash({"records": records, "policy": policy})
+    _check_readiness(records, readiness, input_hash)
     today = records.as_of.astimezone(policy.zone).date()
     factory = WorkCalendar.from_policy(policy.window.factory_calendar)
     site = WorkCalendar.from_policy(policy.window.site_calendar)
     plan = _Plan()
+    plan.inputs.append(
+        WindowInput(
+            name="assessment_input_hash",
+            value=input_hash,
+            source=InputSource.READINESS,
+            evidence=[
+                Evidence(kind=EvidenceKind.INPUT, source="records and policy", quote=input_hash)
+            ],
+        )
+    )
 
     quote = _select_quote(records, today, plan)
     ros = _ros_date(records, plan)
@@ -286,9 +300,13 @@ def compute_release_window(
         cost_of_delay_per_day_usd=cost,
         inputs=plan.inputs,
     )
+    if status is not EnvelopeStatus.ERROR:
+        _check_ros_conflicts(records, plan)
+        _check_quote_validity(quote, plan, today)
+        if plan.handoffs:
+            status = EnvelopeStatus.NEEDS_HUMAN
     if status is EnvelopeStatus.OK:
         _late_handoff(records.package_id, result, quote, plan, today)
-        _validity(quote, plan, today, action_due)
     handoffs = [*_missing_handoffs(plan), *plan.handoffs]
     envelope = Envelope(
         tool=ToolName.COMPUTE_RELEASE_WINDOW,
@@ -314,7 +332,7 @@ def compute_release_window(
 # --- inputs ----------------------------------------------------------------------------
 
 
-def _check_readiness(records: PackageRecords, readiness: Envelope | None) -> None:
+def _check_readiness(records: PackageRecords, readiness: Envelope | None, input_hash: str) -> None:
     if readiness is None:
         return
     if readiness.tool is not ToolName.CHECK_RELEASE_READINESS:
@@ -327,6 +345,14 @@ def _check_readiness(records: PackageRecords, readiness: Envelope | None) -> Non
     ):
         if theirs is not None and _tag(theirs) != _tag(ours):
             raise WindowInputError(f"the readiness verdict is for {name} {theirs}, not {ours}")
+    if (
+        readiness.as_of != records.as_of
+        or readiness.result.get("input_hash", input_hash) != input_hash
+    ):
+        raise WindowInputError(
+            "The readiness verdict uses different assessment inputs. Rerun assess_package "
+            f"for {records.project_id}/{records.package_id} with the current source files."
+        )
 
 
 def _tag(text: str) -> str:
@@ -401,12 +427,18 @@ def _quote_terms(quote: Quote) -> tuple[object, ...]:
         value(quote.clock_basis),
         value(quote.week_type),
         value(quote.transit_days),
+        value(quote.validity_date),
         tuple(quote.ambiguities),
     )
 
 
 def _quote_evidence(quote: Quote) -> list[Evidence]:
-    fields = (quote.lead_time_max_weeks, quote.lead_time_min_weeks, quote.quote_number)
+    fields = (
+        quote.lead_time_max_weeks,
+        quote.lead_time_min_weeks,
+        quote.quote_number,
+        quote.validity_date,
+    )
     return _unique([[f.evidence for f in fields if f is not None]])
 
 
@@ -454,6 +486,39 @@ def _ros_date(records: PackageRecords, plan: _Plan) -> date | None:
         confidence=activity.ros_date.confidence,
     )
     return earliest
+
+
+def _check_ros_conflicts(records: PackageRecords, plan: _Plan) -> None:
+    # The retained date citation identifies the activity even when another package
+    # or another task in the same schedule uses the same activity code.
+    dates = [e for i in plan.inputs if i.name == "ros_date" for e in i.evidence]
+    for issue in records.issues:
+        if (
+            issue.field != "schedule.ros_date"
+            or issue.reason != "conflicting"
+            or not any(e in dates for e in issue.evidence)
+        ):
+            continue
+        reason = issue.detail or f"The schedule gives conflicting dates for {records.package_id}"
+        reason = reason.rstrip(".")
+        plan.findings.append(
+            Finding(
+                rule="ros",
+                status=RuleStatus.UNRESOLVED,
+                code="ros_date_conflict",
+                detail=reason + ".",
+                evidence=list(issue.evidence),
+            )
+        )
+        plan.handoffs.append(
+            Handoff(
+                role=Role.SCHEDULER,
+                reason=reason,
+                evidence_needed=f"The current schedule activity confirming the required-on-site "
+                f"date for {records.package_id} and superseding the conflicting exports",
+                rule="ros",
+            )
+        )
 
 
 def _lead_time(quote: Quote | None, plan: _Plan) -> tuple[Decimal | None, Decimal] | None:
@@ -1085,21 +1150,30 @@ def _late_handoff(
     )
 
 
-def _validity(quote: Quote | None, plan: _Plan, today: date, due: date | None) -> None:
-    if quote is None or quote.validity_date is None or quote.validity_date.value >= today:
+def _check_quote_validity(quote: Quote | None, plan: _Plan, today: date) -> None:
+    if quote is None:
         return
-    expired = quote.validity_date
-    reason = (
-        f"Quote {_quote_name(quote)} was valid until {_long(expired.value)}, so its lead time "
-        "is no longer confirmed"
-    )
+    validity = quote.validity_date
+    if validity is None:
+        code = "quote_unconfirmed"
+        reason = f"Quote {_quote_name(quote)} gives no confirmed validity date for its lead time"
+        evidence = _quote_evidence(quote)
+    elif validity.value < today:
+        code = "quote_expired"
+        reason = (
+            f"Quote {_quote_name(quote)} was valid until {_long(validity.value)}, so its lead time "
+            "is no longer confirmed"
+        )
+        evidence = [validity.evidence]
+    else:
+        return
     plan.findings.append(
         Finding(
-            rule="quote_validity",
+            rule=QUOTE_VALIDITY_RULE,
             status=RuleStatus.UNRESOLVED,
             detail=reason + ".",
-            code="quote_expired",
-            evidence=[expired.evidence],
+            code=code,
+            evidence=evidence,
         )
     )
     plan.warnings.append(reason + ".")
@@ -1107,10 +1181,11 @@ def _validity(quote: Quote | None, plan: _Plan, today: date, due: date | None) -
         Handoff(
             role=Role.BUYER,
             reason=reason,
-            evidence_needed="A written reconfirmation or revision of the quoted lead time",
+            evidence_needed="Written supplier confirmation of the current lead time and validity",
             question=f"Is the {_weeks_words(quote)} lead time in quote {_quote_name(quote)} "
             "still valid?",
-            due_date=due or today,
+            rule=QUOTE_VALIDITY_RULE,
+            due_date=today,
         )
     )
 
@@ -1141,6 +1216,13 @@ def _summary(
     today: date,
 ) -> str:
     if status is EnvelopeStatus.NEEDS_HUMAN:
+        if result.slack_days is not None:
+            estimate = (
+                f"expected ship date {_long(result.expected_ship)}"
+                if result.binding_event is BindingEvent.CLOCK_RUNNING
+                else f"deadline {_long(result.latest_release)}"
+            )
+            return f"Provisional {estimate} for {package}. {handoffs[0].reason}."
         return f"No release window for {package} yet: {handoffs[0].reason}."
     if status is EnvelopeStatus.ERROR:
         return f"The release window for {package} could not be computed: {error}."

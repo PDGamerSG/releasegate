@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GRW11R7DJ49W21J1XNF5R",
+  "run_id": "run_01M982A6VDKVW0GA06QK6JW6QE",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "ATS-B1",
@@ -24,7 +24,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of PO-BETA-2010 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of PO-BETA-2010 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -62,6 +62,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_af6c9bf4f3bf29c974c6b1de",
+      "sha256": "af6c9bf4f3bf29c974c6b1de942c0f1e80a3d0783aaf3621e5b2d162fad0a742",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       96.16287231445312,
+       234.15426635742188,
+       109.50286865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "July 6, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -1219,7 +1238,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of PO-BETA-2010 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of PO-BETA-2010 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1256,6 +1275,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_af6c9bf4f3bf29c974c6b1de",
+         "sha256": "af6c9bf4f3bf29c974c6b1de942c0f1e80a3d0783aaf3621e5b2d162fad0a742",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          96.16287231445312,
+          234.15426635742188,
+          109.50286865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "July 6, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -2735,17 +2773,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "e15c005f3049c42b53a3edf1514c0f7b9b95c9ff6320e6d357ffb67b808fd54d",
+   "input_hash": "9e2c1228713d186081e4e4435f53c78e5135834f47dcc8e8e0e2a1bc5f54dac6",
    "policy_source": "policies/beta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 7,
+  "timing_ms": 8,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GRW17TZ2Q3S0TEETK3C5F",
+  "run_id": "run_01M982A6VKKXD5J0XRV48FB7Z5",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "ATS-B1",
@@ -4089,19 +4127,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GRW17TZ2Q3S0TEETK3C5G",
+  "run_id": "run_01M982A6VSFJN1YPZGNKTSSXHP",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "ATS-B1",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "The lead-time clock for ATS-B1 started on 6 July 2026. At the longest lead time it ships 9 November 2026, 168 days before the latest ship date, 26 April 2027.",
+  "summary": "Provisional expected ship date 9 November 2026 for ATS-B1. Quote AT-1043 was valid until 10 September 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -4368,18 +4407,18 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote AT-1043 was valid until 10 September 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 16-18 week lead time in quote AT-1043 still valid?",
-   "rule": null,
+   "rule": "quote_validity",
    "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote AT-1043 was valid until 10 September 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 16-18 week lead time in quote AT-1043 still valid?",
-    "rule": null,
+    "rule": "quote_validity",
     "due_date": "2026-12-07"
    }
   ],
@@ -4439,6 +4478,27 @@
    "factory_calendar": "Beta factory (synthetic)",
    "site_calendar": "Beta site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "9e2c1228713d186081e4e4435f53c78e5135834f47dcc8e8e0e2a1bc5f54dac6",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "9e2c1228713d186081e4e4435f53c78e5135834f47dcc8e8e0e2a1bc5f54dac6",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2027-05-10",
@@ -4675,7 +4735,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 5,
   "warnings": [
    "Release is still gated by drawings (readiness: blocked). The order-based ship date holds only if the supplier's lead time already allows for the open approval.",
    "Quote AT-1043 was valid until 10 September 2026, so its lead time is no longer confirmed."

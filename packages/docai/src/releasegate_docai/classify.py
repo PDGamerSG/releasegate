@@ -124,6 +124,12 @@ CUES: dict[DocType, tuple[Cue, ...]] = {
     ),
     DocType.CONTRACT: (
         _cue(r"\bexcerpt from contract\b", 8, title_only=True),
+        _cue(
+            r"^\s*(?:release hold (?:notice|letter)|notice of (?:a )?release hold"
+            r"|contract administrat(?:or|ion) letter)\b",
+            12,
+            title_only=True,
+        ),
         _cue(r"\b(general conditions|agreement)\b", 2, title_only=True),
         _cue(r"\border of precedence\b", 2),
         _cue(r"^\s*article \d", 2),

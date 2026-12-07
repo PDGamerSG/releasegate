@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GTQEJZ2XTEZQCXCQHK2KV",
+  "run_id": "run_01M9828DHQCGG7NHRYECDQ08FJ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWGR-E102",
@@ -26,7 +26,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of EPO-2307 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of EPO-2307 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -64,6 +64,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_842757fe8161d873ab541939",
+      "sha256": "842757fe8161d873ab541939fddb8c644ab330f7b65bce3bd1fedf2e2fdaf02b",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       282.9365539550781,
+       235.81427001953125,
+       296.27655029296875
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "May 7, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -1956,7 +1975,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of EPO-2307 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of EPO-2307 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1993,6 +2012,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_842757fe8161d873ab541939",
+         "sha256": "842757fe8161d873ab541939fddb8c644ab330f7b65bce3bd1fedf2e2fdaf02b",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          282.9365539550781,
+          235.81427001953125,
+          296.27655029296875
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "May 7, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -4131,12 +4169,12 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "native_text",
+     "spreadsheet",
      "email",
-     "spreadsheet"
+     "native_text"
     ],
     "unknown_methods": 0,
-    "document_citations": 60,
+    "document_citations": 61,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
@@ -4149,17 +4187,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "0980ec50f7ff3f200a215df00834b281b43cfb1a20889ef1eda953e5b86fe01b",
+   "input_hash": "251cd60ce38ef50dd4f07acae8c51a1aa112477e6a3611ce073a62b6dc60168f",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 13,
+  "timing_ms": 14,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GTQEXQZ3YGADH9ZFAAWKY",
+  "run_id": "run_01M9828DJ210PWZ4R7MG0F45BE",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWGR-E102",
@@ -6501,19 +6539,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GTQEXQZ3YGADH9ZFAAWKZ",
+  "run_id": "run_01M9828DJBMF960249C64F7XVS",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWGR-E102",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for SWGR-E102 is 15 June 2027, 190 days after 7 December 2026.",
+  "summary": "Provisional deadline 15 June 2027 for SWGR-E102. Quote OFFER-4815 was valid until 16 July 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -6734,19 +6773,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote OFFER-4815 was valid until 16 July 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 28-32 week lead time in quote OFFER-4815 still valid?",
-   "rule": null,
-   "due_date": "2027-06-12"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote OFFER-4815 was valid until 16 July 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 28-32 week lead time in quote OFFER-4815 still valid?",
-    "rule": null,
-    "due_date": "2027-06-12"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -6805,6 +6844,27 @@
    "factory_calendar": "Epsilon factory (synthetic)",
    "site_calendar": "Epsilon site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "251cd60ce38ef50dd4f07acae8c51a1aa112477e6a3611ce073a62b6dc60168f",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "251cd60ce38ef50dd4f07acae8c51a1aa112477e6a3611ce073a62b6dc60168f",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-02-23",
@@ -6996,7 +7056,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 9,
   "warnings": [
    "Quote OFFER-4815 was valid until 16 July 2026, so its lead time is no longer confirmed."
   ]

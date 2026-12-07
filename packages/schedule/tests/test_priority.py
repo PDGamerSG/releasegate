@@ -19,7 +19,14 @@ from releasegate_core.enums import ClockBasis, EnvelopeStatus, Role, ToolName, W
 from releasegate_core.envelope import Envelope
 from releasegate_core.ids import IdPrefix, new_id
 from releasegate_core.priority import PriorityResult
-from releasegate_core.release_window import ReleaseWindowResult, ScheduleLink, TransitSource
+from releasegate_core.release_window import (
+    InputSource,
+    ReleaseWindowResult,
+    ScheduleLink,
+    TransitSource,
+    WindowInput,
+)
+from releasegate_core.snapshot import snapshot_hash
 from releasegate_schedule.priority import PriorityInputError, rank_release_priority
 from releasegate_schedule.window import compute_release_window
 
@@ -29,6 +36,19 @@ from .conftest import ALPHA_POLICY, AS_OF, cite, quote, readiness, records
 def computed_window(package: str, ros: date, lead: tuple[str, str], transit: int) -> Envelope:
     drawn = quote(doc_id=f"quote-{package.lower()}", lead=lead, transit=transit, package=package)
     return compute_release_window(records(drawn, ros=ros, package=package), ALPHA_POLICY)
+
+
+def ready_pair(
+    package: str, ros: date, lead: tuple[str, str], transit: int, *, partial: bool = False
+) -> list[Envelope]:
+    drawn = quote(doc_id=f"quote-{package.lower()}", lead=lead, transit=transit, package=package)
+    snapshot = records(drawn, ros=ros, package=package)
+    digest = snapshot_hash({"records": snapshot, "policy": ALPHA_POLICY})
+    status = EnvelopeStatus.READY_PARTIAL if partial else EnvelopeStatus.READY
+    verdict = readiness(status, package=package).model_copy(
+        update={"result": {"input_hash": digest}}
+    )
+    return [verdict, compute_release_window(snapshot, ALPHA_POLICY)]
 
 
 def alpha() -> list[Envelope]:
@@ -51,12 +71,9 @@ def alpha() -> list[Envelope]:
             due=date(2026, 12, 9),
         ),
         xfmr_window,
-        readiness(EnvelopeStatus.READY_PARTIAL, package="SWGR-B"),
-        computed_window("SWGR-B", date(2027, 11, 5), ("38", "44"), 8),
-        readiness(EnvelopeStatus.READY, package="GEN-1"),
-        computed_window("GEN-1", date(2028, 1, 25), ("50", "56"), 14),
-        readiness(EnvelopeStatus.READY, package="UPS-1"),
-        computed_window("UPS-1", date(2027, 8, 11), ("24", "28"), 7),
+        *ready_pair("SWGR-B", date(2027, 11, 5), ("38", "44"), 8, partial=True),
+        *ready_pair("GEN-1", date(2028, 1, 25), ("50", "56"), 14),
+        *ready_pair("UPS-1", date(2027, 8, 11), ("24", "28"), 7),
     ]
 
 
@@ -186,6 +203,13 @@ def window_envelope(
         as_of_date=date(2026, 12, 7),
         factory_calendar="factory",
         site_calendar="site",
+        inputs=[
+            WindowInput(
+                name="assessment_input_hash",
+                source=InputSource.READINESS,
+                value=snapshot_hash([project, package]),
+            )
+        ],
     )
     return Envelope(
         tool=ToolName.COMPUTE_RELEASE_WINDOW,
@@ -201,8 +225,11 @@ def window_envelope(
     )
 
 
-def ready(package: str, project: str = "ALPHA") -> Envelope:
-    return readiness(EnvelopeStatus.READY, package=package, project=project)
+def ready(package: str, project: str = "ALPHA", *, partial: bool = False) -> Envelope:
+    status = EnvelopeStatus.READY_PARTIAL if partial else EnvelopeStatus.READY
+    return readiness(status, package=package, project=project).model_copy(
+        update={"result": {"input_hash": snapshot_hash([project, package])}}
+    )
 
 
 def test_equal_slack_ranks_critical_then_lower_float_then_costlier() -> None:
@@ -237,11 +264,11 @@ def test_overdue_ready_and_partial_releases_share_the_first_group() -> None:
         window_envelope("P-1", -30),
         ready("P-2"),
         window_envelope("P-2", -4),
-        readiness(EnvelopeStatus.READY_PARTIAL, package="P-3"),
+        ready("P-3", partial=True),
         window_envelope("P-3", -10),
         ready("P-4"),
         window_envelope("P-4", -6),
-        readiness(EnvelopeStatus.READY_PARTIAL, package="P-5"),
+        ready("P-5", partial=True),
         window_envelope("P-5", 0),
         ready("P-6"),
         window_envelope("P-6", None),

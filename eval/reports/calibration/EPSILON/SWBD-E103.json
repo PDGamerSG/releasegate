@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GTDJ9WC3PQX4JHC4GMSVS",
+  "run_id": "run_01M9827SWRHTNP4G1F3ABJCXK3",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWBD-E103",
@@ -25,7 +25,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of EPO-2310 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of EPO-2310 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -63,6 +63,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_069c6995604d5c231ac9faed",
+      "sha256": "069c6995604d5c231ac9faedf5c543ad6accbe40a885e502a02b22d21e237141",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       231.76327514648438,
+       243.59426879882812,
+       245.103271484375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "April 16, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -1267,6 +1286,33 @@
    {
     "rule": "R10",
     "status": "unresolved",
+    "detail": "262413-103_RevC_reviewed_fax.pdf could not be read (it was classified as a submittal but yielded no usable records). What it says is not known, and it may change the decision.",
+    "code": "R10.document_unread",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_a5a9bd671e516f02ea6d2dc1",
+      "sha256": "a5a9bd671e516f02ea6d2dc158b7ac1b238abb656e76364b28f3588a2b58f644",
+      "page": 1,
+      "bbox": [
+       48.96,
+       24.48,
+       568.8,
+       36.96
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "Harrowgate Transformer Works 26 24 13-103 / Revision C",
+      "source": null,
+      "method": "ocr"
+     }
+    ]
+   },
+   {
+    "rule": "R10",
+    "status": "unresolved",
     "detail": "In doc_a5a9bd671e516f02ea6d2dc1, the 'revision' field is printed but could not be kept (conflicting: printed as B, C), and a release rule decides on it.",
     "code": "R10.extraction_issue",
     "evidence": []
@@ -1303,6 +1349,14 @@
     "evidence_needed": "Which revision of submittal 26 24 13-103 does the stamp in doc_a5a9bd671e516f02ea6d2dc1 apply to?",
     "question": "Which revision of submittal 26 24 13-103 does the stamp in doc_a5a9bd671e516f02ea6d2dc1 apply to?",
     "rule": "R2",
+    "due_date": null
+   },
+   {
+    "role": "document_controller",
+    "reason": "262413-103_RevC_reviewed_fax.pdf could not be read (it was classified as a submittal but yielded no usable records).",
+    "evidence_needed": "The complete source for 262413-103_RevC_reviewed_fax.pdf, with its identifying revision and any release status or review disposition.",
+    "question": "Evidence completeness: Which documents support each prerequisite of SWBD-E103?",
+    "rule": "R10",
     "due_date": null
    },
    {
@@ -1345,7 +1399,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of EPO-2310 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of EPO-2310 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1382,6 +1436,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_069c6995604d5c231ac9faed",
+         "sha256": "069c6995604d5c231ac9faedf5c543ad6accbe40a885e502a02b22d21e237141",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          231.76327514648438,
+          243.59426879882812,
+          245.103271484375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "April 16, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -2973,6 +3046,43 @@
       {
        "rule": "R10",
        "status": "unresolved",
+       "code": "R10.document_unread",
+       "detail": "262413-103_RevC_reviewed_fax.pdf could not be read (it was classified as a submittal but yielded no usable records). What it says is not known, and it may change the decision.",
+       "evidence": [
+        {
+         "kind": "document",
+         "doc_id": "doc_a5a9bd671e516f02ea6d2dc1",
+         "sha256": "a5a9bd671e516f02ea6d2dc158b7ac1b238abb656e76364b28f3588a2b58f644",
+         "page": 1,
+         "bbox": [
+          48.96,
+          24.48,
+          568.8,
+          36.96
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "Harrowgate Transformer Works 26 24 13-103 / Revision C",
+         "source": null,
+         "method": "ocr"
+        }
+       ],
+       "subject": "document:doc_a5a9bd671e516f02ea6d2dc1",
+       "inputs": {
+        "present": "purchase_order,po_signature,po_configuration,submittal,submittal_configuration,review,disposition,review_date,reviewer,authority_matrix,lead_time_basis"
+       },
+       "handoff": {
+        "role": "document_controller",
+        "reason": "262413-103_RevC_reviewed_fax.pdf could not be read (it was classified as a submittal but yielded no usable records).",
+        "evidence_needed": "The complete source for 262413-103_RevC_reviewed_fax.pdf, with its identifying revision and any release status or review disposition.",
+        "question": null
+       }
+      },
+      {
+       "rule": "R10",
+       "status": "unresolved",
        "code": "R10.extraction_issue",
        "detail": "In doc_a5a9bd671e516f02ea6d2dc1, the 'revision' field is printed but could not be kept (conflicting: printed as B, C), and a release rule decides on it.",
        "evidence": [],
@@ -3086,17 +3196,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "29f7d797c7a9cf8b235d939ba45ff88fb6785b6832904e87204143f2aaf027f2",
+   "input_hash": "cf0cc482f776a8ed8950d807af16e6f2d30bee455379c4fbaf7e89c3a57b4434",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 12,
+  "timing_ms": 13,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GTDJKDAWZKXECT9ZR5G0D",
+  "run_id": "run_01M9827SX23PG1VGG2XTPDHP2C",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWBD-E103",
@@ -5366,19 +5476,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GTDJKDAWZKXECT9ZR5G0E",
+  "run_id": "run_01M9827SXCH6MEZBMXGJRNYYYE",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWBD-E103",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for SWBD-E103 is 23 April 2027, 137 days after 7 December 2026.",
+  "summary": "Provisional deadline 23 April 2027 for SWBD-E103. Quote OFFER-4822 was valid until 25 June 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -5599,19 +5710,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote OFFER-4822 was valid until 25 June 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 32-36 week lead time in quote OFFER-4822 still valid?",
-   "rule": null,
-   "due_date": "2027-04-21"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote OFFER-4822 was valid until 25 June 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 32-36 week lead time in quote OFFER-4822 still valid?",
-    "rule": null,
-    "due_date": "2027-04-21"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -5670,6 +5781,27 @@
    "factory_calendar": "Epsilon factory (synthetic)",
    "site_calendar": "Epsilon site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "cf0cc482f776a8ed8950d807af16e6f2d30bee455379c4fbaf7e89c3a57b4434",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "cf0cc482f776a8ed8950d807af16e6f2d30bee455379c4fbaf7e89c3a57b4434",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-02-02",
@@ -5861,7 +5993,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 9,
   "warnings": [
    "Quote OFFER-4822 was valid until 25 June 2026, so its lead time is no longer confirmed."
   ]

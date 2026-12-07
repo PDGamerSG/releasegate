@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GSBHTB9R5H6B0NK3C0QXM",
+  "run_id": "run_01M982BS51AAJSYBA52DY1E70J",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "GEN-D109",
@@ -24,7 +24,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of PO-DEL-2327 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of PO-DEL-2327 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -62,6 +62,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_6bd9ec0b580987af43c320b7",
+      "sha256": "6bd9ec0b580987af43c320b789d173c64fa5f5205b45a46c8de4b485da80aeba",
+      "page": 1,
+      "bbox": [
+       136.89093017578125,
+       127.09968566894531,
+       180.3599395751953,
+       138.7786865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2026-06-01",
       "source": null,
       "method": "native_text"
      }
@@ -288,8 +307,8 @@
    },
    {
     "role": "document_controller",
-    "reason": "263213-109_RevA_reviewed_scanned.pdf could not be read.",
-    "evidence_needed": "A native PDF or a legible rescan of 263213-109_RevA_reviewed_scanned.pdf, or a note saying what the document is.",
+    "reason": "263213-109_RevA_reviewed_scanned.pdf could not be read (cues are weak (confidence 0.00) and no model fallback is set).",
+    "evidence_needed": "A native PDF or a legible rescan of 263213-109_RevA_reviewed_scanned.pdf, or a note saying what it is.",
     "question": "Evidence completeness: Which documents support each prerequisite of GEN-D109?",
     "rule": "R10",
     "due_date": null
@@ -325,7 +344,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of PO-DEL-2327 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of PO-DEL-2327 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -362,6 +381,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_6bd9ec0b580987af43c320b7",
+         "sha256": "6bd9ec0b580987af43c320b789d173c64fa5f5205b45a46c8de4b485da80aeba",
+         "page": 1,
+         "bbox": [
+          136.89093017578125,
+          127.09968566894531,
+          180.3599395751953,
+          138.7786865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2026-06-01",
          "source": null,
          "method": "native_text"
         }
@@ -679,8 +717,8 @@
        },
        "handoff": {
         "role": "document_controller",
-        "reason": "263213-109_RevA_reviewed_scanned.pdf could not be read.",
-        "evidence_needed": "A native PDF or a legible rescan of 263213-109_RevA_reviewed_scanned.pdf, or a note saying what the document is.",
+        "reason": "263213-109_RevA_reviewed_scanned.pdf could not be read (cues are weak (confidence 0.00) and no model fallback is set).",
+        "evidence_needed": "A native PDF or a legible rescan of 263213-109_RevA_reviewed_scanned.pdf, or a note saying what it is.",
         "question": null
        }
       }
@@ -764,7 +802,7 @@
      "native_text"
     ],
     "unknown_methods": 0,
-    "document_citations": 3,
+    "document_citations": 4,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
@@ -777,17 +815,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "23b4fe38af79caa5cf9f692dc78dec6a923cd354155c8e74c5af325594ee4fba",
+   "input_hash": "fa0d6e4db9e133af22744fd4119cf399563a87dfa9111d58a5135d067df93c8c",
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 9,
+  "timing_ms": 11,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GSBJ1A2P7DHW7G1MSJ7M9",
+  "run_id": "run_01M982BS5AN766XEM9VVTHJN3G",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "GEN-D109",
@@ -873,19 +911,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GSBJ1A2P7DHW7G1MSJ7MA",
+  "run_id": "run_01M982BS5N618PT558RPC2BGJ8",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "GEN-D109",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for GEN-D109 is 26 July 2027, 231 days after 7 December 2026.",
+  "summary": "Provisional deadline 26 July 2027 for GEN-D109. Quote QT-4863 was valid until 10 August 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -1106,19 +1145,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote QT-4863 was valid until 10 August 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 24-30 week lead time in quote QT-4863 still valid?",
-   "rule": null,
-   "due_date": "2027-07-22"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote QT-4863 was valid until 10 August 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 24-30 week lead time in quote QT-4863 still valid?",
-    "rule": null,
-    "due_date": "2027-07-22"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -1177,6 +1216,27 @@
    "factory_calendar": "Delta factory (synthetic)",
    "site_calendar": "Delta site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "fa0d6e4db9e133af22744fd4119cf399563a87dfa9111d58a5135d067df93c8c",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "fa0d6e4db9e133af22744fd4119cf399563a87dfa9111d58a5135d067df93c8c",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-03-20",
@@ -1368,7 +1428,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 11,
   "warnings": [
    "Quote QT-4863 was valid until 10 August 2026, so its lead time is no longer confirmed."
   ]

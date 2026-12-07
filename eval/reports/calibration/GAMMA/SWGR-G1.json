@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GSYP1P7H8BPB8Q157TWQQ",
+  "run_id": "run_01M9826ZXXDEGQGP0YSDZJ6QPN",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "SWGR-G1",
@@ -26,7 +26,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of OPO-G-0412 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of OPO-G-0412 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -64,6 +64,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_d709a2059715e8fcd4a590d6",
+      "sha256": "d709a2059715e8fcd4a590d699675a062094b4bcbd3bfa8e5b67b8af697d7800",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       301.4365539550781,
+       243.59426879882812,
+       314.77655029296875
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "April 13, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -1895,7 +1914,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of OPO-G-0412 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of OPO-G-0412 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1932,6 +1951,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_d709a2059715e8fcd4a590d6",
+         "sha256": "d709a2059715e8fcd4a590d699675a062094b4bcbd3bfa8e5b67b8af697d7800",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          301.4365539550781,
+          243.59426879882812,
+          314.77655029296875
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "April 13, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -4216,12 +4254,12 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "native_text",
+     "spreadsheet",
      "email",
-     "spreadsheet"
+     "native_text"
     ],
     "unknown_methods": 0,
-    "document_citations": 54,
+    "document_citations": 55,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
@@ -4234,17 +4272,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "ef9af751fc30fc1e290f5ec1ab9dc3cf7e8c47a715811263e414cd7209cbb4d9",
+   "input_hash": "4dffdc153f5465b8a1428c31875ed79333e3ff025d80e76880e7dbc5c3055990",
    "policy_source": "policies/gamma.yaml"
   },
   "model_usage": [],
-  "timing_ms": 7,
+  "timing_ms": 11,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GSYP6MW60Q2DA6Y1CJ8HF",
+  "run_id": "run_01M9826ZY6SY1GSJFSNHT69ZJY",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "SWGR-G1",
@@ -6586,19 +6624,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GSYP789PBG0G86RS7G40B",
+  "run_id": "run_01M9826ZYBMKRYPZRH9RTGWMHY",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "SWGR-G1",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "The conservative window for SWGR-G1 closed on 5 November 2026, 32 days before 7 December 2026.",
+  "summary": "Provisional deadline 5 November 2026 for SWGR-G1. Quote QS-9081 was valid until 23 June 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -6818,27 +6857,19 @@
   ],
   "handoff": {
    "role": "buyer",
-   "reason": "The conservative window closed: the latest safe release was 5 November 2026, 32 days before 7 December 2026",
-   "evidence_needed": "Written confirmation from the supplier that SWGR-G1 can leave the factory by 2027-07-29, or a revised required-on-site date",
-   "question": "Can SWGR-G1 still leave your factory by 2027-07-29 if we act today (quote QS-9081)?",
-   "rule": null,
+   "reason": "Quote QS-9081 was valid until 23 June 2026, so its lead time is no longer confirmed",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
+   "question": "Is the 34-38 week lead time in quote QS-9081 still valid?",
+   "rule": "quote_validity",
    "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
-    "reason": "The conservative window closed: the latest safe release was 5 November 2026, 32 days before 7 December 2026",
-    "evidence_needed": "Written confirmation from the supplier that SWGR-G1 can leave the factory by 2027-07-29, or a revised required-on-site date",
-    "question": "Can SWGR-G1 still leave your factory by 2027-07-29 if we act today (quote QS-9081)?",
-    "rule": null,
-    "due_date": "2026-12-07"
-   },
-   {
-    "role": "buyer",
     "reason": "Quote QS-9081 was valid until 23 June 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 34-38 week lead time in quote QS-9081 still valid?",
-    "rule": null,
+    "rule": "quote_validity",
     "due_date": "2026-12-07"
    }
   ],
@@ -6898,6 +6929,27 @@
    "factory_calendar": "Gamma factory (synthetic)",
    "site_calendar": "Gamma site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "4dffdc153f5465b8a1428c31875ed79333e3ff025d80e76880e7dbc5c3055990",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "4dffdc153f5465b8a1428c31875ed79333e3ff025d80e76880e7dbc5c3055990",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2027-09-06",
@@ -7089,7 +7141,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 5,
   "warnings": [
    "Quote QS-9081 was valid until 23 June 2026, so its lead time is no longer confirmed."
   ]

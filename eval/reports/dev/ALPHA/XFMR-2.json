@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GRV56KDA72SBE731TSYWZ",
+  "run_id": "run_01M982A5R7JJQ7G8365RJ6Z67W",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "XFMR-2",
@@ -25,7 +25,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of PO-ALPHA-1007 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of PO-ALPHA-1007 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -63,6 +63,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_1838cd1aa6095fe72ec18842",
+      "sha256": "1838cd1aa6095fe72ec1884290f7325443e965e78974fcdbc38a87b3b5614590",
+      "page": 1,
+      "bbox": [
+       136.89093017578125,
+       127.09968566894531,
+       180.3599395751953,
+       138.7786865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2026-05-18",
       "source": null,
       "method": "native_text"
      }
@@ -1284,7 +1303,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of PO-ALPHA-1007 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of PO-ALPHA-1007 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1321,6 +1340,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_1838cd1aa6095fe72ec18842",
+         "sha256": "1838cd1aa6095fe72ec1884290f7325443e965e78974fcdbc38a87b3b5614590",
+         "page": 1,
+         "bbox": [
+          136.89093017578125,
+          127.09968566894531,
+          180.3599395751953,
+          138.7786865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2026-05-18",
          "source": null,
          "method": "native_text"
         }
@@ -2919,7 +2957,7 @@
      "spreadsheet"
     ],
     "unknown_methods": 0,
-    "document_citations": 40,
+    "document_citations": 41,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
@@ -2932,17 +2970,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "9b71a9b24ffb4a91f7e92d65fbde46547fe434cf1b8884fc425b8ce6a01eb7d0",
+   "input_hash": "39d6155cbcb9cb388dd4a05df7c1ec542659fcc6fa46ba1dce21c1bd89445bd2",
    "policy_source": "policies/alpha.yaml"
   },
   "model_usage": [],
-  "timing_ms": 7,
+  "timing_ms": 8,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GRV5CTTY7D35MK8C2S24P",
+  "run_id": "run_01M982A5REK5P6S98R36Q51EW1",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "XFMR-2",
@@ -4894,7 +4932,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GRV5CTTY7D35MK8C2S24Q",
+  "run_id": "run_01M982A5RN4AYG56ZQRMAW6TTJ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "XFMR-2",
@@ -5043,6 +5081,25 @@
       "quote": "Q-7731",
       "source": null,
       "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_e3b808e8e48067d53851ae82",
+      "sha256": "e3b808e8e48067d53851ae82c3da45e019dee04b37071975e2277fe1078b3c0a",
+      "page": 1,
+      "bbox": [
+       390.5924072265625,
+       114.09861755371094,
+       436.618408203125,
+       126.4646224975586
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2026-07-27",
+      "source": null,
+      "method": "native_text"
      }
     ]
    },
@@ -5108,6 +5165,25 @@
       "quote": "Q-7731",
       "source": null,
       "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_e3b808e8e48067d53851ae82",
+      "sha256": "e3b808e8e48067d53851ae82c3da45e019dee04b37071975e2277fe1078b3c0a",
+      "page": 1,
+      "bbox": [
+       390.5924072265625,
+       114.09861755371094,
+       436.618408203125,
+       126.4646224975586
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2026-07-27",
+      "source": null,
+      "method": "native_text"
      }
     ]
    },
@@ -5168,6 +5244,33 @@
       "method": null
      }
     ]
+   },
+   {
+    "rule": "quote_validity",
+    "status": "unresolved",
+    "detail": "Quote Q-7731 was valid until 27 July 2026, so its lead time is no longer confirmed.",
+    "code": "quote_expired",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_e3b808e8e48067d53851ae82",
+      "sha256": "e3b808e8e48067d53851ae82c3da45e019dee04b37071975e2277fe1078b3c0a",
+      "page": 1,
+      "bbox": [
+       390.5924072265625,
+       114.09861755371094,
+       436.618408203125,
+       126.4646224975586
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2026-07-27",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
    }
   ],
   "handoff": {
@@ -5186,6 +5289,14 @@
     "question": "For quote Q-7731 (XFMR-2), please confirm in writing: (1) which event starts the lead time of 30\u201336 weeks: receipt of the purchase order (ARO), approval of the shop drawings, or release to manufacture; (2) whether the lead time of 30\u201336 weeks is in calendar weeks or working weeks.",
     "rule": null,
     "due_date": null
+   },
+   {
+    "role": "buyer",
+    "reason": "Quote Q-7731 was valid until 27 July 2026, so its lead time is no longer confirmed",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
+    "question": "Is the 30-36 week lead time in quote Q-7731 still valid?",
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -5244,6 +5355,27 @@
    "factory_calendar": "Alpha factory (synthetic)",
    "site_calendar": "Alpha site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "39d6155cbcb9cb388dd4a05df7c1ec542659fcc6fa46ba1dce21c1bd89445bd2",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "39d6155cbcb9cb388dd4a05df7c1ec542659fcc6fa46ba1dce21c1bd89445bd2",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2027-09-15",
@@ -5373,6 +5505,25 @@
        "quote": "Q-7731",
        "source": null,
        "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_e3b808e8e48067d53851ae82",
+       "sha256": "e3b808e8e48067d53851ae82c3da45e019dee04b37071975e2277fe1078b3c0a",
+       "page": 1,
+       "bbox": [
+        390.5924072265625,
+        114.09861755371094,
+        436.618408203125,
+        126.4646224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "2026-07-27",
+       "source": null,
+       "method": "native_text"
       }
      ]
     },
@@ -5435,6 +5586,25 @@
        "column": null,
        "locator": null,
        "quote": "Q-7731",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_e3b808e8e48067d53851ae82",
+       "sha256": "e3b808e8e48067d53851ae82c3da45e019dee04b37071975e2277fe1078b3c0a",
+       "page": 1,
+       "bbox": [
+        390.5924072265625,
+        114.09861755371094,
+        436.618408203125,
+        126.4646224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "2026-07-27",
        "source": null,
        "method": "native_text"
       }
@@ -5506,9 +5676,10 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 6,
   "warnings": [
-   "Transit assumed from policy (10 days); the quote does not state it."
+   "Transit assumed from policy (10 days); the quote does not state it.",
+   "Quote Q-7731 was valid until 27 July 2026, so its lead time is no longer confirmed."
   ]
  },
  "window_error": null

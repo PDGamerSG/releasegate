@@ -27,6 +27,7 @@ from .conftest import (
     envelope,
     missing_submittal,
     open_note,
+    ready_assessment,
     ready_verdict,
     request,
 )
@@ -167,8 +168,7 @@ def test_an_unauthorized_approval_asks_the_approver_for_a_valid_one() -> None:
 
 
 def test_a_ready_verdict_drafts_one_release_letter_citing_every_rule() -> None:
-    verdict = ready_verdict()
-    result = draft_actions(request(verdict))
+    result = draft_actions(request(*ready_assessment()), verified_assessment=True)
     (letter,) = drafts_of(result)
     assert letter.kind is DraftKind.RELEASE_LETTER
     assert letter.to_role is Role.SUPPLIER
@@ -181,13 +181,14 @@ def test_a_ready_verdict_drafts_one_release_letter_citing_every_rule() -> None:
 
 
 def test_a_partial_release_letter_limits_the_scope_to_the_cited_authorization() -> None:
-    (letter,) = drafts_of(draft_actions(request(ready_verdict(partial=True))))
+    result = draft_actions(request(*ready_assessment(partial=True)), verified_assessment=True)
+    (letter,) = drafts_of(result)
     assert PARTIAL in letter.body
     assert f'"{R9_SCOPE}"' in letter.body
 
 
 def test_the_release_letter_is_withheld_when_any_check_is_open() -> None:
-    result = draft_actions(request(ready_verdict(), open_note()))
+    result = draft_actions(request(*ready_assessment(), open_note()), verified_assessment=True)
     kinds = [d.kind for d in drafts_of(result)]
     assert DraftKind.RELEASE_LETTER not in kinds
     (reason,) = DraftActionsResult.model_validate(result.result).withheld
@@ -198,7 +199,7 @@ def test_the_release_letter_is_withheld_when_any_check_is_open() -> None:
 
 
 def test_the_release_letter_is_withheld_when_two_verdicts_are_given() -> None:
-    result = draft_actions(request(ready_verdict(), ready_verdict()))
+    result = draft_actions(request(*ready_assessment(), ready_verdict()), verified_assessment=True)
     assert drafts_of(result) == []
     assert "2 readiness verdicts were given" in result.summary
 

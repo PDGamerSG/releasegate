@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GS316ZFH8E5A9QTYE9H44",
+  "run_id": "run_01M982AGNN6SXTSA89JK8ABYKG",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "XFMR-B1",
@@ -24,7 +24,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of PO-BETA-2006 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of PO-BETA-2006 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -62,6 +62,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_7de6f76e61c42d6d1c5900e4",
+      "sha256": "7de6f76e61c42d6d1c5900e47e52cc84e2fb9caf8246e35bb42506f0973dbe2a",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       216.26327514648438,
+       235.81427001953125,
+       229.603271484375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "June 1, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -1382,7 +1401,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of PO-BETA-2006 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of PO-BETA-2006 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1419,6 +1438,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_7de6f76e61c42d6d1c5900e4",
+         "sha256": "7de6f76e61c42d6d1c5900e47e52cc84e2fb9caf8246e35bb42506f0973dbe2a",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          216.26327514648438,
+          235.81427001953125,
+          229.603271484375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "June 1, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -3125,17 +3163,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "6badffd1467ec5fc91b4f6753ae3bc913b4274fff0a72a616dc9384df2a280aa",
+   "input_hash": "12a6e70b1e256d623837390247951dac0ba87ea5cd433914d4b71600c4a28ccf",
    "policy_source": "policies/beta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 7,
+  "timing_ms": 8,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GS31C3G8VK77BYKZ03AAW",
+  "run_id": "run_01M982AGNV4KAB5SZ8ZEXXR4G9",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "XFMR-B1",
@@ -5087,7 +5125,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GS31DCPYMX3PMXAGC6NSG",
+  "run_id": "run_01M982AGP18HTXHDD6FP6FQAC1",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "XFMR-B1",
@@ -5262,6 +5300,25 @@
       "quote": "TQ-5521/0",
       "source": null,
       "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_10b0b1ce1cbb5b958b448284",
+      "sha256": "10b0b1ce1cbb5b958b44828475294cc2651773d75292ae8d0cf49f84ccb64e91",
+      "page": 1,
+      "bbox": [
+       161.8181915283203,
+       263.0596618652344,
+       226.27769470214844,
+       277.066650390625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "8 August 2026",
+      "source": null,
+      "method": "native_text"
      }
     ]
    },
@@ -5327,6 +5384,33 @@
       "method": null
      }
     ]
+   },
+   {
+    "rule": "quote_validity",
+    "status": "unresolved",
+    "detail": "Quote TQ-5521 was valid until 8 August 2026, so its lead time is no longer confirmed.",
+    "code": "quote_expired",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_10b0b1ce1cbb5b958b448284",
+      "sha256": "10b0b1ce1cbb5b958b44828475294cc2651773d75292ae8d0cf49f84ccb64e91",
+      "page": 1,
+      "bbox": [
+       161.8181915283203,
+       263.0596618652344,
+       226.27769470214844,
+       277.066650390625
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "8 August 2026",
+      "source": null,
+      "method": "native_text"
+     }
+    ]
    }
   ],
   "handoff": {
@@ -5345,6 +5429,14 @@
     "question": "For quote TQ-5521 (XFMR-B1), please confirm in writing whether the lead time of 28 to 32 wks is in calendar weeks or working weeks.",
     "rule": null,
     "due_date": null
+   },
+   {
+    "role": "buyer",
+    "reason": "Quote TQ-5521 was valid until 8 August 2026, so its lead time is no longer confirmed",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
+    "question": "Is the 28-32 week lead time in quote TQ-5521 still valid?",
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -5403,6 +5495,27 @@
    "factory_calendar": "Beta factory (synthetic)",
    "site_calendar": "Beta site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "12a6e70b1e256d623837390247951dac0ba87ea5cd433914d4b71600c4a28ccf",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "12a6e70b1e256d623837390247951dac0ba87ea5cd433914d4b71600c4a28ccf",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2027-07-12",
@@ -5558,6 +5671,25 @@
        "quote": "TQ-5521/0",
        "source": null,
        "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_10b0b1ce1cbb5b958b448284",
+       "sha256": "10b0b1ce1cbb5b958b44828475294cc2651773d75292ae8d0cf49f84ccb64e91",
+       "page": 1,
+       "bbox": [
+        161.8181915283203,
+        263.0596618652344,
+        226.27769470214844,
+        277.066650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "8 August 2026",
+       "source": null,
+       "method": "native_text"
       }
      ]
     },
@@ -5632,8 +5764,10 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
-  "warnings": []
+  "timing_ms": 5,
+  "warnings": [
+   "Quote TQ-5521 was valid until 8 August 2026, so its lead time is no longer confirmed."
+  ]
  },
  "window_error": null
 }

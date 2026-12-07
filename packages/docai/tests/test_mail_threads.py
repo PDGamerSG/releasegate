@@ -101,6 +101,14 @@ def test_threads_are_ordered_by_their_first_message() -> None:
     assert [t.root.message_id for t in build_threads([late, early])] == ["b@x", "a@x"]
 
 
+def test_cyclic_reply_headers_keep_messages_readable() -> None:
+    a = _message("a@x", "Tue, 01 Dec 2026 09:00:00 +0000", "Re: Update", in_reply_to="b@x")
+    b = _message("b@x", "Tue, 01 Dec 2026 10:00:00 +0000", "Re: Update", in_reply_to="a@x")
+    (thread,) = build_threads([b, a])
+    assert _ids(thread.messages) == ["a@x", "b@x"]
+    assert {issue.reason for issue in thread.issues} == {"reply_cycle"}
+
+
 def test_synthetic_comment_threads_are_rebuilt_in_order() -> None:
     paths = sorted(DATA.glob("*/*/*-comment-*.eml"), reverse=True)
     messages = [parse_eml(p.read_bytes(), file_name=p.name) for p in paths]

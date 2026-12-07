@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GTSG7GCE91CKKQDZHSGZV",
+  "run_id": "run_01M9828GHPQWVY77G9RGZXT2WJ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWGR-E110",
@@ -25,7 +25,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of EPO-2331 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of EPO-2331 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -63,6 +63,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_8c385cc8afe6b676f0d90665",
+      "sha256": "8c385cc8afe6b676f0d906650d70358746c8b16b473d7f7610a83d4a874d2852",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       282.9365539550781,
+       240.81427001953125,
+       296.27655029296875
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "May 14, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -1664,7 +1683,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of EPO-2331 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of EPO-2331 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1701,6 +1720,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_8c385cc8afe6b676f0d90665",
+         "sha256": "8c385cc8afe6b676f0d906650d70358746c8b16b473d7f7610a83d4a874d2852",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          282.9365539550781,
+          240.81427001953125,
+          296.27655029296875
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "May 14, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -3731,17 +3769,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "27ec3f5bc52df07df4031496622f9719149bcce8b94576441384493ec8d81fdd",
+   "input_hash": "ff9f2e4ea466b632bc8f5916244c492a0eabc7bc5035e2b86df2b5fb0ca4e314",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 11,
+  "timing_ms": 13,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GTSGGE3VP2HEQJZTP5VP8",
+  "run_id": "run_01M9828GJ12T9S6TB26CSPNHQT",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWGR-E110",
@@ -6083,19 +6121,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GTSGGE3VP2HEQJZTP5VP9",
+  "run_id": "run_01M9828GJA88FJB697Y1MQZXY8",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWGR-E110",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for SWGR-E110 is 21 May 2027, 165 days after 7 December 2026.",
+  "summary": "Provisional deadline 21 May 2027 for SWGR-E110. Quote QTN-4871 was valid until 23 July 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -6316,19 +6355,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote QTN-4871 was valid until 23 July 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 30-36 week lead time in quote QTN-4871 still valid?",
-   "rule": null,
-   "due_date": "2027-05-19"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote QTN-4871 was valid until 23 July 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 30-36 week lead time in quote QTN-4871 still valid?",
-    "rule": null,
-    "due_date": "2027-05-19"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -6387,6 +6426,27 @@
    "factory_calendar": "Epsilon factory (synthetic)",
    "site_calendar": "Epsilon site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "ff9f2e4ea466b632bc8f5916244c492a0eabc7bc5035e2b86df2b5fb0ca4e314",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "ff9f2e4ea466b632bc8f5916244c492a0eabc7bc5035e2b86df2b5fb0ca4e314",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-03-01",
@@ -6578,7 +6638,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 9,
   "warnings": [
    "Quote QTN-4871 was valid until 23 July 2026, so its lead time is no longer confirmed."
   ]

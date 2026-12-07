@@ -22,8 +22,9 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field, fields
 
-from releasegate_core.enums import DocType, PackageType
+from releasegate_core.enums import DocType, ExtractionMethod, PackageType
 from releasegate_core.envelope import ModelUsage
+from releasegate_core.evidence import Evidence
 from releasegate_core.records import (
     Addendum,
     AuthorityEntry,
@@ -46,10 +47,12 @@ from releasegate_docai.extract.addendum import read_addendum
 from releasegate_docai.extract.authority import read_authority_matrix
 from releasegate_docai.extract.closures import read_note_closures
 from releasegate_docai.extract.commercial import commercial_from_po
+from releasegate_docai.extract.contract_release import read_release_withholding
 from releasegate_docai.extract.delegation import read_delegation
 from releasegate_docai.extract.deposit import DepositConfirmation, read_deposit
 from releasegate_docai.extract.early_release import read_early_release
 from releasegate_docai.extract.fallback import ExtractionFallback
+from releasegate_docai.extract.labels import Line
 from releasegate_docai.extract.po import read_purchase_order
 from releasegate_docai.extract.quote import read_quote
 from releasegate_docai.extract.review_notes import read_review_comments
@@ -132,6 +135,34 @@ ReaderRegistry = Mapping[DocType, tuple[Reader, ...]]
 # --- Readers for the extractors that exist ---------------------------------------------
 
 
+def _unrecorded(data: bytes, context: ReadContext) -> ExtractionIssue:
+    """Cite the first-page heading when no records could represent the document."""
+    page = next(iter(read_pdf(data)), None)
+    words = next(iter(page.lines()), None) if page is not None else None
+    evidence: tuple[Evidence, ...] = ()
+    if page is not None and words:
+        heading = Line(page.number, tuple(words)).located
+        evidence = (
+            Evidence(
+                doc_id=context.doc_id,
+                sha256=context.sha256,
+                page=heading.page,
+                bbox=heading.bbox,
+                quote=heading.text,
+                method=ExtractionMethod.OCR
+                if page.source == "ocr"
+                else ExtractionMethod.NATIVE_TEXT,
+            ),
+        )
+    return ExtractionIssue(
+        doc_id=context.doc_id,
+        field="document",
+        reason="no_usable_records",
+        page=evidence[0].page if evidence else None,
+        evidence=evidence,
+    )
+
+
 def _purchase_order(data: bytes, context: ReadContext) -> Extracted:
     result = read_purchase_order(
         data,
@@ -141,6 +172,8 @@ def _purchase_order(data: bytes, context: ReadContext) -> Extracted:
         fallback=context.fallback,
     )
     record = result.record
+    if record is None:
+        result.issues.append(_unrecorded(data, context))
     commercial = commercial_from_po(record) if record is not None else None
     return Extracted(
         po_revisions=[record] if record is not None else [],
@@ -160,6 +193,8 @@ def _submittal(data: bytes, context: ReadContext) -> Extracted:
         package_type=context.package_type,
         fallback=context.fallback,
     )
+    if result.record is None:
+        result.issues.append(_unrecorded(data, context))
     return Extracted(
         submittal_revisions=[result.record] if result.record is not None else [],
         issues=result.issues,
@@ -187,9 +222,10 @@ def _transmittal(data: bytes, context: ReadContext) -> Extracted:
     result = read_transmittal(
         data, doc_id=context.doc_id, sha256=context.sha256, fallback=context.fallback
     )
-    return Extracted(
-        transmittals=[result.record] if result.record is not None else [], issues=result.issues
-    )
+    record = result.record
+    if record is None or not record.has_evidence:
+        return Extracted(issues=[*result.issues, _unrecorded(data, context)])
+    return Extracted(transmittals=[record], issues=result.issues)
 
 
 def _review_comments(data: bytes, context: ReadContext) -> Extracted:
@@ -257,6 +293,17 @@ def _addendum(data: bytes, context: ReadContext) -> Extracted:
     return Extracted(addenda=found, issues=result.issues)
 
 
+def _contract_release(data: bytes, context: ReadContext) -> Extracted:
+    if context.file_name.lower().endswith((".eml", ".msg")):
+        # Email notices are read with their thread and the package's order numbers.
+        return Extracted()
+    return Extracted(
+        issues=read_release_withholding(
+            data, doc_id=context.doc_id, sha256=context.sha256, file_name=context.file_name
+        )
+    )
+
+
 def _deposit(data: bytes, context: ReadContext) -> Extracted:
     result = read_deposit(
         data, doc_id=context.doc_id, sha256=context.sha256, file_name=context.file_name
@@ -308,6 +355,8 @@ WRITTEN_APPROVAL = Reader("written_approval", _written_approval)
 """Registered for every email; an email that confirms no deposit gives nothing."""
 ADDENDUM = Reader("addendum", _addendum)
 """Adds an addendum record only when the document prints an addendum number."""
+CONTRACT_RELEASE = Reader("contract_release", _contract_release)
+"""Cites explicit release withholding in contracts and contract letters."""
 
 
 DEFAULT_READERS: dict[DocType, tuple[Reader, ...]] = {
@@ -323,8 +372,8 @@ DEFAULT_READERS: dict[DocType, tuple[Reader, ...]] = {
     DocType.SCHEDULE: (SCHEDULE,),
     DocType.EARLY_RELEASE: (EARLY_RELEASE,),
     DocType.ADDENDUM: (ADDENDUM,),
-    # Empty slots: classified and listed, each document reported as ``no_reader``.
-    DocType.CONTRACT: (),  # contract clauses
+    DocType.CONTRACT: (CONTRACT_RELEASE,),
+    # Empty slot: classified and listed, each document reported as ``no_reader``.
     DocType.PD_LOG: (),  # procurement and delivery log rows
 }
 """The registry :func:`~releasegate_docai.ingest.ingest_package` uses by default.

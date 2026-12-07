@@ -5,13 +5,13 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GTA3KBNG2AZXPSYDPVANZ",
+  "run_id": "run_01M9827KWRP8YBM3R24CKPCPW3",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "GEN-E106",
   "synthetic_data": true,
-  "status": "needs_human",
-  "confidence": 0.63,
+  "status": "ready",
+  "confidence": 0.7,
   "confidence_basis": [
    "dropped_values",
    "native_text_layer",
@@ -19,14 +19,14 @@
    "ocr_text",
    "policy_settings",
    "deterministic_rules",
-   "incomplete_rules"
+   "all_rules_decided"
   ],
-  "summary": "GEN-E106 needs a person: 1 rule unresolved (R5). The kva rating in doc_c8c159e0d02487a5fd341353 (Rev A) was read as 3125 kVA with confidence 0.77, below the policy threshold 0.85.",
+  "summary": "GEN-E106 is ready for release: every rule R1 to R10 passes with cited evidence.",
   "findings": [
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of EPO-2319 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of EPO-2319 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -64,6 +64,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_427b082a7d7fedb5e5c30001",
+      "sha256": "427b082a7d7fedb5e5c30001240f20c843570a2afdbf251074d6b739ee9f5ae3",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       156.84005737304688,
+       240.81427001953125,
+       170.1800537109375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "May 28, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -274,9 +293,9 @@
    },
    {
     "rule": "R5",
-    "status": "unresolved",
-    "detail": "The kva rating in doc_c8c159e0d02487a5fd341353 (Rev A) was read as 3125 kVA with confidence 0.77, below the policy threshold 0.85.",
-    "code": "R5.low_confidence",
+    "status": "pass",
+    "detail": "KVA rating match: PO Rev 0 = 3125 kVA; approved submittal Rev A = 3125 kVA.",
+    "code": "R5.attribute_match",
     "evidence": [
      {
       "kind": "document",
@@ -1357,36 +1376,19 @@
     ]
    }
   ],
-  "handoff": {
-   "role": "document_controller",
-   "reason": "The kva rating could not be read reliably.",
-   "evidence_needed": "A clear copy or the native file of doc_c8c159e0d02487a5fd341353.",
-   "question": "What kva rating does doc_c8c159e0d02487a5fd341353 state?",
-   "rule": "R5",
-   "due_date": null
-  },
-  "handoffs": [
-   {
-    "role": "document_controller",
-    "reason": "The kva rating could not be read reliably.",
-    "evidence_needed": "A clear copy or the native file of doc_c8c159e0d02487a5fd341353.",
-    "question": "What kva rating does doc_c8c159e0d02487a5fd341353 state?",
-    "rule": "R5",
-    "due_date": null
-   }
-  ],
+  "handoff": null,
+  "handoffs": [],
   "result": {
    "decision": {
-    "status": "needs_human",
+    "status": "ready",
     "failing": [],
-    "unresolved": [
-     "R5"
-    ],
+    "unresolved": [],
     "passing": [
      "R1",
      "R2",
      "R3",
      "R4",
+     "R5",
      "R6",
      "R7",
      "R8",
@@ -1405,7 +1407,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of EPO-2319 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of EPO-2319 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1442,6 +1444,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_427b082a7d7fedb5e5c30001",
+         "sha256": "427b082a7d7fedb5e5c30001240f20c843570a2afdbf251074d6b739ee9f5ae3",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          156.84005737304688,
+          240.81427001953125,
+          170.1800537109375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "May 28, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -1721,9 +1742,9 @@
       },
       {
        "rule": "R5",
-       "status": "unresolved",
-       "code": "R5.low_confidence",
-       "detail": "The kva rating in doc_c8c159e0d02487a5fd341353 (Rev A) was read as 3125 kVA with confidence 0.77, below the policy threshold 0.85.",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "KVA rating match: PO Rev 0 = 3125 kVA; approved submittal Rev A = 3125 kVA.",
        "evidence": [
         {
          "kind": "document",
@@ -1776,12 +1797,7 @@
         "po_value": "3125 kVA",
         "submittal_value": "3125 kVA"
        },
-       "handoff": {
-        "role": "document_controller",
-        "reason": "The kva rating could not be read reliably.",
-        "evidence_needed": "A clear copy or the native file of doc_c8c159e0d02487a5fd341353.",
-        "question": "What kva rating does doc_c8c159e0d02487a5fd341353 state?"
-       }
+       "handoff": null
       },
       {
        "rule": "R5",
@@ -2492,7 +2508,7 @@
        "handoff": null
       }
      ],
-     "status": "unresolved"
+     "status": "pass"
     },
     {
      "rule": "R6",
@@ -3083,7 +3099,7 @@
     },
     "match_configuration": {
      "status": "ok",
-     "confidence": 0.77087723,
+     "confidence": 0.8830372599999999,
      "confidence_basis": [
       "deterministic_comparison",
       "normalized_units",
@@ -3148,36 +3164,36 @@
      "spreadsheet"
     ],
     "unknown_methods": 0,
-    "document_citations": 37,
+    "document_citations": 40,
     "ungrounded": 0,
     "dropped": 3,
     "assumptions": 0,
     "policy_citations": 4,
     "input_citations": 0,
-    "decided": 9,
+    "decided": 10,
     "total": 10,
     "count_completeness": true,
     "rule_errors": 0,
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "927c4780e311d0cf074e808ed6bd595cd2d280fd40d4b1fbd15458cdb615abb5",
+   "input_hash": "69cb784669c2b111e8260ccb1ec159254b2fd5e916444de4e586f3c0a2d0957f",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 11,
+  "timing_ms": 13,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GTA3WYN6XDD5G61HY25CB",
+  "run_id": "run_01M9827KX2N6PHDEJYMYBAC2CN",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "GEN-E106",
   "synthetic_data": true,
   "status": "ok",
-  "confidence": 0.77087723,
+  "confidence": 0.8830372599999999,
   "confidence_basis": [
    "deterministic_comparison",
    "normalized_units",
@@ -4053,7 +4069,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.77087723,
+      "confidence": 0.8830372599999999,
       "problem": null
      },
      "detail": "kVA rating match: PO Rev 0 = 3125 kVA; approved submittal Rev A = 3125 kVA"
@@ -4431,7 +4447,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.96545013,
+      "confidence": 0.96759926,
       "problem": null
      },
      "detail": "Emissions tier match: PO Rev 0 = EPA Tier 2; approved submittal Rev A = EPA Tier 2"
@@ -4557,7 +4573,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.91275543,
+      "confidence": 0.9236377,
       "problem": null
      },
      "detail": "Fuel tank match: PO Rev 0 = 24 hour sub-base tank, double wall; approved submittal Rev A = 24 hour sub-base tank, double wall"
@@ -4746,7 +4762,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.95727257,
+      "confidence": 0.96078148,
       "problem": null
      },
      "detail": "UL listing match: PO Rev 0 = UL 2200; approved submittal Rev A = UL 2200"
@@ -4951,19 +4967,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GTA3WYN6XDD5G61HY25CC",
+  "run_id": "run_01M9827KXBPEAHDY0K90HGEP9A",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "GEN-E106",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for GEN-E106 is 28 May 2027, 172 days after 7 December 2026.",
+  "summary": "Provisional deadline 28 May 2027 for GEN-E106. Quote OFFER-4843 was valid until 6 August 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -5184,19 +5201,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote OFFER-4843 was valid until 6 August 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 34-38 week lead time in quote OFFER-4843 still valid?",
-   "rule": null,
-   "due_date": "2027-05-26"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote OFFER-4843 was valid until 6 August 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 34-38 week lead time in quote OFFER-4843 still valid?",
-    "rule": null,
-    "due_date": "2027-05-26"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -5255,6 +5272,27 @@
    "factory_calendar": "Epsilon factory (synthetic)",
    "site_calendar": "Epsilon site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "69cb784669c2b111e8260ccb1ec159254b2fd5e916444de4e586f3c0a2d0957f",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "69cb784669c2b111e8260ccb1ec159254b2fd5e916444de4e586f3c0a2d0957f",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-03-15",
@@ -5446,7 +5484,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 8,
   "warnings": [
    "Quote OFFER-4843 was valid until 6 August 2026, so its lead time is no longer confirmed."
   ]
