@@ -11,6 +11,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from pymupdf import open as open_pdf
 
 from releasegate_core.enums import EnvelopeStatus, ToolName
 from releasegate_core.policy import load_policy
@@ -85,12 +86,41 @@ def test_priority_rejects_ready_verdict_from_different_inputs(use_older_date: bo
 
 
 def test_priority_uses_a_verdict_and_window_from_the_same_inputs() -> None:
-    current = _assess(_files("rev3"))
+    files = _files("rev3", "Q-SG-2231")
+    with open_pdf(ALPHA / "SWGR-A" / "Q-SG-2231.pdf") as pdf:
+        for page in pdf:
+            for region in page.search_for("2026-07-10"):
+                page.add_redact_annot(region, text="2027-07-10", fontsize=8)
+            page.apply_redactions()
+        files.append(InputFile(name="Q-SG-2231.pdf", data=pdf.tobytes()))
+    current = _assess(files)
     assert current.window is not None
     ranked = rank_release_priority([current.readiness, current.window])
     [row] = ranked.result["rows"]
     assert row["status"] == "ready"
     assert row["next_action"].startswith("Release to manufacture")
+
+
+def test_expired_quote_puts_reconfirmation_before_release_and_cites_the_quote() -> None:
+    current = _assess(_files("rev3"))
+    assert current.decision is EnvelopeStatus.READY
+    assert current.window is not None
+    priority = rank_release_priority([current.readiness, current.window])
+    [row] = priority.result["rows"]
+
+    assert row["next_action"] == "Reconfirm the quoted lead time with the supplier"
+    assert row["status"] == "needs_human"
+    assert row["owner_role"] == "buyer"
+    assert row["latest_release"] is None
+    assert row["slack_days"] is None
+    assert current.window.result["latest_release"] == "2026-12-16"
+    assert current.drafts is not None
+    drafts = current.drafts.result["drafts"]
+    assert all(d["kind"] != "release_letter" for d in drafts)
+    finding = next(f for f in current.window.findings if f.code == "quote_expired")
+    [validity] = finding.evidence
+    assert validity.model_dump(mode="json") in row["evidence"]
+    assert any(validity.model_dump(mode="json") in d["citations"] for d in drafts)
 
 
 def test_a_later_po_that_raises_the_rating_blocks_with_both_sides_cited() -> None:

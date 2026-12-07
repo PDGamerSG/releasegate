@@ -333,7 +333,7 @@ function AssessmentView({ result, manualNames }: AssessmentRun) {
       <div className="grid gap-4 md:grid-cols-2">
         <div className="rounded-xl border border-line bg-surface p-4 text-[14px]">
           <h2 className="type-title mb-2 text-[17px] font-semibold">Release window</h2>
-          {window?.latest_release ? (
+          {result.window?.status === "ok" && window?.latest_release ? (
             <p>
               Latest safe release <strong>{window.latest_release}</strong>
               {window.optimistic_release ? `, optimistic ${window.optimistic_release}` : ""}

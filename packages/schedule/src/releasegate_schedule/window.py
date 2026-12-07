@@ -80,6 +80,7 @@ APPROVAL_RULES: Final = frozenset({"R2", "R3", "R5", "R6", "R7"})
 """Readiness rules that must all be settled for the drawings to count as approved."""
 DOCUMENT_INPUTS: Final = ("ros_date", "lead_time", "clock_basis", "week_type", "transit")
 """Inputs that should come from documents. Each one that does not lowers confidence."""
+QUOTE_VALIDITY_RULE: Final = "quote_validity"
 
 BINDING_LABELS: Final[dict[BindingEvent, str]] = {
     BindingEvent.RELEASE_TO_MANUFACTURE: "latest safe release",
@@ -299,9 +300,10 @@ def compute_release_window(
         cost_of_delay_per_day_usd=cost,
         inputs=plan.inputs,
     )
+    if status is not EnvelopeStatus.ERROR and _needs_quote_confirmation(quote, plan, today):
+        status = EnvelopeStatus.NEEDS_HUMAN
     if status is EnvelopeStatus.OK:
         _late_handoff(records.package_id, result, quote, plan, today)
-        _validity(quote, plan, today, action_due)
     handoffs = [*_missing_handoffs(plan), *plan.handoffs]
     envelope = Envelope(
         tool=ToolName.COMPUTE_RELEASE_WINDOW,
@@ -422,12 +424,18 @@ def _quote_terms(quote: Quote) -> tuple[object, ...]:
         value(quote.clock_basis),
         value(quote.week_type),
         value(quote.transit_days),
+        value(quote.validity_date),
         tuple(quote.ambiguities),
     )
 
 
 def _quote_evidence(quote: Quote) -> list[Evidence]:
-    fields = (quote.lead_time_max_weeks, quote.lead_time_min_weeks, quote.quote_number)
+    fields = (
+        quote.lead_time_max_weeks,
+        quote.lead_time_min_weeks,
+        quote.quote_number,
+        quote.validity_date,
+    )
     return _unique([[f.evidence for f in fields if f is not None]])
 
 
@@ -1106,21 +1114,30 @@ def _late_handoff(
     )
 
 
-def _validity(quote: Quote | None, plan: _Plan, today: date, due: date | None) -> None:
-    if quote is None or quote.validity_date is None or quote.validity_date.value >= today:
-        return
-    expired = quote.validity_date
-    reason = (
-        f"Quote {_quote_name(quote)} was valid until {_long(expired.value)}, so its lead time "
-        "is no longer confirmed"
-    )
+def _needs_quote_confirmation(quote: Quote | None, plan: _Plan, today: date) -> bool:
+    if quote is None:
+        return False
+    validity = quote.validity_date
+    if validity is None:
+        code = "quote_unconfirmed"
+        reason = f"Quote {_quote_name(quote)} gives no confirmed validity date for its lead time"
+        evidence = _quote_evidence(quote)
+    elif validity.value < today:
+        code = "quote_expired"
+        reason = (
+            f"Quote {_quote_name(quote)} was valid until {_long(validity.value)}, so its lead time "
+            "is no longer confirmed"
+        )
+        evidence = [validity.evidence]
+    else:
+        return False
     plan.findings.append(
         Finding(
-            rule="quote_validity",
+            rule=QUOTE_VALIDITY_RULE,
             status=RuleStatus.UNRESOLVED,
             detail=reason + ".",
-            code="quote_expired",
-            evidence=[expired.evidence],
+            code=code,
+            evidence=evidence,
         )
     )
     plan.warnings.append(reason + ".")
@@ -1128,12 +1145,14 @@ def _validity(quote: Quote | None, plan: _Plan, today: date, due: date | None) -
         Handoff(
             role=Role.BUYER,
             reason=reason,
-            evidence_needed="A written reconfirmation or revision of the quoted lead time",
+            evidence_needed="Written supplier confirmation of the current lead time and validity",
             question=f"Is the {_weeks_words(quote)} lead time in quote {_quote_name(quote)} "
             "still valid?",
-            due_date=due or today,
+            rule=QUOTE_VALIDITY_RULE,
+            due_date=today,
         )
     )
+    return True
 
 
 def _confidence(plan: _Plan) -> float:
@@ -1162,6 +1181,13 @@ def _summary(
     today: date,
 ) -> str:
     if status is EnvelopeStatus.NEEDS_HUMAN:
+        if result.slack_days is not None:
+            estimate = (
+                f"expected ship date {_long(result.expected_ship)}"
+                if result.binding_event is BindingEvent.CLOCK_RUNNING
+                else f"deadline {_long(result.latest_release)}"
+            )
+            return f"Provisional {estimate} for {package}. {handoffs[0].reason}."
         return f"No release window for {package} yet: {handoffs[0].reason}."
     if status is EnvelopeStatus.ERROR:
         return f"The release window for {package} could not be computed: {error}."

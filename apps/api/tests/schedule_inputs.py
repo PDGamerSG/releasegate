@@ -53,6 +53,7 @@ def swgr_a(
         clock_basis=g(basis, doc, "after release to manufacture") if basis else None,
         week_type=g(WeekType.CALENDAR, doc, "calendar weeks"),
         transit_days=g(12, doc, "12 calendar days"),
+        validity_date=g(date(2027, 1, 31), doc, "Valid until 2027-01-31"),
     )
     ros = ScheduleActivity(
         doc_id="schedule-xer",
