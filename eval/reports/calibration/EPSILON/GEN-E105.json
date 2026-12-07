@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M97ZHEB3QP7CVHTTYZNPRPRA",
+  "run_id": "run_01M981YVDXMTX5VGT0NGWDBV43",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "GEN-E105",
@@ -3299,9 +3299,9 @@
    "confidence_signals": {
     "reading": 0.88568092,
     "methods": [
-     "native_text",
      "spreadsheet",
-     "ocr"
+     "ocr",
+     "native_text"
     ],
     "unknown_methods": 0,
     "document_citations": 38,
@@ -3327,7 +3327,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M97ZHEBC1G8KD6X0Z5PKQ82V",
+  "run_id": "run_01M981YVE7A48BMR33WFR7TC50",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "GEN-E105",
@@ -5217,7 +5217,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M97ZHEBNFN7MMK2BWWBFS4B1",
+  "run_id": "run_01M981YVEGN7FSGWD6HHCWVYA5",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "GEN-E105",

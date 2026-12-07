@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M97ZGYCR5ZCNXFGYQSSS9ZDN",
+  "run_id": "run_01M981Y97BTF82QXSF4F3KZK57",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "ATS-G1",
@@ -3449,8 +3449,8 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "native_text",
-     "email"
+     "email",
+     "native_text"
     ],
     "unknown_methods": 0,
     "document_citations": 11,
@@ -3470,13 +3470,13 @@
    "policy_source": "policies/gamma.yaml"
   },
   "model_usage": [],
-  "timing_ms": 7,
+  "timing_ms": 8,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M97ZGYCY7WB1565WFVR7EMSW",
+  "run_id": "run_01M981Y97HCJF0JNA2ZZY9NC3Y",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "ATS-G1",
@@ -4820,7 +4820,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M97ZGYD2EXD7S9D0ZDV0BASV",
+  "run_id": "run_01M981Y97PRFWBMRPET4EG18BR",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "ATS-G1",

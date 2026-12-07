@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M97ZHS9N0YVG3B07JM7KGGZY",
+  "run_id": "run_01M981Z61G6TD73VWNS32PDEJY",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWBD-E112",
@@ -825,7 +825,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M97ZHS9XEJNKMSJWCRJWYQF2",
+  "run_id": "run_01M981Z61S4CNF90WD1GYN72ST",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWBD-E112",
@@ -911,7 +911,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M97ZHSA7VMFMJPQT8G564ANJ",
+  "run_id": "run_01M981Z621CZ6E7M3AKYYJK09B",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWBD-E112",
@@ -1428,7 +1428,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 10,
+  "timing_ms": 8,
   "warnings": [
    "Quote QTN-4885 was valid until 13 August 2026, so its lead time is no longer confirmed."
   ]

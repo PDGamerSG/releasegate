@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M97ZGHTHZ0AM9WFHS2RM5XQD",
+  "run_id": "run_01M981XWH603NHZNM8JS80YSSY",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWBD-D103",
@@ -3683,8 +3683,8 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "spreadsheet",
-     "native_text"
+     "native_text",
+     "spreadsheet"
     ],
     "unknown_methods": 0,
     "document_citations": 50,
@@ -3704,13 +3704,13 @@
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 14,
+  "timing_ms": 13,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M97ZGHTWWXQ0HH9X48J4TS91",
+  "run_id": "run_01M981XWHG6AAPPFGNSKYYH5WZ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWBD-D103",
@@ -6090,7 +6090,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M97ZGHV6DTVGE4TPC388CH15",
+  "run_id": "run_01M981XWHSY2KT63NFD2P9735T",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWBD-D103",
@@ -6607,7 +6607,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 10,
+  "timing_ms": 9,
   "warnings": [
    "Quote QT-4821 was valid until 8 June 2026, so its lead time is no longer confirmed."
   ]

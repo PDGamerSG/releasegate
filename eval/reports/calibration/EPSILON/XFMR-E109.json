@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M97ZJCK75JR2MMD9BJ8MC9C2",
+  "run_id": "run_01M981ZSMBDVG458PBYTWSTTQJ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E109",
@@ -2756,8 +2756,8 @@
    "confidence_signals": {
     "reading": 0.89568382,
     "methods": [
-     "native_text",
-     "ocr"
+     "ocr",
+     "native_text"
     ],
     "unknown_methods": 0,
     "document_citations": 33,
@@ -2777,13 +2777,13 @@
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 13,
+  "timing_ms": 12,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M97ZJCKGFKHWDB74MK8YMHH1",
+  "run_id": "run_01M981ZSMNBEAW671GA2GY0GCG",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E109",
@@ -4696,7 +4696,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M97ZJCKSEW1QMRP18XFPKSZJ",
+  "run_id": "run_01M981ZSMXKQ9B48Y44BJ09VD3",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E109",

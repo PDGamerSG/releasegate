@@ -4,7 +4,7 @@
     "GAMMA",
     "EPSILON"
   ],
-  "run_at": "2026-12-07T10:07:48.241765Z",
+  "run_at": "2026-12-07T10:50:05.358701Z",
   "synthetic_data": true,
   "cases": [
     {
@@ -30,7 +30,7 @@
       "citations_found": 98,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 268.4,
+      "latency_ms": 274.8,
       "envelopes": "calibration/GAMMA/ATS-G1.json"
     },
     {
@@ -66,7 +66,7 @@
       "citations_found": 10,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 6681.5,
+      "latency_ms": 7425.3,
       "envelopes": "calibration/GAMMA/GEN-G1.json"
     },
     {
@@ -87,7 +87,7 @@
       "citations_found": 129,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 279.5,
+      "latency_ms": 304.3,
       "envelopes": "calibration/GAMMA/SWGR-G1.json"
     },
     {
@@ -108,7 +108,7 @@
       "citations_found": 109,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 267.6,
+      "latency_ms": 341.6,
       "envelopes": "calibration/GAMMA/UPS-G1.json"
     },
     {
@@ -133,7 +133,7 @@
       "citations_found": 96,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 253.3,
+      "latency_ms": 279.2,
       "envelopes": "calibration/GAMMA/XFMR-G1.json"
     },
     {
@@ -158,7 +158,7 @@
       "citations_found": 71,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 2845.7,
+      "latency_ms": 2967.6,
       "envelopes": "calibration/EPSILON/ATS-E108.json"
     },
     {
@@ -184,7 +184,7 @@
       "citations_found": 97,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 2987.0,
+      "latency_ms": 3121.6,
       "envelopes": "calibration/EPSILON/GEN-E105.json"
     },
     {
@@ -209,7 +209,7 @@
       "citations_found": 93,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 2903.7,
+      "latency_ms": 3251.0,
       "envelopes": "calibration/EPSILON/GEN-E106.json"
     },
     {
@@ -242,7 +242,7 @@
       "citations_found": 95,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 3838.6,
+      "latency_ms": 3315.4,
       "envelopes": "calibration/EPSILON/SWBD-E103.json"
     },
     {
@@ -278,7 +278,7 @@
       "citations_found": 11,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 2696.0,
+      "latency_ms": 2594.9,
       "envelopes": "calibration/EPSILON/SWBD-E112.json"
     },
     {
@@ -319,7 +319,7 @@
       "citations_found": 109,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 6649.9,
+      "latency_ms": 6639.1,
       "envelopes": "calibration/EPSILON/SWGR-E101.json"
     },
     {
@@ -340,7 +340,7 @@
       "citations_found": 122,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 427.8,
+      "latency_ms": 455.7,
       "envelopes": "calibration/EPSILON/SWGR-E102.json"
     },
     {
@@ -365,7 +365,7 @@
       "citations_found": 113,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 1473.5,
+      "latency_ms": 1454.6,
       "envelopes": "calibration/EPSILON/SWGR-E110.json"
     },
     {
@@ -386,7 +386,7 @@
       "citations_found": 81,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 255.9,
+      "latency_ms": 297.9,
       "envelopes": "calibration/EPSILON/UPS-E107.json"
     },
     {
@@ -422,7 +422,7 @@
       "citations_found": 12,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 3737.1,
+      "latency_ms": 3758.1,
       "envelopes": "calibration/EPSILON/UPS-E111.json"
     },
     {
@@ -443,7 +443,7 @@
       "citations_found": 108,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 411.8,
+      "latency_ms": 489.8,
       "envelopes": "calibration/EPSILON/XFMR-E104.json"
     },
     {
@@ -474,7 +474,7 @@
       "citations_found": 81,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 3054.5,
+      "latency_ms": 3112.6,
       "envelopes": "calibration/EPSILON/XFMR-E109.json"
     },
     {
@@ -502,7 +502,7 @@
       "citations_found": 105,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 6145.0,
+      "latency_ms": 6744.2,
       "envelopes": "calibration/EPSILON/XFMR-E113.json"
     }
   ],
@@ -557,8 +557,8 @@
     ],
     "cost_usd_p50": 0.0,
     "cost_usd_p95": 0.0,
-    "latency_ms_p50": 2695.9791249828413,
-    "latency_ms_p95": 6681.523791979998
+    "latency_ms_p50": 2594.9192499974743,
+    "latency_ms_p95": 7425.343167036772
   },
   "decisions": {
     "blocked": 6,
@@ -569,7 +569,7 @@
   "decisive_coverage": 0.6111111111111112,
   "citation_accuracy": 1.0,
   "citations_checked": 1540,
-  "latency_ms_p50": 2696.0,
-  "latency_ms_p95": 6681.5,
+  "latency_ms_p50": 2594.9,
+  "latency_ms_p95": 7425.3,
   "cost_usd_total": 0.0
 }

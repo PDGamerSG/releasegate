@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M97ZJ8CBT55TCV2425T6SSTN",
+  "run_id": "run_01M981ZN9GKPJVD5TWXNRGJZYG",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E111",
@@ -846,8 +846,8 @@
    "confidence_signals": {
     "reading": 0.95402344,
     "methods": [
-     "native_text",
-     "ocr"
+     "ocr",
+     "native_text"
     ],
     "unknown_methods": 0,
     "document_citations": 5,
@@ -873,7 +873,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M97ZJ8CMZBP7HRSHA5E3GDYZ",
+  "run_id": "run_01M981ZN9R9PYVD3PM28DVXQ3Z",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E111",
@@ -959,7 +959,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M97ZJ8CWZ0QHKZR9TXCJHM72",
+  "run_id": "run_01M981ZNA07N0H3TQBN039FWHB",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E111",

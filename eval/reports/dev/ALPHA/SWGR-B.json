@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M97ZFX91F7ZCA8TGQJ4GCM84",
+  "run_id": "run_01M981X82D8YKXNMVNGHP6BPQX",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWGR-B",
@@ -4085,9 +4085,9 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "spreadsheet",
+     "native_text",
      "email",
-     "native_text"
+     "spreadsheet"
     ],
     "unknown_methods": 0,
     "document_citations": 59,
@@ -4113,7 +4113,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M97ZFX98AYCVTYF5PRVFNEDV",
+  "run_id": "run_01M981X82N1CBS4SGZ5HWRX1K4",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWGR-B",
@@ -6455,7 +6455,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M97ZFX9FERMEF4DP8FMTBN45",
+  "run_id": "run_01M981X82VXQAG8QQA911W3WPW",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWGR-B",

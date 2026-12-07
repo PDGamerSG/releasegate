@@ -1,12 +1,12 @@
 # Evaluation run: calibration split
 
-SYNTHETIC. Projects GAMMA, EPSILON; run at 2026-12-07 10:07 UTC.
+SYNTHETIC. Projects GAMMA, EPSILON; run at 2026-12-07 10:50 UTC.
 
 - Cases: 18; scored against a frozen answer key: 18
 - Decisions: blocked 6, needs_human 7, ready 3, ready_partial 2
 - Decided without a person: 61.1%
 - Citation accuracy: 100.0% of 1540 checked citations
-- Latency per case: p50 2696 ms, p95 6682 ms; model cost USD 0.0000
+- Latency per case: p50 2595 ms, p95 7425 ms; model cost USD 0.0000
 
 ## Against the answer keys
 

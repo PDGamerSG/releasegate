@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M97ZGSVVJR4KFAZY6EXBX934",
+  "run_id": "run_01M981Y4G1C09KE50HH3YWF423",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "UPS-D106",
@@ -2939,9 +2939,9 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "spreadsheet",
+     "native_text",
      "email",
-     "native_text"
+     "spreadsheet"
     ],
     "unknown_methods": 0,
     "document_citations": 38,
@@ -2967,7 +2967,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M97ZGSW4YJWM6HDCTEXQP0KE",
+  "run_id": "run_01M981Y4GBMBBT5ADRW5W6XEJ1",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "UPS-D106",
@@ -4375,7 +4375,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M97ZGSWCS9SH66ZGV9378ASH",
+  "run_id": "run_01M981Y4GK1ZSSXTKJPJ1XWTH0",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "UPS-D106",
@@ -4892,7 +4892,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 7,
+  "timing_ms": 8,
   "warnings": [
    "Quote SQ-4842 was valid until 15 June 2026, so its lead time is no longer confirmed."
   ]

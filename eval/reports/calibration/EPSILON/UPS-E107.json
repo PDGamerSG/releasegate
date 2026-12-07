@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M97ZJ47NY25H056ZYEKHX23Y",
+  "run_id": "run_01M981ZH4D2HKRC492JS9E8HC4",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E107",
@@ -2843,8 +2843,8 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "native_text",
-     "spreadsheet"
+     "spreadsheet",
+     "native_text"
     ],
     "unknown_methods": 0,
     "document_citations": 34,
@@ -2870,7 +2870,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M97ZJ47Z0CS2V0VTY1PJH81H",
+  "run_id": "run_01M981ZH4PYMW8G1PAZ8PS79YA",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E107",
@@ -4278,7 +4278,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M97ZJ4877PVV8A8FAT1SGVHH",
+  "run_id": "run_01M981ZH4YBZXBDFSFBVYYB49C",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E107",
@@ -4795,7 +4795,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 7,
+  "timing_ms": 8,
   "warnings": [
    "Quote OFFER-4850 was valid until 27 August 2026, so its lead time is no longer confirmed."
   ]

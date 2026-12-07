@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M97ZH6V77X61ZWRSGQKHDW4A",
+  "run_id": "run_01M981YKJZEAWZYQW1FDMDJB86",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "UPS-G1",
@@ -3587,8 +3587,8 @@
     "reading": 1.0,
     "methods": [
      "email",
-     "native_text",
-     "spreadsheet"
+     "spreadsheet",
+     "native_text"
     ],
     "unknown_methods": 0,
     "document_citations": 45,
@@ -3608,13 +3608,13 @@
    "policy_source": "policies/gamma.yaml"
   },
   "model_usage": [],
-  "timing_ms": 8,
+  "timing_ms": 13,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M97ZH6VCEYC9G0306ATH43HT",
+  "run_id": "run_01M981YKKAH8ER6AB8JC0ER1E7",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "UPS-G1",
@@ -5022,7 +5022,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M97ZH6VHRYFYK5B66BG6CFNW",
+  "run_id": "run_01M981YKKGT8R5JR5C1ENFACRP",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "UPS-G1",
@@ -5242,7 +5242,7 @@
       "column": null,
       "locator": null,
       "quote": "status: ready",
-      "source": "check_release_readiness run_01M97ZH6V77X61ZWRSGQKHDW4A",
+      "source": "check_release_readiness run_01M981YKJZEAWZYQW1FDMDJB86",
       "method": null
      },
      {
@@ -5676,7 +5676,7 @@
        "column": null,
        "locator": null,
        "quote": "status: ready",
-       "source": "check_release_readiness run_01M97ZH6V77X61ZWRSGQKHDW4A",
+       "source": "check_release_readiness run_01M981YKJZEAWZYQW1FDMDJB86",
        "method": null
       },
       {
@@ -5785,7 +5785,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 4,
+  "timing_ms": 5,
   "warnings": [
    "Quote UP-4471 was valid until 20 July 2026, so its lead time is no longer confirmed."
   ]

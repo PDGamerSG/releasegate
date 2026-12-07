@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M97ZH5RQN1SK1ZXKF07VJDFN",
+  "run_id": "run_01M981YJB7F7A5Z6317XQEMNBM",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "SWGR-G1",
@@ -4255,8 +4255,8 @@
     "reading": 1.0,
     "methods": [
      "email",
-     "native_text",
-     "spreadsheet"
+     "spreadsheet",
+     "native_text"
     ],
     "unknown_methods": 0,
     "document_citations": 55,
@@ -4282,7 +4282,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M97ZH5RXWASHVG7MFJZBX4ER",
+  "run_id": "run_01M981YJBD9D5E5BB0BX1NQ6NX",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "SWGR-G1",
@@ -6624,7 +6624,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M97ZH5S2GWKC7PFDF2PN6PJH",
+  "run_id": "run_01M981YJBJMJGYWTK8BPADN94H",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "SWGR-G1",

@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M97ZGB59YN67C2T7PCP4XVKD",
+  "run_id": "run_01M981XNY03QQEAC5P0B7VYK9T",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "GEN-D105",
@@ -3213,13 +3213,13 @@
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 15,
+  "timing_ms": 13,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M97ZGB5NEJ5GJBHK85Z2CBD1",
+  "run_id": "run_01M981XNYAPS2QRJH7F4HFEBTA",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "GEN-D105",
@@ -4999,7 +4999,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M97ZGB5ZA0Q22DZZAV772433",
+  "run_id": "run_01M981XNYKZ4VDGW72B65XC5M7",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "GEN-D105",
@@ -5516,7 +5516,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 10,
+  "timing_ms": 8,
   "warnings": [
    "Quote QT-4835 was valid until 29 June 2026, so its lead time is no longer confirmed."
   ]

@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M97ZGTSR3AHZNTEP73KT7X2P",
+  "run_id": "run_01M981Y5JTK1B9XP9N24RS1KTW",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "XFMR-D110",
@@ -2953,8 +2953,8 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "spreadsheet",
-     "native_text"
+     "native_text",
+     "spreadsheet"
     ],
     "unknown_methods": 0,
     "document_citations": 41,
@@ -2980,7 +2980,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M97ZGTT2M2W9JWK5XJNVHEFQ",
+  "run_id": "run_01M981Y5K3484NS9SWJY547XTZ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "XFMR-D110",
@@ -4932,7 +4932,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M97ZGTTA6CJEA0FAA7VW3TS8",
+  "run_id": "run_01M981Y5KC0Y1T2C8JWQBRQ1N5",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "XFMR-D110",

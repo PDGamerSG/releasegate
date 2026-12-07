@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M97ZGQKN9WXC53NXDWQHCC10",
+  "run_id": "run_01M981Y26XDZ2Q66MZSQRAC8JF",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWGR-D112",
@@ -3578,8 +3578,8 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "spreadsheet",
-     "native_text"
+     "native_text",
+     "spreadsheet"
     ],
     "unknown_methods": 0,
     "document_citations": 48,
@@ -3605,7 +3605,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M97ZGQKYZ1YRZMJATX4D635D",
+  "run_id": "run_01M981Y277ZR6S5775Q6X88X03",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWGR-D112",
@@ -5947,7 +5947,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M97ZGQM780ZK5NFJWTPPVWZ7",
+  "run_id": "run_01M981Y27FJ1X4G7DK7YSTGCJ5",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWGR-D112",

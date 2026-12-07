@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M97ZG7EE6DXE0H48XZ365RCH",
+  "run_id": "run_01M981XJ594EPF4VD34BFHB3RA",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "UPS-B1",
@@ -3379,9 +3379,9 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "spreadsheet",
+     "native_text",
      "email",
-     "native_text"
+     "spreadsheet"
     ],
     "unknown_methods": 0,
     "document_citations": 46,
@@ -3407,7 +3407,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M97ZG7EM1GEJSEX7KQ20H6BM",
+  "run_id": "run_01M981XJ5GC7D19D80W4BX7D32",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "UPS-B1",
@@ -4815,7 +4815,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M97ZG7ETBPGH9B0HAPYFY3N8",
+  "run_id": "run_01M981XJ5P9G028T2E3J1YW6VM",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "UPS-B1",
