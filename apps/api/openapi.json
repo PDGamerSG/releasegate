@@ -4767,6 +4767,96 @@
         "title": "RuleStatus",
         "type": "string"
       },
+      "SampleFile": {
+        "additionalProperties": false,
+        "properties": {
+          "bytes": {
+            "title": "Bytes",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "path": {
+            "description": "Path on this API that serves the file.",
+            "title": "Path",
+            "type": "string"
+          },
+          "scope": {
+            "description": "`package` for the package's own files, `project` for the contract, authority matrix and schedule its project shares.",
+            "enum": [
+              "package",
+              "project"
+            ],
+            "title": "Scope",
+            "type": "string"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "scope",
+          "bytes",
+          "sha256",
+          "path"
+        ],
+        "title": "SampleFile",
+        "type": "object"
+      },
+      "SampleList": {
+        "additionalProperties": false,
+        "properties": {
+          "samples": {
+            "items": {
+              "$ref": "#/components/schemas/SamplePackage"
+            },
+            "title": "Samples",
+            "type": "array"
+          },
+          "synthetic_data": {
+            "const": true,
+            "default": true,
+            "title": "Synthetic Data",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "samples"
+        ],
+        "title": "SampleList",
+        "type": "object"
+      },
+      "SamplePackage": {
+        "additionalProperties": false,
+        "properties": {
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/SampleFile"
+            },
+            "title": "Files",
+            "type": "array"
+          },
+          "package_id": {
+            "title": "Package Id",
+            "type": "string"
+          },
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "package_id",
+          "files"
+        ],
+        "title": "SamplePackage",
+        "type": "object"
+      },
       "Scalar": {
         "anyOf": [
           {
@@ -6843,6 +6933,118 @@
         "summary": "Compare two cited revision snapshots for one package",
         "tags": [
           "revision-comparison"
+        ]
+      }
+    },
+    "/v1/samples": {
+      "get": {
+        "description": "Each sample lists one synthetic package's files and its project's shared files. Send any subset to `POST /v1/assess`; the list states no expected decision.",
+        "operationId": "list_samples_v1_samples_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SampleList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Synthetic sample packages for the sandbox",
+        "tags": [
+          "samples"
+        ]
+      }
+    },
+    "/v1/samples/{project_id}/{folder}/{file_name}": {
+      "get": {
+        "operationId": "sample_file_v1_samples__project_id___folder___file_name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "title": "Project Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "folder",
+            "required": true,
+            "schema": {
+              "title": "Folder",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "file_name",
+            "required": true,
+            "schema": {
+              "title": "File Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {}
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "One file of a synthetic sample package",
+        "tags": [
+          "samples"
         ]
       }
     },
