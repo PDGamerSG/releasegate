@@ -1,0 +1,47 @@
+name: offline
+
+# Builds and starts the air-gapped stack (deploy/docker-compose.offline.yml) on a clean
+# runner and runs scripts/offline_check.sh: the API, MCP and web containers cannot reach
+# an outside address or resolve an outside name, and a synthetic package is still decided
+# through the gateway.
+on:
+  pull_request:
+    paths:
+      - deploy/**
+      - scripts/offline_check.sh
+      - apps/*/Dockerfile
+      - .dockerignore
+      - .github/workflows/offline.yml
+  push:
+    branches: [main]
+    paths:
+      - deploy/**
+      - scripts/offline_check.sh
+      - apps/*/Dockerfile
+      - .dockerignore
+      - .github/workflows/offline.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: offline-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    name: Air-gapped stack
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start the stack with no route out and check it
+        run: scripts/offline_check.sh
+
+      - name: Service logs
+        if: failure()
+        run: >-
+          docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.offline.yml
+          logs --no-color --tail 80
