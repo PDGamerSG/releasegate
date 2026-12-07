@@ -1672,6 +1672,14 @@
             "title": "Doc Id",
             "type": "string"
           },
+          "evidence": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
           "field": {
             "minLength": 1,
             "title": "Field",
@@ -3579,6 +3587,16 @@
             "title": "Attributes",
             "type": "object"
           },
+          "buyer_signature": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_bool_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "change_summary": {
             "anyOf": [
               {
@@ -3661,6 +3679,16 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "supplier_signature": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_bool_"
               },
               {
                 "type": "null"
@@ -3697,6 +3725,16 @@
             "title": "Attributes",
             "type": "object"
           },
+          "buyer_signature": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_bool_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "change_summary": {
             "anyOf": [
               {
@@ -3779,6 +3817,16 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/Grounded_str_"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "supplier_signature": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Grounded_bool_"
               },
               {
                 "type": "null"
