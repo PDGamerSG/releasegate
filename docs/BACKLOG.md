@@ -658,10 +658,11 @@ Start these only when M0–M9 are merged. Round 2 judging rewards improvement, s
   - Done when: extraction runs fully locally.
   - Status (8 Dec): done with Ollama. `RG_LLM_PROVIDER=ollama` sends the fallback extraction to a local model (`granite4:micro` by default) with the same prompt, schema and grounding guard, and recordings work unchanged. vLLM was left out: it needs a GPU server the team cannot test on. See [ADR 0014](decisions/0014-private-model-provider.md).
 
-- [ ] **RG-112 · Air-gapped profile**
+- [x] **RG-112 · Air-gapped profile**
   - Branch: `build/airgapped-profile` · Depends: RG-111, RG-090
   - Commits (2): Compose profile with no egress network · a test proving that no outbound connection is attempted
   - Done when: the test passes with the network blocked.
+  - Status (8 Dec): done. `deploy/docker-compose.offline.yml` puts every service on an internal network behind one gateway (`just offline`). `tests/test_no_egress.py` guards every socket call and finds no attempt while each Alpha package is assessed, and `scripts/offline_check.sh` (`just offline-check`, the `offline` workflow) shows that no container of the running stack can connect or resolve outside it. The optional model container is defined but is not part of the check.
 
 - [ ] **RG-113 · Private versus cloud accuracy report**
   - Branch: `eval/private-vs-cloud` · Depends: RG-112, RG-085
