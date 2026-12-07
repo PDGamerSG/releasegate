@@ -24,7 +24,7 @@ Build it **completely and properly**:
 
 | Deadline | Date and time (IST) |
 |---|---|
-| Round 1 submission | **Sunday 6 December 2026, 23:45**. Aim to have everything ready by **20:00**. |
+| Round 1 submission | **Tuesday 8 December 2026, 11:59 PM** (extended from 6 December; the Devpost update gives no time zone). Aim to have everything ready by **20:00 IST**. |
 | Top 10 announced | 12 December 2026 |
 | Live finale, Mumbai | 17 December 2026 |
 
@@ -168,7 +168,7 @@ commit, pull request, comment or file. Do it properly: tests first, strict typin
 updated in the same pull request. Start with the first-session setup in HANDOFF.md section 4,
 then RG-001. Keep docs/PROGRESS.md current. Ask me only about the items HANDOFF.md section 6
 says need the owner, and keep building other items while you wait.
-The Round 1 deadline is 6 December 2026, 23:45 IST.
+The Round 1 deadline is 8 December 2026, 11:59 PM (extended from 6 December; the Devpost update gives no time zone).
 ```
 
 For every later session, this shorter prompt is enough:

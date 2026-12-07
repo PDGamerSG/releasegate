@@ -3,7 +3,7 @@
 **Status:** approved scope, pre-build. Written 2 December 2026.
 **Challenge:** "The Dawn of Superintelligence | Kaya AI Grand Challenge" (Edition 2).
 **Track:** Track 03, Vertical Agents (Amber sub-agents).
-**Round 1 deadline:** **Sunday 6 December 2026, 23:45 IST.** Plan to submit by 20:00 IST.
+**Round 1 deadline:** **Tuesday 8 December 2026, 11:59 PM** (extended from 6 December; the Devpost update gives no time zone). Plan to submit by 20:00 IST.
 
 This document is the single source of truth for what ReleaseGate is, what it understands, and how to build it. Anyone continuing the work should read it in full before writing code. The research behind the choice is in [`../IDEATION.md`](../IDEATION.md) and [`../research/`](../research/).
 

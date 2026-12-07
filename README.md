@@ -14,7 +14,7 @@ For each package, it checks purchase orders, reviewed submittals, approval recor
 
 The repository contains a release board, a deterministic rules engine, a REST API and MCP tools that Kaya AI's procurement agent, Amber, can call. In the synthetic demo, a switchgear order is blocked after a revised purchase order raises the main breaker rating from the approved 3,200 A to 4,000 A.
 
-[Try your own package](https://releasegate.pallabdas.me/try) · [Open the release board](https://releasegate.pallabdas.me/board) · [Judge guide](#for-judges-test-it-on-your-own-package) · [Quick start](#quick-start) · [MCP setup](apps/mcp/README.md) · [Accuracy](#accuracy)
+[Try your own package](https://releasegate.pallabdas.me/try) · [Open the release board](https://releasegate.pallabdas.me/board) · [Judge guide](#for-judges-test-it-on-your-own-package) · [Quick start](#quick-start) · [MCP setup](apps/mcp/README.md) · [Track 03 coverage](#track-03-coverage) · [Accuracy](#accuracy)
 
 [![ci](https://github.com/PDGamerSG/releasegate/actions/workflows/ci.yml/badge.svg)](https://github.com/PDGamerSG/releasegate/actions/workflows/ci.yml)
 [![attribution](https://github.com/PDGamerSG/releasegate/actions/workflows/attribution.yml/badge.svg)](https://github.com/PDGamerSG/releasegate/actions/workflows/attribution.yml)
@@ -86,6 +86,35 @@ Kaya's OFCI workflow tracks owner-furnished, contractor-installed equipment from
 
 The Track 01 brief gives Amber the goal of getting the 480 V switchgear package for Project Alpha ordered by 2027-03-15 within budget X. ReleaseGate is a Track 03 specialist for the release-to-manufacture step in that workflow. In the synthetic SWGR-A example, PO Rev 3 raises the main breaker rating from the approved 3,200 A to 4,000 A. ReleaseGate cites both records, holds the release and asks the engineer of record for an approved resubmittal. [Challenge brief](research/challenge_brief.md) · [SWGR-A case](eval/reports/dev/ALPHA/SWGR-A.json)
 
+## Track 03 coverage
+
+The Track 03 brief lists eight specialists and asks for a suite in which each one is built deep. ReleaseGate covers the release-to-manufacture step in depth, and this table says what it leaves out.
+
+| Specialist in the brief | Status | What ReleaseGate does | Where |
+|---|---|---|---|
+| Spec and submittal compliance | Built | Finds the controlling purchase order and the reviewed submittal. Marks each release-critical attribute as match, mismatch or missing, with a citation on both sides. Checks the signer's authority on the approval date and the open review notes, then decides under rules R1 to R10. It compares the submittal with the purchase order, not with a full specification section. | `assess_package`, `resolve_controlling_records`, `match_configuration`, `check_authority`, `track_review_notes`, `check_release_readiness` |
+| Schedule and delivery risk | Built | Computes the latest safe release date from the quote's lead time, the required-on-site date, transit and buffers. Ranks packages across projects by readiness, days left and schedule impact, and names the next action, its owner and its due date. | `compute_release_window`, `rank_release_priority`, `calendar_events`, `draft_actions` |
+| Lead time prediction | Built from the quotes on file | Gives the shortest, typical, plan-for and longest quoted lead time for an equipment type. Each number is a value a cited quote prints. The result states what the range rests on: the event that starts the clock, the kind of week, and the number of quotes, suppliers and projects. A new quote that is shorter than nine in ten past ones is flagged. It does not model market drivers such as factory load. | `estimate_lead_time` |
+| Private deployment | Built | One command starts the whole stack on a network with no route out. A check proves that the containers cannot reach an outside address and that a package is still decided. The model fallback can use an open-weight model on the same machine. The local model was checked on one synthetic quote, not on the evaluation splits. | `just offline`, `just offline-check`, `RG_LLM_PROVIDER=ollama` |
+| Vendor pre-qualification | Partial | Counts each vendor's delivery-risk signals from the project's own documents, with citations and no score. It does not check licensing, safety, finances or legal history, and gives no pass, flag or fail. | `graph_vendor_scorecard`, `graph_vendors` |
+| Bid leveling | Not built | | |
+| Product discovery | Not built | | |
+| Vendor and subcontractor discovery | Not built | | |
+
+The brief also lists what every specialist must do. Each line below points to where a reader can check it.
+
+| The brief asks | What ReleaseGate does | Where to check |
+|---|---|---|
+| Callable by another agent | An MCP server over stdio and streamable HTTP with 21 tools, and 3 more behind preview flags. The same specialists are served over REST. | [`apps/mcp`](apps/mcp/README.md), [`apps/api/openapi.json`](apps/api/openapi.json) |
+| Structured input and output | Pydantic models at every boundary, with 23 committed JSON Schemas. Decisions return the `releasegate/1.0` envelope. | [`packages/core/schemas/releasegate-1.0`](packages/core/schemas/releasegate-1.0), [SPEC §8](docs/SPEC.md#8-shared-output-envelope-releasegate10) |
+| Sources for every answer | Each finding carries the document id, its SHA-256, the page, the box or row, and the quoted text. | Citation counts under [Accuracy](#accuracy), [citation tamper report](eval/reports/tamper.md) |
+| A confidence score, and a hand-off when unsure | Confidence is computed from grounding, agreement between readers, rule determinism and completeness, never from a model's opinion of itself. A `needs_human` or `blocked` result names the role that must act, the reason and the evidence needed. | [SPEC §6](docs/SPEC.md#6-release-decision-rules) |
+| Never make things up | A value is kept only if the page prints it. The decision, the comparisons and the date arithmetic are code, not a model. | [`grounding`](packages/docai/src/releasegate_docai/grounding), [citation tamper report](eval/reports/tamper.md) |
+| No built-in answers | Product code cannot import the data generator or read the answer keys, and a test enforces it. Anyone can upload a package the engine has not seen. | [`tests/test_product_boundaries.py`](tests/test_product_boundaries.py), [browser sandbox](https://releasegate.pallabdas.me/try) |
+| Easy to run | One Docker Compose command, with no key needed. | [Quick start](#quick-start) |
+| Models, cost and response time | The model for each task, and the measured cost and latency of the published runs. | [Models, cost and latency](#models-cost-and-latency) |
+| Shared data formats | Every tool reads the same `PackageRecords` snapshot and returns the same envelope, so one output feeds the next: ingestion, controlling records, the three checks, readiness, window, priority, drafts. | [`apps/mcp`](apps/mcp/README.md), [SPEC §5](docs/SPEC.md#5-specialist-suite-mcp-tools) |
+
 ## Features
 
 | Feature | What it does |
@@ -96,6 +125,7 @@ The Track 01 brief gives Amber the goal of getting the 480 V switchgear package 
 | Release decisions | Runs rules R1–R10 and returns `ready`, `ready_partial`, `blocked` or `needs_human` with a proof trace. For a block or unresolved check, it identifies who must act and the evidence they need. |
 | Release dates and priority | Calculates the latest safe and optimistic release dates from supplier lead times and site requirements. Ranks packages by readiness, days left and schedule impact. |
 | Lead-time ranges | Pools past supplier quotes by equipment type, clock basis and week type. Each number of a range is a value a cited quote prints, and fewer than five quotes give a hand-off, not a number. Flags a new quote that is shorter than nine in ten past ones. |
+| Private deployment | Runs the whole stack on a network with no route out, with one command and a check that proves it. The model fallback can use an open-weight model served on the same machine. |
 | Evidence viewer and graph | Opens highlighted source passages from the release board and traces document revisions, vendors and correspondence across the synthetic projects. |
 | Drafts and calendar | Prepares cited release letters, approval requests, resubmittal requests and RFIs for human review. Publishes release and follow-up dates as an iCalendar feed. |
 
@@ -151,8 +181,8 @@ See [Third-party software](#third-party-software) for the full dependency credit
 | | |
 |---|---|
 | Challenge | [The Dawn of Superintelligence · Kaya AI Grand Challenge](https://kaya-ai-grand-challenge.devpost.com/) (Edition 2) |
-| Track | **Track 03, Vertical Agents** (a suite of Amber specialists) |
-| Round 1 deadline | 6 December 2026, 23:45 IST. Top 10 are announced on 12 December. The live finale is in Mumbai on 17 December. |
+| Track | **Track 03, Vertical Agents** (a suite of Amber specialists). See [Track 03 coverage](#track-03-coverage). |
+| Round 1 deadline | 8 December 2026, 11:59 PM, extended from 6 December ([Devpost update](https://kaya-ai-grand-challenge.devpost.com/updates)). Top 10 are announced on 12 December. The live finale is in Mumbai on 17 December. |
 | Judging (Round 1) | Accuracy 40%, Customer value 30%, Trustworthiness 20%, Build quality 10%. Judges test with their own realistic inputs. |
 | Full brief | [`research/challenge_brief.md`](research/challenge_brief.md) |
 

@@ -48,7 +48,7 @@ At the start of every new session, read [`PROGRESS.md`](PROGRESS.md) first, and 
 
 ## 3. Time budget
 
-Round 1 closes on **Sunday 6 December 2026 at 23:45 IST**. Submit by 20:00 IST.
+Round 1 closes on **Tuesday 8 December 2026 at 11:59 PM** (extended from 6 December; the Devpost update gives no time zone). Submit by 20:00 IST.
 
 | Day (IST) | Milestones |
 |---|---|
