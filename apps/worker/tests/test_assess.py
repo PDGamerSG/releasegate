@@ -15,6 +15,7 @@ import pytest
 from releasegate_core.enums import EnvelopeStatus, ToolName
 from releasegate_core.policy import load_policy
 from releasegate_docai.ingest import InputFile, PackageTypeError
+from releasegate_schedule.priority import rank_release_priority
 from releasegate_worker.assess import PackageAssessment, assess_package
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -54,6 +55,42 @@ def test_a_po_that_matches_the_approved_submittal_is_ready() -> None:
     assert result.synthetic_data is True
     assert result.model_cost_usd == 0
     assert result.timing_ms > 0
+
+
+@pytest.mark.parametrize("use_older_date", [True, False])
+def test_priority_rejects_ready_verdict_from_different_inputs(use_older_date: bool) -> None:
+    october = datetime(2026, 10, 1, 12, tzinfo=UTC)
+    old = assess_package(
+        _files("rev3"),
+        project_id="ALPHA",
+        package_id="SWGR-A",
+        as_of=october if use_older_date else AS_OF,
+        policy=POLICY,
+        synthetic_data=True,
+    )
+    current = _assess(_files())
+    assert old.decision is EnvelopeStatus.READY
+    assert current.decision is EnvelopeStatus.BLOCKED
+    assert current.window is not None
+
+    ranked = rank_release_priority([old.readiness, current.window])
+
+    assert ranked.status is EnvelopeStatus.NEEDS_HUMAN
+    assert ranked.handoff is not None
+    assert "assess_package" in ranked.handoff.evidence_needed
+    assert "ALPHA/SWGR-A" in ranked.handoff.evidence_needed
+    [row] = ranked.result["rows"]
+    assert row["status"] == "needs_human"
+    assert row["next_action"].startswith("Rerun assess_package")
+
+
+def test_priority_uses_a_verdict_and_window_from_the_same_inputs() -> None:
+    current = _assess(_files("rev3"))
+    assert current.window is not None
+    ranked = rank_release_priority([current.readiness, current.window])
+    [row] = ranked.result["rows"]
+    assert row["status"] == "ready"
+    assert row["next_action"].startswith("Release to manufacture")
 
 
 def test_a_later_po_that_raises_the_rating_blocks_with_both_sides_cited() -> None:

@@ -419,6 +419,7 @@ def test_every_input_carries_its_source() -> None:
     result = ReleaseWindowResult.model_validate(envelope.result)
     sources = {i.name: i.source.value for i in result.inputs}
     assert sources == {
+        "assessment_input_hash": "readiness",
         "ros_date": "schedule",
         "site_buffer_days": "policy",
         "lead_time": "quote",

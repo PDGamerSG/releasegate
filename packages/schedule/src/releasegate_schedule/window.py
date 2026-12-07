@@ -70,6 +70,7 @@ from releasegate_core.release_window import (
     TransitSource,
     WindowInput,
 )
+from releasegate_core.snapshot import snapshot_hash
 from releasegate_schedule.calendars import BasisNeeded, CalendarError, WorkCalendar
 from releasegate_schedule.critical_path import critical_path
 
@@ -180,11 +181,23 @@ def compute_release_window(
     is still needed and whether release is still gated by drawings.
     """
     started = time.perf_counter()
-    _check_readiness(records, readiness)
+    # Same canonical records-and-policy input used by check_release_readiness.
+    input_hash = snapshot_hash({"records": records, "policy": policy})
+    _check_readiness(records, readiness, input_hash)
     today = records.as_of.astimezone(policy.zone).date()
     factory = WorkCalendar.from_policy(policy.window.factory_calendar)
     site = WorkCalendar.from_policy(policy.window.site_calendar)
     plan = _Plan()
+    plan.inputs.append(
+        WindowInput(
+            name="assessment_input_hash",
+            value=input_hash,
+            source=InputSource.READINESS,
+            evidence=[
+                Evidence(kind=EvidenceKind.INPUT, source="records and policy", quote=input_hash)
+            ],
+        )
+    )
 
     quote = _select_quote(records, today, plan)
     ros = _ros_date(records, plan)
@@ -314,7 +327,7 @@ def compute_release_window(
 # --- inputs ----------------------------------------------------------------------------
 
 
-def _check_readiness(records: PackageRecords, readiness: Envelope | None) -> None:
+def _check_readiness(records: PackageRecords, readiness: Envelope | None, input_hash: str) -> None:
     if readiness is None:
         return
     if readiness.tool is not ToolName.CHECK_RELEASE_READINESS:
@@ -327,6 +340,14 @@ def _check_readiness(records: PackageRecords, readiness: Envelope | None) -> Non
     ):
         if theirs is not None and _tag(theirs) != _tag(ours):
             raise WindowInputError(f"the readiness verdict is for {name} {theirs}, not {ours}")
+    if (
+        readiness.as_of != records.as_of
+        or readiness.result.get("input_hash", input_hash) != input_hash
+    ):
+        raise WindowInputError(
+            "The readiness verdict uses different assessment inputs. Rerun assess_package "
+            f"for {records.project_id}/{records.package_id} with the current source files."
+        )
 
 
 def _tag(text: str) -> str:

@@ -187,6 +187,7 @@ Packages are sorted by these keys, in order:
 4. Cost of delay per day, when available (contract liquidated damages or a policy value).
 
 Each row returns `next_action`, `owner_role`, `due_date` (the date the action must be done to keep the window) and `evidence`.
+Release actions require a readiness verdict and window computed for the same assessment date, records and policy. If the input hashes do not establish that match, Amber routes a hand-off to rerun `assess_package` with the current source files.
 
 ## 8. Shared output envelope (`releasegate/1.0`)
 
