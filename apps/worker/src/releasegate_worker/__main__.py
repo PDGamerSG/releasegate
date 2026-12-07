@@ -20,8 +20,11 @@ error with its decision and how long it took.
 by equipment type and basis (``estimate_lead_time``), and can compare one package's own
 quote with the others::
 
-    uv run python -m releasegate_worker lead-times data/synthetic --as-of 2026-12-07 \
+    uv run python -m releasegate_worker lead-times data/synthetic --as-of 2026-12-07 \\
         --target ALPHA/SWGR-A
+
+With ``--back-test`` it leaves each quote out in turn instead and reports how often the
+range of the others held for it.
 """
 
 from __future__ import annotations
@@ -39,7 +42,7 @@ from releasegate_core.records import PackageRecords
 from releasegate_docai.ingest import as_of_moment
 from releasegate_schedule.lead_time import LeadTimeInputError
 from releasegate_worker.batch import run_project
-from releasegate_worker.lead_times import corpus_lead_times
+from releasegate_worker.lead_times import corpus_back_test, corpus_lead_times
 from releasegate_worker.web_export import web_snapshot
 
 
@@ -73,7 +76,30 @@ def main(argv: Sequence[str] | None = None) -> int:
     lead.add_argument("--package-type", type=PackageType, choices=list(PackageType))
     lead.add_argument("--target", type=_package, help="compare this package: PROJECT/PACKAGE")
     lead.add_argument("--out", type=Path, help="write the JSON here, not to stdout")
+    lead.add_argument(
+        "--back-test",
+        action="store_true",
+        help="leave each quote out in turn and check it against the range of the others",
+    )
     args = parser.parse_args(argv)
+    if args.command == "lead-times" and args.back_test:
+        try:
+            report = corpus_back_test(
+                args.root, args.as_of, package_type=args.package_type, on_package=_report_quotes
+            )
+        except (OSError, ValueError) as error:
+            lead.error(str(error))
+        print(
+            f"{report.inside} of {report.quotes} left-out quotes fell inside the range of the "
+            f"others; {report.within_plan} were within plan_for",
+            file=sys.stderr,
+        )
+        text = report.model_dump_json(indent=1) + "\n"
+        if args.out is None:
+            sys.stdout.write(text)
+        else:
+            _write(args.out, text)
+        return 0
     if args.command == "lead-times":
         try:
             ranges = corpus_lead_times(

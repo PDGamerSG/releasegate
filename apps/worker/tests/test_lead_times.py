@@ -120,3 +120,19 @@ def test_the_command_refuses_a_malformed_target(root: Path) -> None:
     with pytest.raises(SystemExit) as exit_info:
         main(["lead-times", str(root), "--as-of", "2026-12-07", "--target", "UPS-1"])
     assert exit_info.value.code == 2
+
+
+def test_the_back_test_command_reports_nothing_to_test_for_two_quotes(
+    root: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["lead-times", str(root), "--as-of", "2026-12-07", "--back-test"]) == 0
+    captured = capsys.readouterr()
+    report = json.loads(captured.out)
+    assert report == {
+        "groups": [],
+        "quotes": 0,
+        "inside": 0,
+        "within_plan": 0,
+        "synthetic_data": True,
+    }
+    assert "0 of 0 left-out quotes" in captured.err

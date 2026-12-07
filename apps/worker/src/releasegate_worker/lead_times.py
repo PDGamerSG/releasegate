@@ -21,7 +21,7 @@ from releasegate_core.lead_time import (
 )
 from releasegate_core.records import PackageRecords
 from releasegate_docai.ingest import ingest_folder
-from releasegate_schedule.lead_time import estimate_lead_time
+from releasegate_schedule.lead_time import BackTest, back_test, estimate_lead_time
 from releasegate_worker.batch import PROJECT_FOLDER, package_folders
 
 
@@ -66,3 +66,15 @@ def corpus_lead_times(
     return estimate_lead_time(
         LeadTimeRequest(records=records, as_of=as_of, package_type=package_type, target=target)
     )
+
+
+def corpus_back_test(
+    root: Path | str,
+    as_of: datetime,
+    *,
+    package_type: PackageType | None = None,
+    on_package: Callable[[PackageRecords], None] | None = None,
+) -> BackTest:
+    """Leave each quote under ``root`` out in turn and check it against the others."""
+    records = corpus_records(root, as_of, on_package=on_package)
+    return back_test(LeadTimeRequest(records=records, as_of=as_of, package_type=package_type))
