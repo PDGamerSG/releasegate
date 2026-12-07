@@ -111,6 +111,8 @@ def test_internal_validation_does_not_log_document_input(
     (record,) = [r for r in caplog.records if r.name == "releasegate_api.problems"]
     assert _SENTINEL not in caplog.text
     assert record.exc_info is None
-    assert record.request_id == "trace-private"
-    assert record.route == "/test-only-log-probe/{record_id}"
-    assert record.exception_class == "ValidationError"
+    # The logger's ``extra`` fields live in the record's __dict__.
+    fields = vars(record)
+    assert fields["request_id"] == "trace-private"
+    assert fields["route"] == "/test-only-log-probe/{record_id}"
+    assert fields["exception_class"] == "ValidationError"
