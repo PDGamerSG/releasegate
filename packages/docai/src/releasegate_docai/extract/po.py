@@ -127,7 +127,8 @@ _INLINE_EFFECTIVE = re.compile(
     _LABEL.format(r"^(?:effective date|date effective)\s*:?") + r"\s*(?P<value>.+)"
 )
 _INLINE_STATUS = re.compile(
-    _LABEL.format(r"^(?:po\s+|order\s+)?status\s*:") + r"\s*(?P<value>[A-Za-z][A-Za-z ]*?)\s*$"
+    _LABEL.format(r"^(?:po\s+|order\s+)?status\s*:")
+    + r"\s*(?P<value>[A-Za-z][A-Za-z ]*?)[\s.,;:]*$"
 )
 _SUPERSEDES = re.compile(
     _LABEL.format(r"\bsupersed(?:es|ing)\s+(?:revision|rev\.?|amendment)(?:\s*no\.?)?\s*")
@@ -157,6 +158,7 @@ _STATUS_WORDS: dict[str, tuple[PoStatus, bool | None]] = {
     "unsigned": (PoStatus.ACTIVE, False),
     "draft": (PoStatus.ACTIVE, False),
     "not executed": (PoStatus.ACTIVE, False),
+    "not fully executed": (PoStatus.ACTIVE, False),
     "on hold": (PoStatus.ON_HOLD, None),
     "hold": (PoStatus.ON_HOLD, None),
     "suspended": (PoStatus.ON_HOLD, None),
@@ -166,6 +168,13 @@ _STATUS_WORDS: dict[str, tuple[PoStatus, bool | None]] = {
     "voided": (PoStatus.CANCELLED, None),
 }
 """Status words: the commercial state they print and what they say about execution."""
+
+_HISTORY_STATUS = re.compile(
+    r"(?<!\S)(?P<value>"
+    + "|".join(map(re.escape, sorted(_STATUS_WORDS, key=len, reverse=True)))
+    + r")[\s.,;:]*$",
+    re.IGNORECASE,
+)
 
 _NOTICES = re.compile(
     r"^(?P<value>NOTICE OF HOLD|ON HOLD|NOTICE OF CANCELLATION|CANCELLED|CANCELED|VOID)\b"
@@ -387,10 +396,11 @@ def _revision_date(reader: FieldReader) -> Grounded[date] | None:
     return reader.keep(first.value, first.printed, first.where, "revision_date")
 
 
-def _history_rows(reader: FieldReader, revision: str) -> list[tuple[str, str, Located]]:
-    """``(description, status word, where)`` for this revision's row in the revision
-    history, from a revisions table or from history lines (``Amendment 00 ...``)."""
-    rows: list[tuple[str, str, Located]] = []
+def _history_rows(
+    reader: FieldReader, revision: str
+) -> list[tuple[Located | None, Located | None]]:
+    """The description and status of this revision, each at its printed location."""
+    rows: list[tuple[Located | None, Located | None]] = []
     for table in reader.text.tables:
         rev_col = next(
             (c.index for c in table.columns if c.role and c.role.value == "revision"), None
@@ -409,12 +419,9 @@ def _history_rows(reader: FieldReader, revision: str) -> list[tuple[str, str, Lo
                 continue
             desc = row[desc_col] if desc_col is not None else None
             status = row[status_col] if status_col is not None else None
-            where = Located(
-                desc.text if desc else "",
-                table.page,
-                (desc.text_bbox or desc.bbox) if desc else rev.bbox,
+            rows.append(
+                (located(table, desc) if desc else None, located(table, status) if status else None)
             )
-            rows.append((desc.text if desc else "", status.text if status else "", where))
     for line in reader.text.lines:
         match = _HISTORY_LINE.match(line.text)
         if match is None or normalize_revision(match.group("rev")) != revision:
@@ -424,22 +431,30 @@ def _history_rows(reader: FieldReader, revision: str) -> list[tuple[str, str, Lo
         if not dates or not rest.startswith(dates[0][0]):
             continue
         body = rest[len(dates[0][0]) :].strip(" ,")
-        word = next(
+        status_match = _HISTORY_STATUS.search(body)
+        description = body[: status_match.start()].strip() if status_match else body
+        # With terminal punctuation, separate the status from a sentence ending in
+        # a status word, such as "Once this amendment is executed."
+        if (
+            status_match
+            and body[status_match.end("value") :].strip()
+            and description
+            and not description.endswith(("-", "\N{EN DASH}", "—", "|", ":", ";"))
+        ):
+            status_match = None
+            description = body
+        where = line.located
+        rows.append(
             (
-                w
-                for w in sorted(_STATUS_WORDS, key=len, reverse=True)
-                if body.lower().endswith(" " + w)
-            ),
-            None,
+                Located(description, where.page, where.bbox) if description else None,
+                Located(status_match["value"], where.page, where.bbox) if status_match else None,
+            )
         )
-        description = body[: len(body) - len(word)].strip() if word else body
-        status = body[len(body) - len(word) :] if word else ""
-        rows.append((description, status, line.located))
     return rows
 
 
 def _status_and_execution(
-    reader: FieldReader, history: list[tuple[str, str, Located]]
+    reader: FieldReader, history: list[tuple[Located | None, Located | None]]
 ) -> tuple[Grounded[PoStatus] | None, dict[str, Grounded[bool] | None]]:
     statuses: list[Signal[PoStatus]] = []
     executions: list[Signal[bool]] = []
@@ -459,9 +474,9 @@ def _status_and_execution(
         word_signal(value.text.strip(), value)
     for match, line in reader.text.line_matches(_INLINE_STATUS):
         word_signal(match.group("value"), line.located)
-    for _, status_word, where in history:
+    for _, status_word in history:
         if status_word:
-            word_signal(status_word, Located(status_word, where.page, where.bbox))
+            word_signal(status_word.text, status_word)
     history_regions = [
         (table.page, table.bbox)
         for table in reader.text.tables
@@ -635,7 +650,7 @@ def extract_purchase_order(
         reader.issue("attributes", "no_catalog", "no attribute catalog matches the labels")
     history = _history_rows(reader, revision.value)
     status, execution = _status_and_execution(reader, history)
-    summary = next(((d, w) for d, _, w in history if d), None)
+    summary = next((desc for desc, _ in history if desc and desc.text), None)
     record = PoRevision(
         doc_id=doc_id,
         po_number=po_number,
@@ -646,7 +661,7 @@ def extract_purchase_order(
         supplier_signature=execution["supplier_signature"],
         status=status,
         supersedes=_supersedes(reader),
-        change_summary=reader.keep(summary[0], summary[0], summary[1], "change_summary")
+        change_summary=reader.keep(summary.text, summary.text, summary, "change_summary")
         if summary
         else None,
         supplier_name=_first_cell(

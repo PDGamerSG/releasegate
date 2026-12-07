@@ -15,9 +15,9 @@ from typing import Any
 
 import pytest
 
-from releasegate_core.enums import PackageType, Role
+from releasegate_core.enums import ExtractionMethod, PackageType, Role
 from releasegate_core.records import Grounded, PoRevision, PoStatus
-from releasegate_docai.extract.po import read_purchase_order
+from releasegate_docai.extract.po import extract_purchase_order, read_purchase_order
 from releasegate_docai.grounding import is_grounded_in
 from releasegate_docai.pages import read_pdf
 from releasegate_synth.documents.po import (
@@ -332,6 +332,63 @@ def test_signals_that_disagree_leave_execution_unknown() -> None:
     assert record is not None
     assert record.executed is None
     assert ("executed", "conflicting") in {(i.field, i.reason) for i in result.issues}
+
+
+@pytest.mark.parametrize("ocr", [False, True], ids=["text-layer", "ocr"])
+def test_executed_status_with_trailing_punctuation_cites_current_amendment(ocr: bool) -> None:
+    data = text_pdf(
+        [
+            "Synthetic Purchase Order",
+            "Order No. PO-X-7 Amendment No. 01 Dated July 16, 2026",
+            "AMENDMENT RECORD",
+            "Amendment 00 March 26, 2026 Original issue Executed",
+            "Amendment 01 July 16, 2026 ; Transformer rating increased - Executed .",
+            "Buyer signature: /s/ Pat Example",
+        ]
+    )
+    [page] = read_pdf(data)
+    [status_word] = [w for w in page.lines()[4] if w.text == "Executed"]
+    if ocr:
+        page = page.model_copy(
+            update={
+                "source": "ocr",
+                "words": [
+                    word.model_copy(update={"confidence": 0.91 if word == status_word else 0.65})
+                    for word in page.words
+                ],
+            }
+        )
+    sha = hashlib.sha256(data).hexdigest()
+    result = extract_purchase_order([page], doc_id="synthetic-po", sha256=sha, tables=[])
+    assert result.record is not None
+    execution = result.record.execution
+    assert execution is not None
+    assert execution.value is True
+    assert execution.confidence == (0.91 if ocr else 1.0)
+    assert execution.evidence.quote == "Executed"
+    assert execution.evidence.page == 1
+    assert execution.evidence.sha256 == sha
+    assert execution.evidence.bbox == status_word.bbox
+    assert execution.evidence.method is (
+        ExtractionMethod.OCR if ocr else ExtractionMethod.NATIVE_TEXT
+    )
+    assert is_grounded_in(execution.evidence, [page])
+
+
+def test_execution_mentioned_in_an_amendment_description_is_not_a_status() -> None:
+    data = text_pdf(
+        [
+            "Synthetic Purchase Order",
+            "Order No. PO-X-7 Amendment No. 01 Dated July 16, 2026",
+            "AMENDMENT RECORD",
+            "Amendment 00 March 26, 2026 Original issue Executed",
+            "Amendment 01 July 16, 2026 Rating can change once this amendment is executed.",
+            "Buyer signature: /s/ Pat Example",
+        ]
+    )
+    result = _read(data)
+    assert result.record is not None
+    assert result.record.execution is None
 
 
 def test_two_different_revisions_leave_no_record() -> None:
