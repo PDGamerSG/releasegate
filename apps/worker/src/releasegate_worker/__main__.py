@@ -15,6 +15,16 @@ for its evidence viewer (``just engine-export``)::
 so pages that show a document need not load every envelope. Without ``--out`` the JSON
 goes to standard output. A line per package goes to standard
 error with its decision and how long it took.
+
+``lead-times`` pools the quotes of every project under a folder into lead-time ranges
+by equipment type and basis (``estimate_lead_time``), and can compare one package's own
+quote with the others::
+
+    uv run python -m releasegate_worker lead-times data/synthetic --as-of 2026-12-07 \\
+        --target ALPHA/SWGR-A
+
+With ``--back-test`` it holds each project out in turn instead and reports how often
+the range of the other projects held for its quotes.
 """
 
 from __future__ import annotations
@@ -26,8 +36,13 @@ from collections.abc import Sequence
 from datetime import datetime
 from pathlib import Path
 
+from releasegate_core.enums import PackageType
+from releasegate_core.lead_time import LeadTimeResult, PackageRef
+from releasegate_core.records import PackageRecords
 from releasegate_docai.ingest import as_of_moment
+from releasegate_schedule.lead_time import LeadTimeInputError
 from releasegate_worker.batch import run_project
+from releasegate_worker.lead_times import corpus_back_test, corpus_lead_times
 from releasegate_worker.web_export import web_snapshot
 
 
@@ -55,7 +70,55 @@ def main(argv: Sequence[str] | None = None) -> int:
         command.add_argument("--policies-dir", type=Path, default=Path("policies"))
         command.add_argument("--package", action="append", help="only this package")
         command.add_argument("--out", type=Path, help="write the JSON here, not to stdout")
+    lead = commands.add_parser("lead-times", help="lead-time ranges from every project's quotes")
+    lead.add_argument("root", type=Path, help="a folder of projects, e.g. data/synthetic")
+    lead.add_argument("--as-of", required=True, type=_as_of, help="an ISO date or date and time")
+    lead.add_argument("--package-type", type=PackageType, choices=list(PackageType))
+    lead.add_argument("--target", type=_package, help="compare this package: PROJECT/PACKAGE")
+    lead.add_argument("--out", type=Path, help="write the JSON here, not to stdout")
+    lead.add_argument(
+        "--back-test",
+        action="store_true",
+        help="hold each project out in turn and check its quotes against the others",
+    )
     args = parser.parse_args(argv)
+    if args.command == "lead-times" and args.back_test:
+        try:
+            report = corpus_back_test(
+                args.root, args.as_of, package_type=args.package_type, on_package=_report_quotes
+            )
+        except (OSError, ValueError) as error:
+            lead.error(str(error))
+        print(
+            f"{report.inside} of {report.quotes} quotes fell inside the range of the other "
+            f"projects; {report.within_plan} were within plan_for; {report.not_tested} had "
+            "too little history to test",
+            file=sys.stderr,
+        )
+        text = report.model_dump_json(indent=1) + "\n"
+        if args.out is None:
+            sys.stdout.write(text)
+        else:
+            _write(args.out, text)
+        return 0
+    if args.command == "lead-times":
+        try:
+            ranges = corpus_lead_times(
+                args.root,
+                args.as_of,
+                package_type=args.package_type,
+                target=args.target,
+                on_package=_report_quotes,
+            )
+        except (OSError, ValueError, LeadTimeInputError) as error:
+            lead.error(str(error))
+        _report_ranges(ranges)
+        text = ranges.model_dump_json(indent=1) + "\n"
+        if args.out is None:
+            sys.stdout.write(text)
+        else:
+            _write(args.out, text)
+        return 0
 
     result = run_project(
         args.project_dir, args.as_of, policies_dir=args.policies_dir, packages=args.package
@@ -84,6 +147,32 @@ def main(argv: Sequence[str] | None = None) -> int:
     else:
         _write(args.out, text)
     return 0
+
+
+def _package(text: str) -> PackageRef:
+    project, _, package = text.partition("/")
+    if not project or not package:
+        raise argparse.ArgumentTypeError("give the package as PROJECT/PACKAGE, e.g. ALPHA/SWGR-A")
+    return PackageRef(project_id=project.upper(), package_id=package)
+
+
+def _report_quotes(records: PackageRecords) -> None:
+    print(
+        f"{records.project_id} {records.package_id}: {len(records.quotes)} quote(s)",
+        file=sys.stderr,
+    )
+
+
+def _report_ranges(result: LeadTimeResult) -> None:
+    for found in result.ranges:
+        print(f"{found.status.value}: {found.summary}", file=sys.stderr)
+    for skipped in result.skipped:
+        print(
+            f"skipped {skipped.project_id} {skipped.package_id}: {skipped.reason}",
+            file=sys.stderr,
+        )
+    if result.comparison is not None:
+        print(f"{result.comparison.position.value}: {result.comparison.note}", file=sys.stderr)
 
 
 def _json(value: object) -> str:

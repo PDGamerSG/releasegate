@@ -756,3 +756,8 @@ Add items here as they are taken from [`EXPANSION.md`](EXPANSION.md), using the 
   - Branch: `feat/try-sample-packages` · Depends on the `/try` sandbox and `POST /v1/assess`
   - Commits (3): sample list and file routes with OpenAPI and tests · sample picker and removable file list on `/try` · docs
   - Done when: a visitor with no documents loads a synthetic package of Project Alpha, Beta or Gamma into the sandbox in one click, removes or adds files, and gets the decision from `POST /v1/assess`; the API serves only files named in a project's manifest whose bytes match its sha256; and neither the list nor the page states an expected decision.
+
+- [x] **RG-208 · Lead-time ranges from past quotes**
+  - Branch: `feat/lead-time-ranges` · Depends on RG-040 (quote extractor), RG-057, RG-060 and RG-065
+  - Commits (10): models and JSON Schemas · the range engine with unit and property tests · REST route with OpenAPI · MCP tool · folder run from the command line · method-factor test · back-test · back-test command · project hold-out in the back-test · docs and ADR
+  - Done when: `estimate_lead_time` returns, for each equipment type and basis, a range whose every point is a value a cited quote prints; fewer than five quotes give `needs_human` and a hand-off, never a number; a quote with no clear basis is skipped with the reason; a target package's own quote is compared and never replaced; and the specialist runs over the six synthetic projects from their PDFs with no hand edits. See [ADR 0015](decisions/0015-lead-time-ranges.md).

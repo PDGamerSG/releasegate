@@ -19,6 +19,7 @@ from releasegate_core.drafts import Draft, DraftActionsResult, DraftRequest
 from releasegate_core.envelope import SCHEMA_VERSION, Envelope, ModelUsage
 from releasegate_core.evidence import Evidence, Finding, Handoff
 from releasegate_core.executive_brief import ExecutiveBrief, ExecutiveBriefRequest
+from releasegate_core.lead_time import LeadTimeRequest, LeadTimeResult
 from releasegate_core.priority import PriorityRequest, PriorityResult
 from releasegate_core.release_evidence import ReleaseEvidencePacket, ReleaseEvidenceRequest
 from releasegate_core.release_window import ReleaseWindowRequest, ReleaseWindowResult
@@ -40,6 +41,8 @@ PUBLIC_MODELS: dict[str, type[BaseModel]] = {
     "executive_brief_request": ExecutiveBriefRequest,
     "finding": Finding,
     "handoff": Handoff,
+    "lead_time_request": LeadTimeRequest,
+    "lead_time_result": LeadTimeResult,
     "model_usage": ModelUsage,
     "priority_request": PriorityRequest,
     "priority_result": PriorityResult,
