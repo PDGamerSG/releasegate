@@ -69,7 +69,7 @@ class LlmSettings(BaseSettings):
     model_classify: str = "claude-haiku-5-5"
     model_extract: str = "claude-sonnet-5-5"
     model_adjudicate: str = "claude-opus-5-5"
-    model_local: str = "qwen3:4b"
+    model_local: str = "granite4:micro"
     """The Ollama model tag that serves every task when the provider is ``ollama``."""
     ollama_url: str = "http://127.0.0.1:11434"
     ollama_num_ctx: int = Field(default=16384, ge=2048)
