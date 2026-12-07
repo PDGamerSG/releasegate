@@ -47,6 +47,7 @@ from releasegate_docai.extract.addendum import read_addendum
 from releasegate_docai.extract.authority import read_authority_matrix
 from releasegate_docai.extract.closures import read_note_closures
 from releasegate_docai.extract.commercial import commercial_from_po
+from releasegate_docai.extract.contract_release import read_release_withholding
 from releasegate_docai.extract.delegation import read_delegation
 from releasegate_docai.extract.deposit import DepositConfirmation, read_deposit
 from releasegate_docai.extract.early_release import read_early_release
@@ -292,6 +293,14 @@ def _addendum(data: bytes, context: ReadContext) -> Extracted:
     return Extracted(addenda=found, issues=result.issues)
 
 
+def _contract_release(data: bytes, context: ReadContext) -> Extracted:
+    return Extracted(
+        issues=read_release_withholding(
+            data, doc_id=context.doc_id, sha256=context.sha256, file_name=context.file_name
+        )
+    )
+
+
 def _deposit(data: bytes, context: ReadContext) -> Extracted:
     result = read_deposit(
         data, doc_id=context.doc_id, sha256=context.sha256, file_name=context.file_name
@@ -343,6 +352,8 @@ WRITTEN_APPROVAL = Reader("written_approval", _written_approval)
 """Registered for every email; an email that confirms no deposit gives nothing."""
 ADDENDUM = Reader("addendum", _addendum)
 """Adds an addendum record only when the document prints an addendum number."""
+CONTRACT_RELEASE = Reader("contract_release", _contract_release)
+"""Cites explicit release withholding in contracts and contract letters."""
 
 
 DEFAULT_READERS: dict[DocType, tuple[Reader, ...]] = {
@@ -358,8 +369,8 @@ DEFAULT_READERS: dict[DocType, tuple[Reader, ...]] = {
     DocType.SCHEDULE: (SCHEDULE,),
     DocType.EARLY_RELEASE: (EARLY_RELEASE,),
     DocType.ADDENDUM: (ADDENDUM,),
-    # Empty slots: classified and listed, each document reported as ``no_reader``.
-    DocType.CONTRACT: (),  # contract clauses
+    DocType.CONTRACT: (CONTRACT_RELEASE,),
+    # Empty slot: classified and listed, each document reported as ``no_reader``.
     DocType.PD_LOG: (),  # procurement and delivery log rows
 }
 """The registry :func:`~releasegate_docai.ingest.ingest_package` uses by default.

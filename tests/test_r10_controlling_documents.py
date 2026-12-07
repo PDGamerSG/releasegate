@@ -13,7 +13,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 from releasegate_core.enums import DocType, EnvelopeStatus, PackageType, Role, RuleStatus
 from releasegate_core.envelope import Envelope
-from releasegate_core.policy import load_policy
+from releasegate_core.policy import EarlyReleasePolicy, Policy, load_policy
 from releasegate_core.records import PackageRecords
 from releasegate_docai.ingest import IngestResult, InputFile, folder_files, ingest_package
 from releasegate_rules.readiness import check_release_readiness
@@ -277,4 +277,107 @@ def test_unmapped_rating_on_a_superseded_order_is_ignored(north_files: list[Inpu
     ]
     ingestion = _ingest(files)
     assert any(issue.reason == "unknown_label" for issue in ingestion.issues)
+    assert _readiness(ingestion.records).status is EnvelopeStatus.READY
+
+
+def _assert_contract_hold(
+    north_files: list[InputFile],
+    document: InputFile,
+    quote: str,
+    *,
+    role: Role = Role.OWNER_REPRESENTATIVE,
+    policy: Policy | None = None,
+) -> None:
+    ingestion = _ingest([*north_files, document])
+    report = next(f for f in ingestion.files if f.file_name == document.name)
+    verdict = check_release_readiness(
+        ingestion.records, policy or load_policy(ROOT / "policies" / "alpha.yaml")
+    )
+    assert verdict.status is EnvelopeStatus.NEEDS_HUMAN
+    assert report.doc_type is DocType.CONTRACT
+    assert report.records == {}
+    (finding,) = [f for f in verdict.findings if f.code == "R10.release_withheld"]
+    assert finding.status is RuleStatus.UNRESOLVED
+    assert document.name in finding.detail
+    (citation,) = [e for e in finding.evidence if e.quote == quote.removesuffix(".")]
+    assert (citation.doc_id, citation.sha256) == (report.doc_id, sha256(document.data).hexdigest())
+    if document.name.endswith(".pdf"):
+        assert citation.page == 1
+        assert citation.bbox
+    else:
+        assert citation.locator == "body"
+    assert verdict.handoff is not None
+    assert verdict.handoff.role is role
+    assert "written confirmation" in verdict.handoff.evidence_needed.casefold()
+
+
+def test_contract_with_owner_consent_withheld(north_files: list[InputFile]) -> None:
+    quote = "Current Owner consent: WITHHELD pending site acceptance."
+    contract = InputFile(
+        "hold-contract.pdf",
+        _pdf(
+            "EXCERPT FROM CONTRACT",
+            "Article 9. Order of Precedence.",
+            "For SWGR-47, do not release to manufacture until the Owner gives separate",
+            f"written consent. {quote}",
+        ),
+    )
+    _assert_contract_hold(north_files, contract, quote)
+
+
+@pytest.mark.parametrize(
+    "quote",
+    [
+        "Consent to release has been withheld.",
+        "This package is not authorised to release.",
+        "Release is pending the owner's written consent.",
+        "Fabrication remains on hold.",
+        "Do not release this equipment until the hold is lifted.",
+    ],
+)
+def test_contract_administration_letter_withholds_release(
+    north_files: list[InputFile], quote: str
+) -> None:
+    letter = InputFile("letter.pdf", _pdf("CONTRACT ADMINISTRATOR LETTER", quote))
+    _assert_contract_hold(north_files, letter, quote)
+
+
+def test_a_release_hold_letter_sent_as_email(north_files: list[InputFile]) -> None:
+    quote = "Fabrication remains on hold."
+    letter = InputFile(
+        "release-hold.eml",
+        b"From: owner@example.test\nTo: buyer@example.test\n"
+        b"Subject: Release hold notice\n\n" + quote.encode(),
+    )
+    _assert_contract_hold(north_files, letter, quote)
+
+
+def test_contract_hold_uses_the_contracts_manager_when_required(
+    north_files: list[InputFile],
+) -> None:
+    policy = load_policy(ROOT / "policies" / "alpha.yaml").model_copy(
+        update={"early_release": EarlyReleasePolicy(authorized_roles=[Role.CONTRACTS_MANAGER])}
+    )
+    quote = "Fabrication remains on hold."
+    letter = InputFile("letter.pdf", _pdf("RELEASE HOLD LETTER", quote))
+    _assert_contract_hold(north_files, letter, quote, role=Role.CONTRACTS_MANAGER, policy=policy)
+
+
+def test_a_standing_approval_requirement_is_not_an_active_hold(
+    north_files: list[InputFile],
+) -> None:
+    contract = InputFile(
+        "contract.pdf",
+        _pdf(
+            "EXCERPT FROM CONTRACT",
+            "Contractor shall not release any equipment to manufacture until shop drawings",
+            "have been approved in writing by the Engineer of Record.",
+            "Do not release drawings outside the project team.",
+            "Do not hold release if written approval is in force.",
+        ),
+    )
+    ingestion = _ingest([*north_files, contract])
+    report = next(f for f in ingestion.files if f.file_name == contract.name)
+    assert report.doc_type is DocType.CONTRACT
+    assert report.records == {}
     assert _readiness(ingestion.records).status is EnvelopeStatus.READY

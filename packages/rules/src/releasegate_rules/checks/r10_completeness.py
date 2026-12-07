@@ -21,8 +21,9 @@ signature of a purchase order that is not on file) is not reported again.
   stamp or addendum that changes the decision (a PO revision only on paper would leave
   R1 reading the one before it), so each one holds the package until a person supplies a
   legible copy or says what it is. A classified purchase order, submittal, transmittal,
-  or addendum that yields no usable record also holds the package. Duplicates
-  and documents read and set aside by ingestion are excluded.
+  or addendum that yields no usable record also holds the package. For a contract
+  or contract letter without extracted clauses, R10 holds on cited withholding
+  language. Duplicates and documents read and set aside by ingestion are excluded.
 - ``lead_time_basis`` (release window): when a supplier quote for the package is on
   file, the latest one states its lead time, what starts the clock and whether the weeks
   are calendar or working weeks (SPEC §18, case 8). The hand-off goes to the supplier
@@ -233,6 +234,7 @@ class EvidenceComplete(Rule):
         self._authority(ctx, present, gaps)
         self._lead_time(ctx, present, gaps)
         self._unread(ctx, gaps)
+        self._withheld_release(ctx, gaps)
         self._unmapped_ratings(ctx, controlling, gaps)
         covered = {pair for gap in gaps for pair in gap.fields}
         issues = [
@@ -543,6 +545,47 @@ class EvidenceComplete(Rule):
                         evidence_needed=needed,
                     ),
                     fields=frozenset({(document.doc_id, "doc_type")}),
+                )
+            )
+
+    def _withheld_release(self, ctx: RuleContext, gaps: list[_Gap]) -> None:
+        contracts = {clause.doc_id for clause in ctx.records.contract_clauses}
+        owner = next(
+            (
+                role
+                for role in ctx.policy.early_release.authorized_roles
+                if role in {Role.OWNER_REPRESENTATIVE, Role.CONTRACTS_MANAGER}
+            ),
+            Role.CONTRACTS_MANAGER,
+        )
+        for issue in ctx.records.issues:
+            if issue.reason != "release_withheld" or not issue.evidence:
+                continue
+            doc = ctx.records.document(issue.doc_id)
+            if (
+                doc is None
+                or doc.doc_type is not DocType.CONTRACT
+                or doc.duplicate_of is not None
+                or doc.doc_id in contracts
+                or (doc.received_at is not None and doc.received_at > ctx.as_of)
+            ):
+                continue
+            name = doc.file_name or doc.doc_id
+            reason = f"{name} contains language withholding release to manufacture."
+            gaps.append(
+                _Gap(
+                    code="R10.release_withheld",
+                    subject=f"document:{doc.doc_id}",
+                    detail=reason,
+                    evidence=issue.evidence,
+                    handoff=HandoffHint(
+                        role=owner,
+                        reason=reason,
+                        evidence_needed=f"Written confirmation that the release hold in {name} "
+                        f"has been lifted for {ctx.records.package_id}, with consent to proceed.",
+                        question=f"Has the release hold in {name} been lifted for "
+                        f"{ctx.records.package_id}?",
+                    ),
                 )
             )
 
