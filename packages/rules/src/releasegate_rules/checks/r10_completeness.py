@@ -37,9 +37,10 @@ status, or a release-critical attribute. Several of these read permissively when
 (an unread value limit looks like "no limit", an unread attribute like "not stated"),
 so R10 is what stops a dropped value from passing silently. Issues whose reason is
 ``missing`` or ``empty`` are not reported: the document does not print the field, and
-the rule that needs it already treats it as absent. Duplicate documents, stamps on
-superseded revisions, addenda for other package types and releases of other packages
-are skipped.
+the rule that needs it already treats it as absent. An unmapped electrical rating in
+the controlling PO or reviewed submittal goes to the engineer of record. Duplicate
+documents, stamps on superseded revisions, addenda for other package types and releases
+of other packages are skipped.
 
 Commercial prerequisites are not listed: R8 fails on them itself. Ambiguous PO or
 submittal chains are R1's and R2's to report; R10 only asks whether a source exists.
@@ -232,6 +233,7 @@ class EvidenceComplete(Rule):
         self._authority(ctx, present, gaps)
         self._lead_time(ctx, present, gaps)
         self._unread(ctx, gaps)
+        self._unmapped_ratings(ctx, controlling, gaps)
         covered = {pair for gap in gaps for pair in gap.fields}
         issues = [
             issue
@@ -544,6 +546,44 @@ class EvidenceComplete(Rule):
                 )
             )
 
+    def _unmapped_ratings(
+        self, ctx: RuleContext, controlling: ControllingRecords, gaps: list[_Gap]
+    ) -> None:
+        sources = {
+            record.doc_id
+            for record in (
+                controlling.po.controlling or controlling.po.latest,
+                controlling.submittal.reviewed or controlling.submittal.latest,
+            )
+            if record is not None
+        }
+        for issue in ctx.records.issues:
+            if (
+                issue.field != "attributes.unmapped_rating"
+                or issue.reason != "unknown_label"
+                or issue.doc_id not in sources
+            ):
+                continue
+            document = ctx.records.document(issue.doc_id)
+            name = (document.file_name if document is not None else None) or issue.doc_id
+            rating = issue.detail or "the unmapped electrical rating"
+            reason = f"{name} lists {rating}, which could not be mapped to a known attribute."
+            gaps.append(
+                _Gap(
+                    code="R10.unmapped_rating",
+                    subject=f"{issue.doc_id}:{rating}",
+                    detail=reason,
+                    evidence=issue.evidence,
+                    handoff=HandoffHint(
+                        role=Role.ENGINEER_OF_RECORD,
+                        reason=reason,
+                        evidence_needed=f"Written clarification of what {rating} in {name} "
+                        "specifies, with the corresponding requirement on the controlling "
+                        "purchase order and the value on the approved submittal.",
+                    ),
+                )
+            )
+
     def _lead_time(
         self, ctx: RuleContext, present: dict[str, list[Evidence]], gaps: list[_Gap]
     ) -> None:
@@ -606,7 +646,11 @@ class EvidenceComplete(Rule):
         copies = {i.doc_id for i in records.issues if i.reason == COPY}
         stamp_copies = {i.doc_id for i in records.issues if i.reason == COPY and i.field == "stamp"}
         for issue in records.issues:
-            if issue.reason in _ABSENT or not _decisive(issue.field, critical):
+            if (
+                issue.reason in _ABSENT
+                or issue.reason == "unknown_label"
+                or not _decisive(issue.field, critical)
+            ):
                 continue
             document = records.document(issue.doc_id)
             if document is not None and document.duplicate_of is not None:

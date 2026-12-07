@@ -201,3 +201,80 @@ def test_correspondence_with_no_release_record(north_files: list[InputFile]) -> 
     assert report.doc_type is DocType.EMAIL
     assert report.records == {}
     assert _readiness(ingestion.records).status is EnvelopeStatus.READY
+
+
+def test_unmapped_protective_settings_hold_release(north_files: list[InputFile]) -> None:
+    label = "Main protective setting"
+    files = [
+        north_files[0],
+        InputFile("order.pdf", _order(rating=(label, "2000AT"))),
+        InputFile("vendor-drawing.pdf", _submittal((label, "1600AT"))),
+    ]
+    ingestion = _ingest(files)
+    verdict = _readiness(ingestion.records)
+    assert verdict.status is EnvelopeStatus.NEEDS_HUMAN
+    assert verdict.synthetic_data
+    findings = [f for f in verdict.findings if f.code == "R10.unmapped_rating"]
+    assert len(findings) == 2
+    reports = {f.file_name: f for f in ingestion.files}
+    for name, value in (("order.pdf", "2000AT"), ("vendor-drawing.pdf", "1600AT")):
+        report = reports[name]
+        (finding,) = [f for f in findings if f.evidence[0].doc_id == report.doc_id]
+        assert finding.status is RuleStatus.UNRESOLVED
+        assert [citation.quote for citation in finding.evidence] == [label, value]
+        assert all(
+            e.doc_id == report.doc_id and e.sha256 == report.sha256 and e.page == 1 and e.bbox
+            for e in finding.evidence
+        )
+        assert any(
+            h.role is Role.ENGINEER_OF_RECORD and label in h.evidence_needed
+            for h in verdict.handoffs
+        )
+    assert verdict.handoff is not None
+    assert verdict.handoff.role is Role.ENGINEER_OF_RECORD
+
+
+@pytest.mark.parametrize(
+    "value", ["3200 A", "3200AF / 2000AT", "65 kAIC", "4.16 kV", "1,500 kVA", "50 Hz"]
+)
+def test_unmapped_electrical_units_in_the_approved_table_hold_release(
+    north_files: list[InputFile], value: str
+) -> None:
+    label = "Alternate rating"
+    files = [
+        north_files[0],
+        InputFile("order.pdf", _order(rating=(label, value))),
+        InputFile("vendor-drawing.pdf", _submittal((label, value))),
+    ]
+    verdict = _readiness(_ingest(files).records)
+    assert verdict.status is EnvelopeStatus.NEEDS_HUMAN
+    assert any(
+        f.code == "R10.unmapped_rating" and [e.quote for e in f.evidence] == [label, value]
+        for f in verdict.findings
+    )
+
+
+def test_unmapped_label_without_an_electrical_value_is_ignored(
+    north_files: list[InputFile],
+) -> None:
+    label = "Case 480 V reference"
+    files = [
+        north_files[0],
+        InputFile("order.pdf", _order(rating=(label, "Layout B"))),
+        InputFile("vendor-drawing.pdf", _submittal((label, "Layout B"))),
+    ]
+    ingestion = _ingest(files)
+    assert any(issue.reason == "unknown_label" for issue in ingestion.issues)
+    assert _readiness(ingestion.records).status is EnvelopeStatus.READY
+
+
+def test_unmapped_rating_on_a_superseded_order_is_ignored(north_files: list[InputFile]) -> None:
+    files = [
+        north_files[0],
+        InputFile("old-order.pdf", _order(rating=("Previous protective setting", "1600AT"))),
+        InputFile("order.pdf", _order("1", issue_date="13/10/2026")),
+        north_files[2],
+    ]
+    ingestion = _ingest(files)
+    assert any(issue.reason == "unknown_label" for issue in ingestion.issues)
+    assert _readiness(ingestion.records).status is EnvelopeStatus.READY
