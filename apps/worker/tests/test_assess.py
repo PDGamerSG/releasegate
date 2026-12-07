@@ -13,6 +13,8 @@ from pathlib import Path
 import pytest
 from pymupdf import open as open_pdf
 
+from releasegate_actions.engine import draft_actions
+from releasegate_core.drafts import DraftRequest
 from releasegate_core.enums import EnvelopeStatus, ToolName
 from releasegate_core.policy import load_policy
 from releasegate_docai.ingest import InputFile, PackageTypeError
@@ -85,20 +87,47 @@ def test_priority_rejects_ready_verdict_from_different_inputs(use_older_date: bo
     assert row["next_action"].startswith("Rerun assess_package")
 
 
-def test_priority_uses_a_verdict_and_window_from_the_same_inputs() -> None:
-    files = _files("rev3", "Q-SG-2231")
+def _firm_quote() -> InputFile:
     with open_pdf(ALPHA / "SWGR-A" / "Q-SG-2231.pdf") as pdf:
         for page in pdf:
             for region in page.search_for("2026-07-10"):
                 page.add_redact_annot(region, text="2027-07-10", fontsize=8)
             page.apply_redactions()
-        files.append(InputFile(name="Q-SG-2231.pdf", data=pdf.tobytes()))
-    current = _assess(files)
+        return InputFile(name="Q-SG-2231.pdf", data=pdf.tobytes())
+
+
+def test_priority_and_drafts_use_a_verdict_and_window_from_the_same_inputs() -> None:
+    current = _assess([*_files("rev3", "Q-SG-2231"), _firm_quote()])
     assert current.window is not None
     ranked = rank_release_priority([current.readiness, current.window])
     [row] = ranked.result["rows"]
     assert row["status"] == "ready"
     assert row["next_action"].startswith("Release to manufacture")
+    assert current.drafts is not None
+    assert any(d["kind"] == "release_letter" for d in current.drafts.result["drafts"])
+
+
+@pytest.mark.parametrize("include_window", [False, True], ids=["missing", "mismatched"])
+def test_release_letter_requires_a_window_from_the_same_assessment(include_window: bool) -> None:
+    quote = _firm_quote()
+    ready = _assess([*_files("rev3", "Q-SG-2231"), quote])
+    assert ready.decision is EnvelopeStatus.READY
+    envelopes = [ready.readiness]
+    if include_window:
+        different = _assess([*_files("Q-SG-2231"), quote])
+        assert different.window is not None
+        assert different.window.status is EnvelopeStatus.OK
+        assert different.window.as_of == ready.readiness.as_of
+        assert different.readiness.result["input_hash"] != ready.readiness.result["input_hash"]
+        envelopes.append(different.window)
+
+    drafts = draft_actions(DraftRequest(envelopes=envelopes), verified_assessment=True)
+
+    assert all(d["kind"] != "release_letter" for d in drafts.result["drafts"])
+    assert drafts.result["withheld"]
+    assert "same assessment" in drafts.result["withheld"][0]
+    assert drafts.handoff is not None
+    assert "assess_package" in drafts.handoff.evidence_needed
 
 
 def test_expired_quote_puts_reconfirmation_before_release_and_cites_the_quote() -> None:
@@ -115,6 +144,8 @@ def test_expired_quote_puts_reconfirmation_before_release_and_cites_the_quote() 
     assert row["slack_days"] is None
     assert current.window.result["latest_release"] == "2026-12-16"
     assert current.drafts is not None
+    assert current.drafts.handoff == current.window.handoff
+    assert "no longer confirmed" in current.drafts.result["withheld"][0]
     drafts = current.drafts.result["drafts"]
     assert all(d["kind"] != "release_letter" for d in drafts)
     finding = next(f for f in current.window.findings if f.code == "quote_expired")

@@ -300,8 +300,11 @@ def compute_release_window(
         cost_of_delay_per_day_usd=cost,
         inputs=plan.inputs,
     )
-    if status is not EnvelopeStatus.ERROR and _needs_quote_confirmation(quote, plan, today):
-        status = EnvelopeStatus.NEEDS_HUMAN
+    if status is not EnvelopeStatus.ERROR:
+        _check_ros_conflicts(records, plan)
+        _check_quote_validity(quote, plan, today)
+        if plan.handoffs:
+            status = EnvelopeStatus.NEEDS_HUMAN
     if status is EnvelopeStatus.OK:
         _late_handoff(records.package_id, result, quote, plan, today)
     handoffs = [*_missing_handoffs(plan), *plan.handoffs]
@@ -483,6 +486,39 @@ def _ros_date(records: PackageRecords, plan: _Plan) -> date | None:
         confidence=activity.ros_date.confidence,
     )
     return earliest
+
+
+def _check_ros_conflicts(records: PackageRecords, plan: _Plan) -> None:
+    # The retained date citation identifies the activity even when another package
+    # or another task in the same schedule uses the same activity code.
+    dates = [e for i in plan.inputs if i.name == "ros_date" for e in i.evidence]
+    for issue in records.issues:
+        if (
+            issue.field != "schedule.ros_date"
+            or issue.reason != "conflicting"
+            or not any(e in dates for e in issue.evidence)
+        ):
+            continue
+        reason = issue.detail or f"The schedule gives conflicting dates for {records.package_id}"
+        reason = reason.rstrip(".")
+        plan.findings.append(
+            Finding(
+                rule="ros",
+                status=RuleStatus.UNRESOLVED,
+                code="ros_date_conflict",
+                detail=reason + ".",
+                evidence=list(issue.evidence),
+            )
+        )
+        plan.handoffs.append(
+            Handoff(
+                role=Role.SCHEDULER,
+                reason=reason,
+                evidence_needed=f"The current schedule activity confirming the required-on-site "
+                f"date for {records.package_id} and superseding the conflicting exports",
+                rule="ros",
+            )
+        )
 
 
 def _lead_time(quote: Quote | None, plan: _Plan) -> tuple[Decimal | None, Decimal] | None:
@@ -1114,9 +1150,9 @@ def _late_handoff(
     )
 
 
-def _needs_quote_confirmation(quote: Quote | None, plan: _Plan, today: date) -> bool:
+def _check_quote_validity(quote: Quote | None, plan: _Plan, today: date) -> None:
     if quote is None:
-        return False
+        return
     validity = quote.validity_date
     if validity is None:
         code = "quote_unconfirmed"
@@ -1130,7 +1166,7 @@ def _needs_quote_confirmation(quote: Quote | None, plan: _Plan, today: date) -> 
         )
         evidence = [validity.evidence]
     else:
-        return False
+        return
     plan.findings.append(
         Finding(
             rule=QUOTE_VALIDITY_RULE,
@@ -1152,7 +1188,6 @@ def _needs_quote_confirmation(quote: Quote | None, plan: _Plan, today: date) -> 
             due_date=today,
         )
     )
-    return True
 
 
 def _confidence(plan: _Plan) -> float:

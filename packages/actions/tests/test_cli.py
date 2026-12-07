@@ -43,8 +43,9 @@ def test_each_package_gets_its_draft_actions_envelope(tmp_path: Path) -> None:
     assert [p["package_id"] for p in document["packages"]] == ["SWGR-A", "SWGR-B"]
     first, second = (p["drafts"] for p in document["packages"])
     assert first["tool"] == "draft_actions"
-    kinds = [d.kind.value for d in DraftActionsResult.model_validate(second["result"]).drafts]
-    assert kinds == ["release_letter"]
+    result = DraftActionsResult.model_validate(second["result"])
+    assert result.drafts == []
+    assert "only by assess_package" in result.withheld[0]
 
 
 def test_an_entry_whose_envelopes_name_another_package_is_refused() -> None:

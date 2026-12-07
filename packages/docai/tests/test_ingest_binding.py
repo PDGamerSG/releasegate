@@ -317,11 +317,11 @@ def test_agreeing_po_scan_is_deduplicated(synthetic_policy: Path) -> None:
     assert any(i.field == "po_revision" and i.reason == "copy" for i in outcome.issues)
 
 
-def _schedule_export(day: str) -> bytes:
+def _schedule_export(day: str, tag: str = "SWGR-47") -> bytes:
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <!-- SYNTHETIC TEST DOCUMENT -->
 <Project xmlns="http://schemas.microsoft.com/project">
- <Tasks><Task><UID>71</UID><ID>71</ID><Name>SWGR-47 Required on site</Name>
+ <Tasks><Task><UID>71</UID><ID>71</ID><Name>{tag} Required on site</Name>
  <Milestone>1</Milestone><ConstraintType>7</ConstraintType>
  <ConstraintDate>{day}T08:00:00</ConstraintDate>
  <Start>{day}T08:00:00</Start><Finish>{day}T08:00:00</Finish>
@@ -329,28 +329,32 @@ def _schedule_export(day: str) -> bytes:
 </Project>""".encode()
 
 
-@pytest.mark.parametrize("earliest_first", [False, True], ids=["old-first", "current-first"])
-def test_conflicting_schedule_exports_keep_the_earliest_ros(
-    synthetic_policy: Path, earliest_first: bool
-) -> None:
-    days = ["2027-03-01", "2027-04-01"] if earliest_first else ["2027-04-01", "2027-03-01"]
+def _quote(validity: str = "2027-10-30") -> InputFile:
     quote = _pdf(
         "QUOTATION",
         [
             ("Quote No.", "NQ-9447"),
             ("Date", "29 Jul 2026"),
             ("Equipment", "SWGR-47 - North annex switchgear"),
-            ("Valid until", "2027-10-30"),
+            ("Valid until", validity),
             ("Lead time", "10-14 calendar weeks after release to manufacture"),
             ("Transit time", "10 calendar days"),
         ],
     )
+    return InputFile("supplier.pdf", quote)
+
+
+@pytest.mark.parametrize("earliest_first", [False, True], ids=["old-first", "current-first"])
+def test_conflicting_schedule_exports_keep_the_earliest_ros(
+    synthetic_policy: Path, earliest_first: bool
+) -> None:
+    days = ["2027-03-01", "2027-04-01"] if earliest_first else ["2027-04-01", "2027-03-01"]
     outcome = _assess(
         synthetic_policy,
         InputFile("a-schedule.xml", _schedule_export(days[0])),
         InputFile("order.pdf", _order()),
         InputFile("drawing.pdf", _submittal()),
-        InputFile("supplier.pdf", quote),
+        _quote(),
         InputFile("z-schedule.xml", _schedule_export(days[1])),
     )
     assert outcome.window is not None
@@ -373,3 +377,43 @@ def test_conflicting_schedule_exports_keep_the_earliest_ros(
     assert outcome.ingest.status is EnvelopeStatus.NEEDS_HUMAN
     assert outcome.ingest.handoff is not None
     assert outcome.ingest.handoff.role is Role.SCHEDULER
+    assert outcome.decision is EnvelopeStatus.READY
+    assert outcome.window.status is EnvelopeStatus.NEEDS_HUMAN
+    assert outcome.window.summary.startswith("Provisional deadline")
+    assert outcome.window.handoff is not None
+    assert outcome.window.handoff.role is Role.SCHEDULER
+    window_finding = next(f for f in outcome.window.findings if f.code == "ros_date_conflict")
+    assert window_finding.evidence == list(conflict.evidence)
+    assert outcome.drafts is not None
+    drafts = outcome.drafts.result["drafts"]
+    assert all(d["kind"] != "release_letter" for d in drafts)
+    rfi = next(d for d in drafts if d["to_role"] == "scheduler")
+    assert {c["quote"] for c in rfi["citations"]} == {e.quote for e in conflict.evidence}
+
+
+@pytest.mark.parametrize("neighbor_conflict", [False, True])
+def test_neighboring_schedule_uid_preserves_the_package_date(
+    synthetic_policy: Path, neighbor_conflict: bool
+) -> None:
+    schedules = [
+        InputFile("site-plan.xml", _schedule_export("2027-04-01")),
+        InputFile("other.xml", _schedule_export("2027-03-01", "SWGR-470")),
+    ]
+    if neighbor_conflict:
+        schedules.append(InputFile("other-new.xml", _schedule_export("2027-02-01", "SWGR-470")))
+    outcome = _assess(
+        synthetic_policy,
+        InputFile("order.pdf", _order()),
+        InputFile("drawing.pdf", _submittal()),
+        _quote(),
+        *schedules,
+    )
+
+    assert outcome.records is not None
+    assert len(outcome.records.schedule_activities) == 2
+    assert any(i.field == "schedule.ros_date" for i in outcome.issues) == neighbor_conflict
+    assert outcome.window is not None
+    assert outcome.window.status is EnvelopeStatus.OK
+    assert outcome.window.result["ros_date"] == "2027-04-01"
+    assert outcome.drafts is not None
+    assert any(d["kind"] == "release_letter" for d in outcome.drafts.result["drafts"])

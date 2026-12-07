@@ -10,7 +10,7 @@ No language model is called. The wording of each kind of draft is fixed in `temp
 - **Output.** A `releasegate/1.0` envelope from `draft_actions`.
   - Its status is always `ok`, and its `result` is a `DraftActionsResult`, made of the `drafts` and the drafts that were `withheld`, with the reason for each.
   - Its findings are the findings the drafts cite.
-  - It has one hand-off per draft, to the role that must review and send it.
+  - It has one hand-off per draft, to the role that must review and send it. When release is withheld because the assessment or window needs confirmation, its primary hand-off tells the owner what to provide.
   - Its confidence is that of the least confident input.
 
 The models are in `releasegate_core.drafts`. Their JSON Schemas are in `packages/core/schemas/releasegate-1.0/`.
@@ -19,7 +19,7 @@ The models are in `releasegate_core.drafts`. Their JSON Schemas are in `packages
 
 | Draft | To | Written when |
 |---|---|---|
-| Release letter | supplier | A `check_release_readiness` verdict is `ready` or `ready_partial`, it is the only verdict given, and no input reports a failing or unresolved check. The envelope contract already refuses a ready verdict unless R1 to R10 all pass with evidence. A partial release letter limits manufacture to the scope cited under R9. |
+| Release letter | supplier | `assess_package` computes a `ready` or `ready_partial` verdict and a firm release window from the same assessment inputs, and every check passes. A partial release letter limits manufacture to the scope cited under R9. |
 | Resubmittal request | supplier | A finding fails a submittal check: a disposition (R3) or a configuration attribute (R5, `configuration.*`). There is one point per failing finding, citing both sides. |
 | Approval request | the approving role named by the hand-off | A hand-off without a question goes to the engineer of record, or asks for an approval or an authorization (R6, R9) from an approving role. |
 | RFI | the role named by the hand-off | Any other hand-off. Its question, if any, is quoted. |
@@ -48,7 +48,7 @@ from releasegate_core.drafts import DraftRequest
 envelope = draft_actions(DraftRequest(envelopes=[configuration_envelope, notes_envelope]))
 ```
 
-The MCP server serves it as the `draft_actions` tool, and the API serves it as `POST /v1/drafts`.
+The MCP tool `draft_actions` and REST endpoint `POST /v1/drafts` return requests and RFIs from supplied envelopes. Submit source files to `assess_package` or `POST /v1/assess` for a release letter.
 
 From the command line, draft every package of a JSON file of envelopes:
 

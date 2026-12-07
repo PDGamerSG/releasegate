@@ -532,13 +532,14 @@ def _schedule_key(activity: ScheduleActivity) -> tuple[bool, date, bool, str, in
 def _schedule(
     found: Sequence[ScheduleActivity], issues: list[ExtractionIssue]
 ) -> list[ScheduleActivity]:
-    """Keep one activity per code and cite conflicting required-on-site dates."""
-    groups: dict[str, list[ScheduleActivity]] = {}
+    """Compare schedule exports within a package and cite conflicting on-site dates."""
+    groups: dict[tuple[str, str], list[ScheduleActivity]] = {}
     for activity in found:
-        groups.setdefault(activity.activity_code, []).append(activity)
+        package = _tag_key(activity.package_tag.value) if activity.package_tag else ""
+        groups.setdefault((activity.activity_code, package), []).append(activity)
     kept: list[ScheduleActivity] = []
     repeated: Counter[tuple[str, str]] = Counter()
-    for code, copies in sorted(groups.items()):
+    for (code, _), copies in sorted(groups.items()):
         ordered = sorted(copies, key=_schedule_key)
         first, *others = ordered
         kept.append(first)

@@ -122,7 +122,7 @@ Every specialist meets these requirements:
 | 6 | `check_release_readiness` | Outputs of tools 2–5, plus addenda and commercial status | `ready` / `ready_partial` / `blocked` / `needs_human`, with a rule-by-rule proof trace, missing evidence and owner role | The core decision. Rules are listed in [§6](#6-release-decision-rules). |
 | 7 | `compute_release_window` | Package, ROS date, quote (lead-time range and basis), transit, buffers, calendars | Latest release date (conservative and optimistic), slack in days, and every assumption cited | Missing basis gives `needs_human`, with the exact question to ask the supplier. |
 | 8 | `rank_release_priority` | Readiness and window results for all packages, plus schedule float and delay cost | Ranked list with next action, owner and due date | Spans the whole portfolio, across projects. |
-| 9 | `draft_actions` | Envelopes from tools 2–8 for one package, a blocked or ready verdict among them | Draft release letter to the factory (only from a ready verdict with nothing open), resubmittal request, approval request to the EOR, or an RFI. Every point cites the findings it comes from. | **Never sends anything.** Drafts need human approval. Fixed templates, no model call ([ADR 0007](decisions/0007-draft-actions.md)). |
+| 9 | `draft_actions` | Envelopes from tools 2–8 for one package | Draft resubmittal request, approval request to the EOR, or RFI. `assess_package` can also draft a release letter from its own `ready` or `ready_partial` verdict and firm window for the same assessment inputs, with every check resolved. Every point cites the findings it comes from. | **Never sends anything.** Drafts need human approval. Fixed templates, no model call ([ADR 0007](decisions/0007-draft-actions.md)). |
 | 10 | `watch_changes` (Round 2) | An event stream: new document, new revision, email | Invalidated verdicts, re-run results and alerts | Event-sourced. Each verdict is versioned and can be reopened. |
 
 **Chained flow:** 1 → 2 → (3, 4, 5 in parallel) → 6 → 7 → 8 → (9) → (10).
@@ -178,6 +178,7 @@ Inputs:
 - `slack_days = latest_release − as_of`. Negative slack means the window has already closed, and the output says by how many days.
 - Every input in the output carries its source. Policy defaults are labeled as `assumption`.
 - An expired quote or a quote with no confirmed validity makes any calculated date provisional. The window returns `needs_human` with a cited buyer hand-off for written supplier confirmation.
+- Conflicting required-on-site dates for the same package activity make the window provisional. Use the earlier date for the estimate, cite the conflicting dates, and ask the scheduler to confirm the current schedule.
 
 ### 7.2 Priority (`rank_release_priority`)
 
@@ -341,7 +342,7 @@ The server in `apps/mcp` ([ADR 0006](decisions/0006-mcp-server.md)) registers ea
 - **Document tools.** `classify_document` and `extract_purchase_order` read one file sent as base64.
 - **Specialists 2 to 5.** Until stored records exist (RG-064), they take a `PackageRecords` snapshot instead of `project_id`, `package_id` and `as_of`. Each loads the project's policy from `policies/` and returns the library's own envelope.
 - **Readiness.** `assess_package` (MCP) and `POST /v1/assess` (REST) ingest source files before deciding readiness. The `check_release_readiness` tool and `POST /v1/readiness` return `needs_human` for caller-supplied records without server-verifiable ingestion provenance.
-- **Drafts.** `draft_actions` takes the envelopes of one package and returns cited drafts. Nothing is sent ([ADR 0007](decisions/0007-draft-actions.md)).
+- **Drafts.** `draft_actions` takes the envelopes of one package and returns cited requests and RFIs. Submit the source files to `assess_package` for a release letter. Nothing is sent ([ADR 0007](decisions/0007-draft-actions.md)).
 - **Calendar.** `calendar_events` takes envelopes from any packages of a project and returns their hand-off due dates and release dates, each cited. It is a view, not a specialist, so it returns a `CalendarResult` rather than an envelope ([ADR 0009](decisions/0009-release-calendar.md)).
 - **Revision comparison.** The opt-in `compare_revisions` view compares two `resolve_controlling_records` envelopes for one package. It returns a `RevisionComparison` of cited revision and attribute changes, unknown values and the runs' existing findings and hand-offs. Enable with `RG_REVISION_COMPARISON_ENABLED=true`. [ADR 0010](decisions/0010-revision-comparison.md)
 - **Executive briefing.** The opt-in `executive_brief` view summarizes the latest supplied readiness verdict and optional cited release window per package. It identifies the original runs and shows hand-offs and dates for the seven-day reporting period. Enable with `RG_EXECUTIVE_BRIEF_ENABLED=true`. [ADR 0011](decisions/0011-executive-brief.md)
@@ -355,7 +356,7 @@ The server in `apps/mcp` ([ADR 0006](decisions/0006-mcp-server.md)) registers ea
 - `POST /v1/packages/{id}/readiness`, `POST /v1/packages/{id}/window` and `GET /v1/projects/{id}/priority`
 - `GET /v1/verdicts/{id}` (full envelope) and `GET /v1/verdicts/{id}/replay`
 - `GET /v1/runs/{id}/usage` (model usage, cost and latency)
-- `POST /v1/drafts`: `draft_actions` on one package's envelopes. It returns drafts only and has no way to send them.
+- `POST /v1/drafts` runs `draft_actions` on one package's envelopes for requests and RFIs. Use `POST /v1/assess` with the source files for a release letter. Nothing is sent.
 - `POST /v1/calendar` and `POST /v1/calendar/ics`: the release calendar of up to 200 envelopes, as JSON or as an RFC 5545 `text/calendar` file. Each hand-off due date and each window's latest and optimistic release date is an all-day event that cites its evidence. A UID leaves out the date, so a re-run moves the same entry ([ADR 0009](decisions/0009-release-calendar.md)).
 - `POST /v1/revision-comparison` compares two controlling-record snapshots and preserves each run's citations and unknowns. Enable with `RG_REVISION_COMPARISON_ENABLED=true`. [ADR 0010](decisions/0010-revision-comparison.md)
 - `POST /v1/executive-brief` returns the weekly release brief as JSON. `POST /v1/executive-brief/text` returns the email-ready copy as plain text. Both take the same readiness and release-window envelopes. Enable with `RG_EXECUTIVE_BRIEF_ENABLED=true`. [ADR 0011](decisions/0011-executive-brief.md)

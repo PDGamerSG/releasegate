@@ -34,7 +34,7 @@ Use any of these four paths to ask *"What changed, can I release it, and which p
    uv run releasegate check data/synthetic/ALPHA/SWGR-A --project-id ALPHA --package-id SWGR-A --as-of 2026-12-07
    ```
 
-   The sample returns `blocked` with the R5 citations, the hand-off to the engineer of record, the release window and unsent drafts. For your own package, supply its folder and put any shared contract, authority or schedule files in a sibling `project/` folder, or include them directly in the package folder. Omit `--as-of` to use today. Add `--json` for the full assessment, `--package-type` if the equipment type needs to be specified, or `--synthetic-data` to label copied sample files. `just check` accepts the same arguments. The exit code is 0 for `ready`, 1 for `blocked`, `needs_human` or `ready_partial`, and 2 for a usage error.
+   The sample returns `blocked` with the R5 citations, the hand-off to the engineer of record, the release window and unsent drafts. For your own package, supply its folder and put any shared contract, authority or schedule files in a sibling `project/` folder, or include them directly in the package folder. Omit `--as-of` to use today. Add `--json` for the full assessment, `--package-type` if the equipment type needs to be specified, or `--synthetic-data` to label copied sample files. `just check` accepts the same arguments. The exit code is 0 for `ready` with a firm release window, 1 for any other assessment result (including a provisional window), and 2 for a usage error.
 3. **Through MCP, with one command.** `just demo` (or `uv run python scripts/demo_switchgear.py`) starts the MCP server over stdio and calls `assess_package` three times on switchgear SWGR-A. Expected output, abridged:
 
    ```text

@@ -161,6 +161,21 @@ class ReleaseWindowRequest(_Frozen):
     readiness: Envelope | None = None
 
 
+def same_assessment_inputs(
+    readiness: Envelope, window: Envelope, result: ReleaseWindowResult
+) -> bool:
+    """Check that the results refer to the same records, policy and assessment date."""
+    input_hash = readiness.result.get("input_hash")
+    return (
+        isinstance(input_hash, str)
+        and bool(input_hash)
+        and readiness.project_id == window.project_id
+        and readiness.package_id == window.package_id
+        and readiness.as_of == window.as_of
+        and any(i.name == "assessment_input_hash" and i.value == input_hash for i in result.inputs)
+    )
+
+
 __all__ = [
     "ApprovalStatus",
     "BindingEvent",
@@ -170,4 +185,5 @@ __all__ = [
     "ScheduleLink",
     "TransitSource",
     "WindowInput",
+    "same_assessment_inputs",
 ]

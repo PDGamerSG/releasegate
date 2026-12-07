@@ -1,4 +1,4 @@
-"""Drafts of release letters, resubmittal and approval requests and RFIs (``/v1/drafts``).
+"""Draft resubmittal and approval requests and RFIs from supplied envelopes (``/v1/drafts``).
 
 The route runs ``draft_actions`` (SPEC §5, tool 9) on one package's specialist outputs
 and returns its ``releasegate/1.0`` envelope. Drafts are text for a person to review,
@@ -28,6 +28,7 @@ router = APIRouter(prefix="/drafts", tags=["drafts"])
     "open. Every point cites its sources. Nothing is sent.",
 )
 def create_drafts(request: DraftRequest) -> Envelope:
+    """Draft requests from supplied envelopes. Release letters come from file assessment."""
     try:
         return draft_actions(request)
     except DraftInputError as error:
