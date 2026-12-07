@@ -22,9 +22,9 @@ purchase orders and submittals matched, when they all match the same one. When n
 these settles it, :class:`PackageTypeError` is raised: the type picks the attribute
 catalog, so a guess would compare the wrong attributes.
 
-**Package binding.** A purchase order or submittal needs a grounded tag that matches
-the requested package. An untagged scan can contribute evidence about an already bound
-revision if it identifies the same document number and revision.
+**Package binding.** A purchase order or submittal with a grounded tag for a different
+package is left out. Documents with no readable tag stay in the supplied package's
+records so they can contribute evidence about its revisions.
 
 Nothing here logs document contents.
 """
@@ -249,7 +249,6 @@ class _Run:
     issues: list[ExtractionIssue] = field(default_factory=list[ExtractionIssue])
     extracted: Extracted = field(default_factory=Extracted)
     usage: list[ModelUsage] = field(default_factory=list[ModelUsage])
-    untagged: list[tuple[str, Extracted]] = field(default_factory=list[tuple[str, Extracted]])
 
     def read(self, item: InputFile) -> None:
         sha256 = hashlib.sha256(item.data).hexdigest()
@@ -375,8 +374,7 @@ class _Run:
         found.model_usage = []
         self.issues.extend(found.issues)
         found.issues = []
-        revisions = [*found.po_revisions, *found.submittal_revisions]
-        for record in revisions:
+        for record in (*found.po_revisions, *found.submittal_revisions):
             tag = record.package_tag
             if tag is not None and not _same_package(tag.value, self.package_id):
                 self.issues.append(
@@ -389,35 +387,7 @@ class _Run:
                     )
                 )
                 return
-        if any(record.package_tag is None for record in revisions):
-            self.untagged.append((doc_id, found))
-        else:
-            self.extracted.extend(found)
-
-    def bind_untagged_scans(self) -> None:
-        bound = {
-            _revision_identity(record)
-            for record in (*self.extracted.po_revisions, *self.extracted.submittal_revisions)
-            if record.revision.evidence.method is ExtractionMethod.NATIVE_TEXT
-        }
-        for doc_id, found in self.untagged:
-            if all(
-                r.revision.evidence.method is ExtractionMethod.OCR
-                and _revision_identity(r) in bound
-                for r in (*found.po_revisions, *found.submittal_revisions)
-            ):
-                self.extracted.extend(found)
-                continue
-            # An unbound document may identify the catalog without supplying package facts.
-            self.extracted.package_types.extend(found.package_types)
-            self.issues.append(
-                _issue(
-                    doc_id,
-                    "package_tag",
-                    "unbound_package",
-                    f"no grounded package tag binds this document to {self.package_id}",
-                )
-            )
+        self.extracted.extend(found)
 
 
 def _infer_package_type(
@@ -675,7 +645,6 @@ def ingest_package(
             )
             break
         run.read(item)
-    run.bind_untagged_scans()
     if chosen is None:
         chosen, basis = _from_documents(package_id, run.extracted.package_types)
     found = run.extracted

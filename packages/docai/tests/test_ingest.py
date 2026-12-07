@@ -271,7 +271,8 @@ def test_package_type_comes_from_the_documents_when_the_tag_names_none() -> None
 
 
 def _no_tag_check() -> dict[DocType, tuple[Reader, ...]]:
-    """Default readers with package tags removed to isolate catalog inference."""
+    """Default readers with package tags removed, so a package called "Lineup 7" keeps
+    the SWGR-A documents."""
 
     def untagged(reader: Reader) -> Reader:
         def read(data: bytes, context: ReadContext) -> Extracted:

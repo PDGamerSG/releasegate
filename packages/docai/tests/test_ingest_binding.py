@@ -44,12 +44,14 @@ def _pdf(title: str, *groups: list[tuple[str, str]] | str) -> bytes:
     return output.getvalue()
 
 
-def _order(tag: str = "SWGR-47", *, status: str = "Executed", trip: str = "2000AT") -> bytes:
+def _order(
+    tag: str = "SWGR-47", *, status: str = "Executed", trip: str = "2000AT", revision: str = "0"
+) -> bytes:
     return _pdf(
         "PURCHASE ORDER",
         [
             ("PO Number", "NA-74008"),
-            ("Revision", "0"),
+            ("Revision", revision),
             ("Issue date", "21/07/2026"),
             ("Status", status),
             ("Package", f"{tag} - North annex switchgear"),
@@ -163,17 +165,37 @@ def test_neighboring_package_records_do_not_bind(synthetic_policy: Path, tag: st
     }
 
 
-def test_records_without_a_grounded_tag_do_not_bind(synthetic_policy: Path) -> None:
+def test_untagged_documents_keep_their_records(synthetic_policy: Path) -> None:
     outcome = _assess(
         synthetic_policy,
         InputFile("order.pdf", _order("")),
         InputFile("drawing.pdf", _submittal("")),
     )
-    assert outcome.decision in {EnvelopeStatus.NEEDS_HUMAN, EnvelopeStatus.BLOCKED}
+    assert outcome.decision is EnvelopeStatus.READY
+    assert outcome.records is not None
+    (order,) = outcome.records.po_revisions
+    (drawing,) = outcome.records.submittal_revisions
+    assert order.package_tag is None
+    assert drawing.package_tag is None
+
+
+def test_untagged_later_po_still_controls(synthetic_policy: Path) -> None:
+    outcome = _assess(
+        synthetic_policy,
+        InputFile("order.pdf", _order()),
+        InputFile("order-revision-1.pdf", _order("", revision="1", status="On hold")),
+        InputFile("drawing.pdf", _submittal()),
+    )
+    assert outcome.decision is EnvelopeStatus.BLOCKED
     assert outcome.readiness.handoff is not None
     assert outcome.records is not None
-    assert outcome.records.po_revisions == []
-    assert outcome.records.submittal_revisions == []
+    assert [r.revision.value for r in outcome.records.po_revisions] == ["0", "1"]
+    assert outcome.records.po_revisions[1].package_tag is None
+    order_doc = next(f.doc_id for f in outcome.files if f.file_name == "order-revision-1.pdf")
+    assert any(
+        f.status == "fail" and f.rule == "R1" and any(e.doc_id == order_doc for e in f.evidence)
+        for f in outcome.readiness.findings
+    )
 
 
 @pytest.mark.parametrize(
