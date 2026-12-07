@@ -46,6 +46,12 @@ from releasegate_core.executive_brief import (
     ExecutiveBriefRequest,
 )
 from releasegate_core.ids import IdPrefix, content_id, new_id
+from releasegate_core.lead_time import (
+    MAX_LEAD_TIME_RECORDS,
+    LeadTimeRequest,
+    LeadTimeResult,
+    PackageRef,
+)
 from releasegate_core.policy import Policy, PolicyError, load_policy
 from releasegate_core.priority import MAX_PRIORITY_ENVELOPES
 from releasegate_core.records import ExtractionIssue, PackageRecords, PoRevision
@@ -74,6 +80,7 @@ from releasegate_rules.authority import authority_envelope, check_authority
 from releasegate_rules.configuration import configuration_envelope, match_configuration
 from releasegate_rules.controlling import controlling_envelope, resolve_controlling_records
 from releasegate_rules.notes import notes_envelope, track_review_notes
+from releasegate_schedule.lead_time import LeadTimeInputError, estimate_lead_time
 from releasegate_schedule.priority import PriorityInputError, rank_release_priority
 from releasegate_schedule.window import WindowInputError, compute_release_window
 from releasegate_worker.assess import PackageAssessment, assess_package
@@ -631,6 +638,55 @@ def build_server(
         try:
             return rank_release_priority(envelopes)
         except PriorityInputError as exc:
+            raise ToolError(str(exc)) from exc
+
+    @mcp.tool(
+        name="estimate_lead_time",
+        title="Lead-time ranges from past quotes",
+        annotations=_READ_ONLY,
+    )
+    def estimate_lead_time_tool(
+        records: Annotated[
+            list[PackageRecords],
+            Field(
+                min_length=1,
+                max_length=MAX_LEAD_TIME_RECORDS,
+                description="Package records of any projects, exactly as ingest_documents "
+                "returned them in result.records. Only their quotes are read.",
+            ),
+        ],
+        as_of: Annotated[
+            datetime,
+            Field(description="Quotes dated after this moment are left out. With a time zone."),
+        ],
+        package_type: Annotated[
+            PackageType | None,
+            Field(description="Only this equipment type. Every type when omitted."),
+        ] = None,
+        target: Annotated[
+            PackageRef | None,
+            Field(
+                description="A package among the records whose own quote is compared with "
+                "the others and left out of the ranges.",
+            ),
+        ] = None,
+    ) -> LeadTimeResult:
+        """How long suppliers quote for each kind of equipment, from the quotes on file.
+        Use it before a package has a quote, or to check a new quote against past ones.
+        One quote counts per package, and quotes are pooled only when they share the
+        equipment type, the event that starts the lead-time clock and the kind of week.
+        Each range gives shortest, typical_low, typical_high, plan_for and longest; every
+        one is a value a cited quote prints, never an average or a model's estimate. Fewer
+        than five quotes on a basis give needs_human, no number and a hand-off, and a quote
+        with no clear basis is listed in skipped. With target, a quote shorter than nine in
+        ten past quotes gets a hand-off to the buyer. The release window always uses the
+        package's own quote; this tool never replaces it."""
+        request = LeadTimeRequest(
+            records=records, as_of=as_of, package_type=package_type, target=target
+        )
+        try:
+            return estimate_lead_time(request)
+        except LeadTimeInputError as exc:
             raise ToolError(str(exc)) from exc
 
     # Drafts ---------------------------------------------------------------------------

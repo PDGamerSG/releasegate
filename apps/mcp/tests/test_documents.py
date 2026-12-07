@@ -42,6 +42,7 @@ def test_every_tool_is_listed_read_only(server: MCPServer) -> None:
         "check_release_readiness",
         "compute_release_window",
         "rank_release_priority",
+        "estimate_lead_time",
         "draft_actions",
         "calendar_events",
         "graph_overview",
