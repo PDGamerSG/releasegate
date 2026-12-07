@@ -2634,6 +2634,373 @@
         "title": "LanguageInfo",
         "type": "object"
       },
+      "LeadTimeComparison": {
+        "additionalProperties": false,
+        "description": "A package's own quote against the past quotes on the same basis.\n\nThe comparison is advice for the person who checks the quote. It never replaces the\nquote: the release window is always computed from the package's own quote.",
+        "properties": {
+          "clock_basis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClockBasis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "handoff": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Handoff"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "minLength": 1,
+            "title": "Note",
+            "type": "string"
+          },
+          "package_id": {
+            "title": "Package Id",
+            "type": "string"
+          },
+          "package_type": {
+            "$ref": "#/components/schemas/PackageType"
+          },
+          "past_quotes": {
+            "minimum": 0.0,
+            "title": "Past Quotes",
+            "type": "integer"
+          },
+          "past_quotes_longer": {
+            "minimum": 0.0,
+            "title": "Past Quotes Longer",
+            "type": "integer"
+          },
+          "position": {
+            "$ref": "#/components/schemas/LeadTimePosition"
+          },
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "quoted": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuotedLeadTime"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "week_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WeekType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "project_id",
+          "package_id",
+          "position",
+          "package_type",
+          "past_quotes",
+          "past_quotes_longer",
+          "note"
+        ],
+        "title": "LeadTimeComparison",
+        "type": "object"
+      },
+      "LeadTimePoint": {
+        "additionalProperties": false,
+        "description": "One number of a range: a value a past quote prints, and where it prints it.",
+        "properties": {
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "package_id": {
+            "title": "Package Id",
+            "type": "string"
+          },
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "weeks": {
+            "title": "Weeks",
+            "type": "string"
+          }
+        },
+        "required": [
+          "weeks",
+          "project_id",
+          "package_id",
+          "evidence"
+        ],
+        "title": "LeadTimePoint",
+        "type": "object"
+      },
+      "LeadTimePosition": {
+        "description": "Where a package's own quote sits against the past quotes on its basis.",
+        "enum": [
+          "shorter_than_history",
+          "within_history",
+          "longer_than_history",
+          "no_history"
+        ],
+        "title": "LeadTimePosition",
+        "type": "string"
+      },
+      "LeadTimeRange": {
+        "additionalProperties": false,
+        "description": "What suppliers quoted for one equipment type on one basis.",
+        "properties": {
+          "clock_basis": {
+            "$ref": "#/components/schemas/ClockBasis"
+          },
+          "confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "confidence_basis": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Confidence Basis",
+            "type": "array"
+          },
+          "handoff": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Handoff"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "longest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LeadTimePoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "package_type": {
+            "$ref": "#/components/schemas/PackageType"
+          },
+          "plan_for": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LeadTimePoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "projects": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Projects",
+            "type": "array"
+          },
+          "quotes": {
+            "items": {
+              "$ref": "#/components/schemas/QuotedLeadTime"
+            },
+            "minItems": 1,
+            "title": "Quotes",
+            "type": "array"
+          },
+          "sample_size": {
+            "minimum": 1.0,
+            "title": "Sample Size",
+            "type": "integer"
+          },
+          "shortest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LeadTimePoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/LeadTimeStatus"
+          },
+          "summary": {
+            "minLength": 1,
+            "title": "Summary",
+            "type": "string"
+          },
+          "suppliers": {
+            "minimum": 0.0,
+            "title": "Suppliers",
+            "type": "integer"
+          },
+          "typical_high": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LeadTimePoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "typical_low": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LeadTimePoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "week_type": {
+            "$ref": "#/components/schemas/WeekType"
+          }
+        },
+        "required": [
+          "package_type",
+          "clock_basis",
+          "week_type",
+          "status",
+          "sample_size",
+          "suppliers",
+          "projects",
+          "confidence",
+          "confidence_basis",
+          "summary",
+          "quotes"
+        ],
+        "title": "LeadTimeRange",
+        "type": "object"
+      },
+      "LeadTimeRequest": {
+        "additionalProperties": false,
+        "description": "Input of ``POST /v1/lead-time`` and the MCP tool ``estimate_lead_time``.",
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "package_type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PackageType"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/PackageRecords-Input"
+            },
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Records",
+            "type": "array"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PackageRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "records",
+          "as_of"
+        ],
+        "title": "LeadTimeRequest",
+        "type": "object"
+      },
+      "LeadTimeResult": {
+        "additionalProperties": false,
+        "description": "Lead-time ranges by equipment type and basis, largest sample first.",
+        "properties": {
+          "as_of": {
+            "format": "date-time",
+            "title": "As Of",
+            "type": "string"
+          },
+          "comparison": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LeadTimeComparison"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "method": {
+            "minLength": 1,
+            "title": "Method",
+            "type": "string"
+          },
+          "ranges": {
+            "items": {
+              "$ref": "#/components/schemas/LeadTimeRange"
+            },
+            "title": "Ranges",
+            "type": "array"
+          },
+          "skipped": {
+            "items": {
+              "$ref": "#/components/schemas/SkippedQuote"
+            },
+            "title": "Skipped",
+            "type": "array"
+          },
+          "synthetic_data": {
+            "title": "Synthetic Data",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "as_of",
+          "method",
+          "synthetic_data"
+        ],
+        "title": "LeadTimeResult",
+        "type": "object"
+      },
+      "LeadTimeStatus": {
+        "enum": [
+          "ok",
+          "needs_human"
+        ],
+        "title": "LeadTimeStatus",
+        "type": "string"
+      },
       "LinkType": {
         "description": "Schedule relationship type between two activities.",
         "enum": [
@@ -3340,6 +3707,27 @@
           "synthetic_data"
         ],
         "title": "PackageRecords",
+        "type": "object"
+      },
+      "PackageRef": {
+        "additionalProperties": false,
+        "properties": {
+          "package_id": {
+            "minLength": 1,
+            "title": "Package Id",
+            "type": "string"
+          },
+          "project_id": {
+            "minLength": 1,
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "package_id"
+        ],
+        "title": "PackageRef",
         "type": "object"
       },
       "PackageType": {
@@ -4266,6 +4654,91 @@
         "title": "Quote",
         "type": "object"
       },
+      "QuotedLeadTime": {
+        "additionalProperties": false,
+        "description": "One past quote a range rests on, with the lines that print its lead time.",
+        "properties": {
+          "doc_id": {
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "minItems": 1,
+            "title": "Evidence",
+            "type": "array"
+          },
+          "max_weeks": {
+            "title": "Max Weeks",
+            "type": "string"
+          },
+          "min_weeks": {
+            "title": "Min Weeks",
+            "type": "string"
+          },
+          "package_id": {
+            "title": "Package Id",
+            "type": "string"
+          },
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "quote_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote Date"
+          },
+          "quote_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote Number"
+          },
+          "reading_confidence": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Reading Confidence",
+            "type": "number"
+          },
+          "supplier_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Name"
+          }
+        },
+        "required": [
+          "project_id",
+          "package_id",
+          "doc_id",
+          "min_weeks",
+          "max_weeks",
+          "reading_confidence",
+          "evidence"
+        ],
+        "title": "QuotedLeadTime",
+        "type": "object"
+      },
       "Readability": {
         "description": "How well a stamp or a page region could be read.",
         "enum": [
@@ -5001,6 +5474,50 @@
         ],
         "title": "SignalKey",
         "type": "string"
+      },
+      "SkippedQuote": {
+        "additionalProperties": false,
+        "description": "A quote left out of every range, and why.",
+        "properties": {
+          "doc_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doc Id"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "title": "Evidence",
+            "type": "array"
+          },
+          "package_id": {
+            "title": "Package Id",
+            "type": "string"
+          },
+          "project_id": {
+            "title": "Project Id",
+            "type": "string"
+          },
+          "reason": {
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "package_id",
+          "reason"
+        ],
+        "title": "SkippedQuote",
+        "type": "object"
       },
       "SourceDocument": {
         "additionalProperties": false,
@@ -6610,6 +7127,60 @@
         "summary": "Read one package's documents into cited records",
         "tags": [
           "ingest"
+        ]
+      }
+    },
+    "/v1/lead-time": {
+      "post": {
+        "description": "Takes up to 200 package records exactly as `ingest_documents` returned them (`result.records`). One quote counts per package. Quotes are pooled only when they share the equipment type, the event that starts the lead-time clock and the kind of week; a quote that does not state its basis is listed in `skipped`. Each range gives `shortest`, `typical_low`, `typical_high`, `plan_for` and `longest`, and each is a value a cited quote prints. Fewer than five quotes on a basis give `needs_human`, no number and a hand-off. With `target`, that package's own quote is compared with the others and never pooled with them; a quote shorter than nine in ten past quotes gets a hand-off to the buyer. The release window always uses the package's own quote.",
+        "operationId": "lead_time_v1_lead_time_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LeadTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeadTimeResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Client error"
+          },
+          "5XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              },
+              "application/problem+json": {}
+            },
+            "description": "Server error"
+          }
+        },
+        "summary": "Lead-time ranges by equipment type, from past supplier quotes",
+        "tags": [
+          "schedule"
         ]
       }
     },
