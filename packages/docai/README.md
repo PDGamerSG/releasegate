@@ -58,6 +58,19 @@ After deterministic extraction, ingestion can ask the extraction model for missi
 
 Set `RG_LLM_MODE=live` and `ANTHROPIC_API_KEY` to enable calls. Use only public or synthetic documents. The default `replay` mode uses an exact matching cassette from `RG_CASSETTE_DIR` when available. Without one, ingestion uses its deterministic results at zero model cost. A timeout or unusable model reply leaves those results in place.
 
+### A local model instead of the Claude API
+
+For a private deployment, serve an open-weight model with [Ollama](https://ollama.com) and point the same fallback at it:
+
+```bash
+ollama pull granite4:micro
+RG_LLM_MODE=live RG_LLM_PROVIDER=ollama uv run releasegate check <folder> --project-id <id> --package-id <tag>
+```
+
+`RG_OLLAMA_URL` (default `http://127.0.0.1:11434`) names the server, `RG_MODEL_LOCAL` (default `granite4:micro`) the model tag used for every task, and `RG_OLLAMA_NUM_CTX` (default 16384) the context window. The request carries the same prompt, text and JSON schema, the reply is validated against the same model, and the grounding guard checks every span as before. The Claude API is never contacted in this mode and no key is read. Usage records name the model `ollama/<tag>` at a cost of $0.
+
+A small local model recovers fewer fields than `claude-sonnet-5-5`. A field it misses stays empty and its rule stays unresolved. On 8 December 2026, on a laptop, `granite4:micro` recovered the lead time and the clock start of the synthetic quote probe in 1.4 s, and its ungrounded span on a purchase order probe was dropped. See [ADR 0014](../../docs/decisions/0014-private-model-provider.md).
+
 ## Spreadsheets (`releasegate_docai.sheets`)
 
 `read_spreadsheet(name, data, doc_id=...)` reads `.xlsx`/`.xlsm` with openpyxl (values, not formulas) and `.csv`/`.tsv` (delimiter sniffed, UTF-8 with or without BOM) into a `Spreadsheet` of `Sheet`s of `Cell`s. Each cell keeps its document, sheet, 1-based row, column letter and the text it displays, rendered from its number format as Excel shows it. `cell.evidence()` gives an `Evidence` with `sheet`, `row`, `column` and the displayed text as the quote. Merged cells cite their anchor. A formula with no cached result is `CellKind.FORMULA` and is never read as a value; Excel errors are `CellKind.ERROR`. Legacy `.xls` is not read.

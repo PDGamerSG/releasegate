@@ -652,10 +652,11 @@ Start these only when M0–M9 are merged. Round 2 judging rewards improvement, s
   - Commits (2): IMAP polling with a folder filter · deduplication by Message-ID and hash
   - Done when: new emails are ingested once each.
 
-- [ ] **RG-111 · Private model provider**
+- [x] **RG-111 · Private model provider**
   - Branch: `feat/private-provider` · Depends: RG-028
   - Commits (3): Ollama and vLLM provider in the model router · open-weight model choice documented in an ADR · cassette support
   - Done when: extraction runs fully locally.
+  - Status (8 Dec): done with Ollama. `RG_LLM_PROVIDER=ollama` sends the fallback extraction to a local model (`granite4:micro` by default) with the same prompt, schema and grounding guard, and recordings work unchanged. vLLM was left out: it needs a GPU server the team cannot test on. See [ADR 0014](decisions/0014-private-model-provider.md).
 
 - [ ] **RG-112 · Air-gapped profile**
   - Branch: `build/airgapped-profile` · Depends: RG-111, RG-090
