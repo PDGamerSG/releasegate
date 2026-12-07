@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981XN0R8TJ07EHV1X4DYSYS",
+  "run_id": "run_01M982AJR4YTZATP2M8ZAEPV0G",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "ATS-D108",
@@ -3101,13 +3101,13 @@
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 12,
+  "timing_ms": 13,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981XN122XFZDJ5TX20NFV25",
+  "run_id": "run_01M982AJREDWV2KR53CBBRA2QZ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "ATS-D108",
@@ -4451,7 +4451,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981XN1AZ4V9Q60FCACSBWRP",
+  "run_id": "run_01M982AJRQ9ECN5ZFTNHD2S976",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "ATS-D108",
@@ -4968,7 +4968,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 8,
+  "timing_ms": 9,
   "warnings": [
    "Quote Q-4856 was valid until 13 July 2026, so its lead time is no longer confirmed."
   ]

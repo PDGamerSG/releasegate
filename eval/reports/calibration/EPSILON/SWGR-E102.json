@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981ZDM4JCE8CY971FCXHP41",
+  "run_id": "run_01M9828DHQCGG7NHRYECDQ08FJ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWGR-E102",
@@ -4169,8 +4169,8 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "email",
      "spreadsheet",
+     "email",
      "native_text"
     ],
     "unknown_methods": 0,
@@ -4191,13 +4191,13 @@
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 15,
+  "timing_ms": 14,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981ZDMGSYHZQC55ZKE9BWKE",
+  "run_id": "run_01M9828DJ210PWZ4R7MG0F45BE",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWGR-E102",
@@ -6539,7 +6539,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981ZDMVH84CFH8WNFPT0R05",
+  "run_id": "run_01M9828DJBMF960249C64F7XVS",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWGR-E102",
@@ -7056,7 +7056,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 11,
+  "timing_ms": 9,
   "warnings": [
    "Quote OFFER-4815 was valid until 16 July 2026, so its lead time is no longer confirmed."
   ]

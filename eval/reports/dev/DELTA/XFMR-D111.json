@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981Y6Y99PRE277EA90K9MAP",
+  "run_id": "run_01M982C58XQ6WARTYQR7KSDGMD",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "XFMR-D111",
@@ -3304,13 +3304,13 @@
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 13,
+  "timing_ms": 15,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981Y6YK1VEXMMZ8BJWFW851",
+  "run_id": "run_01M982C59A3KMDQFZH3MBKBNGF",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "XFMR-D111",
@@ -5262,7 +5262,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981Y6YX90FKWGMXEA2J4YX3",
+  "run_id": "run_01M982C59NFCH4EQGP4EZJA8YA",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "XFMR-D111",
@@ -5779,7 +5779,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 9,
+  "timing_ms": 10,
   "warnings": [
    "Quote Q-4877 was valid until 22 June 2026, so its lead time is no longer confirmed."
   ]

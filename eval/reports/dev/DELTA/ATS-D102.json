@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981XKZ871DSJ3CSCWV4777M",
+  "run_id": "run_01M982AHMKBYFZCKN8RVHNC4BQ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "ATS-D102",
@@ -2765,7 +2765,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981XKZGWFBPT18WJQN6FPFF",
+  "run_id": "run_01M982AHMX3BDE980FB2WSTRJ5",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "ATS-D102",
@@ -4109,7 +4109,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981XKZRW6QNFWGKVKHWY0Q0",
+  "run_id": "run_01M982AHN5WJPD5PGKDCFREKYM",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "ATS-D102",
@@ -4626,7 +4626,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 7,
+  "timing_ms": 8,
   "warnings": [
    "Quote Q-4814 was valid until 24 August 2026, so its lead time is no longer confirmed."
   ]

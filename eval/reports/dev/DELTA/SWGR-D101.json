@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981XZ7SGB16XWZ7M4QYK4KY",
+  "run_id": "run_01M982BWPDCXDDKBSHK6MJ1RHN",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWGR-D101",
@@ -4086,8 +4086,8 @@
     "reading": 1.0,
     "methods": [
      "native_text",
-     "email",
-     "spreadsheet"
+     "spreadsheet",
+     "email"
     ],
     "unknown_methods": 0,
     "document_citations": 59,
@@ -4107,13 +4107,13 @@
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 13,
+  "timing_ms": 15,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981XZ84E0RYEDRG86M86YYQ",
+  "run_id": "run_01M982BWPSBDHPT8QMPYRW1XRN",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWGR-D101",
@@ -6455,7 +6455,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981XZ8D5TAXHQM0WKJDY27Q",
+  "run_id": "run_01M982BWQ4F56MGJTG50DYYGJY",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWGR-D101",
@@ -6972,7 +6972,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 8,
+  "timing_ms": 10,
   "warnings": [
    "Quote SQ-4807 was valid until 6 July 2026, so its lead time is no longer confirmed."
   ]

@@ -5,13 +5,13 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981YZ2MHNY4GYWEVSA3J202",
+  "run_id": "run_01M9827KWRP8YBM3R24CKPCPW3",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "GEN-E106",
   "synthetic_data": true,
-  "status": "needs_human",
-  "confidence": 0.63,
+  "status": "ready",
+  "confidence": 0.7,
   "confidence_basis": [
    "dropped_values",
    "native_text_layer",
@@ -19,9 +19,9 @@
    "ocr_text",
    "policy_settings",
    "deterministic_rules",
-   "incomplete_rules"
+   "all_rules_decided"
   ],
-  "summary": "GEN-E106 needs a person: 1 rule unresolved (R5). The kva rating in doc_c8c159e0d02487a5fd341353 (Rev A) was read as 3125 kVA with confidence 0.77, below the policy threshold 0.85.",
+  "summary": "GEN-E106 is ready for release: every rule R1 to R10 passes with cited evidence.",
   "findings": [
    {
     "rule": "R1",
@@ -293,9 +293,9 @@
    },
    {
     "rule": "R5",
-    "status": "unresolved",
-    "detail": "The kva rating in doc_c8c159e0d02487a5fd341353 (Rev A) was read as 3125 kVA with confidence 0.77, below the policy threshold 0.85.",
-    "code": "R5.low_confidence",
+    "status": "pass",
+    "detail": "KVA rating match: PO Rev 0 = 3125 kVA; approved submittal Rev A = 3125 kVA.",
+    "code": "R5.attribute_match",
     "evidence": [
      {
       "kind": "document",
@@ -1376,36 +1376,19 @@
     ]
    }
   ],
-  "handoff": {
-   "role": "document_controller",
-   "reason": "The kva rating could not be read reliably.",
-   "evidence_needed": "A clear copy or the native file of doc_c8c159e0d02487a5fd341353.",
-   "question": "What kva rating does doc_c8c159e0d02487a5fd341353 state?",
-   "rule": "R5",
-   "due_date": null
-  },
-  "handoffs": [
-   {
-    "role": "document_controller",
-    "reason": "The kva rating could not be read reliably.",
-    "evidence_needed": "A clear copy or the native file of doc_c8c159e0d02487a5fd341353.",
-    "question": "What kva rating does doc_c8c159e0d02487a5fd341353 state?",
-    "rule": "R5",
-    "due_date": null
-   }
-  ],
+  "handoff": null,
+  "handoffs": [],
   "result": {
    "decision": {
-    "status": "needs_human",
+    "status": "ready",
     "failing": [],
-    "unresolved": [
-     "R5"
-    ],
+    "unresolved": [],
     "passing": [
      "R1",
      "R2",
      "R3",
      "R4",
+     "R5",
      "R6",
      "R7",
      "R8",
@@ -1759,9 +1742,9 @@
       },
       {
        "rule": "R5",
-       "status": "unresolved",
-       "code": "R5.low_confidence",
-       "detail": "The kva rating in doc_c8c159e0d02487a5fd341353 (Rev A) was read as 3125 kVA with confidence 0.77, below the policy threshold 0.85.",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "KVA rating match: PO Rev 0 = 3125 kVA; approved submittal Rev A = 3125 kVA.",
        "evidence": [
         {
          "kind": "document",
@@ -1814,12 +1797,7 @@
         "po_value": "3125 kVA",
         "submittal_value": "3125 kVA"
        },
-       "handoff": {
-        "role": "document_controller",
-        "reason": "The kva rating could not be read reliably.",
-        "evidence_needed": "A clear copy or the native file of doc_c8c159e0d02487a5fd341353.",
-        "question": "What kva rating does doc_c8c159e0d02487a5fd341353 state?"
-       }
+       "handoff": null
       },
       {
        "rule": "R5",
@@ -2530,7 +2508,7 @@
        "handoff": null
       }
      ],
-     "status": "unresolved"
+     "status": "pass"
     },
     {
      "rule": "R6",
@@ -3121,7 +3099,7 @@
     },
     "match_configuration": {
      "status": "ok",
-     "confidence": 0.77087723,
+     "confidence": 0.8830372599999999,
      "confidence_basis": [
       "deterministic_comparison",
       "normalized_units",
@@ -3181,41 +3159,41 @@
    "confidence_signals": {
     "reading": 0.86408524,
     "methods": [
-     "spreadsheet",
      "ocr",
-     "native_text"
+     "native_text",
+     "spreadsheet"
     ],
     "unknown_methods": 0,
-    "document_citations": 38,
+    "document_citations": 40,
     "ungrounded": 0,
     "dropped": 3,
     "assumptions": 0,
     "policy_citations": 4,
     "input_citations": 0,
-    "decided": 9,
+    "decided": 10,
     "total": 10,
     "count_completeness": true,
     "rule_errors": 0,
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "a6daec380e8893dc183a5540eaf75ddec27493b3a3309dcae3f7a020d0e24a93",
+   "input_hash": "69cb784669c2b111e8260ccb1ec159254b2fd5e916444de4e586f3c0a2d0957f",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 11,
+  "timing_ms": 13,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981YZ2XJMVS70G08KR12QAX",
+  "run_id": "run_01M9827KX2N6PHDEJYMYBAC2CN",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "GEN-E106",
   "synthetic_data": true,
   "status": "ok",
-  "confidence": 0.77087723,
+  "confidence": 0.8830372599999999,
   "confidence_basis": [
    "deterministic_comparison",
    "normalized_units",
@@ -4091,7 +4069,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.77087723,
+      "confidence": 0.8830372599999999,
       "problem": null
      },
      "detail": "kVA rating match: PO Rev 0 = 3125 kVA; approved submittal Rev A = 3125 kVA"
@@ -4469,7 +4447,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.96545013,
+      "confidence": 0.96759926,
       "problem": null
      },
      "detail": "Emissions tier match: PO Rev 0 = EPA Tier 2; approved submittal Rev A = EPA Tier 2"
@@ -4595,7 +4573,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.91275543,
+      "confidence": 0.9236377,
       "problem": null
      },
      "detail": "Fuel tank match: PO Rev 0 = 24 hour sub-base tank, double wall; approved submittal Rev A = 24 hour sub-base tank, double wall"
@@ -4784,7 +4762,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.95727257,
+      "confidence": 0.96078148,
       "problem": null
      },
      "detail": "UL listing match: PO Rev 0 = UL 2200; approved submittal Rev A = UL 2200"
@@ -4989,7 +4967,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981YZ35NG0FP3QPKSV24AZF",
+  "run_id": "run_01M9827KXBPEAHDY0K90HGEP9A",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "GEN-E106",
@@ -5296,7 +5274,7 @@
    "inputs": [
     {
      "name": "assessment_input_hash",
-     "value": "a6daec380e8893dc183a5540eaf75ddec27493b3a3309dcae3f7a020d0e24a93",
+     "value": "69cb784669c2b111e8260ccb1ec159254b2fd5e916444de4e586f3c0a2d0957f",
      "source": "readiness",
      "evidence": [
       {
@@ -5309,7 +5287,7 @@
        "row": null,
        "column": null,
        "locator": null,
-       "quote": "a6daec380e8893dc183a5540eaf75ddec27493b3a3309dcae3f7a020d0e24a93",
+       "quote": "69cb784669c2b111e8260ccb1ec159254b2fd5e916444de4e586f3c0a2d0957f",
        "source": "records and policy",
        "method": null
       }

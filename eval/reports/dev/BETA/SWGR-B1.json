@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981XGX27KJFB3D3BRJC38QS",
+  "run_id": "run_01M982AEMWWJFADFM65Z7FS9DV",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "SWGR-B1",
@@ -3656,8 +3656,8 @@
     "reading": 1.0,
     "methods": [
      "native_text",
-     "email",
-     "spreadsheet"
+     "spreadsheet",
+     "email"
     ],
     "unknown_methods": 0,
     "document_citations": 51,
@@ -3677,13 +3677,13 @@
    "policy_source": "policies/beta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 8,
+  "timing_ms": 9,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981XGX82CZ32JE2NWK8QXE4",
+  "run_id": "run_01M982AEN3E6FWRWJS3SPGQ6S4",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "SWGR-B1",
@@ -6025,7 +6025,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981XGXE59XR3BMGM785C9S3",
+  "run_id": "run_01M982AEN93WYHEBTP484XDQRN",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "SWGR-B1",

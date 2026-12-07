@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981ZSMBDVG458PBYTWSTTQJ",
+  "run_id": "run_01M9828YM65TBCNRMTGEVRQ91N",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E109",
@@ -2754,7 +2754,7 @@
     "R10"
    ],
    "confidence_signals": {
-    "reading": 0.89568382,
+    "reading": 0.89658775,
     "methods": [
      "ocr",
      "native_text"
@@ -2773,7 +2773,7 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "3e29ce6cf58d6a8e64a6c9a73c16409173a9345cdc1243d322e70582ff67f742",
+   "input_hash": "32a9ee63f1e22ed9138d05c71482f15226408969b423ded48e97219669b99515",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
@@ -2783,7 +2783,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981ZSMNBEAW671GA2GY0GCG",
+  "run_id": "run_01M9828YMGYXHGJCTAB1CPW0FS",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E109",
@@ -4174,7 +4174,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.90071693,
+      "confidence": 0.91228065,
       "problem": null
      },
      "detail": "Temperature rise match: PO Rev 0 = 65 C average winding rise; approved submittal Rev A = 65 C average winding rise"
@@ -4237,7 +4237,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.8961016100000001,
+      "confidence": 0.9483757,
       "problem": null
      },
      "detail": "BIL match: PO Rev 0 needs at least 95 kV; approved submittal Rev A = 95 kV"
@@ -4363,7 +4363,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.89605896,
+      "confidence": 0.89658775,
       "problem": null
      },
      "detail": "Enclosure match: PO Rev 0 = NEMA 3R; approved submittal Rev A = NEMA 3R"
@@ -4426,7 +4426,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.95819901,
+      "confidence": 0.96643478,
       "problem": null
      },
      "detail": "UL listing match: PO Rev 0 = UL 1062; approved submittal Rev A = UL 1062"
@@ -4615,7 +4615,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.9129689000000001,
+      "confidence": 0.92260612,
       "problem": null
      },
      "detail": "Ship to match: PO Rev 0 = Pad T2, north yard; approved submittal Rev A = Pad T2, north yard"
@@ -4678,7 +4678,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.96454689,
+      "confidence": 0.9654306800000001,
       "problem": null
      },
      "detail": "Documentation match: PO Rev 0 = Certified factory test report copies; approved submittal Rev A = Certified factory test report copies"
@@ -4696,7 +4696,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981ZSMXKQ9B48Y44BJ09VD3",
+  "run_id": "run_01M9828YMS16R2PR2M47NBS8MK",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E109",
@@ -5003,7 +5003,7 @@
    "inputs": [
     {
      "name": "assessment_input_hash",
-     "value": "3e29ce6cf58d6a8e64a6c9a73c16409173a9345cdc1243d322e70582ff67f742",
+     "value": "32a9ee63f1e22ed9138d05c71482f15226408969b423ded48e97219669b99515",
      "source": "readiness",
      "evidence": [
       {
@@ -5016,7 +5016,7 @@
        "row": null,
        "column": null,
        "locator": null,
-       "quote": "3e29ce6cf58d6a8e64a6c9a73c16409173a9345cdc1243d322e70582ff67f742",
+       "quote": "32a9ee63f1e22ed9138d05c71482f15226408969b423ded48e97219669b99515",
        "source": "records and policy",
        "method": null
       }

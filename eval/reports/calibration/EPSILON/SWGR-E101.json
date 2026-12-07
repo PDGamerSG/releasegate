@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981ZCK6NFTQ577MYY7719GN",
+  "run_id": "run_01M9828CGT4D9XD48WASM5EXP2",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWGR-E101",
@@ -433,9 +433,9 @@
    },
    {
     "rule": "R5",
-    "status": "unresolved",
-    "detail": "The main bus ampacity in doc_eaee6d5141ab855c159a5cfa (Rev A) was read as 4000 A with confidence 0.70, below the policy threshold 0.85.",
-    "code": "R5.low_confidence",
+    "status": "pass",
+    "detail": "Main bus ampacity match: PO Rev 0 = 4000 A; approved submittal Rev A = 4000 A.",
+    "code": "R5.attribute_match",
     "evidence": [
      {
       "kind": "document",
@@ -1624,14 +1624,6 @@
    },
    {
     "role": "document_controller",
-    "reason": "The main bus ampacity could not be read reliably.",
-    "evidence_needed": "A clear copy or the native file of doc_eaee6d5141ab855c159a5cfa.",
-    "question": "What main bus ampacity does doc_eaee6d5141ab855c159a5cfa state?",
-    "rule": "R5",
-    "due_date": null
-   },
-   {
-    "role": "document_controller",
     "reason": "The bus material could not be read reliably.",
     "evidence_needed": "A clear copy or the native file of doc_eaee6d5141ab855c159a5cfa.",
     "question": "What bus material does doc_eaee6d5141ab855c159a5cfa state?",
@@ -2263,9 +2255,9 @@
       },
       {
        "rule": "R5",
-       "status": "unresolved",
-       "code": "R5.low_confidence",
-       "detail": "The main bus ampacity in doc_eaee6d5141ab855c159a5cfa (Rev A) was read as 4000 A with confidence 0.70, below the policy threshold 0.85.",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Main bus ampacity match: PO Rev 0 = 4000 A; approved submittal Rev A = 4000 A.",
        "evidence": [
         {
          "kind": "document",
@@ -2318,12 +2310,7 @@
         "po_value": "4000 A",
         "submittal_value": "4000 A"
        },
-       "handoff": {
-        "role": "document_controller",
-        "reason": "The main bus ampacity could not be read reliably.",
-        "evidence_needed": "A clear copy or the native file of doc_eaee6d5141ab855c159a5cfa.",
-        "question": "What main bus ampacity does doc_eaee6d5141ab855c159a5cfa state?"
-       }
+       "handoff": null
       },
       {
        "rule": "R5",
@@ -3843,17 +3830,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "49ef9cc176838bd7e2662bf1aebc20a8275fa69d17064d4d49501c1001853362",
+   "input_hash": "6180f1079eeaea0f94ebad894906d98201be0e4691c4df98d6994e7a861b5d7e",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 12,
+  "timing_ms": 16,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981ZCKFNPD24XG73TK134GM",
+  "run_id": "run_01M9828CH67SYWS3WXVCR9ABSB",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWGR-E101",
@@ -4851,7 +4838,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.90290245,
+      "confidence": 0.92221764,
       "problem": null
      },
      "detail": "System voltage match: PO Rev 0 = 415 V/240 V wye; approved submittal Rev A = 415 V/240 V wye"
@@ -4914,7 +4901,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.92057709,
+      "confidence": 0.92206924,
       "problem": null
      },
      "detail": "Phases and wires match: PO Rev 0 = 3-phase 4-wire; approved submittal Rev A = 3-phase 4-wire"
@@ -5040,7 +5027,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.6968334199999999,
+      "confidence": 0.9568544,
       "problem": null
      },
      "detail": "Main bus ampacity match: PO Rev 0 = 4000 A; approved submittal Rev A = 4000 A"
@@ -6172,7 +6159,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981ZCKRPS9S6GTX9WMD4S21",
+  "run_id": "run_01M9828CHJ03GVSCJVWTVS85BH",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWGR-E101",
@@ -6479,7 +6466,7 @@
    "inputs": [
     {
      "name": "assessment_input_hash",
-     "value": "49ef9cc176838bd7e2662bf1aebc20a8275fa69d17064d4d49501c1001853362",
+     "value": "6180f1079eeaea0f94ebad894906d98201be0e4691c4df98d6994e7a861b5d7e",
      "source": "readiness",
      "evidence": [
       {
@@ -6492,7 +6479,7 @@
        "row": null,
        "column": null,
        "locator": null,
-       "quote": "49ef9cc176838bd7e2662bf1aebc20a8275fa69d17064d4d49501c1001853362",
+       "quote": "6180f1079eeaea0f94ebad894906d98201be0e4691c4df98d6994e7a861b5d7e",
        "source": "records and policy",
        "method": null
       }
@@ -6689,7 +6676,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 9,
+  "timing_ms": 11,
   "warnings": [
    "Quote PQ-4808 was valid until 18 June 2026, so its lead time is no longer confirmed."
   ]

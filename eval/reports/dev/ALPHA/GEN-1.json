@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981WRVXMQ1RXMDNYHC0V02V",
+  "run_id": "run_01M9829C9AD4NBYS47FRDGH5QS",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "GEN-1",
@@ -3255,8 +3255,8 @@
     "reading": 1.0,
     "methods": [
      "native_text",
-     "email",
-     "spreadsheet"
+     "spreadsheet",
+     "email"
     ],
     "unknown_methods": 0,
     "document_citations": 44,
@@ -3282,7 +3282,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981WRW3TVPJQM9TX2H1HYZE",
+  "run_id": "run_01M9829C9HNMYE4HFDT04F92PV",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "GEN-1",
@@ -5062,7 +5062,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981WRW9QBGPEA4R6GD9DDQ2",
+  "run_id": "run_01M9829C9PDEDDCV0QFVN77Z7E",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "GEN-1",

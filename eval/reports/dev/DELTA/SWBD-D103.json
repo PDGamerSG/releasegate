@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981XWH603NHZNM8JS80YSSY",
+  "run_id": "run_01M982BSMJHEPD0ND5VZCCYP8Q",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWBD-D103",
@@ -3710,7 +3710,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981XWHG6AAPPFGNSKYYH5WZ",
+  "run_id": "run_01M982BSMWP2NRXSYZYPYSVYA7",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWBD-D103",
@@ -6090,7 +6090,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981XWHSY2KT63NFD2P9735T",
+  "run_id": "run_01M982BSN580GVF2P8RGJ8R69Z",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWBD-D103",
@@ -6607,7 +6607,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 9,
+  "timing_ms": 8,
   "warnings": [
    "Quote QT-4821 was valid until 8 June 2026, so its lead time is no longer confirmed."
   ]

@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981ZN9GKPJVD5TWXNRGJZYG",
+  "run_id": "run_01M9828QYC50Z54KGTHM9FHD2F",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E111",
@@ -844,7 +844,7 @@
     "R10"
    ],
    "confidence_signals": {
-    "reading": 0.95402344,
+    "reading": 0.9631310999999999,
     "methods": [
      "ocr",
      "native_text"
@@ -863,17 +863,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "be93cc1c6500fc17dda0a0e207b657aafdfa516105ff2067ea061dcd22affe5f",
+   "input_hash": "49a243036b3f10bdebb1e74f198673d2547bc640009ebb2936d8164e06a75db8",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 10,
+  "timing_ms": 12,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981ZN9R9PYVD3PM28DVXQ3Z",
+  "run_id": "run_01M9828QYPGE3KH34W74HNPFXQ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E111",
@@ -959,7 +959,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981ZNA07N0H3TQBN039FWHB",
+  "run_id": "run_01M9828QYZ7YJC58NW1DHJEFC4",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E111",
@@ -1266,7 +1266,7 @@
    "inputs": [
     {
      "name": "assessment_input_hash",
-     "value": "be93cc1c6500fc17dda0a0e207b657aafdfa516105ff2067ea061dcd22affe5f",
+     "value": "49a243036b3f10bdebb1e74f198673d2547bc640009ebb2936d8164e06a75db8",
      "source": "readiness",
      "evidence": [
       {
@@ -1279,7 +1279,7 @@
        "row": null,
        "column": null,
        "locator": null,
-       "quote": "be93cc1c6500fc17dda0a0e207b657aafdfa516105ff2067ea061dcd22affe5f",
+       "quote": "49a243036b3f10bdebb1e74f198673d2547bc640009ebb2936d8164e06a75db8",
        "source": "records and policy",
        "method": null
       }

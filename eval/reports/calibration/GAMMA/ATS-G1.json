@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981Y97BTF82QXSF4F3KZK57",
+  "run_id": "run_01M9826FA0Q4FF9XS08DW77SDJ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "ATS-G1",
@@ -3470,13 +3470,13 @@
    "policy_source": "policies/gamma.yaml"
   },
   "model_usage": [],
-  "timing_ms": 8,
+  "timing_ms": 10,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981Y97HCJF0JNA2ZZY9NC3Y",
+  "run_id": "run_01M9826FA7QEEJT0H69F472PAY",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "ATS-G1",
@@ -4820,7 +4820,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981Y97PRFWBMRPET4EG18BR",
+  "run_id": "run_01M9826FAERBXC8VARWDW0S8BQ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "ATS-G1",
@@ -5428,7 +5428,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 4,
+  "timing_ms": 6,
   "warnings": [
    "Release is still gated by drawings (readiness: blocked). The order-based ship date holds only if the supplier's lead time already allows for the open approval.",
    "Quote AQ-1187 was valid until 11 August 2026, so its lead time is no longer confirmed."

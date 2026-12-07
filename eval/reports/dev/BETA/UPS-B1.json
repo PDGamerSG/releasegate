@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981XJ594EPF4VD34BFHB3RA",
+  "run_id": "run_01M982AFV6QPFKDCQN8TCYQSDY",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "UPS-B1",
@@ -3380,8 +3380,8 @@
     "reading": 1.0,
     "methods": [
      "native_text",
-     "email",
-     "spreadsheet"
+     "spreadsheet",
+     "email"
     ],
     "unknown_methods": 0,
     "document_citations": 46,
@@ -3407,7 +3407,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981XJ5GC7D19D80W4BX7D32",
+  "run_id": "run_01M982AFVDVXWYGJTWXD4WY7GV",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "UPS-B1",
@@ -4815,7 +4815,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981XJ5P9G028T2E3J1YW6VM",
+  "run_id": "run_01M982AFVKVMF6CMK7KPXH3700",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "UPS-B1",
@@ -5332,7 +5332,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 5,
+  "timing_ms": 6,
   "warnings": [
    "Quote UQ-3390 was valid until 22 August 2026, so its lead time is no longer confirmed."
   ]

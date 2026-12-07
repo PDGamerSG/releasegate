@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981YKJZEAWZYQW1FDMDJB86",
+  "run_id": "run_01M98271F4YBGHWAFA2AJPJXDM",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "UPS-G1",
@@ -3586,8 +3586,8 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "email",
      "spreadsheet",
+     "email",
      "native_text"
     ],
     "unknown_methods": 0,
@@ -3608,13 +3608,13 @@
    "policy_source": "policies/gamma.yaml"
   },
   "model_usage": [],
-  "timing_ms": 13,
+  "timing_ms": 11,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981YKKAH8ER6AB8JC0ER1E7",
+  "run_id": "run_01M98271FD2VVKG4ZKDHX1B619",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "UPS-G1",
@@ -5022,7 +5022,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981YKKGT8R5JR5C1ENFACRP",
+  "run_id": "run_01M98271FJ7EQ7Q7A9DTMSK2M0",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "UPS-G1",
@@ -5242,7 +5242,7 @@
       "column": null,
       "locator": null,
       "quote": "status: ready",
-      "source": "check_release_readiness run_01M981YKJZEAWZYQW1FDMDJB86",
+      "source": "check_release_readiness run_01M98271F4YBGHWAFA2AJPJXDM",
       "method": null
      },
      {
@@ -5676,7 +5676,7 @@
        "column": null,
        "locator": null,
        "quote": "status: ready",
-       "source": "check_release_readiness run_01M981YKJZEAWZYQW1FDMDJB86",
+       "source": "check_release_readiness run_01M98271F4YBGHWAFA2AJPJXDM",
        "method": null
       },
       {

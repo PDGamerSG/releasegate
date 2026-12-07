@@ -5,7 +5,7 @@
     "BETA",
     "DELTA"
   ],
-  "run_at": "2026-12-07T10:49:06.535366Z",
+  "run_at": "2026-12-07T10:56:43.640472Z",
   "synthetic_data": true,
   "cases": [
     {
@@ -26,7 +26,7 @@
       "citations_found": 96,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 336.1,
+      "latency_ms": 375.1,
       "envelopes": "dev/ALPHA/GEN-1.json"
     },
     {
@@ -54,7 +54,7 @@
       "citations_found": 100,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 354.2,
+      "latency_ms": 416.4,
       "envelopes": "dev/ALPHA/SWBD-1.json"
     },
     {
@@ -81,7 +81,7 @@
       "citations_found": 121,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 11924.6,
+      "latency_ms": 19447.4,
       "envelopes": "dev/ALPHA/SWGR-A.json"
     },
     {
@@ -102,7 +102,7 @@
       "citations_found": 120,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 470.5,
+      "latency_ms": 537.0,
       "envelopes": "dev/ALPHA/SWGR-B.json"
     },
     {
@@ -123,7 +123,7 @@
       "citations_found": 88,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 373.1,
+      "latency_ms": 382.1,
       "envelopes": "dev/ALPHA/UPS-1.json"
     },
     {
@@ -148,7 +148,7 @@
       "citations_found": 93,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 332.2,
+      "latency_ms": 312.0,
       "envelopes": "dev/ALPHA/XFMR-2.json"
     },
     {
@@ -173,7 +173,7 @@
       "citations_found": 79,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 235.8,
+      "latency_ms": 309.7,
       "envelopes": "dev/BETA/ATS-B1.json"
     },
     {
@@ -198,7 +198,7 @@
       "citations_found": 94,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 269.7,
+      "latency_ms": 276.5,
       "envelopes": "dev/BETA/GEN-B1.json"
     },
     {
@@ -219,7 +219,7 @@
       "citations_found": 108,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 267.2,
+      "latency_ms": 283.2,
       "envelopes": "dev/BETA/SWBD-B1.json"
     },
     {
@@ -240,7 +240,7 @@
       "citations_found": 109,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 3335.4,
+      "latency_ms": 5181.1,
       "envelopes": "dev/BETA/SWGR-B1.json"
     },
     {
@@ -261,7 +261,7 @@
       "citations_found": 93,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 359.2,
+      "latency_ms": 372.6,
       "envelopes": "dev/BETA/UPS-B1.json"
     },
     {
@@ -289,7 +289,7 @@
       "citations_found": 96,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 292.8,
+      "latency_ms": 303.9,
       "envelopes": "dev/BETA/XFMR-B1.json"
     },
     {
@@ -310,7 +310,7 @@
       "citations_found": 77,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 306.8,
+      "latency_ms": 336.7,
       "envelopes": "dev/DELTA/ATS-D102.json"
     },
     {
@@ -341,7 +341,7 @@
       "citations_found": 85,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 487.4,
+      "latency_ms": 467.0,
       "envelopes": "dev/DELTA/ATS-D108.json"
     },
     {
@@ -367,7 +367,7 @@
       "citations_found": 92,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 337.8,
+      "latency_ms": 347.9,
       "envelopes": "dev/DELTA/GEN-D105.json"
     },
     {
@@ -403,7 +403,7 @@
       "citations_found": 11,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 5516.8,
+      "latency_ms": 37577.5,
       "envelopes": "dev/DELTA/GEN-D109.json"
     },
     {
@@ -424,7 +424,7 @@
       "citations_found": 113,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 451.4,
+      "latency_ms": 419.6,
       "envelopes": "dev/DELTA/SWBD-D103.json"
     },
     {
@@ -449,7 +449,7 @@
       "citations_found": 113,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 346.1,
+      "latency_ms": 369.1,
       "envelopes": "dev/DELTA/SWBD-D113.json"
     },
     {
@@ -470,7 +470,7 @@
       "citations_found": 120,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 539.7,
+      "latency_ms": 627.3,
       "envelopes": "dev/DELTA/SWGR-D101.json"
     },
     {
@@ -497,7 +497,7 @@
       "citations_found": 121,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 444.4,
+      "latency_ms": 483.0,
       "envelopes": "dev/DELTA/SWGR-D107.json"
     },
     {
@@ -518,7 +518,7 @@
       "citations_found": 109,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 406.7,
+      "latency_ms": 434.0,
       "envelopes": "dev/DELTA/SWGR-D112.json"
     },
     {
@@ -539,7 +539,7 @@
       "citations_found": 81,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 304.2,
+      "latency_ms": 394.9,
       "envelopes": "dev/DELTA/UPS-D104.json"
     },
     {
@@ -560,7 +560,7 @@
       "citations_found": 84,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 343.1,
+      "latency_ms": 381.8,
       "envelopes": "dev/DELTA/UPS-D106.json"
     },
     {
@@ -585,7 +585,7 @@
       "citations_found": 91,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 487.3,
+      "latency_ms": 342.9,
       "envelopes": "dev/DELTA/XFMR-D110.json"
     },
     {
@@ -610,7 +610,7 @@
       "citations_found": 97,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 588.3,
+      "latency_ms": 703.7,
       "envelopes": "dev/DELTA/XFMR-D111.json"
     }
   ],
@@ -665,8 +665,8 @@
     ],
     "cost_usd_p50": 0.0,
     "cost_usd_p95": 0.0,
-    "latency_ms_p50": 359.2095000203699,
-    "latency_ms_p95": 5516.7936669895425
+    "latency_ms_p50": 382.0645840605721,
+    "latency_ms_p95": 19447.43791699875
   },
   "decisions": {
     "ready": 9,
@@ -677,7 +677,7 @@
   "decisive_coverage": 0.88,
   "citation_accuracy": 1.0,
   "citations_checked": 2391,
-  "latency_ms_p50": 359.2,
-  "latency_ms_p95": 5516.8,
+  "latency_ms_p50": 382.1,
+  "latency_ms_p95": 19447.4,
   "cost_usd_total": 0.0
 }

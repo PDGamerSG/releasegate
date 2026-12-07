@@ -5,13 +5,13 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981YVDXMTX5VGT0NGWDBV43",
+  "run_id": "run_01M9827E4YFM49HYJ1E8PT5RXB",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "GEN-E105",
   "synthetic_data": true,
-  "status": "needs_human",
-  "confidence": 0.68,
+  "status": "ready",
+  "confidence": 0.76,
   "confidence_basis": [
    "dropped_values",
    "native_text_layer",
@@ -19,9 +19,9 @@
    "ocr_text",
    "policy_settings",
    "deterministic_rules",
-   "incomplete_rules"
+   "all_rules_decided"
   ],
-  "summary": "GEN-E105 needs a person: 1 rule unresolved (R5). The kva rating in doc_6de309f226322a720090125b (Rev 1) was read as 3125 kVA with confidence 0.63, below the policy threshold 0.85.",
+  "summary": "GEN-E105 is ready for release: every rule R1 to R10 passes with cited evidence.",
   "findings": [
    {
     "rule": "R1",
@@ -293,9 +293,9 @@
    },
    {
     "rule": "R5",
-    "status": "unresolved",
-    "detail": "The kva rating in doc_6de309f226322a720090125b (Rev 1) was read as 3125 kVA with confidence 0.63, below the policy threshold 0.85.",
-    "code": "R5.low_confidence",
+    "status": "pass",
+    "detail": "KVA rating match: PO Rev 1 = 3125 kVA; approved submittal Rev A = 3125 kVA.",
+    "code": "R5.attribute_match",
     "evidence": [
      {
       "kind": "document",
@@ -615,9 +615,9 @@
    },
    {
     "rule": "R5",
-    "status": "unresolved",
-    "detail": "The enclosure in doc_6de309f226322a720090125b (Rev 1) was read as Level 2 sound attenuated walk-in enclosure with confidence 0.59, below the policy threshold 0.85.",
-    "code": "R5.low_confidence",
+    "status": "pass",
+    "detail": "Enclosure match: PO Rev 1 = Level 2 sound attenuated walk-in enclosure; approved submittal Rev A = Level 2 sound attenuated walk-in enclosure.",
+    "code": "R5.attribute_match",
     "evidence": [
      {
       "kind": "document",
@@ -1422,44 +1422,19 @@
     ]
    }
   ],
-  "handoff": {
-   "role": "document_controller",
-   "reason": "The kva rating could not be read reliably.",
-   "evidence_needed": "A clear copy or the native file of doc_6de309f226322a720090125b.",
-   "question": "What kva rating does doc_6de309f226322a720090125b state?",
-   "rule": "R5",
-   "due_date": null
-  },
-  "handoffs": [
-   {
-    "role": "document_controller",
-    "reason": "The kva rating could not be read reliably.",
-    "evidence_needed": "A clear copy or the native file of doc_6de309f226322a720090125b.",
-    "question": "What kva rating does doc_6de309f226322a720090125b state?",
-    "rule": "R5",
-    "due_date": null
-   },
-   {
-    "role": "document_controller",
-    "reason": "The enclosure could not be read reliably.",
-    "evidence_needed": "A clear copy or the native file of doc_6de309f226322a720090125b.",
-    "question": "What enclosure does doc_6de309f226322a720090125b state?",
-    "rule": "R5",
-    "due_date": null
-   }
-  ],
+  "handoff": null,
+  "handoffs": [],
   "result": {
    "decision": {
-    "status": "needs_human",
+    "status": "ready",
     "failing": [],
-    "unresolved": [
-     "R5"
-    ],
+    "unresolved": [],
     "passing": [
      "R1",
      "R2",
      "R3",
      "R4",
+     "R5",
      "R6",
      "R7",
      "R8",
@@ -1813,9 +1788,9 @@
       },
       {
        "rule": "R5",
-       "status": "unresolved",
-       "code": "R5.low_confidence",
-       "detail": "The kva rating in doc_6de309f226322a720090125b (Rev 1) was read as 3125 kVA with confidence 0.63, below the policy threshold 0.85.",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "KVA rating match: PO Rev 1 = 3125 kVA; approved submittal Rev A = 3125 kVA.",
        "evidence": [
         {
          "kind": "document",
@@ -1868,12 +1843,7 @@
         "po_value": "3125 kVA",
         "submittal_value": "3125 kVA"
        },
-       "handoff": {
-        "role": "document_controller",
-        "reason": "The kva rating could not be read reliably.",
-        "evidence_needed": "A clear copy or the native file of doc_6de309f226322a720090125b.",
-        "question": "What kva rating does doc_6de309f226322a720090125b state?"
-       }
+       "handoff": null
       },
       {
        "rule": "R5",
@@ -2231,9 +2201,9 @@
       },
       {
        "rule": "R5",
-       "status": "unresolved",
-       "code": "R5.low_confidence",
-       "detail": "The enclosure in doc_6de309f226322a720090125b (Rev 1) was read as Level 2 sound attenuated walk-in enclosure with confidence 0.59, below the policy threshold 0.85.",
+       "status": "pass",
+       "code": "R5.attribute_match",
+       "detail": "Enclosure match: PO Rev 1 = Level 2 sound attenuated walk-in enclosure; approved submittal Rev A = Level 2 sound attenuated walk-in enclosure.",
        "evidence": [
         {
          "kind": "document",
@@ -2286,12 +2256,7 @@
         "po_value": "Level 2 sound attenuated walk-in enclosure",
         "submittal_value": "Level 2 sound attenuated walk-in enclosure"
        },
-       "handoff": {
-        "role": "document_controller",
-        "reason": "The enclosure could not be read reliably.",
-        "evidence_needed": "A clear copy or the native file of doc_6de309f226322a720090125b.",
-        "question": "What enclosure does doc_6de309f226322a720090125b state?"
-       }
+       "handoff": null
       },
       {
        "rule": "R5",
@@ -2648,7 +2613,7 @@
        "handoff": null
       }
      ],
-     "status": "unresolved"
+     "status": "pass"
     },
     {
      "rule": "R6",
@@ -3239,7 +3204,7 @@
     },
     "match_configuration": {
      "status": "ok",
-     "confidence": 0.58608681,
+     "confidence": 0.8977198,
      "confidence_basis": [
       "deterministic_comparison",
       "normalized_units",
@@ -3297,27 +3262,27 @@
     "R10"
    ],
    "confidence_signals": {
-    "reading": 0.88568092,
+    "reading": 0.8977198,
     "methods": [
-     "spreadsheet",
      "ocr",
-     "native_text"
+     "native_text",
+     "spreadsheet"
     ],
     "unknown_methods": 0,
-    "document_citations": 38,
+    "document_citations": 42,
     "ungrounded": 0,
     "dropped": 2,
     "assumptions": 0,
     "policy_citations": 4,
     "input_citations": 0,
-    "decided": 9,
+    "decided": 10,
     "total": 10,
     "count_completeness": true,
     "rule_errors": 0,
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "fd24bd99ab213404181f809cbba656940e241472aea12a139641a8a4fb3b19c0",
+   "input_hash": "a68b11b293824e679bcc23d8d02917ac1e0bbd0f56557e0ee3f914744e024300",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
@@ -3327,13 +3292,13 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981YVE7A48BMR33WFR7TC50",
+  "run_id": "run_01M9827E58MH83H8DJ3NZMCGQF",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "GEN-E105",
   "synthetic_data": true,
   "status": "ok",
-  "confidence": 0.58608681,
+  "confidence": 0.8977198,
   "confidence_basis": [
    "deterministic_comparison",
    "normalized_units",
@@ -4165,7 +4130,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.93250092,
+      "confidence": 0.94352875,
       "problem": null
      },
      "submittal": {
@@ -4228,7 +4193,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.63429913,
+      "confidence": 0.91409966,
       "problem": null
      },
      "submittal": {
@@ -4291,7 +4256,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.96177505,
+      "confidence": 0.9629518899999999,
       "problem": null
      },
      "submittal": {
@@ -4480,7 +4445,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.9303340900000001,
+      "confidence": 0.93099091,
       "problem": null
      },
      "submittal": {
@@ -4543,7 +4508,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.9569512899999999,
+      "confidence": 0.95780373,
       "problem": null
      },
      "submittal": {
@@ -4606,7 +4571,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.9564450800000001,
+      "confidence": 0.96569603,
       "problem": null
      },
      "submittal": {
@@ -4669,7 +4634,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.58608681,
+      "confidence": 0.9668645499999999,
       "problem": null
      },
      "submittal": {
@@ -4858,7 +4823,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.88568092,
+      "confidence": 0.90494522,
       "problem": null
      },
      "submittal": {
@@ -4921,7 +4886,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.9600378399999999,
+      "confidence": 0.96492386,
       "problem": null
      },
      "submittal": {
@@ -5217,7 +5182,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981YVEGN7FSGWD6HHCWVYA5",
+  "run_id": "run_01M9827E5GF6Z4S64DPXG4RDX5",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "GEN-E105",
@@ -5524,7 +5489,7 @@
    "inputs": [
     {
      "name": "assessment_input_hash",
-     "value": "fd24bd99ab213404181f809cbba656940e241472aea12a139641a8a4fb3b19c0",
+     "value": "a68b11b293824e679bcc23d8d02917ac1e0bbd0f56557e0ee3f914744e024300",
      "source": "readiness",
      "evidence": [
       {
@@ -5537,7 +5502,7 @@
        "row": null,
        "column": null,
        "locator": null,
-       "quote": "fd24bd99ab213404181f809cbba656940e241472aea12a139641a8a4fb3b19c0",
+       "quote": "a68b11b293824e679bcc23d8d02917ac1e0bbd0f56557e0ee3f914744e024300",
        "source": "records and policy",
        "method": null
       }

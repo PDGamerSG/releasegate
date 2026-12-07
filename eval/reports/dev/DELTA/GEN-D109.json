@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981XW16N78VJFCHTV3AMRYE",
+  "run_id": "run_01M982BS51AAJSYBA52DY1E70J",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "GEN-D109",
@@ -819,13 +819,13 @@
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 10,
+  "timing_ms": 11,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981XW1EBDQYTX8E3PFW4CMP",
+  "run_id": "run_01M982BS5AN766XEM9VVTHJN3G",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "GEN-D109",
@@ -911,7 +911,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981XW1QZB5VRKX6WC7MYRGT",
+  "run_id": "run_01M982BS5N618PT558RPC2BGJ8",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "GEN-D109",
@@ -1428,7 +1428,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 8,
+  "timing_ms": 11,
   "warnings": [
    "Quote QT-4863 was valid until 10 August 2026, so its lead time is no longer confirmed."
   ]

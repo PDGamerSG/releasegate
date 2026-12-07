@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981Y5JTK1B9XP9N24RS1KTW",
+  "run_id": "run_01M982C3T32Y8QVK4X36RAQBEJ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "XFMR-D110",
@@ -2974,13 +2974,13 @@
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 11,
+  "timing_ms": 12,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981Y5K3484NS9SWJY547XTZ",
+  "run_id": "run_01M982C3TCDGBJTGZ2F517SNGE",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "XFMR-D110",
@@ -4932,7 +4932,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981Y5KC0Y1T2C8JWQBRQ1N5",
+  "run_id": "run_01M982C3TN4RDP1FQM1S0TXSNJ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "XFMR-D110",

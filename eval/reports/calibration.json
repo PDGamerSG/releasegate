@@ -4,7 +4,7 @@
     "GAMMA",
     "EPSILON"
   ],
-  "run_at": "2026-12-07T10:50:05.358701Z",
+  "run_at": "2026-12-07T10:55:09.627340Z",
   "synthetic_data": true,
   "cases": [
     {
@@ -30,7 +30,7 @@
       "citations_found": 98,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 274.8,
+      "latency_ms": 411.7,
       "envelopes": "calibration/GAMMA/ATS-G1.json"
     },
     {
@@ -66,7 +66,7 @@
       "citations_found": 10,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 7425.3,
+      "latency_ms": 15640.5,
       "envelopes": "calibration/GAMMA/GEN-G1.json"
     },
     {
@@ -87,7 +87,7 @@
       "citations_found": 129,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 304.3,
+      "latency_ms": 361.6,
       "envelopes": "calibration/GAMMA/SWGR-G1.json"
     },
     {
@@ -108,7 +108,7 @@
       "citations_found": 109,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 341.6,
+      "latency_ms": 390.2,
       "envelopes": "calibration/GAMMA/UPS-G1.json"
     },
     {
@@ -133,7 +133,7 @@
       "citations_found": 96,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 279.2,
+      "latency_ms": 332.0,
       "envelopes": "calibration/GAMMA/XFMR-G1.json"
     },
     {
@@ -158,7 +158,7 @@
       "citations_found": 71,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 2967.6,
+      "latency_ms": 4777.3,
       "envelopes": "calibration/EPSILON/ATS-E108.json"
     },
     {
@@ -166,25 +166,20 @@
       "project": "EPSILON",
       "package": "GEN-E105",
       "as_of": "2026-12-07",
-      "status": "needs_human",
+      "status": "ready",
       "expected_status": "ready",
-      "correct": false,
+      "correct": true,
       "false_ready": false,
       "failing_rules": [],
-      "unresolved_rules": [
-        "R5"
-      ],
-      "handoff_roles": [
-        "document_controller",
-        "document_controller"
-      ],
-      "confidence": 0.68,
+      "unresolved_rules": [],
+      "handoff_roles": [],
+      "confidence": 0.76,
       "latest_release": "2027-04-30",
       "citations_checked": 97,
       "citations_found": 97,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 3121.6,
+      "latency_ms": 5878.2,
       "envelopes": "calibration/EPSILON/GEN-E105.json"
     },
     {
@@ -192,24 +187,20 @@
       "project": "EPSILON",
       "package": "GEN-E106",
       "as_of": "2026-12-07",
-      "status": "needs_human",
+      "status": "ready",
       "expected_status": "ready",
-      "correct": false,
+      "correct": true,
       "false_ready": false,
       "failing_rules": [],
-      "unresolved_rules": [
-        "R5"
-      ],
-      "handoff_roles": [
-        "document_controller"
-      ],
-      "confidence": 0.63,
+      "unresolved_rules": [],
+      "handoff_roles": [],
+      "confidence": 0.7,
       "latest_release": "2027-05-28",
       "citations_checked": 93,
       "citations_found": 93,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 3251.0,
+      "latency_ms": 5356.5,
       "envelopes": "calibration/EPSILON/GEN-E106.json"
     },
     {
@@ -242,7 +233,7 @@
       "citations_found": 95,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 3315.4,
+      "latency_ms": 5662.9,
       "envelopes": "calibration/EPSILON/SWBD-E103.json"
     },
     {
@@ -278,7 +269,7 @@
       "citations_found": 11,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 2594.9,
+      "latency_ms": 7324.5,
       "envelopes": "calibration/EPSILON/SWBD-E112.json"
     },
     {
@@ -310,7 +301,6 @@
         "document_controller",
         "document_controller",
         "document_controller",
-        "document_controller",
         "document_controller"
       ],
       "confidence": 1.0,
@@ -319,7 +309,7 @@
       "citations_found": 109,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 6639.1,
+      "latency_ms": 10890.4,
       "envelopes": "calibration/EPSILON/SWGR-E101.json"
     },
     {
@@ -340,7 +330,7 @@
       "citations_found": 122,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 455.7,
+      "latency_ms": 469.4,
       "envelopes": "calibration/EPSILON/SWGR-E102.json"
     },
     {
@@ -365,7 +355,7 @@
       "citations_found": 113,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 1454.6,
+      "latency_ms": 2137.4,
       "envelopes": "calibration/EPSILON/SWGR-E110.json"
     },
     {
@@ -386,7 +376,7 @@
       "citations_found": 81,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 297.9,
+      "latency_ms": 281.0,
       "envelopes": "calibration/EPSILON/UPS-E107.json"
     },
     {
@@ -422,7 +412,7 @@
       "citations_found": 12,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 3758.1,
+      "latency_ms": 5901.7,
       "envelopes": "calibration/EPSILON/UPS-E111.json"
     },
     {
@@ -443,7 +433,7 @@
       "citations_found": 108,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 489.8,
+      "latency_ms": 468.3,
       "envelopes": "calibration/EPSILON/XFMR-E104.json"
     },
     {
@@ -474,7 +464,7 @@
       "citations_found": 81,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 3112.6,
+      "latency_ms": 5594.1,
       "envelopes": "calibration/EPSILON/XFMR-E109.json"
     },
     {
@@ -502,17 +492,17 @@
       "citations_found": 105,
       "citations_missed": [],
       "cost_usd": 0.0,
-      "latency_ms": 6744.2,
+      "latency_ms": 10907.4,
       "envelopes": "calibration/EPSILON/XFMR-E113.json"
     }
   ],
   "keyed_cases": 18,
   "metrics": {
     "cases": 18,
-    "decision_accuracy": 0.7222222222222222,
+    "decision_accuracy": 0.8333333333333334,
     "false_ready": 0,
     "false_ready_cases": [],
-    "decisive_coverage": 0.6111111111111112,
+    "decisive_coverage": 0.7222222222222222,
     "handoff_rate": 1.0,
     "citation_accuracy": 1.0,
     "citations_checked": 1540,
@@ -529,16 +519,16 @@
       {
         "low": 0.5,
         "high": 0.7,
-        "cases": 3,
+        "cases": 1,
         "accuracy": 0.0,
-        "mean_confidence": 0.6066666666666667
+        "mean_confidence": 0.51
       },
       {
         "low": 0.7,
         "high": 0.85,
-        "cases": 1,
+        "cases": 3,
         "accuracy": 1.0,
-        "mean_confidence": 0.74
+        "mean_confidence": 0.7333333333333334
       },
       {
         "low": 0.85,
@@ -557,19 +547,19 @@
     ],
     "cost_usd_p50": 0.0,
     "cost_usd_p95": 0.0,
-    "latency_ms_p50": 2594.9192499974743,
-    "latency_ms_p95": 7425.343167036772
+    "latency_ms_p50": 4777.31870894786,
+    "latency_ms_p95": 15640.472500002943
   },
   "decisions": {
     "blocked": 6,
-    "needs_human": 7,
-    "ready": 3,
+    "needs_human": 5,
+    "ready": 5,
     "ready_partial": 2
   },
-  "decisive_coverage": 0.6111111111111112,
+  "decisive_coverage": 0.7222222222222222,
   "citation_accuracy": 1.0,
   "citations_checked": 1540,
-  "latency_ms_p50": 2594.9,
-  "latency_ms_p95": 7425.3,
+  "latency_ms_p50": 4777.3,
+  "latency_ms_p95": 15640.5,
   "cost_usd_total": 0.0
 }

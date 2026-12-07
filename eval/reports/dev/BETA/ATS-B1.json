@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981XB9Z46T1DCV1QXV1FTMJ",
+  "run_id": "run_01M982A6VDKVW0GA06QK6JW6QE",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "ATS-B1",
@@ -2777,13 +2777,13 @@
    "policy_source": "policies/beta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 7,
+  "timing_ms": 8,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981XBA5H3A3RSSG9J4Z772A",
+  "run_id": "run_01M982A6VKKXD5J0XRV48FB7Z5",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "ATS-B1",
@@ -4127,7 +4127,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981XBAA3SCS6WV0KZV5XX2X",
+  "run_id": "run_01M982A6VSFJN1YPZGNKTSSXHP",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "ATS-B1",
@@ -4735,7 +4735,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 4,
+  "timing_ms": 5,
   "warnings": [
    "Release is still gated by drawings (readiness: blocked). The order-based ship date holds only if the supplier's lead time already allows for the open approval.",
    "Quote AT-1043 was valid until 10 September 2026, so its lead time is no longer confirmed."

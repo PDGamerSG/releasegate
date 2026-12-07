@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981WSZ5E1PXDVTR5BSNSYGZ",
+  "run_id": "run_01M9829DGCD7CKD9MMYYZKTH7G",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWBD-1",
@@ -3357,13 +3357,13 @@
    "policy_source": "policies/alpha.yaml"
   },
   "model_usage": [],
-  "timing_ms": 8,
+  "timing_ms": 9,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981WSZC5F6WQB5PDAPEQ6XF",
+  "run_id": "run_01M9829DGM0S24XKQ8MD437PMC",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWBD-1",
@@ -5633,7 +5633,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981WSZHNWYW1QVWT08H7V2A",
+  "run_id": "run_01M9829DGT28YNCXPM3M1MM20A",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWBD-1",
@@ -6150,7 +6150,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 5,
+  "timing_ms": 6,
   "warnings": [
    "Quote Q-SB-1190 was valid until 2 August 2026, so its lead time is no longer confirmed."
   ]

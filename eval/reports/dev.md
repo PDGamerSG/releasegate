@@ -1,12 +1,12 @@
 # Evaluation run: dev split
 
-SYNTHETIC. Projects ALPHA, BETA, DELTA; run at 2026-12-07 10:49 UTC.
+SYNTHETIC. Projects ALPHA, BETA, DELTA; run at 2026-12-07 10:56 UTC.
 
 - Cases: 25; scored against a frozen answer key: 25
 - Decisions: blocked 10, needs_human 3, ready 9, ready_partial 3
 - Decided without a person: 88.0%
 - Citation accuracy: 100.0% of 2391 checked citations
-- Latency per case: p50 359 ms, p95 5517 ms; model cost USD 0.0000
+- Latency per case: p50 382 ms, p95 19447 ms; model cost USD 0.0000
 
 ## Against the answer keys
 

@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M98200KE6DNECJVCFKSBSG65",
+  "run_id": "run_01M98299NSH312WA82CVP7QDGY",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E113",
@@ -799,7 +799,7 @@
    {
     "rule": "R5",
     "status": "unresolved",
-    "detail": "The finish in doc_67b3f34532265f53ab4abb2d (Rev 1) was read as ANSI 70 sky gray with confidence 0.31, below the policy threshold 0.85.",
+    "detail": "The finish in doc_67b3f34532265f53ab4abb2d (Rev 1) was read as ANSI 70 sky gray with confidence 0.33, below the policy threshold 0.85.",
     "code": "R5.low_confidence",
     "evidence": [
      {
@@ -2560,7 +2560,7 @@
        "rule": "R5",
        "status": "unresolved",
        "code": "R5.low_confidence",
-       "detail": "The finish in doc_67b3f34532265f53ab4abb2d (Rev 1) was read as ANSI 70 sky gray with confidence 0.31, below the policy threshold 0.85.",
+       "detail": "The finish in doc_67b3f34532265f53ab4abb2d (Rev 1) was read as ANSI 70 sky gray with confidence 0.33, below the policy threshold 0.85.",
        "evidence": [
         {
          "kind": "document",
@@ -3491,17 +3491,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "6226f860cba2de10028cef1f2fb15634509fbda9c5f67bfee00cd58ed9792166",
+   "input_hash": "60a8242795dc5e4110ee7cdf5aa00c15345da5810b7faf85fee698f1161c5abb",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 13,
+  "timing_ms": 14,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M98200KRGJ37ZDKJD0C4F40W",
+  "run_id": "run_01M98299P4J4H5FH6YZ4WJA5Q2",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E113",
@@ -4902,7 +4902,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.91917091,
+      "confidence": 0.92667114,
       "problem": null
      },
      "submittal": {
@@ -5154,7 +5154,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.9171807900000001,
+      "confidence": 0.9194268800000001,
       "problem": null
      },
      "submittal": {
@@ -5280,7 +5280,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.95666168,
+      "confidence": 0.96934738,
       "problem": null
      },
      "submittal": {
@@ -5343,7 +5343,7 @@
        "source": null,
        "method": "ocr"
       },
-      "confidence": 0.3114119,
+      "confidence": 0.32760979,
       "problem": null
      },
      "submittal": {
@@ -5765,7 +5765,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M98200M256T1R9ZR43EY1HEX",
+  "run_id": "run_01M98299PFHFC6YTXK4E10P71Z",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E113",
@@ -6072,7 +6072,7 @@
    "inputs": [
     {
      "name": "assessment_input_hash",
-     "value": "6226f860cba2de10028cef1f2fb15634509fbda9c5f67bfee00cd58ed9792166",
+     "value": "60a8242795dc5e4110ee7cdf5aa00c15345da5810b7faf85fee698f1161c5abb",
      "source": "readiness",
      "evidence": [
       {
@@ -6085,7 +6085,7 @@
        "row": null,
        "column": null,
        "locator": null,
-       "quote": "6226f860cba2de10028cef1f2fb15634509fbda9c5f67bfee00cd58ed9792166",
+       "quote": "60a8242795dc5e4110ee7cdf5aa00c15345da5810b7faf85fee698f1161c5abb",
        "source": "records and policy",
        "method": null
       }
@@ -6282,7 +6282,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 9,
+  "timing_ms": 10,
   "warnings": [
    "Quote OFFER-4892 was valid until 4 June 2026, so its lead time is no longer confirmed."
   ]

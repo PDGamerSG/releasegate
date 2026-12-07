@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981X6DXWVK496VGB736CQT5",
+  "run_id": "run_01M982A1EMK48M5G17RZYMP82K",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWGR-A",
@@ -3873,13 +3873,13 @@
    "policy_source": "policies/alpha.yaml"
   },
   "model_usage": [],
-  "timing_ms": 11,
+  "timing_ms": 12,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981X6E7N02MN3B316WR9D5D",
+  "run_id": "run_01M982A1EXDK3FCDPQH1YDN7Z4",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWGR-A",
@@ -6565,7 +6565,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981X6EFKY6J2FBEF64Y2VEH",
+  "run_id": "run_01M982A1F6FAWGJYG7CQYPEYHC",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "SWGR-A",
@@ -7082,7 +7082,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 7,
+  "timing_ms": 8,
   "warnings": [
    "Quote Q-SG-2231 was valid until 10 July 2026, so its lead time is no longer confirmed."
   ]

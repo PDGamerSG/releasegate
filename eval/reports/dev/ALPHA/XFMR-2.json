@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M981XACVZKX090VSNW0MV03J",
+  "run_id": "run_01M982A5R7JJQ7G8365RJ6Z67W",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "XFMR-2",
@@ -2974,13 +2974,13 @@
    "policy_source": "policies/alpha.yaml"
   },
   "model_usage": [],
-  "timing_ms": 7,
+  "timing_ms": 8,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M981XAD0H20RXD4BC2RGKF0M",
+  "run_id": "run_01M982A5REK5P6S98R36Q51EW1",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "XFMR-2",
@@ -4932,7 +4932,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M981XAD5SFWE4HR19F7SF5RG",
+  "run_id": "run_01M982A5RN4AYG56ZQRMAW6TTJ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "ALPHA",
   "package_id": "XFMR-2",
@@ -5676,7 +5676,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 4,
+  "timing_ms": 6,
   "warnings": [
    "Transit assumed from policy (10 days); the quote does not state it.",
    "Quote Q-7731 was valid until 27 July 2026, so its lead time is no longer confirmed."
