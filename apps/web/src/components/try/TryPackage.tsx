@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ManualEntries, type EditableEntry } from "@/components/try/ManualEntries";
+import { SamplePicker, type SamplePackage } from "@/components/try/SamplePicker";
 import { ButtonArrow } from "@/components/ui/ButtonArrow";
 import { API_URL } from "@/lib/api";
 import { manualDocument } from "@/lib/manualEntry";
@@ -14,7 +15,8 @@ import type { RuleStatus } from "@/lib/releasegate/envelope";
   Upload a package's files to POST /v1/assess and show what the engine decided:
   the decision, each failing or unresolved rule with its verbatim citations, the
   hand-offs, the release window, the drafts and the files that could not be read.
-  The API runs the same assess_package the MCP server serves.
+  The API runs the same assess_package the MCP server serves. A visitor with no
+  documents can load a synthetic sample package into the same file list.
 */
 
 const PROJECTS = ["ALPHA", "BETA", "GAMMA", "DELTA", "EPSILON", "ZETA"];
@@ -104,6 +106,16 @@ function where(e: Evidence, file: FileReport | undefined): string {
   return doc;
 }
 
+function size(bytes: number): string {
+  return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+}
+
+/* Later picks replace an earlier file of the same name, so a corrected revision can be swapped in. */
+function mergeFiles(current: File[], added: File[]): File[] {
+  const names = new Set(added.map((file) => file.name));
+  return [...current.filter((file) => !names.has(file.name)), ...added];
+}
+
 function ManualTag() {
   return (
     <span className="whitespace-nowrap rounded-full border border-line bg-bg px-2 py-0.5 text-[12px] font-medium text-text-2">
@@ -118,10 +130,19 @@ export function TryPackage() {
   const [packageType, setPackageType] = useState("");
   const [asOf, setAsOf] = useState("");
   const [files, setFiles] = useState<File[]>([]);
+  const [sample, setSample] = useState<{ label: string; names: Set<string> } | null>(null);
   const [entries, setEntries] = useState<EditableEntry[]>([]);
   const [busy, setBusy] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [run, setRun] = useState<AssessmentRun | null>(null);
+
+  useEffect(() => {
+    if (!busy) return;
+    const started = Date.now();
+    const timer = setInterval(() => setElapsed(Math.round((Date.now() - started) / 1000)), 1000);
+    return () => clearInterval(timer);
+  }, [busy]);
 
   if (!API_URL) {
     return (
@@ -147,6 +168,7 @@ export function TryPackage() {
     form.set("as_of", asOf || today());
     if (packageType) form.set("package_type", packageType);
     for (const f of files) form.append("files", f, f.name);
+    if (sample && files.some((f) => sample.names.has(f.name))) form.set("synthetic_data", "true");
 
     const uploadedNames = new Set(files.map((file) => file.name));
     const manualNames = new Set<string>();
@@ -169,6 +191,7 @@ export function TryPackage() {
       return;
     }
 
+    setElapsed(0);
     setBusy(true);
     try {
       const response = await fetch(`${API_URL}/v1/assess`, { method: "POST", body: form });
@@ -189,6 +212,16 @@ export function TryPackage() {
     } finally {
       setBusy(false);
     }
+  }
+
+  function loadSample(loaded: SamplePackage, sampleFiles: File[]) {
+    setProject(loaded.project_id);
+    setPkg(loaded.package_id);
+    setPackageType("");
+    setFiles(sampleFiles);
+    setSample({ label: `${loaded.project_id} / ${loaded.package_id}`, names: new Set(sampleFiles.map((f) => f.name)) });
+    setError(null);
+    setRun(null);
   }
 
   return (
@@ -223,24 +256,69 @@ export function TryPackage() {
           Decide as of (today when empty)
           <input type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} className="h-10 rounded-lg border border-line bg-bg px-3 text-[14px] text-text" />
         </label>
+        <SamplePicker disabled={busy} onLoad={loadSample} />
         <label className="grid gap-1.5 text-[13px] text-text-2 md:col-span-4">
-          Files: PDF, .eml or .msg, .xlsx or .csv, .xer or .xml.
+          Files: PDF, .eml or .msg, .xlsx or .csv, .xer or .xml. Choosing more adds to the list.
           <input
             type="file"
             multiple
             accept={ACCEPT}
-            onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
+            onChange={(e) => {
+              const picked = Array.from(e.target.files ?? []);
+              setFiles((current) => mergeFiles(current, picked));
+              e.target.value = "";
+            }}
             className="rounded-lg border border-dashed border-line bg-bg p-4 text-[14px] text-text file:mr-4 file:rounded-full file:border-0 file:bg-surface file:px-4 file:py-1.5 file:text-text"
           />
         </label>
+        {files.length > 0 && (
+          <div className="md:col-span-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <p className="text-[13px] text-text-2">
+                {files.length} file{files.length === 1 ? "" : "s"} to send
+                {sample && files.some((f) => sample.names.has(f.name)) ? ` · synthetic sample ${sample.label}` : ""}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setFiles([]);
+                  setSample(null);
+                }}
+                className="text-[12.5px] text-text-3 underline underline-offset-2 hover:text-text"
+              >
+                Clear all
+              </button>
+            </div>
+            <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
+              {files.map((file) => (
+                <li key={file.name} className="flex items-center justify-between gap-3 rounded-lg border border-line bg-bg px-3 py-1.5 text-[13px]">
+                  <span className="min-w-0 truncate font-mono text-text" title={file.name}>
+                    {file.name}
+                  </span>
+                  <span className="flex shrink-0 items-center gap-3 text-text-3">
+                    {size(file.size)}
+                    <button
+                      type="button"
+                      aria-label={`Remove ${file.name}`}
+                      onClick={() => setFiles((current) => current.filter((f) => f.name !== file.name))}
+                      className="rounded px-1.5 py-0.5 text-text-2 hover:bg-surface hover:text-text"
+                    >
+                      Remove
+                    </button>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <ManualEntries entries={entries} onChange={setEntries} />
         <div className="flex flex-wrap items-center gap-4 md:col-span-4">
           <button type="submit" disabled={busy} className="btn btn-primary btn-lg disabled:opacity-60">
-            {busy ? "Reading and deciding…" : "Decide release"}
+            {busy ? `Reading and deciding… ${elapsed} s` : "Decide release"}
             <ButtonArrow />
           </button>
           <p className="text-[12.5px] text-text-3">
-            {files.length > 0 ? `${files.length} file${files.length === 1 ? "" : "s"} selected. ` : ""}Uploads and manual entries share a 100-file, 60 MB limit. Scans are read by OCR and can take longer.
+            Uploads and manual entries share a 100-file, 60 MB limit. Scans are read by OCR and can take longer.
           </p>
         </div>
       </form>
