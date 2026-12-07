@@ -40,7 +40,7 @@ Use any of these four paths to ask *"What changed, can I release it, and which p
    ```text
    [approved] PO Rev 0 to Rev 2 match the approved 3200 A submittal
      decision: READY  (expected ready)  model cost: $0.0000
-     release window: latest 2026-12-16, slack 9 days
+     release window: Provisional deadline 16 December 2026 for SWGR-A. Quote Q-SG-2231 was valid until 10 July 2026, so its lead time is no longer confirmed.
    [changed] PO Rev 3 raises the rating to 4000 A after approval
      decision: BLOCKED  (expected blocked)  time: 749 ms  model cost: $0.0000
      R5 fail: Main bus ampacity changed from 3200 A to 4000 A by PO Rev 3 after the 2026-08-14 approval; ...

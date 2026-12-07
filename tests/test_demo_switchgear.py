@@ -22,6 +22,7 @@ def test_the_switchgear_demo_gets_every_decision_it_promises(tmp_path: Path) -> 
     )
     assert run.returncode == 0, run.stdout + run.stderr
     assert "3/3 decisions as expected" in run.stdout
+    assert "Provisional deadline 16 December 2026" in run.stdout
     results = json.loads(out.read_text(encoding="utf-8"))
     assert {k: v["decision"] for k, v in results.items()} == {
         "approved": "ready",
