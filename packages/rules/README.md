@@ -324,7 +324,7 @@ The envelope:
 - `result.rules_registered`, `result.confidence_signals`, `result.input_hash` (sha256 of the canonical records, policy and supplied outputs) and `result.policy_source` are included too.
 - `synthetic_data` is true when the records or the policy are synthetic. No model is called, so `model_usage` is empty. The same inputs give the same envelope apart from `run_id` and `timing_ms`, which is what `releasegate_core.replay` checks.
 
-The MCP tool `check_release_readiness` and `POST /v1/readiness` take a `PackageRecords` snapshot and load the project's policy from `policies/`.
+Use MCP `assess_package` or `POST /v1/assess` to run the rules on server-ingested source files. The standalone MCP `check_release_readiness` and `POST /v1/readiness` accept caller snapshots and ask for the original files so the server can verify their citations.
 
 ### Decision (`decision.py`)
 

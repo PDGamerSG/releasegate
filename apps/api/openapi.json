@@ -6531,7 +6531,7 @@
     },
     "/v1/readiness": {
       "post": {
-        "description": "Takes a `PackageRecords` snapshot of one package. Runs tools 2 to 5 and the release rules R1 to R10 under the project's policy and returns the `check_release_readiness` envelope: `blocked` lists every failing rule, `needs_human` names the role, evidence and question for each unresolved rule, `ready_partial` states the released scope, and `ready` appears only when every rule passes with cited evidence. `result.proof_trace` holds each rule's results.",
+        "description": "Takes a caller-supplied `PackageRecords` snapshot and returns a `needs_human` envelope requesting the original files. Submit the files to `POST /v1/assess` for server-side ingestion and a readiness verdict.",
         "operationId": "readiness_v1_readiness_post",
         "requestBody": {
           "content": {
@@ -6577,7 +6577,7 @@
             "description": "Server error"
           }
         },
-        "summary": "Decide whether one package may be released to manufacture",
+        "summary": "Check whether a submitted readiness snapshot can be verified",
         "tags": [
           "readiness"
         ]

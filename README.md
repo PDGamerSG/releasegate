@@ -68,7 +68,7 @@ A package is decided under its project's policy in [`policies/`](policies). Uplo
 | Capability | Status | Where |
 |---|---|---|
 | Read PDFs (text layer and Tesseract OCR), emails, spreadsheets, P6 and MS Project schedules, with cited values | Live | `assess_package`, `ingest_documents`, `/try` |
-| Release decision from files: controlling revisions, configuration match, signer authority, review notes, rules R1 to R10 | Live | `assess_package`, `check_release_readiness`, `POST /v1/assess` |
+| Release decision from files: controlling revisions, configuration match, signer authority, review notes, rules R1 to R10 | Live | `assess_package`, `POST /v1/assess` |
 | Release window and priority ranking | Live | `compute_release_window`, `rank_release_priority`, `POST /v1/assess` |
 | Cited drafts (resubmittal, approval request, RFI, release letter) for a person to send | Live | `draft_actions`, `/drafts` |
 | Release board, package review, evidence viewer, calendar, analytics | Live, on the engine's own output for synthetic Project Alpha | `/board`, `/packages/swgr-a` |
@@ -122,7 +122,7 @@ flowchart TB
   mcp --> evidence_db
 ```
 
-The web app in this checkout reads engine exports for Project Alpha. The graph view queries Neo4j through the REST API and falls back to a bundled snapshot. MCP clients can decide a package from its files in one call with `assess_package`, or call the document, readiness and scheduling tools one at a time. See the [architecture specification](docs/SPEC.md#10-architecture) and [MCP tool reference](apps/mcp/README.md#tools).
+The web app in this checkout reads engine exports for Project Alpha. The graph view queries Neo4j through the REST API and falls back to a bundled snapshot. MCP clients call `assess_package` for a readiness verdict from source files and can also call the document and scheduling tools individually. The snapshot-only readiness endpoint and tool ask for the original files. See the [architecture specification](docs/SPEC.md#10-architecture) and [MCP tool reference](apps/mcp/README.md#tools).
 
 ## Screenshots
 
