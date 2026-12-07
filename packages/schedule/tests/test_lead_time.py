@@ -28,7 +28,7 @@ from releasegate_core.lead_time import (
     PackageRef,
 )
 from releasegate_core.records import Grounded, PackageRecords, Quote
-from releasegate_schedule.lead_time import LeadTimeInputError, estimate_lead_time
+from releasegate_schedule.lead_time import LeadTimeInputError, back_test, estimate_lead_time
 
 from .conftest import AS_OF, quote
 
@@ -466,6 +466,31 @@ def test_the_method_is_stated() -> None:
     result = estimate(packages(FIVE))
     assert "nearest rank" in result.method
     assert result.as_of == datetime(2026, 12, 7, 3, 30, tzinfo=UTC)
+
+
+# --- back-test ---------------------------------------------------------------------------
+
+
+def test_the_back_test_checks_each_quote_against_the_others() -> None:
+    leads = [("30", "36"), ("32", "38"), ("34", "40"), ("36", "42"), ("38", "44"), ("40", "60")]
+    report = back_test(LeadTimeRequest(records=packages(leads), as_of=AS_OF))
+    (group,) = report.groups
+    assert group.quotes == 6
+    # The first quote has the shortest offer and the last has the longest, so neither
+    # falls inside a range built from the other five. The four in between do.
+    assert group.inside == 4
+    # Only the 60-week quote is longer than the others' plan_for.
+    assert group.within_plan == 5
+    # Five others: (5 - 1) / (5 + 1), rounded down.
+    assert group.expected_inside_floor == 0.66
+    assert (report.quotes, report.inside, report.within_plan) == (6, 4, 5)
+    assert report.synthetic_data is True
+
+
+def test_the_back_test_leaves_out_bases_with_too_few_quotes() -> None:
+    report = back_test(LeadTimeRequest(records=packages(FIVE), as_of=AS_OF))
+    assert report.groups == []
+    assert report.quotes == 0
 
 
 # --- properties --------------------------------------------------------------------------
