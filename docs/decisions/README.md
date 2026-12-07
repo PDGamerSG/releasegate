@@ -56,3 +56,4 @@ The cases or measurements that will show the decision was right, or wrong.
 | [0011](0011-executive-brief.md) | Weekly executive release brief | Accepted |
 | [0012](0012-release-evidence-packet.md) | Release evidence packet | Accepted |
 | [0013](0013-ocr-tesseract.md) | OCR through Tesseract, not PaddleOCR | Accepted |
+| [0014](0014-private-model-provider.md) | A local model provider through Ollama | Accepted |

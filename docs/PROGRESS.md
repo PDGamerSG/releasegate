@@ -6,6 +6,8 @@ This file is the memory between working sessions. Read it first in every session
 
 8 December 2026 (IST). Kaya extended the Round 1 deadline to **Tuesday 8 December 2026, 23:59** ([Devpost update](https://kaya-ai-grand-challenge.devpost.com/updates)). #77 (judge review fixes) is merged. Work on this day follows [`research/feature_research_2026-12-08.md`](../research/feature_research_2026-12-08.md), one pull request per item.
 
+8 December 2026, RG-111 on `feat/private-provider`. `RG_LLM_PROVIDER=ollama` sends the fallback extraction to an open-weight model served by Ollama, and the Claude API is never contacted. Checked live on a laptop with `granite4:micro` (2.1 GB, Apache-2.0): the synthetic quote probe got its lead time and clock start back as `model_extracted` citations in 1.4 s at $0, and an ungrounded span on a purchase order probe was dropped ([ADR 0014](decisions/0014-private-model-provider.md)).
+
 8 December 2026, RG-207 on `feat/try-sample-packages`. `/try` offers the synthetic packages of Projects Alpha, Beta and Gamma through `GET /v1/samples`. Loading one fills the upload list, each file can be removed, and later picks add to the list. Checked in a browser against a local API: SWGR-A with all 18 files is `blocked` on R5 in 29 s (the scanned copy is read by OCR), and without PO Rev 3 and the scanned copy it is `ready` in 0.8 s.
 
 7 December 2026, judge follow-up on `fix/release-letter-gate`. Release letters require an assessment of the source files, a release verdict and a firm window for the same inputs. Conflicting on-site dates produce provisional windows with a cited scheduler hand-off. `releasegate check` exits 0 for `ready` with a firm window.
