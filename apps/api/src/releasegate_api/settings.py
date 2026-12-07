@@ -43,6 +43,11 @@ class ApiSettings(CoreSettings, GraphSettings):
         description="Folder of per-project release policies, one <project>.yaml each. "
         "POST /v1/readiness decides under the policy of the records' project.",
     )
+    corpus_dir: Path = Field(
+        default=Path("data/synthetic"),
+        description="Folder of the synthetic projects. GET /v1/samples offers their "
+        "packages to the sandbox.",
+    )
     readiness_timeout_s: int = Field(
         default=3,
         ge=1,

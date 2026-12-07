@@ -749,3 +749,8 @@ Add items here as they are taken from [`EXPANSION.md`](EXPANSION.md), using the 
   - Branch: `feat/release-evidence-packet` · Depends on RG-204 and RG-065 (partial)
   - Includes JSON, printable HTML, MCP and tests of the supplied-verdict export.
   - Done when: the packet keeps the verdict, digest, citation locations and quotes, required hand-offs and optional matching controlling revisions. Document versions stay distinct and a later supplied verdict marks the packet superseded. The preview defaults to off. Live freshness and replay remain part of the stored-verdict work. See [ADR 0012](decisions/0012-release-evidence-packet.md).
+
+- [x] **RG-207 · Sample packages in the sandbox**
+  - Branch: `feat/try-sample-packages` · Depends on the `/try` sandbox and `POST /v1/assess`
+  - Commits (3): sample list and file routes with OpenAPI and tests · sample picker and removable file list on `/try` · docs
+  - Done when: a visitor with no documents loads a synthetic package of Project Alpha, Beta or Gamma into the sandbox in one click, removes or adds files, and gets the decision from `POST /v1/assess`; the API serves only files named in a project's manifest whose bytes match its sha256; and neither the list nor the page states an expected decision.
