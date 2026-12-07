@@ -10,6 +10,7 @@ from datetime import date
 from pathlib import Path
 
 import pytest
+from pymupdf import open as open_pdf
 
 from scripts.demo_switchgear import ALPHA, AS_OF, ROOT, SCANNED_COPY, VARIANTS
 
@@ -74,6 +75,37 @@ def test_partial_release_produces_json_and_exits_one() -> None:
     assert payload["readiness"]["schema"] == "releasegate/1.0"
     assert payload["window"] is not None
     assert payload["drafts"] is not None
+
+
+@pytest.mark.parametrize("explicit", [False, True])
+def test_owner_furnished_order_requires_owner_approval(tmp_path: Path, explicit: bool) -> None:
+    folder = tmp_path / "SWGR-A"
+    shutil.copytree(
+        ALPHA / folder.name, folder, ignore=shutil.ignore_patterns("*rev3*", SCANNED_COPY)
+    )
+    shutil.copytree(ALPHA / "project", tmp_path / "project")
+    args = ["--as-of", AS_OF, "--json", "--synthetic-data"]
+    if explicit:
+        args.append("--owner-furnished")
+    else:
+        order = next(folder.glob("*rev2.pdf"))
+        with open_pdf(order) as pdf:
+            pdf[0].insert_text((60, 750), "OFCI - Owner Furnished Contractor Installed")
+            new_bytes = pdf.tobytes()
+        order.write_bytes(new_bytes)
+
+    result = _check(folder, *args)
+
+    assert result.returncode == 1, (result.stderr, result.stdout[:300])
+    out = json.loads(result.stdout)
+    assert out["synthetic_data"] is True
+    assert out["decision"] == "blocked"
+    assert any(f["code"] == "R6.role_missing" for f in out["readiness"]["findings"])
+    assert any(h["role"] == "owner_representative" for h in out["readiness"]["handoffs"])
+    if not explicit:
+        assert "owner-furnished" in out["summary"]
+        evidence = [e for f in out["readiness"]["findings"] for e in f["evidence"]]
+        assert any(e.get("bbox") and "OFCI - Owner Furnished" in e["quote"] for e in evidence)
 
 
 def test_as_of_defaults_to_today() -> None:

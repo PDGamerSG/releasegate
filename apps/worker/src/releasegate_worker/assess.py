@@ -18,6 +18,7 @@ is the readiness envelope's status, and only rule R1 to R10 results produce it.
 
 from __future__ import annotations
 
+import re
 import time
 from datetime import datetime
 
@@ -25,18 +26,37 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from releasegate_actions.engine import DraftInputError, draft_actions
 from releasegate_core.drafts import DraftRequest
-from releasegate_core.enums import EnvelopeStatus, PackageType
+from releasegate_core.enums import (
+    DocType,
+    EnvelopeStatus,
+    ExtractionMethod,
+    PackageType,
+    RuleStatus,
+)
 from releasegate_core.envelope import Envelope, ModelUsage
+from releasegate_core.evidence import Evidence, Finding
 from releasegate_core.ids import IdPrefix, new_id
 from releasegate_core.policy import Policy
 from releasegate_core.records import ExtractionIssue, PackageRecords
 from releasegate_docai.classify import Classifier
-from releasegate_docai.ingest import InputFile, ingest_documents
+from releasegate_docai.ingest import (
+    DEFAULT_READERS,
+    Extracted,
+    InputFile,
+    ReadContext,
+    Reader,
+    ingest_envelope,
+    ingest_package,
+)
 from releasegate_docai.ingest.pipeline import FileReport, UnknownDocument
+from releasegate_docai.pages import read_pdf
 from releasegate_rules.configuration import configuration_envelope, match_configuration
 from releasegate_rules.controlling import resolve_controlling_records
 from releasegate_rules.readiness import check_release_readiness
 from releasegate_schedule.window import WindowInputError, compute_release_window
+
+_OWNER_FURNISHED = re.compile(r"\b(?:OFCI|owner[\s-]+furnished)\b", re.IGNORECASE)
+_FURNISHING_DOCUMENTS = (DocType.PURCHASE_ORDER, DocType.SUBMITTAL, DocType.QUOTE)
 
 
 class _Model(BaseModel):
@@ -101,6 +121,59 @@ def decide_records(records: PackageRecords, policy: Policy) -> PackageVerdicts:
     )
 
 
+def _furnishing_reader(citations: dict[str, Evidence]) -> Reader:
+    def read(data: bytes, context: ReadContext) -> Extracted:
+        for page in read_pdf(data):
+            for line in page.lines():
+                printed = " ".join(word.text for word in line)
+                if _OWNER_FURNISHED.search(printed):
+                    citations[context.doc_id] = Evidence(
+                        doc_id=context.doc_id,
+                        sha256=context.sha256,
+                        page=page.number,
+                        bbox=(
+                            min(w.bbox[0] for w in line),
+                            min(w.bbox[1] for w in line),
+                            max(w.bbox[2] for w in line),
+                            max(w.bbox[3] for w in line),
+                        ),
+                        quote=printed,
+                        method=(
+                            ExtractionMethod.OCR
+                            if page.source == "ocr"
+                            else ExtractionMethod.NATIVE_TEXT
+                        ),
+                    )
+                    return Extracted()
+        return Extracted()
+
+    return Reader("owner_furnished", read)
+
+
+def _furnishing_finding(records: PackageRecords, citations: dict[str, Evidence]) -> Finding | None:
+    # Ingestion has scoped the orders and submittals to the package. Shared quotes
+    # need a matching printed tag before they can set the package flag.
+    package = re.sub(r"[^A-Z0-9]", "", records.package_id.upper())
+    documents = {r.doc_id for r in (*records.po_revisions, *records.submittal_revisions)}
+    documents.update(
+        q.doc_id
+        for q in records.quotes
+        if q.package_tag is not None
+        and re.sub(r"[^A-Z0-9]", "", q.package_tag.value.upper()) == package
+    )
+    evidence = [citation for doc_id, citation in citations.items() if doc_id in documents]
+    if not evidence:
+        return None
+    return Finding(
+        rule="owner_furnished",
+        status=RuleStatus.PASS,
+        code="owner_furnished_from_files",
+        detail="The package is treated as owner-furnished because its source documents say OFCI "
+        "or owner-furnished.",
+        evidence=evidence,
+    )
+
+
 def assess_package(
     files: list[InputFile],
     *,
@@ -111,6 +184,7 @@ def assess_package(
     package_type: PackageType | None = None,
     classifier: Classifier | None = None,
     synthetic_data: bool = False,
+    owner_furnished: bool | None = None,
 ) -> PackageAssessment:
     """Ingest ``files`` and decide the package under ``policy``.
 
@@ -121,7 +195,13 @@ def assess_package(
     if policy.project_id != project_id.strip().upper():
         raise ValueError(f"The policy is for project {policy.project_id}, not {project_id!r}.")
     started = time.perf_counter()
-    ingested = ingest_documents(
+    citations: dict[str, Evidence] = {}
+    readers = DEFAULT_READERS.copy()
+    if owner_furnished is None:
+        reader = _furnishing_reader(citations)
+        for doc_type in _FURNISHING_DOCUMENTS:
+            readers[doc_type] = (*readers[doc_type], reader)
+    ingested = ingest_package(
         files,
         project_id=project_id,
         package_id=package_id,
@@ -129,19 +209,34 @@ def assess_package(
         package_type=package_type,
         classifier=classifier,
         synthetic_data=synthetic_data,
+        readers=readers,
+        owner_furnished=owner_furnished is True,
     )
-    records = ingested.result.records
+    records = ingested.records
+    furnishing = _furnishing_finding(records, citations)
+    if furnishing is not None:
+        records = records.model_copy(update={"owner_furnished": True})
+        ingested = ingested.model_copy(update={"records": records})
+    intake = ingest_envelope(
+        ingested, run_id=new_id(IdPrefix.RUN), timing_ms=int((time.perf_counter() - started) * 1000)
+    )
     verdicts = decide_records(records, policy)
-    envelopes = [
-        e for e in (verdicts.readiness, verdicts.configuration, verdicts.window) if e is not None
-    ]
+    readiness = verdicts.readiness
+    if furnishing is not None:
+        readiness = readiness.model_copy(
+            update={
+                "summary": f"{readiness.summary} {furnishing.detail}",
+                "findings": [*readiness.findings, furnishing],
+            }
+        )
+    envelopes = [e for e in (readiness, verdicts.configuration, verdicts.window) if e is not None]
     drafts: Envelope | None = None
     drafts_error: str | None = None
     try:
         drafts = draft_actions(DraftRequest(envelopes=envelopes))
     except DraftInputError as error:
         drafts_error = str(error)
-    usage = list(ingested.result.model_usage) + [
+    usage = list(ingested.model_usage) + [
         u for e in (*envelopes, drafts) if e is not None for u in e.model_usage
     ]
     return PackageAssessment(
@@ -150,13 +245,13 @@ def assess_package(
         package_id=records.package_id,
         package_type=records.package_type.value,
         as_of=records.as_of,
-        decision=verdicts.readiness.status,
-        summary=verdicts.readiness.summary,
-        ingest=ingested.envelope,
-        files=list(ingested.result.files),
-        unknown=list(ingested.result.unknown),
-        issues=list(ingested.result.issues),
-        readiness=verdicts.readiness,
+        decision=readiness.status,
+        summary=readiness.summary,
+        ingest=intake,
+        files=list(ingested.files),
+        unknown=list(ingested.unknown),
+        issues=list(ingested.issues),
+        readiness=readiness,
         configuration=verdicts.configuration,
         window=verdicts.window,
         window_error=verdicts.window_error,

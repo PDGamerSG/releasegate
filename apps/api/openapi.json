@@ -312,6 +312,18 @@
             "title": "Files",
             "type": "array"
           },
+          "owner_furnished": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "OFCI flag. When omitted, use the package documents.",
+            "title": "Owner Furnished"
+          },
           "package_id": {
             "maxLength": 64,
             "minLength": 1,

@@ -63,6 +63,15 @@ def test_without_the_review_it_hands_off_to_a_person(server: MCPServer) -> None:
     assert out["readiness"]["handoffs"]
 
 
+def test_owner_furnished_assessment_requires_owner_approval(server: MCPServer) -> None:
+    result = call(server, "assess_package", _arguments(_files("rev3"), owner_furnished=True))
+    assert not result.is_error, result.content
+    out = result.structured_content
+    assert out is not None
+    assert out["decision"] == "blocked"
+    assert any(f["code"] == "R6.role_missing" for f in out["readiness"]["findings"])
+
+
 def test_a_project_with_no_policy_is_refused(server: MCPServer) -> None:
     result = call(server, "assess_package", _arguments(_files("rev3"), project_id="OMEGA"))
     assert "No release policy" in error_text(result)

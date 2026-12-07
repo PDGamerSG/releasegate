@@ -59,6 +59,8 @@ Use any of these four paths to ask *"What changed, can I release it, and which p
    The script sends the files unchanged, except that it leaves out the scanned duplicate of submittal Rev B (the native copy is sent), and exits 1 if any decision differs. A test runs it in CI.
 4. **From your own agent.** Call the MCP tool `assess_package` (or `POST /v1/assess`) with `project_id`, `package_id`, `as_of` and the files. It returns the decision and the `releasegate/1.0` envelopes for ingestion, readiness, configuration match, release window and drafts. To use the hosted MCP endpoint, ask the team for a bearer token; or run `docker compose -f deploy/docker-compose.yml up` and use `http://localhost:8001/mcp` with the local development token (see [Quick start](#quick-start)).
 
+   Set `owner_furnished` for OFCI equipment (`--owner-furnished` with `releasegate check`). If omitted, the assessment looks for OFCI or owner-furnished wording in the package's purchase orders, submittals and tagged quotes and cites the wording it uses.
+
 A package is decided under its project's policy in [`policies/`](policies). Uploads for a project with no policy are refused rather than judged under a default.
 
 ### What is live, preview or planned

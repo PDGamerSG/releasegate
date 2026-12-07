@@ -450,6 +450,9 @@ def build_server(
         synthetic_data: Annotated[
             bool, Field(description="True when the files are synthetic test documents.")
         ] = False,
+        owner_furnished: Annotated[
+            bool | None, Field(description="OFCI flag. When omitted, use the package documents.")
+        ] = None,
     ) -> PackageAssessment:
         """Can this package be released to manufacture? One call from the files to the
         answer: reads and cites every file (tool 1), decides readiness under rules R1 to
@@ -481,6 +484,7 @@ def build_server(
                 package_type=package_type,
                 classifier=tools.classifier,
                 synthetic_data=synthetic_data,
+                owner_furnished=owner_furnished,
             )
         except PackageTypeError as error:
             raise ToolError(str(error)) from error

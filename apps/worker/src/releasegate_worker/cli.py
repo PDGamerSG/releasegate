@@ -89,6 +89,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     check.add_argument("--as-of", type=_as_of, help="ISO date or timestamp with a zone (today)")
     check.add_argument("--json", action="store_true", help="print the full assessment as JSON")
     check.add_argument("--package-type", type=PackageType, choices=list(PackageType))
+    check.add_argument(
+        "--owner-furnished",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="set the OFCI flag explicitly (otherwise use the package documents)",
+    )
     check.add_argument("--synthetic-data", action="store_true", help="mark copied synthetic files")
     args = parser.parse_args(argv)
     project_id = args.project_id.strip()
@@ -118,6 +124,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             policy=policy,
             package_type=args.package_type,
             synthetic_data=synthetic,
+            owner_furnished=args.owner_furnished,
         )
     except (OSError, ValueError) as error:
         check.error(str(error))
