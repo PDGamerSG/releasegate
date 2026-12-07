@@ -116,3 +116,19 @@ up:
 # Stop the whole stack (data volumes are kept)
 down:
     docker compose -f deploy/docker-compose.yml down
+
+# Build and start the stack with no route out: same ports, through one gateway
+offline:
+    docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.offline.yml up --build
+
+# Start the air-gapped stack, prove no container can reach outside, and decide a synthetic package
+offline-check *args:
+    scripts/offline_check.sh {{args}}
+
+# While online, download the local model (RG_MODEL_LOCAL) for the air-gapped stack
+offline-model:
+    docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.offline.yml --profile pull-model run --rm ollama-pull
+
+# Stop the air-gapped stack (data volumes are kept)
+offline-down:
+    docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.offline.yml --profile local-model down
