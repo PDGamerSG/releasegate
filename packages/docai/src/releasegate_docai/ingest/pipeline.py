@@ -35,9 +35,10 @@ import hashlib
 import logging
 import re
 import time
+from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import PurePath
 from typing import Annotated
 
@@ -100,6 +101,7 @@ TAG_WORDS: dict[str, PackageType] = {
 """Package tag words that name a package type, by industry convention."""
 
 _EMAIL_SUFFIXES = frozenset({".eml", ".msg"})
+_SCHEDULE_ROS_FIELD = "schedule.ros_date"
 _METHODS: dict[str, ExtractionMethod] = {
     ".eml": ExtractionMethod.EMAIL,
     ".msg": ExtractionMethod.EMAIL,
@@ -513,35 +515,61 @@ def _own_deposits(
     return kept
 
 
+def _schedule_key(activity: ScheduleActivity) -> tuple[bool, date, bool, str, int, str]:
+    ros = _grounded_value(activity.ros_date)
+    source = activity.name.evidence
+    # When the dates agree, prefer the row-based source (XER) over its XML export.
+    return (
+        ros is None,
+        ros or date.max,
+        source.row is None,
+        activity.doc_id,
+        source.row or 0,
+        source.locator or "",
+    )
+
+
 def _schedule(
     found: Sequence[ScheduleActivity], issues: list[ExtractionIssue]
 ) -> list[ScheduleActivity]:
-    """Activities from every schedule file, each activity code once.
-
-    The same schedule is often filed twice (a P6 XER and its Microsoft Project XML). An
-    activity whose code an earlier file already gave is left out, and each file that
-    repeats codes gets one issue naming how many and the file kept, so a person can see
-    which copy was read.
-    """
-    kept: dict[str, ScheduleActivity] = {}
-    repeated: dict[str, tuple[str, int]] = {}
+    """Keep one activity per code and cite conflicting required-on-site dates."""
+    groups: dict[str, list[ScheduleActivity]] = {}
     for activity in found:
-        first = kept.get(activity.activity_code)
-        if first is None:
-            kept[activity.activity_code] = activity
-        elif first.doc_id != activity.doc_id:
-            _, count = repeated.get(activity.doc_id, (first.doc_id, 0))
-            repeated[activity.doc_id] = (first.doc_id, count + 1)
-        else:
+        groups.setdefault(activity.activity_code, []).append(activity)
+    kept: list[ScheduleActivity] = []
+    repeated: Counter[tuple[str, str]] = Counter()
+    for code, copies in sorted(groups.items()):
+        ordered = sorted(copies, key=_schedule_key)
+        first, *others = ordered
+        kept.append(first)
+        dated = [ros for activity in ordered if (ros := activity.ros_date) is not None]
+        dates = sorted({ros.value for ros in dated})
+        if len(dates) > 1:
+            shown = ", ".join(day.isoformat() for day in dates)
             issues.append(
-                _issue(
-                    activity.doc_id,
-                    "schedule.activity_code",
-                    "duplicate",
-                    f"activity {activity.activity_code} is listed twice; the first is kept",
+                ExtractionIssue(
+                    doc_id=first.doc_id,
+                    field=_SCHEDULE_ROS_FIELD,
+                    reason="conflicting",
+                    detail=f"Activity {code} ({first.name.value}) has conflicting required-on-site "
+                    f"dates ({shown}). {dates[0].isoformat()} is used provisionally.",
+                    evidence=list(dict.fromkeys(ros.evidence for ros in dated)),
                 )
             )
-    for doc_id, (first_doc, count) in repeated.items():
+            continue
+        for activity in others:
+            if first.doc_id == activity.doc_id:
+                issues.append(
+                    _issue(
+                        activity.doc_id,
+                        "schedule.activity_code",
+                        "duplicate",
+                        f"activity {code} is listed more than once in this document",
+                    )
+                )
+            else:
+                repeated[activity.doc_id, first.doc_id] += 1
+    for (doc_id, first_doc), count in sorted(repeated.items()):
         issues.append(
             _issue(
                 doc_id,
@@ -550,7 +578,7 @@ def _schedule(
                 f"{count} activities are also in {first_doc}; that copy is used",
             )
         )
-    return list(kept.values())
+    return kept
 
 
 def _key(*values: str) -> tuple[str, ...]:
@@ -765,9 +793,9 @@ def _record_counts(result: IngestResult) -> dict[str, int]:
 def ingest_envelope(result: IngestResult, *, run_id: str, timing_ms: int = 0) -> Envelope:
     """The ``releasegate/1.0`` envelope of an ingestion run.
 
-    ``needs_human`` when any file could not be classified (a person must supply a
-    readable copy or say what it is); ``ok`` otherwise. Confidence is the share of
-    distinct files that were classified from their own text.
+    ``needs_human`` when a file could not be classified or schedule copies disagree on
+    a required-on-site date. Confidence is the share of distinct files classified from
+    their own text.
     """
     records = result.records
     distinct = [f for f in result.files if f.duplicate_of is None]
@@ -784,17 +812,42 @@ def ingest_envelope(result: IngestResult, *, run_id: str, timing_ms: int = 0) ->
         )
         for doc in result.unknown
     ]
-    handoff = None
-    status = EnvelopeStatus.OK
+    handoffs: list[Handoff] = []
     if result.unknown:
-        status = EnvelopeStatus.NEEDS_HUMAN
         names = ", ".join(doc.file_name for doc in result.unknown)
-        handoff = Handoff(
-            role=Role.DOCUMENT_CONTROLLER,
-            reason=f"{len(result.unknown)} file(s) could not be classified: {names}",
-            evidence_needed="A readable copy of each file (a native PDF or a clear rescan), "
-            "or a note saying what each document is.",
-            question=f"What are {names}, and is there a readable copy?",
+        handoffs.append(
+            Handoff(
+                role=Role.DOCUMENT_CONTROLLER,
+                reason=f"{len(result.unknown)} file(s) could not be classified: {names}",
+                evidence_needed="A readable copy of each file (a native PDF or a clear rescan), "
+                "or a note saying what each document is.",
+                question=f"What are {names}, and is there a readable copy?",
+            )
+        )
+    schedule_conflicts = [
+        issue
+        for issue in result.issues
+        if issue.field == _SCHEDULE_ROS_FIELD and issue.reason == "conflicting"
+    ]
+    for conflict in schedule_conflicts:
+        detail = conflict.detail or "Schedule copies disagree on a required-on-site date."
+        findings.append(
+            Finding(
+                rule="ingest.schedule",
+                status=RuleStatus.UNRESOLVED,
+                code="ingest.schedule_ros_conflict",
+                detail=detail,
+                evidence=conflict.evidence,
+            )
+        )
+        handoffs.append(
+            Handoff(
+                role=Role.SCHEDULER,
+                reason=detail,
+                evidence_needed="The current schedule export showing the governing "
+                "required-on-site date for the cited activity.",
+                rule="ingest.schedule",
+            )
         )
     read = ", ".join(f"{count} {kind.replace('_', ' ')}" for kind, count in sorted(counts.items()))
     summary = (
@@ -806,6 +859,10 @@ def ingest_envelope(result: IngestResult, *, run_id: str, timing_ms: int = 0) ->
         summary += f" {len(duplicates)} duplicate upload(s) were recognized by hash."
     if result.unknown:
         summary += f" {len(result.unknown)} file(s) need a person."
+    if schedule_conflicts:
+        summary += (
+            f" {len(schedule_conflicts)} required-on-site date conflict(s) need confirmation."
+        )
     return Envelope(
         tool=ToolName.INGEST_DOCUMENTS,
         run_id=run_id,
@@ -813,7 +870,7 @@ def ingest_envelope(result: IngestResult, *, run_id: str, timing_ms: int = 0) ->
         project_id=records.project_id,
         package_id=records.package_id,
         synthetic_data=records.synthetic_data,
-        status=status,
+        status=EnvelopeStatus.NEEDS_HUMAN if handoffs else EnvelopeStatus.OK,
         confidence=confidence,
         confidence_basis=[
             f"{len(classified)} of {len(distinct)} distinct files classified from their own text",
@@ -821,8 +878,8 @@ def ingest_envelope(result: IngestResult, *, run_id: str, timing_ms: int = 0) ->
         ],
         summary=summary,
         findings=findings,
-        handoff=handoff,
-        handoffs=[handoff] if handoff else [],
+        handoff=handoffs[0] if handoffs else None,
+        handoffs=handoffs,
         result={
             "package_type": records.package_type.value,
             "package_type_basis": result.package_type_basis,

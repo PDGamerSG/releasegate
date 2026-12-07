@@ -809,6 +809,13 @@
           "title": "Doc Id",
           "type": "string"
         },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
         "field": {
           "minLength": 1,
           "title": "Field",

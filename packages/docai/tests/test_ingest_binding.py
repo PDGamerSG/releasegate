@@ -11,7 +11,7 @@ import pytest
 from openpyxl import Workbook
 from reportlab.pdfgen.canvas import Canvas
 
-from releasegate_core.enums import EnvelopeStatus, ExtractionMethod
+from releasegate_core.enums import EnvelopeStatus, ExtractionMethod, Role
 from releasegate_core.policy import load_policy
 from releasegate_core.records import PoStatus
 from releasegate_docai.ingest import InputFile
@@ -315,3 +315,61 @@ def test_agreeing_po_scan_is_deduplicated(synthetic_policy: Path) -> None:
     (native,) = outcome.records.po_revisions
     assert native.revision.evidence.method is ExtractionMethod.NATIVE_TEXT
     assert any(i.field == "po_revision" and i.reason == "copy" for i in outcome.issues)
+
+
+def _schedule_export(day: str) -> bytes:
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC TEST DOCUMENT -->
+<Project xmlns="http://schemas.microsoft.com/project">
+ <Tasks><Task><UID>71</UID><ID>71</ID><Name>SWGR-47 Required on site</Name>
+ <Milestone>1</Milestone><ConstraintType>7</ConstraintType>
+ <ConstraintDate>{day}T08:00:00</ConstraintDate>
+ <Start>{day}T08:00:00</Start><Finish>{day}T08:00:00</Finish>
+ </Task></Tasks>
+</Project>""".encode()
+
+
+@pytest.mark.parametrize("earliest_first", [False, True], ids=["old-first", "current-first"])
+def test_conflicting_schedule_exports_keep_the_earliest_ros(
+    synthetic_policy: Path, earliest_first: bool
+) -> None:
+    days = ["2027-03-01", "2027-04-01"] if earliest_first else ["2027-04-01", "2027-03-01"]
+    quote = _pdf(
+        "QUOTATION",
+        [
+            ("Quote No.", "NQ-9447"),
+            ("Date", "29 Jul 2026"),
+            ("Equipment", "SWGR-47 - North annex switchgear"),
+            ("Valid until", "2027-10-30"),
+            ("Lead time", "10-14 calendar weeks after release to manufacture"),
+            ("Transit time", "10 calendar days"),
+        ],
+    )
+    outcome = _assess(
+        synthetic_policy,
+        InputFile("a-schedule.xml", _schedule_export(days[0])),
+        InputFile("order.pdf", _order()),
+        InputFile("drawing.pdf", _submittal()),
+        InputFile("supplier.pdf", quote),
+        InputFile("z-schedule.xml", _schedule_export(days[1])),
+    )
+    assert outcome.window is not None
+    assert outcome.window.result is not None
+    assert outcome.window.result["latest_release"] == "2026-10-30"
+    assert outcome.records is not None
+    (activity,) = outcome.records.schedule_activities
+    assert activity.ros_date is not None
+    assert activity.ros_date.value == date(2027, 3, 1)
+
+    (conflict,) = [i for i in outcome.issues if i.field == "schedule.ros_date"]
+    assert conflict.reason == "conflicting"
+    assert {e.quote for e in conflict.evidence} == {f"{day}T08:00:00" for day in days}
+    assert all(e.locator == "Task[UID=71]/ConstraintDate" for e in conflict.evidence)
+    assert {(e.doc_id, e.sha256) for e in conflict.evidence} == {
+        (f.doc_id, f.sha256) for f in outcome.files if f.file_name.endswith(".xml")
+    }
+    (finding,) = outcome.ingest.findings
+    assert finding.evidence == conflict.evidence
+    assert outcome.ingest.status is EnvelopeStatus.NEEDS_HUMAN
+    assert outcome.ingest.handoff is not None
+    assert outcome.ingest.handoff.role is Role.SCHEDULER

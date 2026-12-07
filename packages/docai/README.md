@@ -158,6 +158,8 @@ Each reader below finds facts by their wording, keeps only what the document pri
 
 The package type comes from the caller, else from the package tag, else from the attribute catalogs the orders and submittals matched; when none settles it, `PackageTypeError` is raised rather than a guess. Ingesting the same files twice gives identical records. Nothing here logs document contents.
 
+When schedule exports give an activity ID different required-on-site dates, ingestion keeps the earliest date for planning. Its unresolved finding cites the dates in the exports and asks the scheduler to confirm the governing date.
+
 ```bash
 uv run python -m releasegate_docai.ingest data/synthetic/ALPHA/SWGR-A \
   --project ALPHA --package SWGR-A --as-of 2026-12-07

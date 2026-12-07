@@ -114,6 +114,8 @@ class ExtractionIssue(_Record):
     """For example ``not_grounded``, ``ambiguous``, ``unreadable`` or ``low_confidence``."""
     detail: str | None = None
     page: Annotated[int, Field(ge=1)] | None = None
+    evidence: list[Evidence] = Field(default_factory=list[Evidence], exclude_if=lambda v: not v)
+    """Source readings behind a reported conflict, when available."""
 
 
 class PoLine(_Record):
