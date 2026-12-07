@@ -38,7 +38,7 @@ from releasegate_core.envelope import Envelope
 from releasegate_core.evidence import Evidence, Finding, Handoff
 from releasegate_core.ids import IdPrefix, new_id
 from releasegate_core.priority import PriorityResult, PriorityRow, PrioritySource
-from releasegate_core.release_window import ReleaseWindowResult
+from releasegate_core.release_window import ReleaseWindowResult, same_assessment_inputs
 from releasegate_schedule.window import QUOTE_VALIDITY_RULE
 
 SORT_KEYS: Final = [
@@ -173,14 +173,10 @@ def _release_hold(package: _Package, today: date) -> Handoff | None:
     if readiness is None or readiness.status not in RELEASE_STATUSES:
         return None
     window = _window(package)
-    input_hash = readiness.result.get("input_hash")
     if (
-        isinstance(input_hash, str)
-        and input_hash
-        and window is not None
+        window is not None
         and package.window is not None
-        and readiness.as_of == package.window.as_of
-        and any(i.name == "assessment_input_hash" and i.value == input_hash for i in window.inputs)
+        and same_assessment_inputs(readiness, package.window, window)
     ):
         if package.window.status is EnvelopeStatus.OK:
             return None

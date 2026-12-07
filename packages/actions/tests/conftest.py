@@ -14,10 +14,25 @@ from typing import Any
 import pytest
 
 from releasegate_core.drafts import DraftRequest
-from releasegate_core.enums import EnvelopeStatus, Role, RuleId, RuleStatus, ToolName
+from releasegate_core.enums import (
+    ClockBasis,
+    EnvelopeStatus,
+    Role,
+    RuleId,
+    RuleStatus,
+    ToolName,
+    WeekType,
+)
 from releasegate_core.envelope import Envelope
 from releasegate_core.evidence import Evidence, Finding, Handoff
 from releasegate_core.ids import IdPrefix, new_id
+from releasegate_core.release_window import (
+    BindingEvent,
+    InputSource,
+    ReleaseWindowResult,
+    TransitSource,
+    WindowInput,
+)
 
 AS_OF = datetime(2026, 12, 4, 4, 30, tzinfo=UTC)
 
@@ -146,6 +161,35 @@ def ready_verdict(*, partial: bool = False, package: str = "SWGR-A") -> Envelope
 
 def request(*envelopes: Envelope) -> DraftRequest:
     return DraftRequest(envelopes=list(envelopes))
+
+
+def ready_assessment(*, partial: bool = False) -> tuple[Envelope, Envelope]:
+    input_hash = hashlib.sha256(b"synthetic assessment inputs").hexdigest()
+    readiness = ready_verdict(partial=partial).model_copy(
+        update={"result": {"input_hash": input_hash}}
+    )
+    window = ReleaseWindowResult(
+        clock_basis=ClockBasis.FROM_RELEASE,
+        week_type=WeekType.CALENDAR,
+        lead_time_weeks=[10, 14],
+        ros_date=datetime(2027, 6, 1).date(),
+        transit_days=10,
+        transit_source=TransitSource.QUOTE,
+        site_buffer_days=5,
+        as_of_date=AS_OF.date(),
+        factory_calendar="factory",
+        site_calendar="site",
+        binding_event=BindingEvent.RELEASE_TO_MANUFACTURE,
+        latest_release=datetime(2027, 2, 8).date(),
+        inputs=[
+            WindowInput(
+                name="assessment_input_hash", value=input_hash, source=InputSource.READINESS
+            )
+        ],
+    )
+    return readiness, envelope(ToolName.COMPUTE_RELEASE_WINDOW, EnvelopeStatus.OK).model_copy(
+        update={"result": window.model_dump(mode="json")}
+    )
 
 
 def _refuse(*_args: Any, **_kwargs: Any) -> Any:

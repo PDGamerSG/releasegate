@@ -233,7 +233,7 @@ def assess_package(
     drafts: Envelope | None = None
     drafts_error: str | None = None
     try:
-        drafts = draft_actions(DraftRequest(envelopes=envelopes))
+        drafts = draft_actions(DraftRequest(envelopes=envelopes), verified_assessment=True)
     except DraftInputError as error:
         drafts_error = str(error)
     usage = list(ingested.model_usage) + [

@@ -24,7 +24,7 @@ Build `draft_actions` now, in a new package, `packages/actions`.
 
 | Draft | To | When |
 |---|---|---|
-| Release letter | supplier | Only from a `ready` or `ready_partial` verdict that is the only verdict given, when no input reports a failing or unresolved check. The envelope contract already refuses a ready verdict unless R1 to R10 pass with evidence. |
+| Release letter | supplier | During `assess_package`, using its own `ready` or `ready_partial` verdict and firm window for the same assessment inputs, when every check passes. |
 | Resubmittal request | supplier | For each failing configuration (R5) or disposition (R3) finding |
 | Approval request | the approving role a hand-off names | When the hand-off asks for an approval |
 | RFI | the role a hand-off names | For every other hand-off |
@@ -44,7 +44,7 @@ Build `draft_actions` now, in a new package, `packages/actions`.
 
 **No sending.** `Draft.status` is the literal `draft`, so no other state can be represented. The package imports no network, process or mail library, and a test checks that. The output envelope's hand-offs name the role that reviews and sends each draft.
 
-**Where it is served.** The MCP server serves it as the read-only `draft_actions` tool, and the API as `POST /v1/drafts`. The models, `Draft`, `DraftRequest` and `DraftActionsResult`, are in `releasegate_core.drafts`, and their JSON Schemas are committed with the others.
+**Where it is served.** The MCP `draft_actions` tool and `POST /v1/drafts` return requests and RFIs from supplied envelopes. Release letters require assessment of the source files through `assess_package` or `POST /v1/assess`. The models, `Draft`, `DraftRequest` and `DraftActionsResult`, are in `releasegate_core.drafts`, and their JSON Schemas are committed with the others.
 
 ## Options considered
 
@@ -55,7 +55,7 @@ Build `draft_actions` now, in a new package, `packages/actions`.
 
 ## Consequences
 
-- The release letter is tested only against verdicts built in the tests until RG-055 serves real ones. The contract and the withholding rules are tested now.
+- Release-letter tests assess synthetic source files and check that supplied envelopes cannot trigger a letter through either public draft interface.
 - The sender is the buyer, who runs the release board. A request addressed to the buyer comes from the project manager. Names of people and companies never appear unless a cited quote contains them, so the person sending fills in the addressee.
 - A hand-off's wording appears as the rules engine wrote it. Better wording in the rules improves the drafts with no change here.
 

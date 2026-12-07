@@ -19,7 +19,13 @@ from releasegate_actions.engine import draft_actions
 from releasegate_core.drafts import DraftActionsResult
 from releasegate_core.envelope import Envelope
 
-from .conftest import configuration_mismatch, missing_submittal, open_note, ready_verdict, request
+from .conftest import (
+    configuration_mismatch,
+    missing_submittal,
+    open_note,
+    ready_assessment,
+    request,
+)
 
 NETWORK_MODULES = frozenset(
     {
@@ -43,9 +49,9 @@ NETWORK_MODULES = frozenset(
 SCENARIOS: dict[str, Callable[[], list[Envelope]]] = {
     "resubmittal and approval": lambda: [configuration_mismatch()],
     "rfi": lambda: [open_note(), missing_submittal()],
-    "release letter": lambda: [ready_verdict()],
-    "partial release letter": lambda: [ready_verdict(partial=True)],
-    "withheld release letter": lambda: [ready_verdict(), configuration_mismatch()],
+    "release letter": lambda: list(ready_assessment()),
+    "partial release letter": lambda: list(ready_assessment(partial=True)),
+    "withheld release letter": lambda: [*ready_assessment(), configuration_mismatch()],
 }
 
 
@@ -60,7 +66,7 @@ def test_the_guard_refuses_a_connection() -> None:
 @pytest.mark.usefixtures("no_network")
 @pytest.mark.parametrize("scenario", list(SCENARIOS))
 def test_drafting_opens_no_connection(scenario: str) -> None:
-    result = draft_actions(request(*SCENARIOS[scenario]()))
+    result = draft_actions(request(*SCENARIOS[scenario]()), verified_assessment=True)
     drafts = DraftActionsResult.model_validate(result.result).drafts
     assert drafts
     assert all(d.status == "draft" for d in drafts)

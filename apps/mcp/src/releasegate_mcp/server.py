@@ -635,7 +635,7 @@ def build_server(
 
     # Drafts ---------------------------------------------------------------------------
 
-    @mcp.tool(name="draft_actions", title="Draft letters and requests", annotations=_READ_ONLY)
+    @mcp.tool(name="draft_actions", title="Draft requests and RFIs", annotations=_READ_ONLY)
     def draft_actions_tool(
         envelopes: Annotated[
             list[Envelope],
@@ -649,8 +649,8 @@ def build_server(
     ) -> Envelope:
         """Tool 9. Draft what one package's results call for: a request for resubmittal
         to the supplier for each failing configuration or disposition check, a request for
-        approval or for information to each role a hand-off names, and a release letter
-        only from a ready verdict when no other result is open. Every point cites the
+        approval or for information to each role a hand-off names. Use assess_package
+        with the source files to obtain a release letter. Every point cites the
         findings and documents it comes from. Nothing is sent: each draft names the role
         that reviews, approves and sends it."""
         try:

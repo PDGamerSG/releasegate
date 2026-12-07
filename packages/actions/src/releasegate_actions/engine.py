@@ -3,10 +3,9 @@
 The engine is deterministic Python with no model call and no network access. It reads
 the findings and hand-offs of the envelopes it is given and writes four kinds of draft:
 
-* **Release letter**, to the supplier. Written only from a ``check_release_readiness``
-  verdict of ``ready`` or ``ready_partial``, and only when no other input reports a
-  failing or unresolved check. The envelope contract already refuses a ready verdict
-  unless R1 to R10 all pass with evidence.
+* **Release letter**, to the supplier. Written during ``assess_package`` when its
+  verified readiness is ``ready`` or ``ready_partial``, its matching window is firm,
+  and no input reports a failing or unresolved check.
 * **Resubmittal request**, to the supplier. One point per failing submittal check:
   a disposition (R3) or a configuration attribute (R5).
 * **Approval request**, to the approving role a hand-off names, when the hand-off asks
@@ -24,6 +23,8 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from time import perf_counter
 from typing import Final
+
+from pydantic import ValidationError
 
 from releasegate_actions.templates import (
     KIND_ORDER,
@@ -49,6 +50,7 @@ from releasegate_core.enums import (
 from releasegate_core.envelope import Envelope
 from releasegate_core.evidence import Evidence, Finding, Handoff
 from releasegate_core.ids import IdPrefix, new_id
+from releasegate_core.release_window import ReleaseWindowResult, same_assessment_inputs
 
 SUBMITTAL_RULES: Final = frozenset({"R3", "R5", "configuration"})
 """Rule families whose failure the supplier fixes by resubmitting."""
@@ -116,8 +118,13 @@ class _Plan:
         self.cited += [f for f in findings if f not in self.cited]
 
 
-def draft_actions(request: DraftRequest, *, run_id: str | None = None) -> Envelope:
+def draft_actions(
+    request: DraftRequest, *, verified_assessment: bool = False, run_id: str | None = None
+) -> Envelope:
     """Draft the letters and requests one package's specialist outputs call for.
+
+    Set ``verified_assessment`` only inside the assessment that read the source files
+    and computed these envelopes. Matching hashes alone cannot authenticate quotes.
 
     Raises :class:`DraftInputError` when the envelopes name different projects or
     packages, or include an earlier ``draft_actions`` output.
@@ -129,7 +136,7 @@ def draft_actions(request: DraftRequest, *, run_id: str | None = None) -> Envelo
     plan = _Plan()
     withheld: list[str] = []
 
-    verdict = _ready_verdict(envelopes, withheld)
+    verdict, release_hold = _ready_verdict(envelopes, withheld, verified_assessment)
     if verdict is not None:
         _plan_release_letter(plan, verdict)
     for envelope in envelopes:
@@ -150,6 +157,8 @@ def draft_actions(request: DraftRequest, *, run_id: str | None = None) -> Envelo
         )
         for d in drafts
     ]
+    if release_hold is not None:
+        handoffs.insert(0, release_hold)
     floor = min(e.confidence for e in envelopes)
     return Envelope(
         tool=ToolName.DRAFT_ACTIONS,
@@ -183,19 +192,26 @@ def _scope(envelopes: list[Envelope]) -> tuple[str | None, str | None]:
     return next(iter(projects), None), next(iter(packages), None)
 
 
-def _ready_verdict(envelopes: list[Envelope], withheld: list[str]) -> Envelope | None:
+def _ready_verdict(
+    envelopes: list[Envelope], withheld: list[str], verified_assessment: bool
+) -> tuple[Envelope | None, Handoff | None]:
     verdicts = [e for e in envelopes if e.tool is ToolName.CHECK_RELEASE_READINESS]
     ready = [e for e in verdicts if e.status in READY_STATUSES]
     if not ready:
-        return None
-    reasons: list[str] = []
-    if len(verdicts) > 1:
-        reasons.append(f"{len(verdicts)} readiness verdicts were given; send only the latest")
-    reasons += [
+        return None, None
+    verdict = ready[0]
+    hold = _release_hold(verdict, envelopes, verified_assessment)
+    if hold is not None:
+        withheld.append(f"Release letter withheld: {hold.reason}")
+        return None, hold
+
+    reasons = [
         f"{e.tool.value} reports {e.status.value}"
         for e in envelopes
         if e.status in BLOCKING_STATUSES
     ]
+    if len(verdicts) > 1:
+        reasons.append(f"{len(verdicts)} readiness verdicts were given; send only the latest")
     reasons += [
         f"{e.tool.value} finding {f.rule} is {f.status.value}"
         for e in envelopes
@@ -204,8 +220,42 @@ def _ready_verdict(envelopes: list[Envelope], withheld: list[str]) -> Envelope |
     ]
     if reasons:
         withheld.append("Release letter withheld: " + "; ".join(dict.fromkeys(reasons)))
-        return None
-    return ready[0]
+        return None, None
+    return verdict, None
+
+
+def _release_hold(
+    verdict: Envelope, envelopes: list[Envelope], verified_assessment: bool
+) -> Handoff | None:
+    if not verified_assessment:
+        reason = "A release letter can be drafted only by assess_package from the source files."
+    else:
+        windows = [e for e in envelopes if e.tool is ToolName.COMPUTE_RELEASE_WINDOW]
+        if not windows:
+            reason = "The readiness verdict needs a firm release window from the same assessment."
+        elif len(windows) > 1:
+            reason = "Multiple release windows were supplied for the readiness verdict."
+        else:
+            window = windows[0]
+            try:
+                result = ReleaseWindowResult.model_validate(window.result)
+            except ValidationError:
+                reason = "The supplied release window is incomplete or invalid."
+            else:
+                if not same_assessment_inputs(verdict, window, result):
+                    reason = "The readiness verdict and window must use the same assessment inputs."
+                elif window.status is EnvelopeStatus.OK:
+                    return None
+                elif window.handoff is not None:
+                    return window.handoff
+                else:
+                    reason = window.summary
+    return Handoff(
+        role=Role.BUYER,
+        reason=reason,
+        evidence_needed="A readiness verdict and firm window from assess_package using the "
+        "current source files and assessment date.",
+    )
 
 
 def _source(envelope: Envelope, rule: str, status: RuleStatus | None) -> DraftSource:
