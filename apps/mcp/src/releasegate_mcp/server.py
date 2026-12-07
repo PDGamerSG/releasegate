@@ -74,10 +74,10 @@ from releasegate_rules.authority import authority_envelope, check_authority
 from releasegate_rules.configuration import configuration_envelope, match_configuration
 from releasegate_rules.controlling import controlling_envelope, resolve_controlling_records
 from releasegate_rules.notes import notes_envelope, track_review_notes
-from releasegate_rules.readiness import check_release_readiness
 from releasegate_schedule.priority import PriorityInputError, rank_release_priority
 from releasegate_schedule.window import WindowInputError, compute_release_window
 from releasegate_worker.assess import PackageAssessment, assess_package
+from releasegate_worker.readiness import unverified_readiness
 
 log = logging.getLogger(__name__)
 
@@ -108,12 +108,10 @@ prints it, and files it cannot classify are listed for a person.
 Package tools take a PackageRecords snapshot of one package and return a
 releasegate/1.0 envelope with findings, verbatim citations, a confidence computed from
 evidence, and a hand-off naming who must act when the answer is needs_human or blocked.
-Start with resolve_controlling_records, then match_configuration, check_authority and
-track_review_notes. They never answer ready: the release decision comes from
-check_release_readiness, which runs all four and the release rules R1 to R10 and
-answers ready, ready_partial, blocked or needs_human with a rule-by-rule proof trace.
-It answers ready only when every rule passes with cited evidence; a rule that has no
-check yet is unresolved.
+Use resolve_controlling_records, match_configuration, check_authority and
+track_review_notes to inspect records. check_release_readiness returns needs_human
+for caller-supplied snapshots and asks for the original files. assess_package checks
+the rules R1 to R10 on server-ingested files and returns the cited rule-by-rule proof.
 
 compute_release_window takes the same snapshot, and optionally the package's readiness
 verdict, and returns the latest safe release date (conservative and optimistic), the
@@ -450,6 +448,9 @@ def build_server(
         synthetic_data: Annotated[
             bool, Field(description="True when the files are synthetic test documents.")
         ] = False,
+        owner_furnished: Annotated[
+            bool | None, Field(description="OFCI flag. When omitted, use the package documents.")
+        ] = None,
     ) -> PackageAssessment:
         """Can this package be released to manufacture? One call from the files to the
         answer: reads and cites every file (tool 1), decides readiness under rules R1 to
@@ -481,6 +482,7 @@ def build_server(
                 package_type=package_type,
                 classifier=tools.classifier,
                 synthetic_data=synthetic_data,
+                owner_furnished=owner_furnished,
             )
         except PackageTypeError as error:
             raise ToolError(str(error)) from error
@@ -559,16 +561,13 @@ def build_server(
         annotations=_READ_ONLY,
     )
     def check_release_readiness_tool(records: PackageRecords) -> Envelope:
-        """Tool 6. Decide whether the package may be released to manufacture as of
-        records.as_of: runs tools 2 to 5 and the release rules R1 to R10 under the
-        project's policy. Answers blocked (listing every failing rule), needs_human (with
-        the role, evidence and question for each unresolved rule), ready_partial (stating
-        the released scope exactly) or ready, only when every rule passes with cited
-        evidence. result.proof_trace shows each rule's results and citations."""
+        """Tool 6. A caller-supplied snapshot receives needs_human with a hand-off to
+        assess_package. Pass the source files to assess_package for a grounded verdict
+        under rules R1 to R10 and the project's release policy."""
         started = time.perf_counter()
         policy = tools.policy(records.project_id)
         try:
-            envelope = check_release_readiness(records, policy)
+            envelope = unverified_readiness(records, policy)
         except ValueError as error:
             raise ToolError(f"The records cannot be decided: {error}") from error
         return _timed(envelope, started)

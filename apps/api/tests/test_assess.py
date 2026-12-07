@@ -44,6 +44,16 @@ def test_a_missing_review_is_needs_human(client: TestClient) -> None:
     assert body["decision"] == "needs_human"
 
 
+def test_owner_furnished_assessment_requires_owner_approval(client: TestClient) -> None:
+    response = client.post(
+        "/v1/assess", data={**FORM, "owner_furnished": "true"}, files=_files("rev3")
+    )
+    assert response.status_code == 200, response.text
+    out = response.json()
+    assert out["decision"] == "blocked"
+    assert any(f["code"] == "R6.role_missing" for f in out["readiness"]["findings"])
+
+
 def test_a_project_with_no_policy_is_a_problem(client: TestClient) -> None:
     response = client.post("/v1/assess", data={**FORM, "project_id": "OMEGA"}, files=_files("rev3"))
     assert response.status_code == 404

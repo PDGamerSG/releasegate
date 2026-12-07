@@ -40,7 +40,7 @@ Use any of these four paths to ask *"What changed, can I release it, and which p
    ```text
    [approved] PO Rev 0 to Rev 2 match the approved 3200 A submittal
      decision: READY  (expected ready)  model cost: $0.0000
-     release window: latest 2026-12-16, slack 9 days
+     release window: Provisional deadline 16 December 2026 for SWGR-A. Quote Q-SG-2231 was valid until 10 July 2026, so its lead time is no longer confirmed.
    [changed] PO Rev 3 raises the rating to 4000 A after approval
      decision: BLOCKED  (expected blocked)  time: 749 ms  model cost: $0.0000
      R5 fail: Main bus ampacity changed from 3200 A to 4000 A by PO Rev 3 after the 2026-08-14 approval; ...
@@ -59,6 +59,8 @@ Use any of these four paths to ask *"What changed, can I release it, and which p
    The script sends the files unchanged, except that it leaves out the scanned duplicate of submittal Rev B (the native copy is sent), and exits 1 if any decision differs. A test runs it in CI.
 4. **From your own agent.** Call the MCP tool `assess_package` (or `POST /v1/assess`) with `project_id`, `package_id`, `as_of` and the files. It returns the decision and the `releasegate/1.0` envelopes for ingestion, readiness, configuration match, release window and drafts. To use the hosted MCP endpoint, ask the team for a bearer token; or run `docker compose -f deploy/docker-compose.yml up` and use `http://localhost:8001/mcp` with the local development token (see [Quick start](#quick-start)).
 
+   Set `owner_furnished` for OFCI equipment (`--owner-furnished` with `releasegate check`). If omitted, the assessment looks for OFCI or owner-furnished wording in the package's purchase orders, submittals and tagged quotes and cites the wording it uses.
+
 A package is decided under its project's policy in [`policies/`](policies). Uploads for a project with no policy are refused rather than judged under a default.
 
 ### What is live, preview or planned
@@ -66,7 +68,7 @@ A package is decided under its project's policy in [`policies/`](policies). Uplo
 | Capability | Status | Where |
 |---|---|---|
 | Read PDFs (text layer and Tesseract OCR), emails, spreadsheets, P6 and MS Project schedules, with cited values | Live | `assess_package`, `ingest_documents`, `/try` |
-| Release decision from files: controlling revisions, configuration match, signer authority, review notes, rules R1 to R10 | Live | `assess_package`, `check_release_readiness`, `POST /v1/assess` |
+| Release decision from files: controlling revisions, configuration match, signer authority, review notes, rules R1 to R10 | Live | `assess_package`, `POST /v1/assess` |
 | Release window and priority ranking | Live | `compute_release_window`, `rank_release_priority`, `POST /v1/assess` |
 | Cited drafts (resubmittal, approval request, RFI, release letter) for a person to send | Live | `draft_actions`, `/drafts` |
 | Release board, package review, evidence viewer, calendar, analytics | Live, on the engine's own output for synthetic Project Alpha | `/board`, `/packages/swgr-a` |
@@ -120,7 +122,7 @@ flowchart TB
   mcp --> evidence_db
 ```
 
-The web app in this checkout reads engine exports for Project Alpha. The graph view queries Neo4j through the REST API and falls back to a bundled snapshot. MCP clients can decide a package from its files in one call with `assess_package`, or call the document, readiness and scheduling tools one at a time. See the [architecture specification](docs/SPEC.md#10-architecture) and [MCP tool reference](apps/mcp/README.md#tools).
+The web app in this checkout reads engine exports for Project Alpha. The graph view queries Neo4j through the REST API and falls back to a bundled snapshot. MCP clients call `assess_package` for a readiness verdict from source files and can also call the document and scheduling tools individually. The snapshot-only readiness endpoint and tool ask for the original files. See the [architecture specification](docs/SPEC.md#10-architecture) and [MCP tool reference](apps/mcp/README.md#tools).
 
 ## Screenshots
 

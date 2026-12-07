@@ -44,6 +44,9 @@ async def assess(
     resources: Annotated[Resources, Depends(get_resources)],
     package_type: Annotated[PackageType | None, Form()] = None,
     synthetic_data: Annotated[bool, Form()] = False,
+    owner_furnished: Annotated[
+        bool | None, Form(description="OFCI flag. When omitted, use the package documents.")
+    ] = None,
 ) -> PackageAssessment:
     if not files:
         raise ProblemError(422, "ingest-input", "Upload at least one file.")
@@ -69,6 +72,7 @@ async def assess(
             policy=policy,
             package_type=package_type,
             synthetic_data=synthetic_data,
+            owner_furnished=owner_furnished,
         )
     except PackageTypeError as error:
         raise ProblemError(422, "package-type-unknown", str(error)) from error

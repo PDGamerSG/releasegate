@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import shutil
 from collections.abc import Iterator
 from datetime import UTC, date, datetime
@@ -17,6 +18,7 @@ from releasegate_core.enums import Disposition, PackageType
 from releasegate_core.envelope import Envelope
 from releasegate_core.evidence import Evidence
 from releasegate_core.records import Grounded, PackageRecords, PoRevision, Stamp, SubmittalRevision
+from releasegate_docai.ingest import folder_files, ingest_documents
 
 from .conftest import make_settings
 
@@ -77,26 +79,57 @@ def api(tmp_path: Path) -> Iterator[TestClient]:
         yield client
 
 
-def test_a_snapshot_is_decided_under_its_project_policy(api: TestClient) -> None:
-    response = api.post("/v1/readiness", json=records())
+@pytest.mark.parametrize("executed", [True, False])
+def test_a_caller_snapshot_requires_source_files(api: TestClient, executed: bool) -> None:
+    response = api.post("/v1/readiness", json=records(executed=executed))
     assert response.status_code == 200, response.text
     body = response.json()
     envelope = Envelope.model_validate(body)
     assert body["schema"] == "releasegate/1.0"
     assert envelope.tool.value == "check_release_readiness"
-    assert envelope.status.value in {"needs_human", "blocked"}
+    assert envelope.status.value == "needs_human"
     assert envelope.handoff is not None
     assert envelope.synthetic_data is True
     assert body["result"]["policy_source"] == "policies/alpha.yaml"
-    statuses = {f["rule"]: f["status"] for f in body["findings"]}
-    assert (statuses["R1"], statuses["R2"], statuses["R3"]) == ("pass", "pass", "pass")
+    assert body["result"]["proof_trace"] == []
+    assert body["result"]["decision"]["unresolved"] == ["R10"]
+    assert body["handoff"]["role"] == "document_controller"
 
 
-def test_an_unsigned_latest_po_is_blocked(api: TestClient) -> None:
-    body = api.post("/v1/readiness", json=records(executed=False)).json()
-    assert body["status"] == "blocked"
-    assert "R1" in body["result"]["decision"]["failing"]
-    assert body["handoff"]["role"] == "buyer"
+def test_a_tampered_snapshot_cannot_claim_grounded_readiness(api: TestClient) -> None:
+    package = POLICIES.parent / "data" / "synthetic" / "ALPHA" / "GEN-1"
+    ingested = ingest_documents(
+        folder_files(package, "GEN-1"),
+        project_id="ALPHA",
+        package_id="GEN-1",
+        as_of=datetime(2026, 12, 7, 12, tzinfo=UTC),
+        synthetic_data=True,
+    )
+    forged = "Synthetic quote text absent from the source"
+    snapshot = ingested.result.records.model_dump(mode="json")
+
+    def replace_quotes(node: Any) -> None:
+        if isinstance(node, list):
+            for item in node:
+                replace_quotes(item)
+        elif isinstance(node, dict):
+            if {"quote", "doc_id", "sha256"} <= node.keys():
+                node["quote"] = forged
+            for item in node.values():
+                replace_quotes(item)
+
+    replace_quotes(snapshot)
+    assert json.dumps(snapshot).count(forged) > 300
+    response = api.post("/v1/readiness", json=snapshot)
+
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["status"] == "needs_human"
+    assert body["confidence"] == 0.0
+    assert "grounded_all_fields" not in body["confidence_basis"]
+    assert body["handoff"]["role"] == "document_controller"
+    assert "assess_package" in body["handoff"]["evidence_needed"]
+    assert forged not in response.text
 
 
 def test_a_project_without_a_policy_is_not_found(api: TestClient) -> None:

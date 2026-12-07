@@ -35,10 +35,11 @@ from pydantic import ValidationError
 
 from releasegate_core.enums import EnvelopeStatus, Role, RuleStatus, ToolName
 from releasegate_core.envelope import Envelope
-from releasegate_core.evidence import Evidence, Handoff
+from releasegate_core.evidence import Evidence, Finding, Handoff
 from releasegate_core.ids import IdPrefix, new_id
 from releasegate_core.priority import PriorityResult, PriorityRow, PrioritySource
 from releasegate_core.release_window import ReleaseWindowResult
+from releasegate_schedule.window import QUOTE_VALIDITY_RULE
 
 SORT_KEYS: Final = [
     "urgency: overdue ready and ready_partial releases first, then by severity "
@@ -57,6 +58,8 @@ SEVERITY_LABELS: Final = (
 )
 WINDOW_INPUTS: Final = ("ros_date", "lead_time", "total_float", "cost_of_delay_per_day_usd")
 """Window inputs whose evidence each row cites: the facts its sort keys rest on."""
+RELEASE_STATUSES: Final = (EnvelopeStatus.READY, EnvelopeStatus.READY_PARTIAL)
+ASSESSMENT_RULE: Final = "assessment_inputs"
 
 
 class PriorityInputError(ValueError):
@@ -79,23 +82,36 @@ def rank_release_priority(envelopes: Sequence[Envelope], *, run_id: str | None =
     packages = _group(envelopes)
     as_of = max(e.as_of for e in envelopes)
     today = _today(packages, as_of.date())
-    keyed = [(_key(p), _row_fields(p, today)) for p in packages]
+    holds = [_release_hold(p, today) for p in packages]
+    keyed = [
+        (_key(p, hold), _row_fields(p, today, hold))
+        for p, hold in zip(packages, holds, strict=True)
+    ]
     keyed.sort(key=lambda pair: pair[0])
     rows = [
         PriorityRow.model_validate({"rank": n, **fields}) for n, (_, fields) in enumerate(keyed, 1)
     ]
     projects = sorted({p.project for p in packages})
     result = PriorityResult(as_of_date=today, projects=projects, sort_keys=SORT_KEYS, rows=rows)
+    handoffs = [hold for hold in holds if hold is not None]
     envelope = Envelope(
         tool=ToolName.RANK_RELEASE_PRIORITY,
         run_id=run_id or new_id(IdPrefix.RUN),
         as_of=as_of,
         project_id=projects[0] if len(projects) == 1 else None,
         synthetic_data=any(e.synthetic_data for e in envelopes),
-        status=EnvelopeStatus.OK,
+        status=EnvelopeStatus.NEEDS_HUMAN if handoffs else EnvelopeStatus.OK,
         confidence=round(min(e.confidence for e in envelopes), 2),
         confidence_basis=["deterministic_sort", "min_input_confidence"],
         summary=_summary(rows, projects),
+        findings=[
+            finding
+            for p, hold in zip(packages, holds, strict=True)
+            if hold is not None
+            for finding in _hold_findings(p, hold)
+        ],
+        handoff=handoffs[0] if handoffs else None,
+        handoffs=handoffs,
         result=result.model_dump(mode="json"),
         warnings=_warnings(packages),
     )
@@ -152,17 +168,64 @@ def _today(packages: Iterable[_Package], fallback: date) -> date:
     return max(dates, default=fallback)
 
 
+def _release_hold(package: _Package, today: date) -> Handoff | None:
+    readiness = package.readiness
+    if readiness is None or readiness.status not in RELEASE_STATUSES:
+        return None
+    window = _window(package)
+    input_hash = readiness.result.get("input_hash")
+    if (
+        isinstance(input_hash, str)
+        and input_hash
+        and window is not None
+        and package.window is not None
+        and readiness.as_of == package.window.as_of
+        and any(i.name == "assessment_input_hash" and i.value == input_hash for i in window.inputs)
+    ):
+        if package.window.status is EnvelopeStatus.OK:
+            return None
+        return package.window.handoff
+    scope = f"{package.project}/{package.package}"
+    reason = f"Readiness and release window for {scope} must use the same assessment inputs."
+    return Handoff(
+        role=Role.BUYER,
+        reason=reason,
+        evidence_needed=f"Readiness and window from a new assess_package run for {scope}, "
+        "using the current source files and assessment date.",
+        question=f"Rerun assess_package for {scope} with the current source files.",
+        rule=ASSESSMENT_RULE,
+        due_date=today,
+    )
+
+
+def _hold_findings(package: _Package, hold: Handoff) -> list[Finding]:
+    if hold.rule == ASSESSMENT_RULE:
+        return [Finding(rule=ASSESSMENT_RULE, status=RuleStatus.UNRESOLVED, detail=hold.reason)]
+    window = package.window
+    return (
+        [f for f in window.findings if f.status is RuleStatus.UNRESOLVED]
+        if window is not None
+        else []
+    )
+
+
+def _firm_window(package: _Package) -> bool:
+    return package.window is not None and package.window.status is EnvelopeStatus.OK
+
+
 # --- sort keys ---------------------------------------------------------------------------
 
 
-def _status(package: _Package) -> str:
+def _status(package: _Package, hold: Handoff | None) -> str:
+    if hold is not None:
+        return EnvelopeStatus.NEEDS_HUMAN.value
     if package.readiness is None:
         return "unknown"
     return package.readiness.status.value
 
 
-def _severity(package: _Package, slack: int | None) -> int:
-    match _status(package):
+def _severity(status: str, slack: int | None) -> int:
+    match status:
         case "blocked":
             return 0 if slack is not None and slack < 0 else 1
         case "ready_partial":
@@ -173,18 +236,19 @@ def _severity(package: _Package, slack: int | None) -> int:
             return 2
 
 
-def _key(package: _Package) -> tuple[object, ...]:
+def _key(package: _Package, hold: Handoff | None) -> tuple[object, ...]:
     window = _window(package)
-    slack = window.slack_days if window is not None else None
+    slack = window.slack_days if window is not None and _firm_window(package) else None
     link = window.schedule_activity if window is not None else None
     total = link.total_float_days if link is not None else None
     critical = link.critical if link is not None and link.critical is not None else None
     if critical is None and total is not None:
         critical = total <= 0
     cost = window.cost_of_delay_per_day_usd if window is not None else None
-    can_release = _status(package) in ("ready", "ready_partial")
+    status = _status(package, hold)
+    can_release = status in ("ready", "ready_partial")
     return (
-        -1 if can_release and slack is not None and slack < 0 else _severity(package, slack),
+        -1 if can_release and slack is not None and slack < 0 else _severity(status, slack),
         (0, 0) if slack is None else (1, slack),
         (0 if critical else 1, (0, total) if total is not None else (1, 0)),
         (0, -cost) if cost is not None else (1, Decimal(0)),
@@ -196,27 +260,29 @@ def _key(package: _Package) -> tuple[object, ...]:
 # --- rows --------------------------------------------------------------------------------
 
 
-def _row_fields(package: _Package, today: date) -> dict[str, object]:
+def _row_fields(package: _Package, today: date, hold: Handoff | None) -> dict[str, object]:
     window = _window(package)
-    slack = window.slack_days if window is not None else None
+    firm = window if _firm_window(package) else None
+    slack = firm.slack_days if firm is not None else None
     link = window.schedule_activity if window is not None else None
     critical = link.critical if link is not None else None
     total = link.total_float_days if link is not None else None
     if critical is None and total is not None:
         critical = total <= 0
-    severity = _severity(package, slack)
-    handoff = _primary_handoff(package)
-    action, owner = _action(package, window, handoff)
-    due, overdue = _due(handoff, window, today)
+    status = _status(package, hold)
+    severity = _severity(status, slack)
+    handoff = hold or _primary_handoff(package)
+    action, owner = _action(package, window, handoff, hold)
+    due, overdue = _due(handoff, firm, today)
     return {
         "project_id": package.project,
         "package_id": package.package,
-        "status": _status(package),
+        "status": status,
         "severity": severity,
         "slack_days": slack,
-        "optimistic_slack_days": window.optimistic_slack_days if window is not None else None,
-        "window_closed": window.window_closed if window is not None else None,
-        "latest_release": window.latest_release if window is not None else None,
+        "optimistic_slack_days": firm.optimistic_slack_days if firm is not None else None,
+        "window_closed": firm.window_closed if firm is not None else None,
+        "latest_release": firm.latest_release if firm is not None else None,
         "total_float_days": total,
         "critical": critical,
         "cost_of_delay_per_day_usd": window.cost_of_delay_per_day_usd if window else None,
@@ -224,7 +290,7 @@ def _row_fields(package: _Package, today: date) -> dict[str, object]:
         "owner_role": owner,
         "due_date": due,
         "overdue_days": overdue,
-        "reason": _reason(severity, window, total, critical),
+        "reason": _reason(severity, window, slack, total, critical),
         "evidence": _evidence(package, window),
         "sources": [
             PrioritySource(run_id=e.run_id, tool=e.tool)
@@ -250,12 +316,19 @@ def _primary_handoff(package: _Package) -> Handoff | None:
 
 
 def _action(
-    package: _Package, window: ReleaseWindowResult | None, handoff: Handoff | None
+    package: _Package,
+    window: ReleaseWindowResult | None,
+    handoff: Handoff | None,
+    hold: Handoff | None,
 ) -> tuple[str, Role]:
+    if hold is not None and hold.rule == ASSESSMENT_RULE:
+        return f"Rerun assess_package for {package.project}/{package.package}", hold.role
+    if hold is not None and hold.rule == QUOTE_VALIDITY_RULE:
+        return "Reconfirm the quoted lead time with the supplier", hold.role
     readiness = package.readiness
     if readiness is None:
         return "Run the release readiness check", Role.PROJECT_ENGINEER
-    if readiness.status in (EnvelopeStatus.READY, EnvelopeStatus.READY_PARTIAL):
+    if hold is None and readiness.status in RELEASE_STATUSES:
         scope = "the authorized scope" if readiness.status is EnvelopeStatus.READY_PARTIAL else ""
         text = f"Release {scope} to manufacture".replace("  ", " ")
         if window is not None and window.window_closed and window.days_closed is not None:
@@ -300,10 +373,13 @@ def _due(
 
 
 def _reason(
-    severity: int, window: ReleaseWindowResult | None, total: int | None, critical: bool | None
+    severity: int,
+    window: ReleaseWindowResult | None,
+    slack: int | None,
+    total: int | None,
+    critical: bool | None,
 ) -> str:
     parts = [SEVERITY_LABELS[severity]]
-    slack = window.slack_days if window is not None else None
     if slack is None:
         parts.append("slack unknown")
     elif slack < 0:
@@ -320,8 +396,10 @@ def _reason(
 
 def _evidence(package: _Package, window: ReleaseWindowResult | None) -> list[Evidence]:
     cited: list[Evidence] = []
-    if package.readiness is not None:
-        for finding in package.readiness.findings:
+    for envelope in (package.readiness, package.window):
+        if envelope is None:
+            continue
+        for finding in envelope.findings:
             if finding.status is not RuleStatus.PASS:
                 cited += [e for e in finding.evidence if e not in cited]
     if window is not None:

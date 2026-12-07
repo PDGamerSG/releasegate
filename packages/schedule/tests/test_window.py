@@ -388,15 +388,24 @@ def test_a_quote_dated_after_as_of_is_not_known_yet() -> None:
     assert envelope.result["latest_release"] == "2026-12-16"
 
 
-def test_an_expired_quote_is_flagged_for_reconfirmation() -> None:
-    expired = quote(validity=date(2026, 7, 10))
-    envelope = compute_release_window(records(expired), ALPHA_POLICY)
-    assert envelope.status is EnvelopeStatus.OK
+@pytest.mark.parametrize(
+    ("until", "code"), [(date(2026, 9, 30), "quote_expired"), (None, "quote_unconfirmed")]
+)
+def test_unconfirmed_quote_makes_window_provisional(until: date | None, code: str) -> None:
+    quoted = quote(validity=until)
+    envelope = compute_release_window(records(quoted), ALPHA_POLICY)
+    assert envelope.status is EnvelopeStatus.NEEDS_HUMAN
+    assert "provisional" in envelope.summary.lower()
+    assert envelope.result["latest_release"] == "2026-12-16"
     validity = next(f for f in envelope.findings if f.rule == "quote_validity")
     assert validity.status is RuleStatus.UNRESOLVED
+    assert validity.code == code
+    assert validity.evidence
+    assert all(item.doc_id == quoted.doc_id for item in validity.evidence)
     assert envelope.handoff is not None
     assert envelope.handoff.role is Role.BUYER
-    assert envelope.handoff.due_date == date(2026, 12, 14)
+    assert envelope.handoff.rule == validity.rule
+    assert envelope.handoff.due_date == date(2026, 12, 7)
 
 
 def test_a_verdict_for_another_package_is_refused() -> None:
@@ -419,6 +428,7 @@ def test_every_input_carries_its_source() -> None:
     result = ReleaseWindowResult.model_validate(envelope.result)
     sources = {i.name: i.source.value for i in result.inputs}
     assert sources == {
+        "assessment_input_hash": "readiness",
         "ros_date": "schedule",
         "site_buffer_days": "policy",
         "lead_time": "quote",

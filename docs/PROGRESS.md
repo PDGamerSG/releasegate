@@ -4,6 +4,8 @@ This file is the memory between working sessions. Read it first in every session
 
 ## Now
 
+7 December 2026, judge follow-up on `fix/window-priority-provenance`. Priority requires matching assessment inputs before recommending release. Unconfirmed quotes produce provisional windows and a cited buyer hand-off. File assessments apply the OFCI approval policy when the caller sets the flag or the supported package documents identify OFCI. Caller-supplied readiness snapshots ask for source files. Offline replay preserved all 43 keyed decisions, with 25/25 dev, 13/18 calibration and zero false readies.
+
 6 December 2026, afternoon (IST). At the owner's request, the rest of Round 1 is built in **one pull request, #71** (`feat/round1-completion`), in small commits merged with a merge commit. It is not merged yet.
 
 What #71 contains, all verified on this machine:

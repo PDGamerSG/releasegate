@@ -177,6 +177,7 @@ Inputs:
 - Weeks are converted with the stated calendar (working weeks or calendar weeks). If the quote does not say which, return `needs_human`.
 - `slack_days = latest_release − as_of`. Negative slack means the window has already closed, and the output says by how many days.
 - Every input in the output carries its source. Policy defaults are labeled as `assumption`.
+- An expired quote or a quote with no confirmed validity makes any calculated date provisional. The window returns `needs_human` with a cited buyer hand-off for written supplier confirmation.
 
 ### 7.2 Priority (`rank_release_priority`)
 
@@ -187,6 +188,8 @@ Packages are sorted by these keys, in order:
 4. Cost of delay per day, when available (contract liquidated damages or a policy value).
 
 Each row returns `next_action`, `owner_role`, `due_date` (the date the action must be done to keep the window) and `evidence`.
+Release actions require a readiness verdict and window computed for the same assessment date, records and policy. If the input hashes do not establish that match, Amber routes a hand-off to rerun `assess_package` with the current source files.
+When the assessed quote needs reconfirmation, priority gives the buyer that action and leaves the firm deadline and slack unknown.
 
 ## 8. Shared output envelope (`releasegate/1.0`)
 
@@ -337,6 +340,7 @@ releasegate/
 The server in `apps/mcp` ([ADR 0006](decisions/0006-mcp-server.md)) registers each specialist as it lands. Every tool is read-only.
 - **Document tools.** `classify_document` and `extract_purchase_order` read one file sent as base64.
 - **Specialists 2 to 5.** Until stored records exist (RG-064), they take a `PackageRecords` snapshot instead of `project_id`, `package_id` and `as_of`. Each loads the project's policy from `policies/` and returns the library's own envelope.
+- **Readiness.** `assess_package` (MCP) and `POST /v1/assess` (REST) ingest source files before deciding readiness. The `check_release_readiness` tool and `POST /v1/readiness` return `needs_human` for caller-supplied records without server-verifiable ingestion provenance.
 - **Drafts.** `draft_actions` takes the envelopes of one package and returns cited drafts. Nothing is sent ([ADR 0007](decisions/0007-draft-actions.md)).
 - **Calendar.** `calendar_events` takes envelopes from any packages of a project and returns their hand-off due dates and release dates, each cited. It is a view, not a specialist, so it returns a `CalendarResult` rather than an envelope ([ADR 0009](decisions/0009-release-calendar.md)).
 - **Revision comparison.** The opt-in `compare_revisions` view compares two `resolve_controlling_records` envelopes for one package. It returns a `RevisionComparison` of cited revision and attribute changes, unknown values and the runs' existing findings and hand-offs. Enable with `RG_REVISION_COMPARISON_ENABLED=true`. [ADR 0010](decisions/0010-revision-comparison.md)
