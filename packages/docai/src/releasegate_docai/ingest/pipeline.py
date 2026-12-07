@@ -563,9 +563,29 @@ def _revision_identity(record: PoRevision | SubmittalRevision) -> tuple[str, ...
     return _key("submittal", record.submittal_number.value, record.revision.value)
 
 
+def _grounded_value[T](field: Grounded[T] | None) -> T | None:
+    return field.value if field is not None else None
+
+
+def _po_copy_differences(scan: PoRevision, original: PoRevision) -> list[str]:
+    def values(order: PoRevision) -> dict[str, object]:
+        return {
+            "status": _grounded_value(order.status),
+            "execution": _grounded_value(order.executed),
+            **{
+                f"attributes.{key}": (_key(field.value), field.unit)
+                for key, field in order.attributes.items()
+            },
+        }
+
+    scanned, native = values(scan), values(original)
+    return sorted(
+        key for key in scanned.keys() | native.keys() if scanned.get(key) != native.get(key)
+    )
+
+
 def _prefer_text_layer[R: SubmittalRevision | PoRevision](
     found: Sequence[R],
-    identity: Callable[[R], tuple[str, ...]],
     describe: Callable[[R], str],
     field_name: str,
     issues: list[ExtractionIssue],
@@ -573,35 +593,56 @@ def _prefer_text_layer[R: SubmittalRevision | PoRevision](
 ) -> list[R]:
     """``found`` without OCR copies of a revision that a text-layer document also gives.
 
-    A scan of a document that is also filed as a native PDF reads as a second copy of the
-    same revision, with OCR's errors. The text-layer copy is used and the scan gets an
-    issue naming it. Two copies read the same way (both native or both OCR) are both kept,
-    so the rules see the repeat and ask a person. ``originals`` collects, for each scan set
-    aside, the document used instead.
+    Preserve both PO records when their grounded release fields disagree or one copy
+    leaves a field unread. Two copies read the same way (both native or both OCR) are
+    kept so the rules see the repeat. ``originals`` maps each scan set aside to the
+    document used instead.
     """
-    native = {
-        identity(r): r
-        for r in found
-        if r.revision.evidence.method
-        not in {ExtractionMethod.OCR, ExtractionMethod.MODEL_EXTRACTED}
-    }
+    native: dict[tuple[str, ...], list[R]] = {}
+    for record in found:
+        if record.revision.evidence.method not in {
+            ExtractionMethod.OCR,
+            ExtractionMethod.MODEL_EXTRACTED,
+        }:
+            native.setdefault(_revision_identity(record), []).append(record)
     kept: list[R] = []
     for record in found:
-        original = native.get(identity(record))
-        if record.revision.evidence.method is ExtractionMethod.OCR and original is not None:
+        candidates = native.get(_revision_identity(record), [])
+        if record.revision.evidence.method is not ExtractionMethod.OCR or not candidates:
+            kept.append(record)
+            continue
+        disagreements = sorted(
+            {
+                field
+                for candidate in candidates
+                if isinstance(record, PoRevision) and isinstance(candidate, PoRevision)
+                for field in _po_copy_differences(record, candidate)
+            }
+        )
+        if disagreements:
+            kept.append(record)
             issues.append(
                 _issue(
                     record.doc_id,
                     field_name,
-                    "copy",
-                    f"{describe(record)} is also on file with a text layer in "
-                    f"{original.doc_id}; that copy is used",
+                    "conflicting",
+                    f"{describe(record)} does not agree with the text-layer copy on "
+                    f"{', '.join(disagreements)}; both readings are kept",
                 )
             )
-            if originals is not None:
-                originals[record.doc_id] = original.doc_id
             continue
-        kept.append(record)
+        original = candidates[-1]
+        issues.append(
+            _issue(
+                record.doc_id,
+                field_name,
+                "copy",
+                f"{describe(record)} is also on file with a text layer in "
+                f"{original.doc_id}; that copy is used",
+            )
+        )
+        if originals is not None:
+            originals[record.doc_id] = original.doc_id
     return kept
 
 
@@ -652,7 +693,6 @@ def ingest_package(
     originals: dict[str, str] = {}
     submittal_revisions = _prefer_text_layer(
         found.submittal_revisions,
-        _revision_identity,
         lambda r: f"revision {r.revision.value} of {r.submittal_number.value}",
         "submittal_revision",
         issues,
@@ -660,7 +700,6 @@ def ingest_package(
     )
     po_revisions = _prefer_text_layer(
         found.po_revisions,
-        _revision_identity,
         lambda r: f"revision {r.revision.value} of {r.po_number.value}",
         "po_revision",
         issues,

@@ -6,16 +6,18 @@ from datetime import UTC, date, datetime
 from io import BytesIO
 from pathlib import Path
 
+import pymupdf
 import pytest
 from openpyxl import Workbook
 from reportlab.pdfgen.canvas import Canvas
 
-from releasegate_core.enums import EnvelopeStatus
+from releasegate_core.enums import EnvelopeStatus, ExtractionMethod
 from releasegate_core.policy import load_policy
+from releasegate_core.records import PoStatus
 from releasegate_docai.ingest import InputFile
 from releasegate_worker.assess import PackageAssessment, assess_package
 
-from .conftest import ROOT
+from .conftest import ROOT, needs_ocr
 
 AS_OF = datetime(2026, 12, 7, 12, tzinfo=UTC)
 
@@ -45,7 +47,13 @@ def _pdf(title: str, *groups: list[tuple[str, str]] | str) -> bytes:
 
 
 def _order(
-    tag: str = "SWGR-47", *, status: str = "Executed", trip: str = "2000AT", revision: str = "0"
+    tag: str = "SWGR-47",
+    *,
+    status: str = "Executed",
+    trip: str = "2000AT",
+    revision: str = "0",
+    signature: str = "Authorized signature: /s/ Evan Alder",
+    note: str = "",
 ) -> bytes:
     return _pdf(
         "PURCHASE ORDER",
@@ -63,7 +71,8 @@ def _order(
             ("Main bus ampacity", "2.5 kA"),
             ("Main breaker trip", trip),
         ],
-        "Authorized signature: /s/ Evan Alder",
+        signature,
+        note,
     )
 
 
@@ -219,3 +228,90 @@ def test_only_canonical_tag_variations_bind(
     assert bool(outcome.records.po_revisions) == binds
     assert bool(outcome.records.submittal_revisions) == binds
     assert (outcome.decision is EnvelopeStatus.READY) == binds
+
+
+def _raster(data: bytes) -> bytes:
+    with pymupdf.open(stream=data) as source, pymupdf.open() as raster:
+        image = source[0].get_pixmap(dpi=200)  # pyright: ignore[reportUnknownMemberType]
+        page = raster.new_page(width=720, height=950)
+        page.insert_image(page.rect, pixmap=image)  # pyright: ignore[reportUnknownMemberType]
+        return raster.tobytes()  # pyright: ignore[reportUnknownMemberType]
+
+
+@needs_ocr
+@pytest.mark.parametrize(
+    ("status", "trip", "signature", "note", "expected_status", "expected_executed"),
+    [
+        (
+            "ON HOLD",
+            "2000AT",
+            "Authorized signature: /s/ Evan Alder",
+            "ON HOLD",
+            PoStatus.ON_HOLD,
+            True,
+        ),
+        ("On hold", "2000AT", "Authorized signature: /s/ Evan Alder", "", None, True),
+        (
+            "Executed",
+            "1600AT",
+            "Authorized signature: /s/ Evan Alder",
+            "Status: Executed",
+            PoStatus.ACTIVE,
+            True,
+        ),
+        (
+            "Issued unsigned",
+            "2000AT",
+            "Unsigned",
+            "Status: Issued unsigned",
+            PoStatus.ACTIVE,
+            False,
+        ),
+    ],
+    ids=["grounded-hold", "unreadable-status", "breaker-trip", "execution"],
+)
+def test_conflicting_po_scan_is_kept(
+    synthetic_policy: Path,
+    status: str,
+    trip: str,
+    signature: str,
+    note: str,
+    expected_status: PoStatus | None,
+    expected_executed: bool,
+) -> None:
+    original = InputFile("order.pdf", _order(note="Status: Executed"))
+    scanned = InputFile(
+        "order-scan.pdf", _raster(_order(status=status, trip=trip, signature=signature, note=note))
+    )
+    outcome = _assess(synthetic_policy, scanned, original, InputFile("drawing.pdf", _submittal()))
+    assert outcome.decision in {EnvelopeStatus.NEEDS_HUMAN, EnvelopeStatus.BLOCKED}
+    assert outcome.readiness.handoff is not None
+    assert outcome.records is not None
+    scan = next(r for r in outcome.records.po_revisions if r.revision.evidence.method == "ocr")
+    native = next(r for r in outcome.records.po_revisions if r.doc_id != scan.doc_id)
+    assert scan.attributes["main_breaker_trip"].evidence.quote == trip
+    assert native.attributes["main_breaker_trip"].evidence.quote == "2000AT"
+    assert (scan.status.value if scan.status else None) is expected_status
+    assert scan.executed is not None
+    assert scan.executed.value is expected_executed
+    if expected_status is PoStatus.ON_HOLD:
+        assert scan.status is not None
+        assert scan.status.evidence.quote == "ON HOLD"
+    conflict = next(f for f in outcome.readiness.findings if f.code == "R1.duplicate_revision")
+    assert {e.doc_id for e in conflict.evidence} == {scan.doc_id, native.doc_id}
+
+
+@needs_ocr
+def test_agreeing_po_scan_is_deduplicated(synthetic_policy: Path) -> None:
+    pdf = _order(note="Status: Executed")
+    outcome = _assess(
+        synthetic_policy,
+        InputFile("order.pdf", pdf),
+        InputFile("order-scan.pdf", _raster(pdf)),
+        InputFile("drawing.pdf", _submittal()),
+    )
+    assert outcome.decision is EnvelopeStatus.READY
+    assert outcome.records is not None
+    (native,) = outcome.records.po_revisions
+    assert native.revision.evidence.method is ExtractionMethod.NATIVE_TEXT
+    assert any(i.field == "po_revision" and i.reason == "copy" for i in outcome.issues)
