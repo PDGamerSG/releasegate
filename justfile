@@ -78,7 +78,13 @@ engine-export as_of='2026-12-07':
     mv "$staging/alpha.json" "$staging/alpha-documents.json" apps/web/src/preview/engine/
 
 # Rebuild every web snapshot from a fresh engine run
-web-snapshots: engine-export drafts-export calendar-export views-export
+web-snapshots: engine-export drafts-export calendar-export views-export lead-times-export
+
+# Rebuild the web app's lead-time ranges from the quotes of every synthetic project
+lead-times-export as_of='2026-12-07':
+    uv run python -m releasegate_worker lead-times data/synthetic \
+        --as-of {{quote(trim_start_match(as_of, "as_of=") + "T09:00:00+05:30")}} \
+        --target ALPHA/SWGR-A --out apps/web/src/preview/lead-times.json
 
 # Rebuild the web app's draft snapshot: preview envelopes through draft_actions
 drafts-export:
