@@ -1,0 +1,769 @@
+{
+  "$defs": {
+    "ClockBasis": {
+      "description": "Event that starts a supplier's lead-time clock (SPEC \u00a77.1).",
+      "enum": [
+        "aro",
+        "from_drawing_approval",
+        "from_release",
+        "unstated"
+      ],
+      "title": "ClockBasis",
+      "type": "string"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "One citation.\n\nFor ``document`` evidence, ``doc_id`` and ``sha256`` are required, plus at least one\nlocation: ``page`` (with an optional ``bbox``), ``row`` (spreadsheets), or\n``locator`` (for example ``body`` of an email). ``assumption`` and ``policy``\nevidence must name their ``source``.",
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bbox"
+        },
+        "column": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column"
+        },
+        "doc_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doc Id"
+        },
+        "kind": {
+          "$ref": "#/$defs/EvidenceKind",
+          "default": "document"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locator"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExtractionMethod"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "row": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Row"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "sheet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sheet"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "quote"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "EvidenceKind": {
+      "description": "What a piece of evidence points at.",
+      "enum": [
+        "document",
+        "assumption",
+        "policy",
+        "input"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "ExtractionMethod": {
+      "description": "How a value was read from its source. Drives confidence (SPEC \u00a76).",
+      "enum": [
+        "native_text",
+        "ocr",
+        "vision",
+        "model_extracted",
+        "spreadsheet",
+        "email",
+        "schedule",
+        "structured_input",
+        "manual"
+      ],
+      "title": "ExtractionMethod",
+      "type": "string"
+    },
+    "Handoff": {
+      "additionalProperties": false,
+      "description": "Who must act, why, and exactly what evidence would settle the question.",
+      "properties": {
+        "due_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Due Date"
+        },
+        "evidence_needed": {
+          "minLength": 1,
+          "title": "Evidence Needed",
+          "type": "string"
+        },
+        "question": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/Role"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule"
+        }
+      },
+      "required": [
+        "role",
+        "reason",
+        "evidence_needed"
+      ],
+      "title": "Handoff",
+      "type": "object"
+    },
+    "LeadTimeComparison": {
+      "additionalProperties": false,
+      "description": "A package's own quote against the past quotes on the same basis.\n\nThe comparison is advice for the person who checks the quote. It never replaces the\nquote: the release window is always computed from the package's own quote.",
+      "properties": {
+        "clock_basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClockBasis"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "handoff": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Handoff"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "note": {
+          "minLength": 1,
+          "title": "Note",
+          "type": "string"
+        },
+        "package_id": {
+          "title": "Package Id",
+          "type": "string"
+        },
+        "package_type": {
+          "$ref": "#/$defs/PackageType"
+        },
+        "past_quotes": {
+          "minimum": 0,
+          "title": "Past Quotes",
+          "type": "integer"
+        },
+        "past_quotes_longer": {
+          "minimum": 0,
+          "title": "Past Quotes Longer",
+          "type": "integer"
+        },
+        "position": {
+          "$ref": "#/$defs/LeadTimePosition"
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        },
+        "quoted": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/QuotedLeadTime"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "week_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WeekType"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "project_id",
+        "package_id",
+        "position",
+        "package_type",
+        "past_quotes",
+        "past_quotes_longer",
+        "note"
+      ],
+      "title": "LeadTimeComparison",
+      "type": "object"
+    },
+    "LeadTimePoint": {
+      "additionalProperties": false,
+      "description": "One number of a range: a value a past quote prints, and where it prints it.",
+      "properties": {
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "package_id": {
+          "title": "Package Id",
+          "type": "string"
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        },
+        "weeks": {
+          "title": "Weeks",
+          "type": "string"
+        }
+      },
+      "required": [
+        "weeks",
+        "project_id",
+        "package_id",
+        "evidence"
+      ],
+      "title": "LeadTimePoint",
+      "type": "object"
+    },
+    "LeadTimePosition": {
+      "description": "Where a package's own quote sits against the past quotes on its basis.",
+      "enum": [
+        "shorter_than_history",
+        "within_history",
+        "longer_than_history",
+        "no_history"
+      ],
+      "title": "LeadTimePosition",
+      "type": "string"
+    },
+    "LeadTimeRange": {
+      "additionalProperties": false,
+      "description": "What suppliers quoted for one equipment type on one basis.",
+      "properties": {
+        "clock_basis": {
+          "$ref": "#/$defs/ClockBasis"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "confidence_basis": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Confidence Basis",
+          "type": "array"
+        },
+        "handoff": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Handoff"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "longest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeadTimePoint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "package_type": {
+          "$ref": "#/$defs/PackageType"
+        },
+        "plan_for": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeadTimePoint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "projects": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Projects",
+          "type": "array"
+        },
+        "quotes": {
+          "items": {
+            "$ref": "#/$defs/QuotedLeadTime"
+          },
+          "minItems": 1,
+          "title": "Quotes",
+          "type": "array"
+        },
+        "sample_size": {
+          "minimum": 1,
+          "title": "Sample Size",
+          "type": "integer"
+        },
+        "shortest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeadTimePoint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "$ref": "#/$defs/LeadTimeStatus"
+        },
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "suppliers": {
+          "minimum": 0,
+          "title": "Suppliers",
+          "type": "integer"
+        },
+        "typical_high": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeadTimePoint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "typical_low": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LeadTimePoint"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "week_type": {
+          "$ref": "#/$defs/WeekType"
+        }
+      },
+      "required": [
+        "package_type",
+        "clock_basis",
+        "week_type",
+        "status",
+        "sample_size",
+        "suppliers",
+        "projects",
+        "confidence",
+        "confidence_basis",
+        "summary",
+        "quotes"
+      ],
+      "title": "LeadTimeRange",
+      "type": "object"
+    },
+    "LeadTimeStatus": {
+      "enum": [
+        "ok",
+        "needs_human"
+      ],
+      "title": "LeadTimeStatus",
+      "type": "string"
+    },
+    "PackageType": {
+      "description": "Equipment package type. Each type has its own attribute catalog.",
+      "enum": [
+        "switchgear",
+        "switchboard",
+        "transformer",
+        "generator",
+        "ups",
+        "pdu",
+        "ats",
+        "other"
+      ],
+      "title": "PackageType",
+      "type": "string"
+    },
+    "QuotedLeadTime": {
+      "additionalProperties": false,
+      "description": "One past quote a range rests on, with the lines that print its lead time.",
+      "properties": {
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "max_weeks": {
+          "title": "Max Weeks",
+          "type": "string"
+        },
+        "min_weeks": {
+          "title": "Min Weeks",
+          "type": "string"
+        },
+        "package_id": {
+          "title": "Package Id",
+          "type": "string"
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        },
+        "quote_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote Date"
+        },
+        "quote_number": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote Number"
+        },
+        "reading_confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Reading Confidence",
+          "type": "number"
+        },
+        "supplier_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supplier Name"
+        }
+      },
+      "required": [
+        "project_id",
+        "package_id",
+        "doc_id",
+        "min_weeks",
+        "max_weeks",
+        "reading_confidence",
+        "evidence"
+      ],
+      "title": "QuotedLeadTime",
+      "type": "object"
+    },
+    "Role": {
+      "description": "Project role that owns an action or an approval. Used in hand-offs.",
+      "enum": [
+        "buyer",
+        "procurement_manager",
+        "project_engineer",
+        "engineer_of_record",
+        "project_manager",
+        "owner_representative",
+        "supplier",
+        "contracts_manager",
+        "document_controller",
+        "scheduler"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "SkippedQuote": {
+      "additionalProperties": false,
+      "description": "A quote left out of every range, and why.",
+      "properties": {
+        "doc_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doc Id"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "package_id": {
+          "title": "Package Id",
+          "type": "string"
+        },
+        "project_id": {
+          "title": "Project Id",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_id",
+        "package_id",
+        "reason"
+      ],
+      "title": "SkippedQuote",
+      "type": "object"
+    },
+    "WeekType": {
+      "description": "Whether a lead time in weeks counts calendar weeks or working weeks.",
+      "enum": [
+        "calendar",
+        "working",
+        "unstated"
+      ],
+      "title": "WeekType",
+      "type": "string"
+    }
+  },
+  "$id": "https://github.com/PDGamerSG/releasegate/schemas/releasegate/1.0/lead_time_result.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Lead-time ranges by equipment type and basis, largest sample first.",
+  "properties": {
+    "as_of": {
+      "format": "date-time",
+      "title": "As Of",
+      "type": "string"
+    },
+    "comparison": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LeadTimeComparison"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "method": {
+      "minLength": 1,
+      "title": "Method",
+      "type": "string"
+    },
+    "ranges": {
+      "items": {
+        "$ref": "#/$defs/LeadTimeRange"
+      },
+      "title": "Ranges",
+      "type": "array"
+    },
+    "skipped": {
+      "items": {
+        "$ref": "#/$defs/SkippedQuote"
+      },
+      "title": "Skipped",
+      "type": "array"
+    },
+    "synthetic_data": {
+      "title": "Synthetic Data",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "as_of",
+    "method",
+    "synthetic_data"
+  ],
+  "title": "LeadTimeResult",
+  "type": "object"
+}
