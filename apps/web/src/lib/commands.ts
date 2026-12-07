@@ -31,6 +31,7 @@ const PAGES: MenuEntry[] = [
   { id: "page-analytics", group: "Pages", label: "Analytics", href: "/analytics", keywords: ["charts", "graphs", "dashboard", "metrics", "runway", "exposure"] },
   { id: "page-graph", group: "Pages", label: "Evidence graph", href: "/graph", keywords: ["neo4j", "network", "vendors", "people", "revisions", "links", "impact"] },
   { id: "page-vendors", group: "Pages", label: "Vendor scorecard", href: "/vendors", keywords: ["suppliers", "delivery risk", "reissues", "holds", "cancelled", "factory"] },
+  { id: "page-lead-times", group: "Pages", label: "Lead-time ranges", href: "/lead-times", keywords: ["lead time", "quotes", "weeks", "delivery", "plan for", "history", "suppliers"] },
   { id: "page-evidence", group: "Pages", label: "Evidence register", href: "/documents", keywords: ["document index", "source", "citation", "register"] },
   { id: "page-policy", group: "Pages", label: "Policy and authority", href: "/policy", keywords: ["authority matrix", "rules", "settings", "yaml"] },
   { id: "page-overview", group: "Pages", label: "Overview", href: "/", keywords: ["home", "landing"] },

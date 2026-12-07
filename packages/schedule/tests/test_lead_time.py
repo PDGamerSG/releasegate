@@ -177,6 +177,19 @@ def test_a_single_lead_time_counts_as_both_ends() -> None:
     assert found.longest.weeks == Decimal("50")
 
 
+@pytest.mark.parametrize(
+    ("kind", "word"),
+    [(PackageType.UPS, "UPS"), (PackageType.ATS, "ATS"), (PackageType.PDU, "PDU")],
+)
+def test_an_abbreviated_equipment_type_is_printed_in_capitals(kind: PackageType, word: str) -> None:
+    few = only_range(estimate([package(n, kind=kind) for n in range(1, 4)]))
+    assert few.handoff is not None
+    assert f"Only 3 {word} quotes" in few.handoff.reason
+    assert f"for {word} equipment" in few.handoff.evidence_needed
+    full = only_range(estimate([package(n, kind=kind) for n in range(1, 6)]))
+    assert full.summary.startswith(f"5 {word} quotes")
+
+
 def test_too_few_quotes_give_no_range_and_ask_a_person() -> None:
     found = only_range(estimate(packages(FIVE[:3])))
     assert found.status is LeadTimeStatus.NEEDS_HUMAN

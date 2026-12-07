@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/format";
 
-export type NavIcon = "try" | "board" | "review" | "drafts" | "priority" | "calendar" | "brief" | "analytics" | "graph" | "vendors" | "documents" | "policy";
+export type NavIcon = "try" | "board" | "review" | "drafts" | "priority" | "calendar" | "brief" | "analytics" | "graph" | "vendors" | "leadtimes" | "documents" | "policy";
 
 export interface NavItem {
   href: string;
@@ -77,6 +77,13 @@ function Icon({ name }: { name: NavIcon }) {
         <>
           <path d="M1.75 13.75V6.5l3.5-2.25V6.5l3.5-2.25V6.5l3.5-2.25v9.5z" />
           <path d="M1.75 13.75h12.5M5 10.5h1.5M9.5 10.5H11" />
+        </>
+      )}
+      {name === "leadtimes" && (
+        <>
+          <path d="M1.75 8h12.5M1.75 5.75v4.5M14.25 5.75v4.5" />
+          <path d="M5.5 8h4" strokeWidth="3.5" strokeLinecap="butt" />
+          <path d="M11.75 5v6" />
         </>
       )}
       {name === "documents" && (

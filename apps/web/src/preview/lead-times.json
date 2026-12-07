@@ -1,0 +1,4787 @@
+{
+ "as_of": "2026-12-07T09:00:00+05:30",
+ "method": "One quote counts per package: its only quote, or the latest when several differ. Quotes are pooled only when they share the equipment type, the event that starts the lead-time clock and the kind of week. Each point is a value one of those quotes prints, chosen by nearest rank: typical_low and typical_high are the middle quote's shortest and longest lead times, and plan_for is the longest lead time at the 90th percentile. Fewer than 5 quotes on a basis give no range. Confidence is the lowest reading confidence, times the extraction-method factor, times (n - 1) / (n + 1), the distribution-free lower bound on the chance that one more quote falls between the shortest and the longest.",
+ "ranges": [
+  {
+   "package_type": "switchgear",
+   "clock_basis": "from_release",
+   "week_type": "calendar",
+   "status": "ok",
+   "sample_size": 11,
+   "suppliers": 6,
+   "projects": [
+    "ALPHA",
+    "BETA",
+    "DELTA",
+    "EPSILON",
+    "GAMMA",
+    "ZETA"
+   ],
+   "shortest": {
+    "weeks": "24",
+    "project_id": "DELTA",
+    "package_id": "SWGR-D101",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_726bdab71eaa2e6a0db0e6d6",
+     "sha256": "726bdab71eaa2e6a0db0e6d6e27e5ecb555791b70ae37dec9eeb2492de925201",
+     "page": 1,
+     "bbox": [
+      181.51182556152344,
+      294.52581787109375,
+      277.55084228515625,
+      306.8918151855469
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "24–32 weeks (calendar",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "typical_low": {
+    "weeks": "30",
+    "project_id": "EPSILON",
+    "package_id": "SWGR-E110",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_cedd048eacbc34ab598d46e8",
+     "sha256": "cedd048eacbc34ab598d46e8e449c29fece7731c37b8fd9e3d82e50560008543",
+     "page": 1,
+     "bbox": [
+      104.64570617675781,
+      245.9346466064453,
+      204.9417266845703,
+      259.941650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "30–36 weeks (calendar",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "typical_high": {
+    "weeks": "36",
+    "project_id": "EPSILON",
+    "package_id": "SWGR-E110",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_cedd048eacbc34ab598d46e8",
+     "sha256": "cedd048eacbc34ab598d46e8e449c29fece7731c37b8fd9e3d82e50560008543",
+     "page": 1,
+     "bbox": [
+      104.64570617675781,
+      245.9346466064453,
+      204.9417266845703,
+      259.941650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "30–36 weeks (calendar",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "plan_for": {
+    "weeks": "40",
+    "project_id": "BETA",
+    "package_id": "SWGR-B1",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_680138d91e3fb3079223630f",
+     "sha256": "680138d91e3fb3079223630f527b2cd7fd70b0d676076055845926a397c31166",
+     "page": 1,
+     "bbox": [
+      104.64570617675781,
+      245.9346466064453,
+      196.19520568847656,
+      259.941650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "36-40 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "longest": {
+    "weeks": "52",
+    "project_id": "ALPHA",
+    "package_id": "SWGR-B",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_f2b09138750036f808c7b3b7",
+     "sha256": "f2b09138750036f808c7b3b7061275fd2711d6b94ae7bfc2e0a4191509ad6168",
+     "page": 1,
+     "bbox": [
+      181.51182556152344,
+      294.52581787109375,
+      269.5498352050781,
+      306.8918151855469
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "46-52 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "confidence": 0.83,
+   "confidence_basis": [
+    "deterministic_order_statistics",
+    "reading_floor:1.00",
+    "method:native_text",
+    "sample:11",
+    "coverage:0.83"
+   ],
+   "summary": "11 switchgear quotes in calendar weeks from release to manufacture: typically 30 to 36 weeks, plan for 40. The shortest offer is 24 weeks and the longest is 52.",
+   "handoff": null,
+   "quotes": [
+    {
+     "project_id": "ALPHA",
+     "package_id": "SWGR-B",
+     "doc_id": "doc_f2b09138750036f808c7b3b7",
+     "supplier_name": "Thornbury Cross Energy Apparatus",
+     "quote_number": "Q-SG-2240",
+     "quote_date": "2026-04-24",
+     "min_weeks": "46",
+     "max_weeks": "52",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_f2b09138750036f808c7b3b7",
+       "sha256": "f2b09138750036f808c7b3b7061275fd2711d6b94ae7bfc2e0a4191509ad6168",
+       "page": 1,
+       "bbox": [
+        181.51182556152344,
+        294.52581787109375,
+        269.5498352050781,
+        306.8918151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "46-52 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_f2b09138750036f808c7b3b7",
+       "sha256": "f2b09138750036f808c7b3b7061275fd2711d6b94ae7bfc2e0a4191509ad6168",
+       "page": 1,
+       "bbox": [
+        272.05181884765625,
+        294.52581787109375,
+        384.6058044433594,
+        306.8918151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_f2b09138750036f808c7b3b7",
+       "sha256": "f2b09138750036f808c7b3b7061275fd2711d6b94ae7bfc2e0a4191509ad6168",
+       "page": 1,
+       "bbox": [
+        125.41700744628906,
+        96.84861755371094,
+        171.4340057373047,
+        109.2146224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Q-SG-2240",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "BETA",
+     "package_id": "SWGR-B1",
+     "doc_id": "doc_680138d91e3fb3079223630f",
+     "supplier_name": "Corriebank Critical Power",
+     "quote_number": "SG-24-1180",
+     "quote_date": "2026-04-20",
+     "min_weeks": "36",
+     "max_weeks": "40",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_680138d91e3fb3079223630f",
+       "sha256": "680138d91e3fb3079223630f527b2cd7fd70b0d676076055845926a397c31166",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        196.19520568847656,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "36-40 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_680138d91e3fb3079223630f",
+       "sha256": "680138d91e3fb3079223630f527b2cd7fd70b0d676076055845926a397c31166",
+       "page": 1,
+       "bbox": [
+        198.82020568847656,
+        245.9346466064453,
+        318.352294921875,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_680138d91e3fb3079223630f",
+       "sha256": "680138d91e3fb3079223630f527b2cd7fd70b0d676076055845926a397c31166",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        185.98919677734375,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "SG-24-1180/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "DELTA",
+     "package_id": "SWGR-D101",
+     "doc_id": "doc_726bdab71eaa2e6a0db0e6d6",
+     "supplier_name": "Rowanbrae Energy Apparatus",
+     "quote_number": "SQ-4807",
+     "quote_date": "2026-04-06",
+     "min_weeks": "24",
+     "max_weeks": "32",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_726bdab71eaa2e6a0db0e6d6",
+       "sha256": "726bdab71eaa2e6a0db0e6d6e27e5ecb555791b70ae37dec9eeb2492de925201",
+       "page": 1,
+       "bbox": [
+        181.51182556152344,
+        294.52581787109375,
+        277.55084228515625,
+        306.8918151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "24–32 weeks (calendar",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_726bdab71eaa2e6a0db0e6d6",
+       "sha256": "726bdab71eaa2e6a0db0e6d6e27e5ecb555791b70ae37dec9eeb2492de925201",
+       "page": 1,
+       "bbox": [
+        280.0528259277344,
+        294.52581787109375,
+        432.1257629394531,
+        306.8918151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after receipt of release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_726bdab71eaa2e6a0db0e6d6",
+       "sha256": "726bdab71eaa2e6a0db0e6d6e27e5ecb555791b70ae37dec9eeb2492de925201",
+       "page": 1,
+       "bbox": [
+        125.41700744628906,
+        96.84861755371094,
+        161.4350128173828,
+        109.2146224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "SQ-4807",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "DELTA",
+     "package_id": "SWGR-D107",
+     "doc_id": "doc_2193e840fe2aaa7e33ae6f01",
+     "supplier_name": "Thornbury Cross Energy Apparatus",
+     "quote_number": "Q-4849",
+     "quote_date": "2026-03-02",
+     "min_weeks": "24",
+     "max_weeks": "28",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_2193e840fe2aaa7e33ae6f01",
+       "sha256": "2193e840fe2aaa7e33ae6f0154e82c8b946c40eeb80a91aa6a8b6d8cab276dca",
+       "page": 1,
+       "bbox": [
+        181.51182556152344,
+        294.52581787109375,
+        269.5498352050781,
+        306.8918151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "24-28 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_2193e840fe2aaa7e33ae6f01",
+       "sha256": "2193e840fe2aaa7e33ae6f0154e82c8b946c40eeb80a91aa6a8b6d8cab276dca",
+       "page": 1,
+       "bbox": [
+        272.05181884765625,
+        294.52581787109375,
+        384.6058044433594,
+        306.8918151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_2193e840fe2aaa7e33ae6f01",
+       "sha256": "2193e840fe2aaa7e33ae6f0154e82c8b946c40eeb80a91aa6a8b6d8cab276dca",
+       "page": 1,
+       "bbox": [
+        125.41700744628906,
+        96.84861755371094,
+        155.4320068359375,
+        109.2146224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Q-4849",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "DELTA",
+     "package_id": "SWGR-D112",
+     "doc_id": "doc_2e594ed0f79a7e12d19a7d58",
+     "supplier_name": "Rowanbrae Energy Apparatus",
+     "quote_number": "Q-4884",
+     "quote_date": "2026-05-04",
+     "min_weeks": "32",
+     "max_weeks": "36",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_2e594ed0f79a7e12d19a7d58",
+       "sha256": "2e594ed0f79a7e12d19a7d58e6405419435f437dae88129d3392b5e743126664",
+       "page": 1,
+       "bbox": [
+        181.51182556152344,
+        294.52581787109375,
+        269.5498352050781,
+        306.8918151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "32-36 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_2e594ed0f79a7e12d19a7d58",
+       "sha256": "2e594ed0f79a7e12d19a7d58e6405419435f437dae88129d3392b5e743126664",
+       "page": 1,
+       "bbox": [
+        272.05181884765625,
+        294.52581787109375,
+        384.6058044433594,
+        306.8918151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_2e594ed0f79a7e12d19a7d58",
+       "sha256": "2e594ed0f79a7e12d19a7d58e6405419435f437dae88129d3392b5e743126664",
+       "page": 1,
+       "bbox": [
+        125.41700744628906,
+        96.84861755371094,
+        155.4320068359375,
+        109.2146224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Q-4884",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "EPSILON",
+     "package_id": "SWGR-E101",
+     "doc_id": "doc_64474e5e8351ee6bfaffa051",
+     "supplier_name": "Larchmere Generator Systems",
+     "quote_number": "PQ-4808",
+     "quote_date": "2026-03-19",
+     "min_weeks": "30",
+     "max_weeks": "38",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_64474e5e8351ee6bfaffa051",
+       "sha256": "64474e5e8351ee6bfaffa0513858c6229dd1d3973ada9564ce9a2ad66b0d98fc",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        196.19520568847656,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "30-38 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_64474e5e8351ee6bfaffa051",
+       "sha256": "64474e5e8351ee6bfaffa0513858c6229dd1d3973ada9564ce9a2ad66b0d98fc",
+       "page": 1,
+       "bbox": [
+        198.82020568847656,
+        245.9346466064453,
+        318.352294921875,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_64474e5e8351ee6bfaffa051",
+       "sha256": "64474e5e8351ee6bfaffa0513858c6229dd1d3973ada9564ce9a2ad66b0d98fc",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        171.99269104003906,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "PQ-4808/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "EPSILON",
+     "package_id": "SWGR-E102",
+     "doc_id": "doc_404ae8fc877c2c90b633c0e4",
+     "supplier_name": "Larchmere Generator Systems",
+     "quote_number": "OFFER-4815",
+     "quote_date": "2026-04-16",
+     "min_weeks": "28",
+     "max_weeks": "32",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_404ae8fc877c2c90b633c0e4",
+       "sha256": "404ae8fc877c2c90b633c0e40a8d5c08865291d51df45bb79cb487d0169469af",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        206.11770629882812,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "28 to 32 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_404ae8fc877c2c90b633c0e4",
+       "sha256": "404ae8fc877c2c90b633c0e40a8d5c08865291d51df45bb79cb487d0169469af",
+       "page": 1,
+       "bbox": [
+        208.74270629882812,
+        245.9346466064453,
+        358.9032897949219,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "from written release for fabrication",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_404ae8fc877c2c90b633c0e4",
+       "sha256": "404ae8fc877c2c90b633c0e40a8d5c08865291d51df45bb79cb487d0169469af",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        191.2496795654297,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "OFFER-4815/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "EPSILON",
+     "package_id": "SWGR-E110",
+     "doc_id": "doc_cedd048eacbc34ab598d46e8",
+     "supplier_name": "Harrowgate Transformer Works",
+     "quote_number": "QTN-4871",
+     "quote_date": "2026-04-23",
+     "min_weeks": "30",
+     "max_weeks": "36",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_cedd048eacbc34ab598d46e8",
+       "sha256": "cedd048eacbc34ab598d46e8e449c29fece7731c37b8fd9e3d82e50560008543",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        204.9417266845703,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "30–36 weeks (calendar",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_cedd048eacbc34ab598d46e8",
+       "sha256": "cedd048eacbc34ab598d46e8e449c29fece7731c37b8fd9e3d82e50560008543",
+       "page": 1,
+       "bbox": [
+        207.5667266845703,
+        245.9346466064453,
+        369.665771484375,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after receipt of release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_cedd048eacbc34ab598d46e8",
+       "sha256": "cedd048eacbc34ab598d46e8e449c29fece7731c37b8fd9e3d82e50560008543",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        180.15118408203125,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "QTN-4871/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "GAMMA",
+     "package_id": "SWGR-G1",
+     "doc_id": "doc_02a1fa5054ab449f6c9dba7a",
+     "supplier_name": "Rowanbrae Energy Apparatus",
+     "quote_number": "QS-9081",
+     "quote_date": "2026-03-23",
+     "min_weeks": "34",
+     "max_weeks": "38",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_02a1fa5054ab449f6c9dba7a",
+       "sha256": "02a1fa5054ab449f6c9dba7a1ca4a92d1291fdc7a35864cd7ff030ac5ba4a4c1",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        196.19520568847656,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "34-38 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_02a1fa5054ab449f6c9dba7a",
+       "sha256": "02a1fa5054ab449f6c9dba7a1ca4a92d1291fdc7a35864cd7ff030ac5ba4a4c1",
+       "page": 1,
+       "bbox": [
+        198.82020568847656,
+        245.9346466064453,
+        318.352294921875,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_02a1fa5054ab449f6c9dba7a",
+       "sha256": "02a1fa5054ab449f6c9dba7a1ca4a92d1291fdc7a35864cd7ff030ac5ba4a4c1",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        171.99269104003906,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "QS-9081/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "ZETA",
+     "package_id": "SWGR-Z106",
+     "doc_id": "doc_d3e596351f9db7dd4f855400",
+     "supplier_name": "Kestrel Ridge Energy Apparatus",
+     "quote_number": "QUO-4844",
+     "quote_date": "2026-03-15",
+     "min_weeks": "30",
+     "max_weeks": "36",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_d3e596351f9db7dd4f855400",
+       "sha256": "d3e596351f9db7dd4f855400dd075349c29272875a51d8089bbe4f580d17fd5c",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        196.19520568847656,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "30-36 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_d3e596351f9db7dd4f855400",
+       "sha256": "d3e596351f9db7dd4f855400dd075349c29272875a51d8089bbe4f580d17fd5c",
+       "page": 1,
+       "bbox": [
+        198.82020568847656,
+        245.9346466064453,
+        318.352294921875,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_d3e596351f9db7dd4f855400",
+       "sha256": "d3e596351f9db7dd4f855400dd075349c29272875a51d8089bbe4f580d17fd5c",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        181.3166961669922,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "QUO-4844/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "ZETA",
+     "package_id": "SWGR-Z113",
+     "doc_id": "doc_349ff0ab512f28f2b25d06f0",
+     "supplier_name": "Corriebank Critical Power",
+     "quote_number": "QUO-4893",
+     "quote_date": "2026-05-17",
+     "min_weeks": "28",
+     "max_weeks": "34",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_349ff0ab512f28f2b25d06f0",
+       "sha256": "349ff0ab512f28f2b25d06f02f6a162bf14966b2faf67866c99e19330b1d16e8",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        196.19520568847656,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "28-34 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_349ff0ab512f28f2b25d06f0",
+       "sha256": "349ff0ab512f28f2b25d06f02f6a162bf14966b2faf67866c99e19330b1d16e8",
+       "page": 1,
+       "bbox": [
+        198.82020568847656,
+        245.9346466064453,
+        318.352294921875,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_349ff0ab512f28f2b25d06f0",
+       "sha256": "349ff0ab512f28f2b25d06f02f6a162bf14966b2faf67866c99e19330b1d16e8",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        181.3166961669922,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "QUO-4893/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "package_type": "ups",
+   "clock_basis": "from_release",
+   "week_type": "calendar",
+   "status": "ok",
+   "sample_size": 9,
+   "suppliers": 6,
+   "projects": [
+    "ALPHA",
+    "BETA",
+    "DELTA",
+    "EPSILON",
+    "ZETA"
+   ],
+   "shortest": {
+    "weeks": "22",
+    "project_id": "BETA",
+    "package_id": "UPS-B1",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_2255e6a76183117bfddacc9d",
+     "sha256": "2255e6a76183117bfddacc9d3dbbbb57c4b69c4eeed14769ad711d16791c33b8",
+     "page": 1,
+     "bbox": [
+      104.64570617675781,
+      232.8096466064453,
+      204.9417266845703,
+      246.816650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "22–26 weeks (calendar",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "typical_low": {
+    "weeks": "28",
+    "project_id": "ZETA",
+    "package_id": "UPS-Z101",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_31c56b564a52550846a8d197",
+     "sha256": "31c56b564a52550846a8d1977fb26b770c958f385094a55a9611fd081f8afeac",
+     "page": 1,
+     "bbox": [
+      104.64570617675781,
+      245.9346466064453,
+      206.11770629882812,
+      259.941650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "28 to 36 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "typical_high": {
+    "weeks": "34",
+    "project_id": "EPSILON",
+    "package_id": "UPS-E107",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_5a20618c500b9bc8597f29ad",
+     "sha256": "5a20618c500b9bc8597f29ad92102eaf1212fda6a601a404f5261a74bbe25261",
+     "page": 1,
+     "bbox": [
+      104.64570617675781,
+      245.9346466064453,
+      206.11770629882812,
+      259.941650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "30 to 34 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "plan_for": {
+    "weeks": "40",
+    "project_id": "EPSILON",
+    "package_id": "UPS-E111",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_26d3d670cec09c6237463851",
+     "sha256": "26d3d670cec09c6237463851ed52edf0c0e22220c7c85387cf8e60442efea931",
+     "page": 1,
+     "bbox": [
+      104.64570617675781,
+      245.9346466064453,
+      204.9417266845703,
+      259.941650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "34–40 weeks (calendar",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "longest": {
+    "weeks": "40",
+    "project_id": "EPSILON",
+    "package_id": "UPS-E111",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_26d3d670cec09c6237463851",
+     "sha256": "26d3d670cec09c6237463851ed52edf0c0e22220c7c85387cf8e60442efea931",
+     "page": 1,
+     "bbox": [
+      104.64570617675781,
+      245.9346466064453,
+      204.9417266845703,
+      259.941650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "34–40 weeks (calendar",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "confidence": 0.8,
+   "confidence_basis": [
+    "deterministic_order_statistics",
+    "reading_floor:1.00",
+    "method:native_text",
+    "sample:9",
+    "coverage:0.80"
+   ],
+   "summary": "9 UPS quotes in calendar weeks from release to manufacture: typically 28 to 34 weeks, plan for 40. The shortest offer is 22 weeks and the longest is 40.",
+   "handoff": null,
+   "quotes": [
+    {
+     "project_id": "ALPHA",
+     "package_id": "UPS-1",
+     "doc_id": "doc_e076955d454a14151bbd99ce",
+     "supplier_name": "Oakhaven Critical Power",
+     "quote_number": "Q-UPS-0418",
+     "quote_date": "2026-05-12",
+     "min_weeks": "24",
+     "max_weeks": "28",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_e076955d454a14151bbd99ce",
+       "sha256": "e076955d454a14151bbd99ce61b6916e40ec9154482c45ca7e54bcac769bcc73",
+       "page": 1,
+       "bbox": [
+        181.51182556152344,
+        283.27581787109375,
+        279.0628356933594,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "24 to 28 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_e076955d454a14151bbd99ce",
+       "sha256": "e076955d454a14151bbd99ce61b6916e40ec9154482c45ca7e54bcac769bcc73",
+       "page": 1,
+       "bbox": [
+        281.5648193359375,
+        283.27581787109375,
+        417.6087951660156,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "from written release for fabrication",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_e076955d454a14151bbd99ce",
+       "sha256": "e076955d454a14151bbd99ce61b6916e40ec9154482c45ca7e54bcac769bcc73",
+       "page": 1,
+       "bbox": [
+        125.41700744628906,
+        96.84861755371094,
+        176.93301391601562,
+        109.2146224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Q-UPS-0418",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "BETA",
+     "package_id": "UPS-B1",
+     "doc_id": "doc_2255e6a76183117bfddacc9d",
+     "supplier_name": "Larchmere Generator Systems",
+     "quote_number": "UQ-3390",
+     "quote_date": "2026-05-22",
+     "min_weeks": "22",
+     "max_weeks": "26",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_2255e6a76183117bfddacc9d",
+       "sha256": "2255e6a76183117bfddacc9d3dbbbb57c4b69c4eeed14769ad711d16791c33b8",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        232.8096466064453,
+        204.9417266845703,
+        246.816650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "22–26 weeks (calendar",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_2255e6a76183117bfddacc9d",
+       "sha256": "2255e6a76183117bfddacc9d3dbbbb57c4b69c4eeed14769ad711d16791c33b8",
+       "page": 1,
+       "bbox": [
+        207.5667266845703,
+        232.8096466064453,
+        369.665771484375,
+        246.816650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after receipt of release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_2255e6a76183117bfddacc9d",
+       "sha256": "2255e6a76183117bfddacc9d3dbbbb57c4b69c4eeed14769ad711d16791c33b8",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        173.73568725585938,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "UQ-3390/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "DELTA",
+     "package_id": "UPS-D104",
+     "doc_id": "doc_4f6789676661940a771868d7",
+     "supplier_name": "Kestrel Ridge Energy Apparatus",
+     "quote_number": "SQ-4828",
+     "quote_date": "2026-05-18",
+     "min_weeks": "26",
+     "max_weeks": "34",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_4f6789676661940a771868d7",
+       "sha256": "4f6789676661940a771868d7139a0d128a3bc11d876ccf8cdc8d8e6df90cc3a7",
+       "page": 1,
+       "bbox": [
+        181.51182556152344,
+        283.27581787109375,
+        277.55084228515625,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "26–34 weeks (calendar",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_4f6789676661940a771868d7",
+       "sha256": "4f6789676661940a771868d7139a0d128a3bc11d876ccf8cdc8d8e6df90cc3a7",
+       "page": 1,
+       "bbox": [
+        280.0528259277344,
+        283.27581787109375,
+        432.1257629394531,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after receipt of release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_4f6789676661940a771868d7",
+       "sha256": "4f6789676661940a771868d7139a0d128a3bc11d876ccf8cdc8d8e6df90cc3a7",
+       "page": 1,
+       "bbox": [
+        125.41700744628906,
+        96.84861755371094,
+        161.4350128173828,
+        109.2146224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "SQ-4828",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "DELTA",
+     "package_id": "UPS-D106",
+     "doc_id": "doc_f883ef9edf5f88b734baaec7",
+     "supplier_name": "Oakhaven Critical Power",
+     "quote_number": "SQ-4842",
+     "quote_date": "2026-03-16",
+     "min_weeks": "28",
+     "max_weeks": "36",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_f883ef9edf5f88b734baaec7",
+       "sha256": "f883ef9edf5f88b734baaec7b9aefb95ae783582df9ef3d64fe4a2801d44eff0",
+       "page": 1,
+       "bbox": [
+        181.51182556152344,
+        283.27581787109375,
+        277.55084228515625,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "28–36 weeks (calendar",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_f883ef9edf5f88b734baaec7",
+       "sha256": "f883ef9edf5f88b734baaec7b9aefb95ae783582df9ef3d64fe4a2801d44eff0",
+       "page": 1,
+       "bbox": [
+        280.0528259277344,
+        283.27581787109375,
+        432.1257629394531,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after receipt of release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_f883ef9edf5f88b734baaec7",
+       "sha256": "f883ef9edf5f88b734baaec7b9aefb95ae783582df9ef3d64fe4a2801d44eff0",
+       "page": 1,
+       "bbox": [
+        125.41700744628906,
+        96.84861755371094,
+        161.4350128173828,
+        109.2146224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "SQ-4842",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "EPSILON",
+     "package_id": "UPS-E107",
+     "doc_id": "doc_5a20618c500b9bc8597f29ad",
+     "supplier_name": "Wrenfield Critical Power",
+     "quote_number": "OFFER-4850",
+     "quote_date": "2026-05-28",
+     "min_weeks": "30",
+     "max_weeks": "34",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_5a20618c500b9bc8597f29ad",
+       "sha256": "5a20618c500b9bc8597f29ad92102eaf1212fda6a601a404f5261a74bbe25261",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        206.11770629882812,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "30 to 34 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_5a20618c500b9bc8597f29ad",
+       "sha256": "5a20618c500b9bc8597f29ad92102eaf1212fda6a601a404f5261a74bbe25261",
+       "page": 1,
+       "bbox": [
+        208.74270629882812,
+        245.9346466064453,
+        358.9032897949219,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "from written release for fabrication",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_5a20618c500b9bc8597f29ad",
+       "sha256": "5a20618c500b9bc8597f29ad92102eaf1212fda6a601a404f5261a74bbe25261",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        191.2496795654297,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "OFFER-4850/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "EPSILON",
+     "package_id": "UPS-E111",
+     "doc_id": "doc_26d3d670cec09c6237463851",
+     "supplier_name": "Wrenfield Critical Power",
+     "quote_number": "QTN-4878",
+     "quote_date": "2026-04-02",
+     "min_weeks": "34",
+     "max_weeks": "40",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_26d3d670cec09c6237463851",
+       "sha256": "26d3d670cec09c6237463851ed52edf0c0e22220c7c85387cf8e60442efea931",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        204.9417266845703,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "34–40 weeks (calendar",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_26d3d670cec09c6237463851",
+       "sha256": "26d3d670cec09c6237463851ed52edf0c0e22220c7c85387cf8e60442efea931",
+       "page": 1,
+       "bbox": [
+        207.5667266845703,
+        245.9346466064453,
+        369.665771484375,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after receipt of release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_26d3d670cec09c6237463851",
+       "sha256": "26d3d670cec09c6237463851ed52edf0c0e22220c7c85387cf8e60442efea931",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        180.15118408203125,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "QTN-4878/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "ZETA",
+     "package_id": "UPS-Z101",
+     "doc_id": "doc_31c56b564a52550846a8d197",
+     "supplier_name": "Kestrel Ridge Energy Apparatus",
+     "quote_number": "RFQ-4809",
+     "quote_date": "2026-04-12",
+     "min_weeks": "28",
+     "max_weeks": "36",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_31c56b564a52550846a8d197",
+       "sha256": "31c56b564a52550846a8d1977fb26b770c958f385094a55a9611fd081f8afeac",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        206.11770629882812,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "28 to 36 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_31c56b564a52550846a8d197",
+       "sha256": "31c56b564a52550846a8d1977fb26b770c958f385094a55a9611fd081f8afeac",
+       "page": 1,
+       "bbox": [
+        208.74270629882812,
+        245.9346466064453,
+        358.9032897949219,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "from written release for fabrication",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_31c56b564a52550846a8d197",
+       "sha256": "31c56b564a52550846a8d1977fb26b770c958f385094a55a9611fd081f8afeac",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        178.99618530273438,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "RFQ-4809/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "ZETA",
+     "package_id": "UPS-Z104",
+     "doc_id": "doc_1fd3f6206dd41422cdde8aac",
+     "supplier_name": "Harrowgate Transformer Works",
+     "quote_number": "QUO-4830",
+     "quote_date": "2026-04-26",
+     "min_weeks": "32",
+     "max_weeks": "38",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_1fd3f6206dd41422cdde8aac",
+       "sha256": "1fd3f6206dd41422cdde8aac481fc5b15328ed12d3395cec0f705edf5d624a18",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        196.19520568847656,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "32-38 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_1fd3f6206dd41422cdde8aac",
+       "sha256": "1fd3f6206dd41422cdde8aac481fc5b15328ed12d3395cec0f705edf5d624a18",
+       "page": 1,
+       "bbox": [
+        198.82020568847656,
+        245.9346466064453,
+        318.352294921875,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_1fd3f6206dd41422cdde8aac",
+       "sha256": "1fd3f6206dd41422cdde8aac481fc5b15328ed12d3395cec0f705edf5d624a18",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        181.3166961669922,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "QUO-4830/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "ZETA",
+     "package_id": "UPS-Z109",
+     "doc_id": "doc_6683c8731209cef959802a77",
+     "supplier_name": "Rowanbrae Energy Apparatus",
+     "quote_number": "ZQ-4865",
+     "quote_date": "2026-03-08",
+     "min_weeks": "28",
+     "max_weeks": "32",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_6683c8731209cef959802a77",
+       "sha256": "6683c8731209cef959802a775229cced503e2b6d0e442757f830340e3cc3bef0",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        204.9417266845703,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "28–32 weeks (calendar",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_6683c8731209cef959802a77",
+       "sha256": "6683c8731209cef959802a775229cced503e2b6d0e442757f830340e3cc3bef0",
+       "page": 1,
+       "bbox": [
+        207.5667266845703,
+        245.9346466064453,
+        369.665771484375,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after receipt of release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_6683c8731209cef959802a77",
+       "sha256": "6683c8731209cef959802a775229cced503e2b6d0e442757f830340e3cc3bef0",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        172.5701904296875,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "ZQ-4865/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "package_type": "generator",
+   "clock_basis": "from_release",
+   "week_type": "calendar",
+   "status": "ok",
+   "sample_size": 7,
+   "suppliers": 6,
+   "projects": [
+    "ALPHA",
+    "DELTA",
+    "EPSILON",
+    "GAMMA",
+    "ZETA"
+   ],
+   "shortest": {
+    "weeks": "24",
+    "project_id": "DELTA",
+    "package_id": "GEN-D109",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_1198d6d511d8705ed8436023",
+     "sha256": "1198d6d511d8705ed84360232c7fe4250cbfb55e7ed56706d2e598f15ea1a2fc",
+     "page": 1,
+     "bbox": [
+      181.51182556152344,
+      294.52581787109375,
+      279.0628356933594,
+      306.8918151855469
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "24 to 30 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "typical_low": {
+    "weeks": "34",
+    "project_id": "EPSILON",
+    "package_id": "GEN-E106",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_479d0388e3b4840c4ff97d93",
+     "sha256": "479d0388e3b4840c4ff97d9389ce64e10ad04817041f2d9ce03c2d89d46a30ba",
+     "page": 1,
+     "bbox": [
+      104.64570617675781,
+      245.9346466064453,
+      206.11770629882812,
+      259.941650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "34 to 38 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "typical_high": {
+    "weeks": "38",
+    "project_id": "EPSILON",
+    "package_id": "GEN-E106",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_479d0388e3b4840c4ff97d93",
+     "sha256": "479d0388e3b4840c4ff97d9389ce64e10ad04817041f2d9ce03c2d89d46a30ba",
+     "page": 1,
+     "bbox": [
+      104.64570617675781,
+      245.9346466064453,
+      206.11770629882812,
+      259.941650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "34 to 38 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "plan_for": {
+    "weeks": "56",
+    "project_id": "ALPHA",
+    "package_id": "GEN-1",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_69b4b20913f01df2921bd363",
+     "sha256": "69b4b20913f01df2921bd363d191299d646825faa751157b15c25b4b44d5fb5c",
+     "page": 1,
+     "bbox": [
+      181.51182556152344,
+      283.27581787109375,
+      269.5498352050781,
+      295.6418151855469
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "50-56 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "longest": {
+    "weeks": "56",
+    "project_id": "ALPHA",
+    "package_id": "GEN-1",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_69b4b20913f01df2921bd363",
+     "sha256": "69b4b20913f01df2921bd363d191299d646825faa751157b15c25b4b44d5fb5c",
+     "page": 1,
+     "bbox": [
+      181.51182556152344,
+      283.27581787109375,
+      269.5498352050781,
+      295.6418151855469
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "50-56 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "confidence": 0.75,
+   "confidence_basis": [
+    "deterministic_order_statistics",
+    "reading_floor:1.00",
+    "method:native_text",
+    "sample:7",
+    "coverage:0.75"
+   ],
+   "summary": "7 generator quotes in calendar weeks from release to manufacture: typically 34 to 38 weeks, plan for 56. The shortest offer is 24 weeks and the longest is 56.",
+   "handoff": null,
+   "quotes": [
+    {
+     "project_id": "ALPHA",
+     "package_id": "GEN-1",
+     "doc_id": "doc_69b4b20913f01df2921bd363",
+     "supplier_name": "Wrenfield Critical Power",
+     "quote_number": "Q-GN-5502",
+     "quote_date": "2026-03-30",
+     "min_weeks": "50",
+     "max_weeks": "56",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_69b4b20913f01df2921bd363",
+       "sha256": "69b4b20913f01df2921bd363d191299d646825faa751157b15c25b4b44d5fb5c",
+       "page": 1,
+       "bbox": [
+        181.51182556152344,
+        283.27581787109375,
+        269.5498352050781,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "50-56 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_69b4b20913f01df2921bd363",
+       "sha256": "69b4b20913f01df2921bd363d191299d646825faa751157b15c25b4b44d5fb5c",
+       "page": 1,
+       "bbox": [
+        272.05181884765625,
+        283.27581787109375,
+        384.6058044433594,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_69b4b20913f01df2921bd363",
+       "sha256": "69b4b20913f01df2921bd363d191299d646825faa751157b15c25b4b44d5fb5c",
+       "page": 1,
+       "bbox": [
+        125.41700744628906,
+        96.84861755371094,
+        171.92901611328125,
+        109.2146224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Q-GN-5502",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "DELTA",
+     "package_id": "GEN-D105",
+     "doc_id": "doc_e3bf7ae60b78641293394979",
+     "supplier_name": "Thornbury Cross Energy Apparatus",
+     "quote_number": "QT-4835",
+     "quote_date": "2026-03-30",
+     "min_weeks": "32",
+     "max_weeks": "38",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_e3bf7ae60b78641293394979",
+       "sha256": "e3bf7ae60b786412933949797c0ecc45246fa1eb9b2674d2fdc1dacb4d2317c8",
+       "page": 1,
+       "bbox": [
+        181.51182556152344,
+        294.52581787109375,
+        279.0628356933594,
+        306.8918151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "32 to 38 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_e3bf7ae60b78641293394979",
+       "sha256": "e3bf7ae60b786412933949797c0ecc45246fa1eb9b2674d2fdc1dacb4d2317c8",
+       "page": 1,
+       "bbox": [
+        281.5648193359375,
+        294.52581787109375,
+        417.6087951660156,
+        306.8918151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "from written release for fabrication",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_e3bf7ae60b78641293394979",
+       "sha256": "e3bf7ae60b786412933949797c0ecc45246fa1eb9b2674d2fdc1dacb4d2317c8",
+       "page": 1,
+       "bbox": [
+        125.41700744628906,
+        96.84861755371094,
+        160.93099975585938,
+        109.2146224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "QT-4835",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "DELTA",
+     "package_id": "GEN-D109",
+     "doc_id": "doc_1198d6d511d8705ed8436023",
+     "supplier_name": "Oakhaven Critical Power",
+     "quote_number": "QT-4863",
+     "quote_date": "2026-05-11",
+     "min_weeks": "24",
+     "max_weeks": "30",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_1198d6d511d8705ed8436023",
+       "sha256": "1198d6d511d8705ed84360232c7fe4250cbfb55e7ed56706d2e598f15ea1a2fc",
+       "page": 1,
+       "bbox": [
+        181.51182556152344,
+        294.52581787109375,
+        279.0628356933594,
+        306.8918151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "24 to 30 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_1198d6d511d8705ed8436023",
+       "sha256": "1198d6d511d8705ed84360232c7fe4250cbfb55e7ed56706d2e598f15ea1a2fc",
+       "page": 1,
+       "bbox": [
+        281.5648193359375,
+        294.52581787109375,
+        417.6087951660156,
+        306.8918151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "from written release for fabrication",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_1198d6d511d8705ed8436023",
+       "sha256": "1198d6d511d8705ed84360232c7fe4250cbfb55e7ed56706d2e598f15ea1a2fc",
+       "page": 1,
+       "bbox": [
+        125.41700744628906,
+        96.84861755371094,
+        160.93099975585938,
+        109.2146224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "QT-4863",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "EPSILON",
+     "package_id": "GEN-E105",
+     "doc_id": "doc_a808bbea66b8a0301c8861b8",
+     "supplier_name": "Corriebank Critical Power",
+     "quote_number": "QTN-4836",
+     "quote_date": "2026-03-12",
+     "min_weeks": "28",
+     "max_weeks": "34",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_a808bbea66b8a0301c8861b8",
+       "sha256": "a808bbea66b8a0301c8861b802455b6096aa653f808d5a872f57e9ad7b50c58a",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        204.9417266845703,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "28–34 weeks (calendar",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_a808bbea66b8a0301c8861b8",
+       "sha256": "a808bbea66b8a0301c8861b802455b6096aa653f808d5a872f57e9ad7b50c58a",
+       "page": 1,
+       "bbox": [
+        207.5667266845703,
+        245.9346466064453,
+        369.665771484375,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after receipt of release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_a808bbea66b8a0301c8861b8",
+       "sha256": "a808bbea66b8a0301c8861b802455b6096aa653f808d5a872f57e9ad7b50c58a",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        180.15118408203125,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "QTN-4836/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "EPSILON",
+     "package_id": "GEN-E106",
+     "doc_id": "doc_479d0388e3b4840c4ff97d93",
+     "supplier_name": "Corriebank Critical Power",
+     "quote_number": "OFFER-4843",
+     "quote_date": "2026-05-07",
+     "min_weeks": "34",
+     "max_weeks": "38",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_479d0388e3b4840c4ff97d93",
+       "sha256": "479d0388e3b4840c4ff97d9389ce64e10ad04817041f2d9ce03c2d89d46a30ba",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        206.11770629882812,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "34 to 38 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_479d0388e3b4840c4ff97d93",
+       "sha256": "479d0388e3b4840c4ff97d9389ce64e10ad04817041f2d9ce03c2d89d46a30ba",
+       "page": 1,
+       "bbox": [
+        208.74270629882812,
+        245.9346466064453,
+        358.9032897949219,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "from written release for fabrication",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_479d0388e3b4840c4ff97d93",
+       "sha256": "479d0388e3b4840c4ff97d9389ce64e10ad04817041f2d9ce03c2d89d46a30ba",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        191.2496795654297,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "OFFER-4843/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "GAMMA",
+     "package_id": "GEN-G1",
+     "doc_id": "doc_af668209dea44ce3632bd27f",
+     "supplier_name": "Larchmere Generator Systems",
+     "quote_number": "GQ-2208",
+     "quote_date": "2026-05-01",
+     "min_weeks": "38",
+     "max_weeks": "42",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_af668209dea44ce3632bd27f",
+       "sha256": "af668209dea44ce3632bd27fb27878870637af961b4ecb9713e090425270d720",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        196.19520568847656,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "38-42 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_af668209dea44ce3632bd27f",
+       "sha256": "af668209dea44ce3632bd27fb27878870637af961b4ecb9713e090425270d720",
+       "page": 1,
+       "bbox": [
+        198.82020568847656,
+        245.9346466064453,
+        318.352294921875,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_af668209dea44ce3632bd27f",
+       "sha256": "af668209dea44ce3632bd27fb27878870637af961b4ecb9713e090425270d720",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        173.73568725585938,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "GQ-2208/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "ZETA",
+     "package_id": "GEN-Z110",
+     "doc_id": "doc_be67140feb33966b26f6c122",
+     "supplier_name": "Harrowgate Transformer Works",
+     "quote_number": "ZQ-4872",
+     "quote_date": "2026-03-29",
+     "min_weeks": "34",
+     "max_weeks": "38",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_be67140feb33966b26f6c122",
+       "sha256": "be67140feb33966b26f6c122a60be045c50333d074736e998c4ead0c8504bef1",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        204.9417266845703,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "34–38 weeks (calendar",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_be67140feb33966b26f6c122",
+       "sha256": "be67140feb33966b26f6c122a60be045c50333d074736e998c4ead0c8504bef1",
+       "page": 1,
+       "bbox": [
+        207.5667266845703,
+        245.9346466064453,
+        369.665771484375,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after receipt of release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_be67140feb33966b26f6c122",
+       "sha256": "be67140feb33966b26f6c122a60be045c50333d074736e998c4ead0c8504bef1",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        172.5701904296875,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "ZQ-4872/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "package_type": "switchboard",
+   "clock_basis": "from_release",
+   "week_type": "calendar",
+   "status": "ok",
+   "sample_size": 7,
+   "suppliers": 4,
+   "projects": [
+    "ALPHA",
+    "DELTA",
+    "EPSILON",
+    "ZETA"
+   ],
+   "shortest": {
+    "weeks": "26",
+    "project_id": "ALPHA",
+    "package_id": "SWBD-1",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_e7cd888f8b864c6de1ffd6db",
+     "sha256": "e7cd888f8b864c6de1ffd6db89b61fd7ac5e6846885fb4681d55e1c547416548",
+     "page": 1,
+     "bbox": [
+      181.51182556152344,
+      283.27581787109375,
+      269.5498352050781,
+      295.6418151855469
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "26-30 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "typical_low": {
+    "weeks": "28",
+    "project_id": "DELTA",
+    "package_id": "SWBD-D113",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_29eff17e5154bc5417e28f80",
+     "sha256": "29eff17e5154bc5417e28f8091d53c54d33ed055d4ea68d9645d0ada5b573e9d",
+     "page": 1,
+     "bbox": [
+      181.51182556152344,
+      283.27581787109375,
+      279.0628356933594,
+      295.6418151855469
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "28 to 34 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "typical_high": {
+    "weeks": "34",
+    "project_id": "DELTA",
+    "package_id": "SWBD-D113",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_29eff17e5154bc5417e28f80",
+     "sha256": "29eff17e5154bc5417e28f8091d53c54d33ed055d4ea68d9645d0ada5b573e9d",
+     "page": 1,
+     "bbox": [
+      181.51182556152344,
+      283.27581787109375,
+      279.0628356933594,
+      295.6418151855469
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "28 to 34 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "plan_for": {
+    "weeks": "42",
+    "project_id": "ZETA",
+    "package_id": "SWBD-Z103",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_4b5c1975d3938b592a5b7dd4",
+     "sha256": "4b5c1975d3938b592a5b7dd416efa87988bf235a78a915fc4431895c92813ddb",
+     "page": 1,
+     "bbox": [
+      104.64570617675781,
+      245.9346466064453,
+      196.19520568847656,
+      259.941650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "36-42 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "longest": {
+    "weeks": "42",
+    "project_id": "ZETA",
+    "package_id": "SWBD-Z103",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_4b5c1975d3938b592a5b7dd4",
+     "sha256": "4b5c1975d3938b592a5b7dd416efa87988bf235a78a915fc4431895c92813ddb",
+     "page": 1,
+     "bbox": [
+      104.64570617675781,
+      245.9346466064453,
+      196.19520568847656,
+      259.941650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "36-42 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "confidence": 0.75,
+   "confidence_basis": [
+    "deterministic_order_statistics",
+    "reading_floor:1.00",
+    "method:native_text",
+    "sample:7",
+    "coverage:0.75"
+   ],
+   "summary": "7 switchboard quotes in calendar weeks from release to manufacture: typically 28 to 34 weeks, plan for 42. The shortest offer is 26 weeks and the longest is 42.",
+   "handoff": null,
+   "quotes": [
+    {
+     "project_id": "ALPHA",
+     "package_id": "SWBD-1",
+     "doc_id": "doc_e7cd888f8b864c6de1ffd6db",
+     "supplier_name": "Kestrel Ridge Energy Apparatus",
+     "quote_number": "Q-SB-1190",
+     "quote_date": "2026-05-02",
+     "min_weeks": "26",
+     "max_weeks": "30",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_e7cd888f8b864c6de1ffd6db",
+       "sha256": "e7cd888f8b864c6de1ffd6db89b61fd7ac5e6846885fb4681d55e1c547416548",
+       "page": 1,
+       "bbox": [
+        181.51182556152344,
+        283.27581787109375,
+        269.5498352050781,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "26-30 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_e7cd888f8b864c6de1ffd6db",
+       "sha256": "e7cd888f8b864c6de1ffd6db89b61fd7ac5e6846885fb4681d55e1c547416548",
+       "page": 1,
+       "bbox": [
+        272.05181884765625,
+        283.27581787109375,
+        384.6058044433594,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_e7cd888f8b864c6de1ffd6db",
+       "sha256": "e7cd888f8b864c6de1ffd6db89b61fd7ac5e6846885fb4681d55e1c547416548",
+       "page": 1,
+       "bbox": [
+        125.41700744628906,
+        96.84861755371094,
+        170.4350128173828,
+        109.2146224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Q-SB-1190",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "DELTA",
+     "package_id": "SWBD-D103",
+     "doc_id": "doc_ca1e5c4b937135fc63d1e877",
+     "supplier_name": "Rowanbrae Energy Apparatus",
+     "quote_number": "QT-4821",
+     "quote_date": "2026-03-09",
+     "min_weeks": "26",
+     "max_weeks": "32",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_ca1e5c4b937135fc63d1e877",
+       "sha256": "ca1e5c4b937135fc63d1e87772c89f9d4a0c0bdeac8fb8922d8c3b9611c3406b",
+       "page": 1,
+       "bbox": [
+        181.51182556152344,
+        283.27581787109375,
+        279.0628356933594,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "26 to 32 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_ca1e5c4b937135fc63d1e877",
+       "sha256": "ca1e5c4b937135fc63d1e87772c89f9d4a0c0bdeac8fb8922d8c3b9611c3406b",
+       "page": 1,
+       "bbox": [
+        281.5648193359375,
+        283.27581787109375,
+        417.6087951660156,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "from written release for fabrication",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_ca1e5c4b937135fc63d1e877",
+       "sha256": "ca1e5c4b937135fc63d1e87772c89f9d4a0c0bdeac8fb8922d8c3b9611c3406b",
+       "page": 1,
+       "bbox": [
+        125.41700744628906,
+        96.84861755371094,
+        160.93099975585938,
+        109.2146224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "QT-4821",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "DELTA",
+     "package_id": "SWBD-D113",
+     "doc_id": "doc_29eff17e5154bc5417e28f80",
+     "supplier_name": "Kestrel Ridge Energy Apparatus",
+     "quote_number": "QT-4891",
+     "quote_date": "2026-04-20",
+     "min_weeks": "28",
+     "max_weeks": "34",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_29eff17e5154bc5417e28f80",
+       "sha256": "29eff17e5154bc5417e28f8091d53c54d33ed055d4ea68d9645d0ada5b573e9d",
+       "page": 1,
+       "bbox": [
+        181.51182556152344,
+        283.27581787109375,
+        279.0628356933594,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "28 to 34 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_29eff17e5154bc5417e28f80",
+       "sha256": "29eff17e5154bc5417e28f8091d53c54d33ed055d4ea68d9645d0ada5b573e9d",
+       "page": 1,
+       "bbox": [
+        281.5648193359375,
+        283.27581787109375,
+        417.6087951660156,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "from written release for fabrication",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_29eff17e5154bc5417e28f80",
+       "sha256": "29eff17e5154bc5417e28f8091d53c54d33ed055d4ea68d9645d0ada5b573e9d",
+       "page": 1,
+       "bbox": [
+        125.41700744628906,
+        96.84861755371094,
+        160.93099975585938,
+        109.2146224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "QT-4891",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "EPSILON",
+     "package_id": "SWBD-E103",
+     "doc_id": "doc_5b2bc46a3373c5a85d5c9286",
+     "supplier_name": "Harrowgate Transformer Works",
+     "quote_number": "OFFER-4822",
+     "quote_date": "2026-03-26",
+     "min_weeks": "32",
+     "max_weeks": "36",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_5b2bc46a3373c5a85d5c9286",
+       "sha256": "5b2bc46a3373c5a85d5c9286acd675aeb30c86cc94fd2607250e569692b2c166",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        206.11770629882812,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "32 to 36 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_5b2bc46a3373c5a85d5c9286",
+       "sha256": "5b2bc46a3373c5a85d5c9286acd675aeb30c86cc94fd2607250e569692b2c166",
+       "page": 1,
+       "bbox": [
+        208.74270629882812,
+        245.9346466064453,
+        358.9032897949219,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "from written release for fabrication",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_5b2bc46a3373c5a85d5c9286",
+       "sha256": "5b2bc46a3373c5a85d5c9286acd675aeb30c86cc94fd2607250e569692b2c166",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        191.2496795654297,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "OFFER-4822/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "EPSILON",
+     "package_id": "SWBD-E112",
+     "doc_id": "doc_4ff3a1b3f469e5107915326b",
+     "supplier_name": "Larchmere Generator Systems",
+     "quote_number": "QTN-4885",
+     "quote_date": "2026-05-14",
+     "min_weeks": "26",
+     "max_weeks": "32",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_4ff3a1b3f469e5107915326b",
+       "sha256": "4ff3a1b3f469e5107915326b9ad8476be594fd0e5ff27d1522852501db8ab3fe",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        204.9417266845703,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "26–32 weeks (calendar",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_4ff3a1b3f469e5107915326b",
+       "sha256": "4ff3a1b3f469e5107915326b9ad8476be594fd0e5ff27d1522852501db8ab3fe",
+       "page": 1,
+       "bbox": [
+        207.5667266845703,
+        245.9346466064453,
+        369.665771484375,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after receipt of release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_4ff3a1b3f469e5107915326b",
+       "sha256": "4ff3a1b3f469e5107915326b9ad8476be594fd0e5ff27d1522852501db8ab3fe",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        180.15118408203125,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "QTN-4885/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "ZETA",
+     "package_id": "SWBD-Z103",
+     "doc_id": "doc_4b5c1975d3938b592a5b7dd4",
+     "supplier_name": "Rowanbrae Energy Apparatus",
+     "quote_number": "QUO-4823",
+     "quote_date": "2026-04-05",
+     "min_weeks": "36",
+     "max_weeks": "42",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_4b5c1975d3938b592a5b7dd4",
+       "sha256": "4b5c1975d3938b592a5b7dd416efa87988bf235a78a915fc4431895c92813ddb",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        196.19520568847656,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "36-42 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_4b5c1975d3938b592a5b7dd4",
+       "sha256": "4b5c1975d3938b592a5b7dd416efa87988bf235a78a915fc4431895c92813ddb",
+       "page": 1,
+       "bbox": [
+        198.82020568847656,
+        245.9346466064453,
+        318.352294921875,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_4b5c1975d3938b592a5b7dd4",
+       "sha256": "4b5c1975d3938b592a5b7dd416efa87988bf235a78a915fc4431895c92813ddb",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        181.3166961669922,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "QUO-4823/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "ZETA",
+     "package_id": "SWBD-Z108",
+     "doc_id": "doc_d49737122b308f551f6e966b",
+     "supplier_name": "Harrowgate Transformer Works",
+     "quote_number": "RFQ-4858",
+     "quote_date": "2026-05-24",
+     "min_weeks": "30",
+     "max_weeks": "38",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_d49737122b308f551f6e966b",
+       "sha256": "d49737122b308f551f6e966b7271dce59c751e794ce585404a704b1bf208a58a",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        206.11770629882812,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "30 to 38 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_d49737122b308f551f6e966b",
+       "sha256": "d49737122b308f551f6e966b7271dce59c751e794ce585404a704b1bf208a58a",
+       "page": 1,
+       "bbox": [
+        208.74270629882812,
+        245.9346466064453,
+        358.9032897949219,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "from written release for fabrication",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_d49737122b308f551f6e966b",
+       "sha256": "d49737122b308f551f6e966b7271dce59c751e794ce585404a704b1bf208a58a",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        178.99618530273438,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "RFQ-4858/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "package_type": "transformer",
+   "clock_basis": "from_release",
+   "week_type": "calendar",
+   "status": "ok",
+   "sample_size": 7,
+   "suppliers": 5,
+   "projects": [
+    "DELTA",
+    "EPSILON",
+    "ZETA"
+   ],
+   "shortest": {
+    "weeks": "26",
+    "project_id": "EPSILON",
+    "package_id": "XFMR-E104",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_1391a73aa28b7f63e8a03edd",
+     "sha256": "1391a73aa28b7f63e8a03edde7d17387d5d49a5ac6ca113a912dfe53d6233064",
+     "page": 1,
+     "bbox": [
+      104.64570617675781,
+      245.9346466064453,
+      196.19520568847656,
+      259.941650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "26-34 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "typical_low": {
+    "weeks": "30",
+    "project_id": "DELTA",
+    "package_id": "XFMR-D111",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_995401ab67452b6871e87e7a",
+     "sha256": "995401ab67452b6871e87e7a9dbc65744db89fd95558efd2a7b9b825e0f310ef",
+     "page": 1,
+     "bbox": [
+      181.51182556152344,
+      294.52581787109375,
+      269.5498352050781,
+      306.8918151855469
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "30-34 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "typical_high": {
+    "weeks": "34",
+    "project_id": "ZETA",
+    "package_id": "XFMR-Z102",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_3f0c821fa5f0278b7220f7fb",
+     "sha256": "3f0c821fa5f0278b7220f7fb35a67425b21ce3db61bc57ae0915e3d5f3e276b4",
+     "page": 1,
+     "bbox": [
+      104.64570617675781,
+      245.9346466064453,
+      204.9417266845703,
+      259.941650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "30–34 weeks (calendar",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "plan_for": {
+    "weeks": "40",
+    "project_id": "ZETA",
+    "package_id": "XFMR-Z112",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_b0561154bc16f33328b84407",
+     "sha256": "b0561154bc16f33328b844073872c8133ad593ef6eee0677cf74d4d14f86e63d",
+     "page": 1,
+     "bbox": [
+      104.64570617675781,
+      245.9346466064453,
+      206.11770629882812,
+      259.941650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "32 to 40 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "longest": {
+    "weeks": "40",
+    "project_id": "ZETA",
+    "package_id": "XFMR-Z112",
+    "evidence": {
+     "kind": "document",
+     "doc_id": "doc_b0561154bc16f33328b84407",
+     "sha256": "b0561154bc16f33328b844073872c8133ad593ef6eee0677cf74d4d14f86e63d",
+     "page": 1,
+     "bbox": [
+      104.64570617675781,
+      245.9346466064453,
+      206.11770629882812,
+      259.941650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "32 to 40 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    }
+   },
+   "confidence": 0.75,
+   "confidence_basis": [
+    "deterministic_order_statistics",
+    "reading_floor:1.00",
+    "method:native_text",
+    "sample:7",
+    "coverage:0.75"
+   ],
+   "summary": "7 transformer quotes in calendar weeks from release to manufacture: typically 30 to 34 weeks, plan for 40. The shortest offer is 26 weeks and the longest is 40.",
+   "handoff": null,
+   "quotes": [
+    {
+     "project_id": "DELTA",
+     "package_id": "XFMR-D111",
+     "doc_id": "doc_995401ab67452b6871e87e7a",
+     "supplier_name": "Kestrel Ridge Energy Apparatus",
+     "quote_number": "Q-4877",
+     "quote_date": "2026-03-23",
+     "min_weeks": "30",
+     "max_weeks": "34",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_995401ab67452b6871e87e7a",
+       "sha256": "995401ab67452b6871e87e7a9dbc65744db89fd95558efd2a7b9b825e0f310ef",
+       "page": 1,
+       "bbox": [
+        181.51182556152344,
+        294.52581787109375,
+        269.5498352050781,
+        306.8918151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "30-34 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_995401ab67452b6871e87e7a",
+       "sha256": "995401ab67452b6871e87e7a9dbc65744db89fd95558efd2a7b9b825e0f310ef",
+       "page": 1,
+       "bbox": [
+        272.05181884765625,
+        294.52581787109375,
+        384.6058044433594,
+        306.8918151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_995401ab67452b6871e87e7a",
+       "sha256": "995401ab67452b6871e87e7a9dbc65744db89fd95558efd2a7b9b825e0f310ef",
+       "page": 1,
+       "bbox": [
+        125.41700744628906,
+        96.84861755371094,
+        155.4320068359375,
+        109.2146224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Q-4877",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "EPSILON",
+     "package_id": "XFMR-E104",
+     "doc_id": "doc_1391a73aa28b7f63e8a03edd",
+     "supplier_name": "Corriebank Critical Power",
+     "quote_number": "PQ-4829",
+     "quote_date": "2026-04-09",
+     "min_weeks": "26",
+     "max_weeks": "34",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_1391a73aa28b7f63e8a03edd",
+       "sha256": "1391a73aa28b7f63e8a03edde7d17387d5d49a5ac6ca113a912dfe53d6233064",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        196.19520568847656,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "26-34 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_1391a73aa28b7f63e8a03edd",
+       "sha256": "1391a73aa28b7f63e8a03edde7d17387d5d49a5ac6ca113a912dfe53d6233064",
+       "page": 1,
+       "bbox": [
+        198.82020568847656,
+        245.9346466064453,
+        318.352294921875,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_1391a73aa28b7f63e8a03edd",
+       "sha256": "1391a73aa28b7f63e8a03edde7d17387d5d49a5ac6ca113a912dfe53d6233064",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        171.99269104003906,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "PQ-4829/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "EPSILON",
+     "package_id": "XFMR-E109",
+     "doc_id": "doc_6f5006fd7f04751cae8b6c28",
+     "supplier_name": "Harrowgate Transformer Works",
+     "quote_number": "PQ-4864",
+     "quote_date": "2026-05-21",
+     "min_weeks": "28",
+     "max_weeks": "36",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_6f5006fd7f04751cae8b6c28",
+       "sha256": "6f5006fd7f04751cae8b6c288c7038dc4fb050b7aaedc36e0e639d20d3ddc9e2",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        196.19520568847656,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "28-36 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_6f5006fd7f04751cae8b6c28",
+       "sha256": "6f5006fd7f04751cae8b6c288c7038dc4fb050b7aaedc36e0e639d20d3ddc9e2",
+       "page": 1,
+       "bbox": [
+        198.82020568847656,
+        245.9346466064453,
+        318.352294921875,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_6f5006fd7f04751cae8b6c28",
+       "sha256": "6f5006fd7f04751cae8b6c288c7038dc4fb050b7aaedc36e0e639d20d3ddc9e2",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        171.99269104003906,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "PQ-4864/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "EPSILON",
+     "package_id": "XFMR-E113",
+     "doc_id": "doc_c8118befa72ca909adabfc68",
+     "supplier_name": "Wrenfield Critical Power",
+     "quote_number": "OFFER-4892",
+     "quote_date": "2026-03-05",
+     "min_weeks": "26",
+     "max_weeks": "30",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_c8118befa72ca909adabfc68",
+       "sha256": "c8118befa72ca909adabfc685ac2d15ca2fde3572a43edb22d02f5f8d26a7f13",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        206.11770629882812,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "26 to 30 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_c8118befa72ca909adabfc68",
+       "sha256": "c8118befa72ca909adabfc685ac2d15ca2fde3572a43edb22d02f5f8d26a7f13",
+       "page": 1,
+       "bbox": [
+        208.74270629882812,
+        245.9346466064453,
+        358.9032897949219,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "from written release for fabrication",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_c8118befa72ca909adabfc68",
+       "sha256": "c8118befa72ca909adabfc685ac2d15ca2fde3572a43edb22d02f5f8d26a7f13",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        191.2496795654297,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "OFFER-4892/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "ZETA",
+     "package_id": "XFMR-Z102",
+     "doc_id": "doc_3f0c821fa5f0278b7220f7fb",
+     "supplier_name": "Corriebank Critical Power",
+     "quote_number": "ZQ-4816",
+     "quote_date": "2026-04-19",
+     "min_weeks": "30",
+     "max_weeks": "34",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_3f0c821fa5f0278b7220f7fb",
+       "sha256": "3f0c821fa5f0278b7220f7fb35a67425b21ce3db61bc57ae0915e3d5f3e276b4",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        204.9417266845703,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "30–34 weeks (calendar",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_3f0c821fa5f0278b7220f7fb",
+       "sha256": "3f0c821fa5f0278b7220f7fb35a67425b21ce3db61bc57ae0915e3d5f3e276b4",
+       "page": 1,
+       "bbox": [
+        207.5667266845703,
+        245.9346466064453,
+        369.665771484375,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after receipt of release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_3f0c821fa5f0278b7220f7fb",
+       "sha256": "3f0c821fa5f0278b7220f7fb35a67425b21ce3db61bc57ae0915e3d5f3e276b4",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        172.5701904296875,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "ZQ-4816/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "ZETA",
+     "package_id": "XFMR-Z105",
+     "doc_id": "doc_cb7b32493f48a7d523fa3142",
+     "supplier_name": "Rowanbrae Energy Apparatus",
+     "quote_number": "ZQ-4837",
+     "quote_date": "2026-05-31",
+     "min_weeks": "32",
+     "max_weeks": "36",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_cb7b32493f48a7d523fa3142",
+       "sha256": "cb7b32493f48a7d523fa31421636489313a8f2ac6110336ce4d656f5b05a8244",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        204.9417266845703,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "32–36 weeks (calendar",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_cb7b32493f48a7d523fa3142",
+       "sha256": "cb7b32493f48a7d523fa31421636489313a8f2ac6110336ce4d656f5b05a8244",
+       "page": 1,
+       "bbox": [
+        207.5667266845703,
+        245.9346466064453,
+        369.665771484375,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after receipt of release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_cb7b32493f48a7d523fa3142",
+       "sha256": "cb7b32493f48a7d523fa31421636489313a8f2ac6110336ce4d656f5b05a8244",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        172.5701904296875,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "ZQ-4837/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "ZETA",
+     "package_id": "XFMR-Z112",
+     "doc_id": "doc_b0561154bc16f33328b84407",
+     "supplier_name": "Corriebank Critical Power",
+     "quote_number": "RFQ-4886",
+     "quote_date": "2026-03-22",
+     "min_weeks": "32",
+     "max_weeks": "40",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_b0561154bc16f33328b84407",
+       "sha256": "b0561154bc16f33328b844073872c8133ad593ef6eee0677cf74d4d14f86e63d",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        206.11770629882812,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "32 to 40 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_b0561154bc16f33328b84407",
+       "sha256": "b0561154bc16f33328b844073872c8133ad593ef6eee0677cf74d4d14f86e63d",
+       "page": 1,
+       "bbox": [
+        208.74270629882812,
+        245.9346466064453,
+        358.9032897949219,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "from written release for fabrication",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_b0561154bc16f33328b84407",
+       "sha256": "b0561154bc16f33328b844073872c8133ad593ef6eee0677cf74d4d14f86e63d",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        178.99618530273438,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "RFQ-4886/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "package_type": "ats",
+   "clock_basis": "from_release",
+   "week_type": "calendar",
+   "status": "needs_human",
+   "sample_size": 3,
+   "suppliers": 3,
+   "projects": [
+    "DELTA",
+    "ZETA"
+   ],
+   "shortest": null,
+   "typical_low": null,
+   "typical_high": null,
+   "plan_for": null,
+   "longest": null,
+   "confidence": 0.5,
+   "confidence_basis": [
+    "deterministic_order_statistics",
+    "reading_floor:1.00",
+    "method:native_text",
+    "sample:3",
+    "coverage:0.50",
+    "abstained"
+   ],
+   "summary": "No range: only 3 ATS quotes in calendar weeks from release to manufacture, and a range needs at least 5. The quotes on file are listed.",
+   "handoff": {
+    "role": "procurement_manager",
+    "reason": "Only 3 ATS quotes in calendar weeks from release to manufacture; a range needs at least 5",
+    "evidence_needed": "2 more supplier quotes for ATS equipment that state the lead time in calendar weeks from release to manufacture",
+    "question": null,
+    "rule": "lead_time_range",
+    "due_date": null
+   },
+   "quotes": [
+    {
+     "project_id": "DELTA",
+     "package_id": "ATS-D102",
+     "doc_id": "doc_d9e91989ecbcb4aee4095957",
+     "supplier_name": "Thornbury Cross Energy Apparatus",
+     "quote_number": "Q-4814",
+     "quote_date": "2026-05-25",
+     "min_weeks": "28",
+     "max_weeks": "32",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_d9e91989ecbcb4aee4095957",
+       "sha256": "d9e91989ecbcb4aee40959573bd6b674ba858d501f77fb43315ce92b0165c483",
+       "page": 1,
+       "bbox": [
+        181.51182556152344,
+        283.27581787109375,
+        269.5498352050781,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "28-32 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_d9e91989ecbcb4aee4095957",
+       "sha256": "d9e91989ecbcb4aee40959573bd6b674ba858d501f77fb43315ce92b0165c483",
+       "page": 1,
+       "bbox": [
+        272.05181884765625,
+        283.27581787109375,
+        384.6058044433594,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_d9e91989ecbcb4aee4095957",
+       "sha256": "d9e91989ecbcb4aee40959573bd6b674ba858d501f77fb43315ce92b0165c483",
+       "page": 1,
+       "bbox": [
+        125.41700744628906,
+        96.84861755371094,
+        155.4320068359375,
+        109.2146224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Q-4814",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "DELTA",
+     "package_id": "ATS-D108",
+     "doc_id": "doc_c4dec396fb17f3a9f514b3c8",
+     "supplier_name": "Oakhaven Critical Power",
+     "quote_number": "Q-4856",
+     "quote_date": "2026-04-13",
+     "min_weeks": "26",
+     "max_weeks": "30",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_c4dec396fb17f3a9f514b3c8",
+       "sha256": "c4dec396fb17f3a9f514b3c81759aba6964d7f558a2ad05fe3204f2ca03d2671",
+       "page": 1,
+       "bbox": [
+        181.51182556152344,
+        283.27581787109375,
+        269.5498352050781,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "26-30 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_c4dec396fb17f3a9f514b3c8",
+       "sha256": "c4dec396fb17f3a9f514b3c81759aba6964d7f558a2ad05fe3204f2ca03d2671",
+       "page": 1,
+       "bbox": [
+        272.05181884765625,
+        283.27581787109375,
+        384.6058044433594,
+        295.6418151855469
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_c4dec396fb17f3a9f514b3c8",
+       "sha256": "c4dec396fb17f3a9f514b3c81759aba6964d7f558a2ad05fe3204f2ca03d2671",
+       "page": 1,
+       "bbox": [
+        125.41700744628906,
+        96.84861755371094,
+        155.4320068359375,
+        109.2146224975586
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "Q-4856",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    },
+    {
+     "project_id": "ZETA",
+     "package_id": "ATS-Z111",
+     "doc_id": "doc_e5016a664c3d74eb13ed6bf8",
+     "supplier_name": "Kestrel Ridge Energy Apparatus",
+     "quote_number": "ZQ-4879",
+     "quote_date": "2026-05-10",
+     "min_weeks": "36",
+     "max_weeks": "40",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_e5016a664c3d74eb13ed6bf8",
+       "sha256": "e5016a664c3d74eb13ed6bf87778d1766217c368efdd78f928fb65d3c9c98042",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        204.9417266845703,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "36–40 weeks (calendar",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_e5016a664c3d74eb13ed6bf8",
+       "sha256": "e5016a664c3d74eb13ed6bf87778d1766217c368efdd78f928fb65d3c9c98042",
+       "page": 1,
+       "bbox": [
+        207.5667266845703,
+        245.9346466064453,
+        369.665771484375,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after receipt of release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_e5016a664c3d74eb13ed6bf8",
+       "sha256": "e5016a664c3d74eb13ed6bf87778d1766217c368efdd78f928fb65d3c9c98042",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        172.5701904296875,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "ZQ-4879/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "package_type": "ats",
+   "clock_basis": "aro",
+   "week_type": "calendar",
+   "status": "needs_human",
+   "sample_size": 1,
+   "suppliers": 1,
+   "projects": [
+    "GAMMA"
+   ],
+   "shortest": null,
+   "typical_low": null,
+   "typical_high": null,
+   "plan_for": null,
+   "longest": null,
+   "confidence": 0.0,
+   "confidence_basis": [
+    "deterministic_order_statistics",
+    "reading_floor:1.00",
+    "method:native_text",
+    "sample:1",
+    "coverage:0.00",
+    "abstained"
+   ],
+   "summary": "No range: only 1 ATS quote in calendar weeks after receipt of order, and a range needs at least 5. The quotes on file are listed.",
+   "handoff": {
+    "role": "procurement_manager",
+    "reason": "Only 1 ATS quote in calendar weeks after receipt of order; a range needs at least 5",
+    "evidence_needed": "4 more supplier quotes for ATS equipment that state the lead time in calendar weeks after receipt of order",
+    "question": null,
+    "rule": "lead_time_range",
+    "due_date": null
+   },
+   "quotes": [
+    {
+     "project_id": "GAMMA",
+     "package_id": "ATS-G1",
+     "doc_id": "doc_b888f5a693ac38ce4f67b546",
+     "supplier_name": "Harrowgate Transformer Works",
+     "quote_number": "AQ-1187",
+     "quote_date": "2026-05-11",
+     "min_weeks": "16",
+     "max_weeks": "20",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_b888f5a693ac38ce4f67b546",
+       "sha256": "b888f5a693ac38ce4f67b546403ea4c69be716511652743ccc517dde1ceea773",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        196.19520568847656,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "16-20 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_b888f5a693ac38ce4f67b546",
+       "sha256": "b888f5a693ac38ce4f67b546403ea4c69be716511652743ccc517dde1ceea773",
+       "page": 1,
+       "bbox": [
+        198.82020568847656,
+        245.9346466064453,
+        223.61068725585938,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "ARO",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_b888f5a693ac38ce4f67b546",
+       "sha256": "b888f5a693ac38ce4f67b546403ea4c69be716511652743ccc517dde1ceea773",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        173.73568725585938,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "AQ-1187/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "package_type": "ats",
+   "clock_basis": "aro",
+   "week_type": "working",
+   "status": "needs_human",
+   "sample_size": 1,
+   "suppliers": 1,
+   "projects": [
+    "BETA"
+   ],
+   "shortest": null,
+   "typical_low": null,
+   "typical_high": null,
+   "plan_for": null,
+   "longest": null,
+   "confidence": 0.0,
+   "confidence_basis": [
+    "deterministic_order_statistics",
+    "reading_floor:1.00",
+    "method:native_text",
+    "sample:1",
+    "coverage:0.00",
+    "abstained"
+   ],
+   "summary": "No range: only 1 ATS quote in working weeks after receipt of order, and a range needs at least 5. The quotes on file are listed.",
+   "handoff": {
+    "role": "procurement_manager",
+    "reason": "Only 1 ATS quote in working weeks after receipt of order; a range needs at least 5",
+    "evidence_needed": "4 more supplier quotes for ATS equipment that state the lead time in working weeks after receipt of order",
+    "question": null,
+    "rule": "lead_time_range",
+    "due_date": null
+   },
+   "quotes": [
+    {
+     "project_id": "BETA",
+     "package_id": "ATS-B1",
+     "doc_id": "doc_0796a6ff66158d75d9501381",
+     "supplier_name": "Harrowgate Transformer Works",
+     "quote_number": "AT-1043",
+     "quote_date": "2026-06-10",
+     "min_weeks": "16",
+     "max_weeks": "18",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_0796a6ff66158d75d9501381",
+       "sha256": "0796a6ff66158d75d9501381a067cf8a405c3028908aa72db0d80df33e4ffe6e",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        232.8096466064453,
+        195.62820434570312,
+        246.816650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "16-18 working weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_0796a6ff66158d75d9501381",
+       "sha256": "0796a6ff66158d75d9501381a067cf8a405c3028908aa72db0d80df33e4ffe6e",
+       "page": 1,
+       "bbox": [
+        198.25320434570312,
+        232.8096466064453,
+        223.04368591308594,
+        246.816650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "ARO",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_0796a6ff66158d75d9501381",
+       "sha256": "0796a6ff66158d75d9501381a067cf8a405c3028908aa72db0d80df33e4ffe6e",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        172.5701904296875,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "AT-1043/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "package_type": "generator",
+   "clock_basis": "from_release",
+   "week_type": "working",
+   "status": "needs_human",
+   "sample_size": 1,
+   "suppliers": 1,
+   "projects": [
+    "BETA"
+   ],
+   "shortest": null,
+   "typical_low": null,
+   "typical_high": null,
+   "plan_for": null,
+   "longest": null,
+   "confidence": 0.0,
+   "confidence_basis": [
+    "deterministic_order_statistics",
+    "reading_floor:1.00",
+    "method:native_text",
+    "sample:1",
+    "coverage:0.00",
+    "abstained"
+   ],
+   "summary": "No range: only 1 generator quote in working weeks from release to manufacture, and a range needs at least 5. The quotes on file are listed.",
+   "handoff": {
+    "role": "procurement_manager",
+    "reason": "Only 1 generator quote in working weeks from release to manufacture; a range needs at least 5",
+    "evidence_needed": "4 more supplier quotes for generator equipment that state the lead time in working weeks from release to manufacture",
+    "question": null,
+    "rule": "lead_time_range",
+    "due_date": null
+   },
+   "quotes": [
+    {
+     "project_id": "BETA",
+     "package_id": "GEN-B1",
+     "doc_id": "doc_fc539aebbdf9ca772f766480",
+     "supplier_name": "Larchmere Generator Systems",
+     "quote_number": "GS-77120",
+     "quote_date": "2026-04-14",
+     "min_weeks": "48",
+     "max_weeks": "52",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_fc539aebbdf9ca772f766480",
+       "sha256": "fc539aebbdf9ca772f766480d122f63526472d623706541a79d1dc165a5c85f2",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        195.62820434570312,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "48-52 working weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_fc539aebbdf9ca772f766480",
+       "sha256": "fc539aebbdf9ca772f766480d122f63526472d623706541a79d1dc165a5c85f2",
+       "page": 1,
+       "bbox": [
+        198.25320434570312,
+        245.9346466064453,
+        317.7853088378906,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_fc539aebbdf9ca772f766480",
+       "sha256": "fc539aebbdf9ca772f766480d122f63526472d623706541a79d1dc165a5c85f2",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        177.24269104003906,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "GS-77120/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "package_type": "switchboard",
+   "clock_basis": "aro",
+   "week_type": "calendar",
+   "status": "needs_human",
+   "sample_size": 1,
+   "suppliers": 1,
+   "projects": [
+    "BETA"
+   ],
+   "shortest": null,
+   "typical_low": null,
+   "typical_high": null,
+   "plan_for": null,
+   "longest": null,
+   "confidence": 0.0,
+   "confidence_basis": [
+    "deterministic_order_statistics",
+    "reading_floor:1.00",
+    "method:native_text",
+    "sample:1",
+    "coverage:0.00",
+    "abstained"
+   ],
+   "summary": "No range: only 1 switchboard quote in calendar weeks after receipt of order, and a range needs at least 5. The quotes on file are listed.",
+   "handoff": {
+    "role": "procurement_manager",
+    "reason": "Only 1 switchboard quote in calendar weeks after receipt of order; a range needs at least 5",
+    "evidence_needed": "4 more supplier quotes for switchboard equipment that state the lead time in calendar weeks after receipt of order",
+    "question": null,
+    "rule": "lead_time_range",
+    "due_date": null
+   },
+   "quotes": [
+    {
+     "project_id": "BETA",
+     "package_id": "SWBD-B1",
+     "doc_id": "doc_33bf6d2c6f3c5404b9ea06ac",
+     "supplier_name": "Corriebank Critical Power",
+     "quote_number": "SB-24-0611",
+     "quote_date": "2026-05-04",
+     "min_weeks": "20",
+     "max_weeks": "24",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_33bf6d2c6f3c5404b9ea06ac",
+       "sha256": "33bf6d2c6f3c5404b9ea06ace7660ec8fa103aebaba535b7d3d8a88fe1c430cc",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        232.8096466064453,
+        196.19520568847656,
+        246.816650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "20-24 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_33bf6d2c6f3c5404b9ea06ac",
+       "sha256": "33bf6d2c6f3c5404b9ea06ace7660ec8fa103aebaba535b7d3d8a88fe1c430cc",
+       "page": 1,
+       "bbox": [
+        198.82020568847656,
+        232.8096466064453,
+        223.61068725585938,
+        246.816650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "ARO",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_33bf6d2c6f3c5404b9ea06ac",
+       "sha256": "33bf6d2c6f3c5404b9ea06ace7660ec8fa103aebaba535b7d3d8a88fe1c430cc",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        185.4116973876953,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "SB-24-0611/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "package_type": "transformer",
+   "clock_basis": "from_release",
+   "week_type": "working",
+   "status": "needs_human",
+   "sample_size": 1,
+   "suppliers": 1,
+   "projects": [
+    "GAMMA"
+   ],
+   "shortest": null,
+   "typical_low": null,
+   "typical_high": null,
+   "plan_for": null,
+   "longest": null,
+   "confidence": 0.0,
+   "confidence_basis": [
+    "deterministic_order_statistics",
+    "reading_floor:1.00",
+    "method:native_text",
+    "sample:1",
+    "coverage:0.00",
+    "abstained"
+   ],
+   "summary": "No range: only 1 transformer quote in working weeks from release to manufacture, and a range needs at least 5. The quotes on file are listed.",
+   "handoff": {
+    "role": "procurement_manager",
+    "reason": "Only 1 transformer quote in working weeks from release to manufacture; a range needs at least 5",
+    "evidence_needed": "4 more supplier quotes for transformer equipment that state the lead time in working weeks from release to manufacture",
+    "question": null,
+    "rule": "lead_time_range",
+    "due_date": null
+   },
+   "quotes": [
+    {
+     "project_id": "GAMMA",
+     "package_id": "XFMR-G1",
+     "doc_id": "doc_4722d2b6b5654147a4119209",
+     "supplier_name": "Kestrel Ridge Energy Apparatus",
+     "quote_number": "TR-6620",
+     "quote_date": "2026-04-06",
+     "min_weeks": "22",
+     "max_weeks": "26",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_4722d2b6b5654147a4119209",
+       "sha256": "4722d2b6b5654147a411920999fbc31af07dac6de9542ea9534de938b567fe9a",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        195.62820434570312,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "22-26 working weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_4722d2b6b5654147a4119209",
+       "sha256": "4722d2b6b5654147a411920999fbc31af07dac6de9542ea9534de938b567fe9a",
+       "page": 1,
+       "bbox": [
+        198.25320434570312,
+        245.9346466064453,
+        317.7853088378906,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after release to manufacture",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_4722d2b6b5654147a4119209",
+       "sha256": "4722d2b6b5654147a411920999fbc31af07dac6de9542ea9534de938b567fe9a",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        171.99269104003906,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "TR-6620/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "package_type": "ups",
+   "clock_basis": "from_drawing_approval",
+   "week_type": "calendar",
+   "status": "needs_human",
+   "sample_size": 1,
+   "suppliers": 1,
+   "projects": [
+    "GAMMA"
+   ],
+   "shortest": null,
+   "typical_low": null,
+   "typical_high": null,
+   "plan_for": null,
+   "longest": null,
+   "confidence": 0.0,
+   "confidence_basis": [
+    "deterministic_order_statistics",
+    "reading_floor:1.00",
+    "method:native_text",
+    "sample:1",
+    "coverage:0.00",
+    "abstained"
+   ],
+   "summary": "No range: only 1 UPS quote in calendar weeks from drawing approval, and a range needs at least 5. The quotes on file are listed.",
+   "handoff": {
+    "role": "procurement_manager",
+    "reason": "Only 1 UPS quote in calendar weeks from drawing approval; a range needs at least 5",
+    "evidence_needed": "4 more supplier quotes for UPS equipment that state the lead time in calendar weeks from drawing approval",
+    "question": null,
+    "rule": "lead_time_range",
+    "due_date": null
+   },
+   "quotes": [
+    {
+     "project_id": "GAMMA",
+     "package_id": "UPS-G1",
+     "doc_id": "doc_449421d382e22572664f1eed",
+     "supplier_name": "Corriebank Critical Power",
+     "quote_number": "UP-4471",
+     "quote_date": "2026-04-20",
+     "min_weeks": "24",
+     "max_weeks": "28",
+     "reading_confidence": 1.0,
+     "evidence": [
+      {
+       "kind": "document",
+       "doc_id": "doc_449421d382e22572664f1eed",
+       "sha256": "449421d382e22572664f1eed36facacc03f42bbe0d9c86f85239d5ed59364fe9",
+       "page": 1,
+       "bbox": [
+        104.64570617675781,
+        245.9346466064453,
+        196.19520568847656,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "24-28 calendar weeks",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_449421d382e22572664f1eed",
+       "sha256": "449421d382e22572664f1eed36facacc03f42bbe0d9c86f85239d5ed59364fe9",
+       "page": 1,
+       "bbox": [
+        198.82020568847656,
+        245.9346466064453,
+        346.0617980957031,
+        259.941650390625
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "after receipt of approved drawings",
+       "source": null,
+       "method": "native_text"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_449421d382e22572664f1eed",
+       "sha256": "449421d382e22572664f1eed36facacc03f42bbe0d9c86f85239d5ed59364fe9",
+       "page": 1,
+       "bbox": [
+        125.90819549560547,
+        110.43067932128906,
+        171.99269104003906,
+        124.43768310546875
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "UP-4471/0",
+       "source": null,
+       "method": "native_text"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "skipped": [
+  {
+   "project_id": "ALPHA",
+   "package_id": "XFMR-2",
+   "doc_id": "doc_e3b808e8e48067d53851ae82",
+   "reason": "The quote's lead-time wording is ambiguous: The lead time is given as '30–36 weeks' without saying whether these are calendar weeks or working weeks.; The quote gives a lead time of '30–36 weeks' but does not say what event starts the clock.",
+   "evidence": [
+    {
+     "kind": "document",
+     "doc_id": "doc_e3b808e8e48067d53851ae82",
+     "sha256": "e3b808e8e48067d53851ae82c3da45e019dee04b37071975e2277fe1078b3c0a",
+     "page": 1,
+     "bbox": [
+      241.02883911132812,
+      283.27581787109375,
+      296.558837890625,
+      295.6418151855469
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "30–36 weeks",
+     "source": null,
+     "method": "native_text"
+    },
+    {
+     "kind": "document",
+     "doc_id": "doc_e3b808e8e48067d53851ae82",
+     "sha256": "e3b808e8e48067d53851ae82c3da45e019dee04b37071975e2277fe1078b3c0a",
+     "page": 1,
+     "bbox": [
+      125.41700744628906,
+      96.84861755371094,
+      155.4320068359375,
+      109.2146224975586
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "Q-7731",
+     "source": null,
+     "method": "native_text"
+    }
+   ]
+  },
+  {
+   "project_id": "BETA",
+   "package_id": "XFMR-B1",
+   "doc_id": "doc_10b0b1ce1cbb5b958b448284",
+   "reason": "The quote's lead-time wording is ambiguous: The lead time is given as '28 to 32 wks' without saying whether these are calendar weeks or working weeks.",
+   "evidence": [
+    {
+     "kind": "document",
+     "doc_id": "doc_10b0b1ce1cbb5b958b448284",
+     "sha256": "10b0b1ce1cbb5b958b44828475294cc2651773d75292ae8d0cf49f84ccb64e91",
+     "page": 1,
+     "bbox": [
+      104.64570617675781,
+      245.9346466064453,
+      158.60520935058594,
+      259.941650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "28 to 32 wks",
+     "source": null,
+     "method": "native_text"
+    },
+    {
+     "kind": "document",
+     "doc_id": "doc_10b0b1ce1cbb5b958b448284",
+     "sha256": "10b0b1ce1cbb5b958b44828475294cc2651773d75292ae8d0cf49f84ccb64e91",
+     "page": 1,
+     "bbox": [
+      161.23020935058594,
+      245.9346466064453,
+      310.8342590332031,
+      259.941650390625
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "from return of approved submittals",
+     "source": null,
+     "method": "native_text"
+    },
+    {
+     "kind": "document",
+     "doc_id": "doc_10b0b1ce1cbb5b958b448284",
+     "sha256": "10b0b1ce1cbb5b958b44828475294cc2651773d75292ae8d0cf49f84ccb64e91",
+     "page": 1,
+     "bbox": [
+      125.90819549560547,
+      110.43067932128906,
+      172.5701904296875,
+      124.43768310546875
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "TQ-5521/0",
+     "source": null,
+     "method": "native_text"
+    }
+   ]
+  },
+  {
+   "project_id": "DELTA",
+   "package_id": "XFMR-D110",
+   "doc_id": "doc_dc3d5edd36d08acd70e28b57",
+   "reason": "The quote's lead-time wording is ambiguous: The quote gives a lead time of '30-38 calendar weeks' but does not say what event starts the clock.",
+   "evidence": [
+    {
+     "kind": "document",
+     "doc_id": "doc_dc3d5edd36d08acd70e28b57",
+     "sha256": "dc3d5edd36d08acd70e28b57546ee821d57a63a0431c71fe7ec22f7cdf7e1c0e",
+     "page": 1,
+     "bbox": [
+      181.51182556152344,
+      294.52581787109375,
+      269.5498352050781,
+      306.8918151855469
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "30-38 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    },
+    {
+     "kind": "document",
+     "doc_id": "doc_dc3d5edd36d08acd70e28b57",
+     "sha256": "dc3d5edd36d08acd70e28b57546ee821d57a63a0431c71fe7ec22f7cdf7e1c0e",
+     "page": 1,
+     "bbox": [
+      125.41700744628906,
+      96.84861755371094,
+      161.4350128173828,
+      109.2146224975586
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "SQ-4870",
+     "source": null,
+     "method": "native_text"
+    }
+   ]
+  },
+  {
+   "project_id": "EPSILON",
+   "package_id": "ATS-E108",
+   "doc_id": "doc_ed9d7890c394507f50ffa633",
+   "reason": "The quote's lead-time wording is ambiguous: The quote gives a lead time of '32 to 40 business weeks.' but does not say what event starts the clock.",
+   "evidence": [
+    {
+     "kind": "document",
+     "doc_id": "doc_ed9d7890c394507f50ffa633",
+     "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+     "page": 1,
+     "bbox": [
+      151.2,
+      250.32,
+      254.16,
+      257.76
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "32 to 40 business weeks",
+     "source": null,
+     "method": "ocr"
+    },
+    {
+     "kind": "document",
+     "doc_id": "doc_ed9d7890c394507f50ffa633",
+     "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+     "page": 1,
+     "bbox": [
+      127.67999999999999,
+      114.47999999999999,
+      173.51999999999998,
+      125.75999999999999
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "PQ-4857/0",
+     "source": null,
+     "method": "ocr"
+    }
+   ]
+  },
+  {
+   "project_id": "ZETA",
+   "package_id": "GEN-Z107",
+   "doc_id": null,
+   "reason": "No supplier quote for the package is on file",
+   "evidence": []
+  }
+ ],
+ "comparison": {
+  "project_id": "ALPHA",
+  "package_id": "SWGR-A",
+  "position": "within_history",
+  "quoted": {
+   "project_id": "ALPHA",
+   "package_id": "SWGR-A",
+   "doc_id": "doc_0aaeca246e42998d5fed2bfd",
+   "supplier_name": "Thornbury Cross Energy Apparatus",
+   "quote_number": "Q-SG-2231",
+   "quote_date": "2026-04-10",
+   "min_weeks": "38",
+   "max_weeks": "44",
+   "reading_confidence": 1.0,
+   "evidence": [
+    {
+     "kind": "document",
+     "doc_id": "doc_0aaeca246e42998d5fed2bfd",
+     "sha256": "0aaeca246e42998d5fed2bfd64c1f682eca50a28e4a3b9291ad1ef9c94c9e1fd",
+     "page": 1,
+     "bbox": [
+      181.51182556152344,
+      294.52581787109375,
+      269.5498352050781,
+      306.8918151855469
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "38-44 calendar weeks",
+     "source": null,
+     "method": "native_text"
+    },
+    {
+     "kind": "document",
+     "doc_id": "doc_0aaeca246e42998d5fed2bfd",
+     "sha256": "0aaeca246e42998d5fed2bfd64c1f682eca50a28e4a3b9291ad1ef9c94c9e1fd",
+     "page": 1,
+     "bbox": [
+      272.05181884765625,
+      294.52581787109375,
+      384.6058044433594,
+      306.8918151855469
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "after release to manufacture",
+     "source": null,
+     "method": "native_text"
+    },
+    {
+     "kind": "document",
+     "doc_id": "doc_0aaeca246e42998d5fed2bfd",
+     "sha256": "0aaeca246e42998d5fed2bfd64c1f682eca50a28e4a3b9291ad1ef9c94c9e1fd",
+     "page": 1,
+     "bbox": [
+      125.41700744628906,
+      96.84861755371094,
+      171.4340057373047,
+      109.2146224975586
+     ],
+     "sheet": null,
+     "row": null,
+     "column": null,
+     "locator": null,
+     "quote": "Q-SG-2231",
+     "source": null,
+     "method": "native_text"
+    }
+   ]
+  },
+  "package_type": "switchgear",
+  "clock_basis": "from_release",
+  "week_type": "calendar",
+  "past_quotes": 11,
+  "past_quotes_longer": 1,
+  "note": "The quote states 38 to 44 weeks, and 1 of 11 past switchgear quotes in calendar weeks from release to manufacture states a longer lead time.",
+  "handoff": null
+ },
+ "synthetic_data": true
+}

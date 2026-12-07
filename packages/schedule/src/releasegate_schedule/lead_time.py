@@ -357,8 +357,16 @@ def _basis_phrase(group: _Group) -> str:
     return f"in {weeks.value} weeks {_BASIS_WORDS[basis]}"
 
 
+_ABBREVIATED = {PackageType.UPS: "UPS", PackageType.ATS: "ATS", PackageType.PDU: "PDU"}
+
+
+def _type_word(package_type: PackageType) -> str:
+    """The equipment type as a sentence prints it: abbreviations in capitals."""
+    return _ABBREVIATED.get(package_type, package_type.value)
+
+
 def _noun(group: _Group, count: int) -> str:
-    return f"{group[0].value} quote" + ("" if count == 1 else "s")
+    return f"{_type_word(group[0])} quote" + ("" if count == 1 else "s")
 
 
 def _range(group: _Group, samples: Sequence[_Sample]) -> LeadTimeRange:
@@ -400,7 +408,7 @@ def _range(group: _Group, samples: Sequence[_Sample]) -> LeadTimeRange:
                 role=Role.PROCUREMENT_MANAGER,
                 reason=f"Only {counted}; a range needs at least {MIN_QUOTES_FOR_RANGE}",
                 evidence_needed=f"{missing} more supplier quote{'' if missing == 1 else 's'} "
-                f"for {package_type.value} equipment that state the lead time "
+                f"for {_type_word(package_type)} equipment that state the lead time "
                 f"{_basis_phrase(group)}",
                 rule="lead_time_range",
             ),
