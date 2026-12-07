@@ -22,7 +22,7 @@ reading confidence of the values used, the factor of the least certain extractio
 method, and the coverage of the sample: for ``n`` past quotes, the chance that one more
 quote from the same population falls between the shortest and the longest of them is at
 least ``(n - 1) / (n + 1)``, whatever the distribution. It is rounded down to two
-decimals. :func:`back_test` measures that coverage by leaving each quote out in turn.
+decimals. :func:`back_test` measures that coverage on projects the range has not seen.
 """
 
 from __future__ import annotations
@@ -437,7 +437,7 @@ def _range(group: _Group, samples: Sequence[_Sample]) -> LeadTimeRange:
 
 
 class BackTestGroup(BaseModel):
-    """Leave-one-out results for the quotes of one equipment type on one basis."""
+    """Held-out results for the quotes of one equipment type on one basis."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -445,17 +445,20 @@ class BackTestGroup(BaseModel):
     clock_basis: ClockBasis
     week_type: WeekType
     quotes: int
-    """Quotes left out in turn. Each is checked against a range built from the others."""
+    """Quotes checked against a range built from the other projects' quotes."""
     inside: int
-    """Left-out quotes whose whole range fell between the others' shortest and longest."""
+    """Of those, the quotes whose whole range fell between the others' shortest and longest."""
     within_plan: int
-    """Left-out quotes whose longest lead time was at most the others' ``plan_for``."""
+    """Of those, the quotes whose longest lead time was at most the others' ``plan_for``."""
     expected_inside_floor: float
-    """The lower bound the confidence uses, for the ``quotes - 1`` others: (n - 1) / (n + 1)."""
+    """The mean, over the quotes checked, of the lower bound the confidence uses:
+    (n - 1) / (n + 1) for the ``n`` quotes of the other projects."""
+    not_tested: int
+    """Quotes left unchecked because the other projects held too few quotes for a range."""
 
 
 class BackTest(BaseModel):
-    """How often a range built from the other quotes held for a quote it had not seen."""
+    """How often a range built from other projects held for a project it had not seen."""
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
@@ -463,14 +466,21 @@ class BackTest(BaseModel):
     quotes: int
     inside: int
     within_plan: int
+    not_tested: int
     synthetic_data: bool
 
 
 def back_test(request: LeadTimeRequest) -> BackTest:
-    """Leave each quote out in turn and check it against the range of the others.
+    """Hold each project out in turn and check its quotes against the other projects.
 
-    Only bases with more than :data:`MIN_QUOTES_FOR_RANGE` quotes are tested, so that the
-    others still give a range. ``request.target`` is ignored.
+    For each project and each basis, the range is built from the quotes of every other
+    project, and each quote of the held-out project is checked against it. Leaving out
+    one quote at a time would prove nothing: by construction all but the two extreme
+    quotes of a sample fall inside the rest. Holding out a project asks the real
+    question, whether the quotes of one project predict another's.
+
+    A quote is not tested when the other projects hold fewer than
+    :data:`MIN_QUOTES_FOR_RANGE` quotes on its basis. ``request.target`` is ignored.
     """
     today = request.as_of.date()
     groups: dict[_Group, list[_Sample]] = defaultdict(list)
@@ -482,27 +492,33 @@ def back_test(request: LeadTimeRequest) -> BackTest:
             groups[outcome.group].append(outcome)
     tested: list[BackTestGroup] = []
     for group, members in groups.items():
-        if len(members) <= MIN_QUOTES_FOR_RANGE:
-            continue
-        inside = within_plan = 0
-        for left_out in members:
-            others = [m for m in members if m is not left_out]
+        checked = inside = within_plan = not_tested = 0
+        floors = 0.0
+        for held_out in members:
+            others = [m for m in members if m.quoted.project_id != held_out.quoted.project_id]
+            if len(others) < MIN_QUOTES_FOR_RANGE:
+                not_tested += 1
+                continue
+            checked += 1
+            floors += (len(others) - 1) / (len(others) + 1)
             lows = [m.quoted.min_weeks for m in others]
             highs = sorted(m.quoted.max_weeks for m in others)
-            if min(lows) <= left_out.quoted.min_weeks and left_out.quoted.max_weeks <= highs[-1]:
+            if min(lows) <= held_out.quoted.min_weeks and held_out.quoted.max_weeks <= highs[-1]:
                 inside += 1
-            if left_out.quoted.max_weeks <= highs[_nearest_rank(len(highs), 90)]:
+            if held_out.quoted.max_weeks <= highs[_nearest_rank(len(highs), 90)]:
                 within_plan += 1
-        others_count = len(members) - 1
+        if checked == 0:
+            continue
         tested.append(
             BackTestGroup(
                 package_type=group[0],
                 clock_basis=group[1],
                 week_type=group[2],
-                quotes=len(members),
+                quotes=checked,
                 inside=inside,
                 within_plan=within_plan,
-                expected_inside_floor=_floor2((others_count - 1) / (others_count + 1)),
+                expected_inside_floor=_floor2(floors / checked),
+                not_tested=not_tested,
             )
         )
     tested.sort(
@@ -513,6 +529,7 @@ def back_test(request: LeadTimeRequest) -> BackTest:
         quotes=sum(g.quotes for g in tested),
         inside=sum(g.inside for g in tested),
         within_plan=sum(g.within_plan for g in tested),
+        not_tested=sum(g.not_tested for g in tested),
         synthetic_data=any(records.synthetic_data for records in request.records),
     )
 

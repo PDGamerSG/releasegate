@@ -75,6 +75,6 @@ def corpus_back_test(
     package_type: PackageType | None = None,
     on_package: Callable[[PackageRecords], None] | None = None,
 ) -> BackTest:
-    """Leave each quote under ``root`` out in turn and check it against the others."""
+    """Hold each project under ``root`` out in turn and check its quotes against the others."""
     records = corpus_records(root, as_of, on_package=on_package)
     return back_test(LeadTimeRequest(records=records, as_of=as_of, package_type=package_type))

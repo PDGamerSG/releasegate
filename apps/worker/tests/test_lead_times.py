@@ -122,7 +122,7 @@ def test_the_command_refuses_a_malformed_target(root: Path) -> None:
     assert exit_info.value.code == 2
 
 
-def test_the_back_test_command_reports_nothing_to_test_for_two_quotes(
+def test_the_back_test_command_reports_nothing_to_test_for_one_project(
     root: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     assert main(["lead-times", str(root), "--as-of", "2026-12-07", "--back-test"]) == 0
@@ -133,6 +133,7 @@ def test_the_back_test_command_reports_nothing_to_test_for_two_quotes(
         "quotes": 0,
         "inside": 0,
         "within_plan": 0,
+        "not_tested": 0,
         "synthetic_data": True,
     }
-    assert "0 of 0 left-out quotes" in captured.err
+    assert "0 of 0 quotes fell inside the range of the other projects" in captured.err

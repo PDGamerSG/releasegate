@@ -23,8 +23,8 @@ quote with the others::
     uv run python -m releasegate_worker lead-times data/synthetic --as-of 2026-12-07 \\
         --target ALPHA/SWGR-A
 
-With ``--back-test`` it leaves each quote out in turn instead and reports how often the
-range of the others held for it.
+With ``--back-test`` it holds each project out in turn instead and reports how often
+the range of the other projects held for its quotes.
 """
 
 from __future__ import annotations
@@ -79,7 +79,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     lead.add_argument(
         "--back-test",
         action="store_true",
-        help="leave each quote out in turn and check it against the range of the others",
+        help="hold each project out in turn and check its quotes against the others",
     )
     args = parser.parse_args(argv)
     if args.command == "lead-times" and args.back_test:
@@ -90,8 +90,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         except (OSError, ValueError) as error:
             lead.error(str(error))
         print(
-            f"{report.inside} of {report.quotes} left-out quotes fell inside the range of the "
-            f"others; {report.within_plan} were within plan_for",
+            f"{report.inside} of {report.quotes} quotes fell inside the range of the other "
+            f"projects; {report.within_plan} were within plan_for; {report.not_tested} had "
+            "too little history to test",
             file=sys.stderr,
         )
         text = report.model_dump_json(indent=1) + "\n"

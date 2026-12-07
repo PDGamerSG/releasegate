@@ -471,26 +471,46 @@ def test_the_method_is_stated() -> None:
 # --- back-test ---------------------------------------------------------------------------
 
 
-def test_the_back_test_checks_each_quote_against_the_others() -> None:
-    leads = [("30", "36"), ("32", "38"), ("34", "40"), ("36", "42"), ("38", "44"), ("40", "60")]
-    report = back_test(LeadTimeRequest(records=packages(leads), as_of=AS_OF))
+def _two_projects(
+    alpha: list[tuple[str, str]], beta: list[tuple[str, str]]
+) -> list[PackageRecords]:
+    return [
+        *packages(alpha),
+        *[package(n, lead, project="BETA") for n, lead in enumerate(beta, start=1)],
+    ]
+
+
+def test_the_back_test_checks_each_project_against_the_others() -> None:
+    alpha = [("30", "36"), ("32", "38"), ("34", "40"), ("36", "42"), ("38", "44")]
+    beta = [("31", "37"), ("33", "39"), ("35", "41"), ("37", "43"), ("20", "60")]
+    report = back_test(LeadTimeRequest(records=_two_projects(alpha, beta), as_of=AS_OF))
     (group,) = report.groups
-    assert group.quotes == 6
-    # The first quote has the shortest offer and the last has the longest, so neither
-    # falls inside a range built from the other five. The four in between do.
-    assert group.inside == 4
-    # Only the 60-week quote is longer than the others' plan_for.
-    assert group.within_plan == 5
-    # Five others: (5 - 1) / (5 + 1), rounded down.
+    # Each project's five quotes are checked against the other project's five.
+    assert (group.quotes, group.not_tested) == (10, 0)
+    # Alpha's 30-36 is shorter than Beta's shortest but one, yet Beta's 20-60 covers all
+    # of Alpha. Beta's 20-60 is outside Alpha's 30 to 44, and the other four are inside.
+    assert group.inside == 9
+    # Beta's plan_for is 60, so all of Alpha is within it. Alpha's is 44: only 20-60 is over.
+    assert group.within_plan == 9
+    # Five others each time: (5 - 1) / (5 + 1), rounded down.
     assert group.expected_inside_floor == 0.66
-    assert (report.quotes, report.inside, report.within_plan) == (6, 4, 5)
+    assert (report.quotes, report.inside, report.within_plan) == (10, 9, 9)
     assert report.synthetic_data is True
 
 
-def test_the_back_test_leaves_out_bases_with_too_few_quotes() -> None:
-    report = back_test(LeadTimeRequest(records=packages(FIVE), as_of=AS_OF))
+def test_the_back_test_does_not_test_against_too_little_history() -> None:
+    alpha = [("30", "36"), ("32", "38"), ("34", "40"), ("36", "42"), ("38", "44")]
+    report = back_test(LeadTimeRequest(records=_two_projects(alpha, [("31", "37")]), as_of=AS_OF))
+    (group,) = report.groups
+    # Beta's one quote is checked against Alpha's five. Alpha's five have only one other.
+    assert (group.quotes, group.not_tested) == (1, 5)
+    assert (group.inside, group.within_plan) == (1, 1)
+
+
+def test_one_project_alone_gives_nothing_to_test() -> None:
+    report = back_test(LeadTimeRequest(records=packages(FIVE + FIVE), as_of=AS_OF))
     assert report.groups == []
-    assert report.quotes == 0
+    assert (report.quotes, report.not_tested) == (0, 0)
 
 
 # --- properties --------------------------------------------------------------------------
