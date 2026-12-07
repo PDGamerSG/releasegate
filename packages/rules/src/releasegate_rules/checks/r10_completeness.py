@@ -20,9 +20,9 @@ signature of a purchase order that is not on file) is not reported again.
   scan with no text layer, a photo or a file of unknown kind may be the very revision,
   stamp or addendum that changes the decision (a PO revision only on paper would leave
   R1 reading the one before it), so each one holds the package until a person supplies a
-  legible copy or says what it is. A document that looks like an addendum but gives no
-  addendum record counts too, since R7 cannot weigh a change it cannot read. Duplicates
-  are not counted twice.
+  legible copy or says what it is. A classified purchase order, submittal, transmittal,
+  or addendum that yields no usable record also holds the package. Duplicates
+  and documents read and set aside by ingestion are excluded.
 - ``lead_time_basis`` (release window): when a supplier quote for the package is on
   file, the latest one states its lead time, what starts the clock and whether the weeks
   are calendar or working weeks (SPEC §18, case 8). The hand-off goes to the supplier
@@ -489,28 +489,56 @@ class EvidenceComplete(Rule):
             for i in records.issues
             if i.field == "doc_type" and i.reason == "unknown"
         }
+        headings = {i.doc_id: i.evidence for i in records.issues if i.reason == "no_usable_records"}
+        set_aside = {i.doc_id for i in records.issues if i.reason in {COPY, "other_package"}}
+        stamped = {
+            s.doc_id
+            for s in records.stamps
+            if s.disposition is not None
+            or s.applies_to_revision is not None
+            or s.submittal_number is not None
+        }
+        read_controlling = {
+            DocType.PURCHASE_ORDER: {r.doc_id for r in records.po_revisions},
+            DocType.SUBMITTAL: stamped | {r.doc_id for r in records.submittal_revisions},
+            DocType.TRANSMITTAL: stamped
+            | {r.doc_id for r in records.transmittals if r.has_evidence},
+        }
         read_addenda = {a.doc_id for a in records.addenda}
         for document in records.documents:
+            doc_id = document.doc_id
+            kind = document.doc_type
             if document.duplicate_of is not None:
                 continue
-            if document.doc_type is DocType.ADDENDUM and document.doc_id not in read_addenda:
+            name = document.file_name or doc_id
+            needed = f"A native PDF or a legible rescan of {name}, or a note saying what it is."
+            if kind is DocType.ADDENDUM and doc_id not in read_addenda:
                 why = "it looks like an addendum, but its number and changes could not be read"
-            elif document.doc_type is DocType.UNKNOWN:
-                why = reasons.get(document.doc_id, "its kind could not be told")
+            elif kind is DocType.UNKNOWN:
+                why = reasons.get(doc_id, "its kind could not be told")
+            elif (
+                kind in read_controlling
+                and doc_id not in set_aside
+                and doc_id not in read_controlling[kind]
+            ):
+                why = f"it was classified as a {_words(kind.value)} but yielded no usable records"
+                needed = (
+                    f"The complete source for {name}, with its identifying revision and "
+                    "any release status or review disposition."
+                )
             else:
                 continue
-            name = document.file_name or document.doc_id
             gaps.append(
                 _Gap(
                     code="R10.document_unread",
                     subject=f"document:{document.doc_id}",
                     detail=f"{name} could not be read ({why}). What it says is not known, "
                     "and it may change the decision.",
+                    evidence=headings.get(doc_id, ()),
                     handoff=HandoffHint(
                         role=Role.DOCUMENT_CONTROLLER,
-                        reason=f"{name} could not be read.",
-                        evidence_needed=f"A native PDF or a legible rescan of {name}, or a "
-                        "note saying what the document is.",
+                        reason=f"{name} could not be read ({why}).",
+                        evidence_needed=needed,
                     ),
                     fields=frozenset({(document.doc_id, "doc_type")}),
                 )

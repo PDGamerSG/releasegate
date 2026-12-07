@@ -1,0 +1,203 @@
+"""Synthetic judge uploads through classification, extraction and readiness."""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
+
+import pytest
+from openpyxl import Workbook
+from reportlab.pdfgen.canvas import Canvas
+
+from releasegate_core.enums import DocType, EnvelopeStatus, PackageType, Role, RuleStatus
+from releasegate_core.envelope import Envelope
+from releasegate_core.policy import load_policy
+from releasegate_core.records import PackageRecords
+from releasegate_docai.ingest import IngestResult, InputFile, folder_files, ingest_package
+from releasegate_rules.readiness import check_release_readiness
+
+ROOT = Path(__file__).resolve().parents[1]
+AS_OF = datetime(2026, 12, 7, tzinfo=UTC)
+
+
+def _pdf(title: str, *groups: str | list[tuple[str, str]]) -> bytes:
+    buffer = BytesIO()
+    canvas = Canvas(buffer, pagesize=(720, 950))
+    canvas.setFont("Helvetica-Bold", 16)
+    canvas.drawString(60, 900, title)
+    canvas.setFont("Helvetica", 12)
+    y = 866
+    for group in groups:
+        if isinstance(group, str):
+            canvas.drawString(60, y, group)
+            y -= 21
+            continue
+        for label, value in group:
+            canvas.rect(60, y - 5, 242, 24)
+            canvas.rect(302, y - 5, 272, 24)
+            canvas.drawString(67, y + 3, label)
+            canvas.drawString(309, y + 3, value)
+            y -= 24
+        y -= 26
+    canvas.drawString(60, 50, "SYNTHETIC FIXTURE")
+    canvas.save()
+    return buffer.getvalue()
+
+
+def _order(
+    revision: str = "0",
+    status: str = "Executed",
+    issue_date: str = "21/07/2026",
+    rating: tuple[str, str] = ("Main breaker trip", "2000AT"),
+) -> bytes:
+    return _pdf(
+        "PURCHASE ORDER",
+        [
+            ("PO Number", "NA-74008"),
+            ("Revision", revision),
+            ("Issue date", issue_date),
+            ("Status", status),
+            ("Package", "SWGR-47 - North annex switchgear"),
+            ("Order total", "USD 520,000"),
+        ],
+        [
+            ("Attribute", "Requirement"),
+            ("System voltage", "0.48 kV"),
+            ("Main bus ampacity", "2.5 kA"),
+            rating,
+        ],
+        "Authorized signature: /s/ Evan Alder",
+    )
+
+
+def _submittal(rating: tuple[str, str] = ("Main breaker trip", "2000AT")) -> bytes:
+    return _pdf(
+        "SHOP DRAWING SUBMITTAL",
+        [
+            ("Submittal No.", "26 23 00-074"),
+            ("Revision", "C"),
+            ("Date", "6 Aug 2026"),
+            ("Equipment", "SWGR-47 - North annex switchgear"),
+            ("Reference PO", "NA-74008"),
+        ],
+        [
+            ("Rating", "Value"),
+            ("System voltage", "480 V"),
+            ("Main bus ampacity", "2,500 A"),
+            rating,
+        ],
+        "SHOP DRAWING REVIEW",
+        "[X] NO EXCEPTIONS TAKEN",
+        "[ ] REJECTED",
+        "Reviewed by: Isha Alder",
+        "Role: Engineer of Record",
+        "Date: 17 Aug 2026",
+        "Submittal No. 26 23 00-074 Rev C",
+    )
+
+
+@pytest.fixture
+def north_files() -> list[InputFile]:
+    book = Workbook()
+    sheet = book.active
+    assert sheet is not None
+    sheet.title = "Authority matrix"
+    sheet.append(
+        ["Name", "Role", "Package types", "Approve submittals", "Effective from", "Value limit USD"]
+    )
+    sheet.append(
+        ["Isha Alder", "Engineer of Record", "Switchgear", "Yes", datetime(2026, 1, 1), "No limit"]
+    )
+    buffer = BytesIO()
+    book.save(buffer)
+    return [
+        InputFile("authority.xlsx", buffer.getvalue()),
+        InputFile("order.pdf", _order()),
+        InputFile("vendor-drawing.pdf", _submittal()),
+    ]
+
+
+def _ingest(files: list[InputFile], package: str = "SWGR-47") -> IngestResult:
+    return ingest_package(
+        files,
+        project_id="ALPHA",
+        package_id=package,
+        package_type=PackageType.GENERATOR if package == "GEN-1" else PackageType.SWITCHGEAR,
+        as_of=AS_OF,
+        synthetic_data=True,
+    )
+
+
+def _readiness(records: PackageRecords) -> Envelope:
+    return check_release_readiness(records, load_policy(ROOT / "policies" / "alpha.yaml"))
+
+
+def _assert_document_hold(
+    files: list[InputFile], extra: InputFile, kind: DocType, heading: str, package: str = "SWGR-47"
+) -> None:
+    assert _readiness(_ingest(files, package).records).status is EnvelopeStatus.READY
+    ingestion = _ingest([*files, extra], package)
+    report = next(file for file in ingestion.files if file.file_name == extra.name)
+    assert report.doc_type is kind
+    assert report.records == {}
+    verdict = _readiness(ingestion.records)
+    assert verdict.status is EnvelopeStatus.NEEDS_HUMAN
+    assert verdict.synthetic_data
+    (finding,) = [f for f in verdict.findings if f.code == "R10.document_unread"]
+    assert finding.status is RuleStatus.UNRESOLVED
+    assert extra.name in finding.detail
+    (citation,) = finding.evidence
+    assert (citation.doc_id, citation.sha256, citation.page, citation.quote) == (
+        report.doc_id,
+        sha256(extra.data).hexdigest(),
+        1,
+        heading,
+    )
+    assert citation.bbox
+    assert verdict.handoff is not None
+    assert verdict.handoff.role is Role.DOCUMENT_CONTROLLER
+    assert extra.name in verdict.handoff.evidence_needed
+
+
+def test_newer_po_on_hold_with_unread_revision(north_files: list[InputFile]) -> None:
+    newer = InputFile("order-latest.pdf", _order("P02", "On hold", "13/10/2026"))
+    _assert_document_hold(north_files, newer, DocType.PURCHASE_ORDER, "PURCHASE ORDER")
+
+
+def test_cancellation_pdf_with_unread_revision() -> None:
+    files = folder_files(ROOT / "data" / "synthetic" / "ALPHA" / "GEN-1", "GEN-1")
+    title = "PURCHASE ORDER CANCELLATION"
+    cancelled = _pdf(
+        title,
+        "PO Number: PO-ALPHA-1015",
+        "Status: CANCELLED",
+        "This notice supersedes all previous orders for GEN-1.",
+    )
+    _assert_document_hold(
+        files, InputFile("cancellation.pdf", cancelled), DocType.PURCHASE_ORDER, title, "GEN-1"
+    )
+
+
+@pytest.mark.parametrize(
+    ("title", "kind"),
+    [("SHOP DRAWING SUBMITTAL", DocType.SUBMITTAL), ("DOCUMENT TRANSMITTAL", DocType.TRANSMITTAL)],
+)
+def test_cover_with_no_usable_record(
+    north_files: list[InputFile], title: str, kind: DocType
+) -> None:
+    _assert_document_hold(north_files, InputFile("cover.pdf", _pdf(title)), kind, title)
+
+
+def test_correspondence_with_no_release_record(north_files: list[InputFile]) -> None:
+    email = InputFile(
+        "correspondence.eml",
+        b"From: buyer@example.test\nTo: supplier@example.test\n"
+        b"Subject: Synthetic check-in\n\nThank you for meeting this week.\n",
+    )
+    ingestion = _ingest([*north_files, email])
+    report = next(f for f in ingestion.files if f.file_name == email.name)
+    assert report.doc_type is DocType.EMAIL
+    assert report.records == {}
+    assert _readiness(ingestion.records).status is EnvelopeStatus.READY
