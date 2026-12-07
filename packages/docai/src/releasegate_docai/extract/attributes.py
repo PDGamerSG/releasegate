@@ -13,12 +13,14 @@ import re
 from collections.abc import Sequence
 
 from releasegate_core.catalog import AttributeCatalog, ValueKind, available_catalogs, load_catalog
-from releasegate_core.enums import PackageType
-from releasegate_core.records import Grounded
+from releasegate_core.enums import ExtractionMethod, PackageType
+from releasegate_core.evidence import Evidence
+from releasegate_core.records import ExtractionIssue, Grounded
+from releasegate_core.units import NUMBER_PATTERN
 from releasegate_docai.extract.labels import Located
 from releasegate_docai.extract.reader import FieldReader, located
 from releasegate_docai.table_headers import TableKind
-from releasegate_docai.table_pairs import AttributePair, attribute_pairs
+from releasegate_docai.table_pairs import AttributePair, LabelPair, attribute_pairs
 from releasegate_docai.tables import Table
 
 _KIND_MARKERS: dict[ValueKind, re.Pattern[str]] = {
@@ -83,13 +85,52 @@ def choose_catalog(tables: Sequence[Table], context: str = "") -> AttributeCatal
     return catalogs[leaders[0]] if len(leaders) == 1 else None
 
 
+_ELECTRICAL_RATING = re.compile(
+    rf"(?<![\w.,]){NUMBER_PATTERN}\s*(?:"
+    r"A|AF|AT|AIC|kA|kAIC|amps?|amperes?|"
+    r"V|kV|VAC|VDC|volts?|VA|kVA|MVA|var|kvar|Mvar|W|kW|MW|Hz|ohms?|Ω|SCCR"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def _unknown_label(reader: FieldReader, pair: LabelPair) -> None:
+    if _ELECTRICAL_RATING.search(pair.value.text) is None:
+        reader.issue("attributes", "unknown_label", pair.label.text)
+        return
+    table = pair.table
+    method = ExtractionMethod.OCR if table.text_source == "ocr" else ExtractionMethod.NATIVE_TEXT
+    # Table cells retain the source words and their locations.
+    evidence = tuple(
+        Evidence(
+            doc_id=reader.source.doc_id,
+            sha256=reader.source.sha256,
+            page=table.page,
+            bbox=cell.text_bbox,
+            quote=cell.text,
+            method=method,
+        )
+        for cell in (pair.label, pair.value)
+    )
+    reader.issues.append(
+        ExtractionIssue(
+            doc_id=reader.doc_id,
+            field="attributes.unmapped_rating",
+            reason="unknown_label",
+            detail=f"{pair.label.text}: {pair.value.text}",
+            page=table.page,
+            evidence=evidence,
+        )
+    )
+
+
 def read_attributes(reader: FieldReader, catalog: AttributeCatalog) -> dict[str, Grounded[str]]:
     printed: dict[str, list[tuple[str, Located]]] = {}
     for pair in attribute_pairs(reader.text.tables, catalog):
         where = located(pair.pair.table, pair.pair.value)
         if not pair.keys:
             if pair.pair.table.kind is TableKind.ATTRIBUTES:
-                reader.issue("attributes", "unknown_label", pair.pair.label.text)
+                _unknown_label(reader, pair.pair)
             continue
         if len(pair.keys) == 1:
             printed.setdefault(pair.keys[0], []).append((pair.pair.value.text, where))

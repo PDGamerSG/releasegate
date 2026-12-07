@@ -114,6 +114,8 @@ class ExtractionIssue(_Record):
     """For example ``not_grounded``, ``ambiguous``, ``unreadable`` or ``low_confidence``."""
     detail: str | None = None
     page: Annotated[int, Field(ge=1)] | None = None
+    evidence: tuple[Evidence, ...] = Field(default=(), exclude_if=lambda evidence: not evidence)
+    """Source text that identifies the issue, when the extractor could cite it."""
 
 
 class PoLine(_Record):
@@ -182,6 +184,21 @@ class Transmittal(_Record):
     """Disposition stated in the transmittal body, when it states one."""
     sender: Grounded[str] | None = None
     recipient: Grounded[str] | None = None
+
+    @property
+    def has_evidence(self) -> bool:
+        """An empty extraction has no grounded fields beyond its document ID."""
+        return any(
+            (
+                self.transmittal_number,
+                self.transmittal_date,
+                self.submittal_number,
+                self.revision,
+                self.disposition,
+                self.sender,
+                self.recipient,
+            )
+        )
 
 
 class ReviewNote(_Record):
