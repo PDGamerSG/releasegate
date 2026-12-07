@@ -769,5 +769,5 @@ Add items here as they are taken from [`EXPANSION.md`](EXPANSION.md), using the 
 
 - [x] **RG-210 · Lead-time ranges page**
   - Branch: `feat/web-lead-times` · Depends on RG-208
-  - Commits (5): abbreviations in capitals in the engine's text · committed snapshot with its export recipe and test · generated types and the page library · the page, navigation and command menu entry · docs
+  - Commits (6): abbreviations in capitals in the engine's text · committed snapshot with its export recipe and test · generated types and the page library · the page, navigation and command menu entry · docs · the day's pull requests in the progress log
   - Done when: `/lead-times` shows every range of the committed `estimate_lead_time` snapshot with the quote line, page and file hash behind each number, the bases with too few quotes and their hand-offs, the quotes left out with the reason, and the compared quote; the page computes no lead time of its own; and a test checks that every citation is a file of the project it names and that every point is a number its citation prints.
