@@ -75,6 +75,7 @@ A package is decided under its project's policy in [`policies/`](policies). Uplo
 | Evidence graph and vendor scorecard | Live | `/graph`, `/vendors`, graph MCP tools |
 | Revision comparison, weekly brief, evidence packet | Preview, off unless enabled | `RG_*_ENABLED` flags |
 | Model fallback for fields the deterministic readers miss on unfamiliar layouts; each value is kept only if the grounding guard finds it on the page | Live with `RG_LLM_MODE=live`; off in replay mode and on the hosted API | `ingest_documents`, `assess_package`, `releasegate check` |
+| Private deployment: the whole stack on a network with no route out, and an open-weight model on the same machine for the fallback | Live | `just offline`, `just offline-check`, `RG_LLM_PROVIDER=ollama` |
 | Stored decisions per project and automatic re-run when a revision arrives | Planned | RG-064, Round 2 |
 | Procore and Autodesk ACC connectors | Planned | Round 2 |
 
@@ -200,6 +201,21 @@ uv run pytest
 uv run python -m eval.run --split dev
 ```
 
+### Private deployment
+
+Some owners cannot send project documents to a public cloud. The same stack runs with no route to any outside address:
+
+```bash
+docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.offline.yml up --build    # or: just offline
+```
+
+- **No route out.** Every service and store sits on one Docker network marked `internal`. Docker gives that network no gateway, so a container on it cannot connect to an outside address or resolve an outside name. The services publish no ports. One nginx container forwards ports 3000, 8000 and 8001 from `127.0.0.1` to the web app, the API and the MCP server, and nothing else. The Claude and Sarvam keys are emptied. See [`deploy/docker-compose.offline.yml`](deploy/docker-compose.offline.yml).
+- **Proof.** `just offline-check` starts the stack, shows that the API, MCP and web containers can neither connect to `1.1.1.1:443` nor resolve `example.com`, runs the same probe from the gateway as a control, and then decides synthetic package SWGR-A through the gateway. [`tests/test_no_egress.py`](tests/test_no_egress.py) runs in CI on every pull request: it assesses each Project Alpha package with every socket call guarded and asserts that no connection was attempted.
+- **No model needed.** The decision is code over the text layer and local OCR, so the stack decides a package with no model at all.
+- **Local model, optional.** The model fallback for unfamiliar layouts can run on an open-weight model inside the same network. While online, `just offline-model` downloads `granite4:micro` (Apache-2.0, 2.1 GB) into a volume. Then start the stack with `RG_LLM_MODE=live` and `--profile local-model`. Every value the model proposes still passes the grounding guard. To use an Ollama server you already run, outside Docker, set `RG_LLM_PROVIDER=ollama` and `RG_OLLAMA_URL` for `releasegate check` or the API. See [ADR 0014](docs/decisions/0014-private-model-provider.md).
+
+Build or load the images while online. After that the stack starts with the network cable out.
+
 ### Checks
 
 Every pull request runs these checks in CI, and each one is required before merging:
@@ -257,6 +273,8 @@ The document model router defaults to `claude-haiku-5-5` for classification, `cl
 No model ran in the published runs or the demo: classification, extraction and every decision are deterministic code over the text layer and OCR, so the measured model cost is $0.0000. The model client meters every call into `model_usage` when live extraction is switched on with `RG_LLM_MODE=live`.
 
 With `RG_LLM_MODE=live`, ingestion asks `claude-sonnet-5-5` for purchase order, submittal, stamp, transmittal and quote fields that the deterministic readers left empty. The model may only point at printed lines. The grounding guard checks each one against the page, keeps it with the `model_extracted` method and lower confidence, and drops anything not printed there, so the rule stays unresolved and the package goes to a person. A live check on 6 December, on a synthetic one-page quote with labels the readers do not know, recovered the week type and clock start with citations for $0.0032 and about 2.5 s. It left an unusually labelled lead time empty, so that package still needs a person. See [`packages/docai/README.md`](packages/docai/README.md#model-extraction-fallback).
+
+With `RG_LLM_PROVIDER=ollama`, the same fallback goes to an open-weight model served by Ollama on the operator's machine, and the Claude API is never contacted. The default is `granite4:micro` (3.4B parameters, Apache-2.0). A check on 8 December on the same kind of synthetic quote, on an Apple Silicon laptop with no GPU server, recovered the lead time and the clock start with citations in about 1.4 s at $0 API cost, and left the week type empty. That is one probe, not an evaluation: a small model finds fewer fields than `claude-sonnet-5-5`, a field it misses stays empty, and the package goes to a person. See [ADR 0014](docs/decisions/0014-private-model-provider.md).
 
 Measured on the demo path (`just demo` on a developer Mac): each SWGR-A variant is decided in under 2 s, and the whole demo, including the MCP server start, takes about 6 s. With the scanned copy of submittal Rev B included, OCR adds about 15 s the first time that page is read; on a heavily loaded machine Tesseract can hit its 60 s page limit, and the engine then answers `needs_human` for the unread page rather than guessing.
 
@@ -345,7 +363,8 @@ See the [workspace layout](docs/SPEC.md#12-repository-layout) for the service an
 - **Replay mode.** The local Docker stack defaults to replay mode, and the hosted API is configured to use it. In this mode, model calls use recorded responses and the model fallback for missing fields is off. The published scores and demo used deterministic text and OCR readers and made zero model calls.
 - The release board shows bundled engine results for synthetic Project Alpha. Assessments from `releasegate check`, the browser sandbox, `POST /v1/assess` and the MCP tool `assess_package` run from the supplied files and return their result directly. [Browser sandbox](https://releasegate.pallabdas.me/try)
 - A scan with no text layer is read by Tesseract OCR. A badly degraded page or stamp goes to `needs_human` rather than being guessed.
-- Automatic re-evaluation on document changes, live Procore and Autodesk ACC integrations, and air-gapped deployment are on the [Round 2 roadmap](docs/SPEC.md#25-round-2-roadmap-top-10-1217-december).
+- **Private deployment.** The air-gapped profile is proven for the decision path, which calls no model. The local model was checked on one synthetic quote, not on an evaluation split, and its container (`--profile local-model`) is not part of `just offline-check`.
+- Automatic re-evaluation on document changes and live Procore and Autodesk ACC integrations are on the [Round 2 roadmap](docs/SPEC.md#25-round-2-roadmap-top-10-1217-december).
 
 ## License
 
