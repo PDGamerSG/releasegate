@@ -761,3 +761,8 @@ Add items here as they are taken from [`EXPANSION.md`](EXPANSION.md), using the 
   - Branch: `feat/lead-time-ranges` · Depends on RG-040 (quote extractor), RG-057, RG-060 and RG-065
   - Commits (10): models and JSON Schemas · the range engine with unit and property tests · REST route with OpenAPI · MCP tool · folder run from the command line · method-factor test · back-test · back-test command · project hold-out in the back-test · docs and ADR
   - Done when: `estimate_lead_time` returns, for each equipment type and basis, a range whose every point is a value a cited quote prints; fewer than five quotes give `needs_human` and a hand-off, never a number; a quote with no clear basis is skipped with the reason; a target package's own quote is compared and never replaced; and the specialist runs over the six synthetic projects from their PDFs with no hand edits. See [ADR 0015](decisions/0015-lead-time-ranges.md).
+
+- [x] **RG-209 · Track 03 coverage map in the README**
+  - Branch: `docs/track-coverage` · Depends on RG-112 and RG-208
+  - Commits (3): coverage map and requirement checklist in the README · the extended Round 1 deadline in the working documents · backlog, progress and a correction to the research note
+  - Done when: the README states, for each specialist the Track 03 brief lists, whether ReleaseGate builds it, in part or not at all, with the tools that do it and the limit of each; every line of "what every specialist must do" links to where a reader can check it; and the tool count is the one the default MCP server lists.

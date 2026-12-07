@@ -66,3 +66,8 @@ Value is judged against the weights. Each item is one pull request.
 | 5 | **README: suite coverage and requirement checklist** (RG-094) | A judge reads the first screen. Each requirement of the brief links to its proof. | Documentation only. |
 
 Left for Round 2: a second OCR engine, stored verdicts with automatic re-runs (RG-064, RG-103 to RG-105), and the Procore and Autodesk connectors.
+
+## Correction, 8 December (later the same day)
+
+- Section 4 counts 16 MCP tools. The default server listed 20 tools that day, with 3 more behind preview flags. With `estimate_lead_time` it lists 21.
+- Item 5 of the list above was built as RG-209, not RG-094. RG-094 (final README) covers more than the coverage map and stays open.
