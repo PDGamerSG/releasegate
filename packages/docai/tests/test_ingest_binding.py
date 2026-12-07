@@ -248,9 +248,9 @@ def _raster(data: bytes) -> bytes:
             "Authorized signature: /s/ Evan Alder",
             "ON HOLD",
             PoStatus.ON_HOLD,
-            True,
+            None,
         ),
-        ("On hold", "2000AT", "Authorized signature: /s/ Evan Alder", "", None, True),
+        ("On hold", "2000AT", "Authorized signature: /s/ Evan Alder", "", None, None),
         (
             "Executed",
             "1600AT",
@@ -277,7 +277,7 @@ def test_conflicting_po_scan_is_kept(
     signature: str,
     note: str,
     expected_status: PoStatus | None,
-    expected_executed: bool,
+    expected_executed: bool | None,
 ) -> None:
     original = InputFile("order.pdf", _order(note="Status: Executed"))
     scanned = InputFile(
@@ -292,8 +292,8 @@ def test_conflicting_po_scan_is_kept(
     assert scan.attributes["main_breaker_trip"].evidence.quote == trip
     assert native.attributes["main_breaker_trip"].evidence.quote == "2000AT"
     assert (scan.status.value if scan.status else None) is expected_status
-    assert scan.executed is not None
-    assert scan.executed.value is expected_executed
+    # One party's signature alone does not establish execution.
+    assert (scan.executed.value if scan.executed else None) is expected_executed
     if expected_status is PoStatus.ON_HOLD:
         assert scan.status is not None
         assert scan.status.evidence.quote == "ON HOLD"
@@ -369,7 +369,7 @@ def test_conflicting_schedule_exports_keep_the_earliest_ros(
         (f.doc_id, f.sha256) for f in outcome.files if f.file_name.endswith(".xml")
     }
     (finding,) = outcome.ingest.findings
-    assert finding.evidence == conflict.evidence
+    assert finding.evidence == list(conflict.evidence)
     assert outcome.ingest.status is EnvelopeStatus.NEEDS_HUMAN
     assert outcome.ingest.handoff is not None
     assert outcome.ingest.handoff.role is Role.SCHEDULER
