@@ -23,7 +23,9 @@ signature of a purchase order that is not on file) is not reported again.
   legible copy or says what it is. A classified purchase order, submittal, transmittal,
   or addendum that yields no usable record also holds the package. For a contract
   or contract letter without extracted clauses, R10 holds on cited withholding
-  language. Duplicates and documents read and set aside by ingestion are excluded.
+  language. An email stop notice goes to the buyer when its message or thread names
+  the package or controlling PO. Duplicates and documents read and set aside by
+  ingestion are excluded.
 - ``lead_time_basis`` (release window): when a supplier quote for the package is on
   file, the latest one states its lead time, what starts the clock and whether the weeks
   are calendar or working weeks (SPEC §18, case 8). The hand-off goes to the supplier
@@ -233,6 +235,7 @@ class EvidenceComplete(Rule):
         self._submittal(controlling, critical, present, gaps)
         self._authority(ctx, present, gaps)
         self._lead_time(ctx, present, gaps)
+        self._email_release_holds(ctx, controlling.po.controlling, gaps)
         self._unread(ctx, gaps)
         self._withheld_release(ctx, gaps)
         self._unmapped_ratings(ctx, controlling, gaps)
@@ -559,7 +562,11 @@ class EvidenceComplete(Rule):
             Role.CONTRACTS_MANAGER,
         )
         for issue in ctx.records.issues:
-            if issue.reason != "release_withheld" or not issue.evidence:
+            if (
+                issue.field != "contract.release"
+                or issue.reason != "release_withheld"
+                or not issue.evidence
+            ):
                 continue
             doc = ctx.records.document(issue.doc_id)
             if (
@@ -585,6 +592,42 @@ class EvidenceComplete(Rule):
                         f"has been lifted for {ctx.records.package_id}, with consent to proceed.",
                         question=f"Has the release hold in {name} been lifted for "
                         f"{ctx.records.package_id}?",
+                    ),
+                )
+            )
+
+    def _email_release_holds(
+        self, ctx: RuleContext, po: PoRevision | None, gaps: list[_Gap]
+    ) -> None:
+        package = ctx.records.package_id
+        identifiers = {package.casefold()}
+        if po is not None:
+            identifiers.add(po.po_number.value.casefold())
+        notices: dict[str, list[Evidence]] = {}
+        for issue in ctx.records.issues:
+            if issue.field != "email.release" or issue.reason != "release_withheld":
+                continue
+            scope = [e for e in issue.evidence[1:] if e.quote.casefold() in identifiers]
+            if scope:
+                notices.setdefault(issue.doc_id, []).extend((issue.evidence[0], *scope))
+        for doc_id, cited in notices.items():
+            doc = ctx.records.document(doc_id)
+            if doc is None or (doc.received_at is not None and doc.received_at > ctx.as_of):
+                continue
+            name = doc.file_name or doc_id
+            reason = f"{name} gives a stop, hold, or cancellation notice for {package}."
+            gaps.append(
+                _Gap(
+                    code="R10.email_release_hold",
+                    subject=f"document:{doc_id}",
+                    detail=reason,
+                    evidence=collect_evidence(cited) or (),
+                    handoff=HandoffHint(
+                        role=Role.BUYER,
+                        reason=reason,
+                        evidence_needed=f"Written confirmation of the current status for {package} "
+                        "and authorization to resume manufacture if the notice is lifted.",
+                        question=f"Does the notice in {name} still stop manufacture for {package}?",
                     ),
                 )
             )
