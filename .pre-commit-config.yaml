@@ -21,6 +21,9 @@ repos:
       - id: check-merge-conflict
       - id: check-yaml
         args: [--allow-multiple-documents]
+        # The override uses Compose's !reset tag, which a plain YAML loader rejects.
+        # Compose parses it when scripts/offline_check.sh brings the stack up.
+        exclude: ^deploy/docker-compose\.offline\.yml$
       - id: check-toml
       - id: detect-private-key
   - repo: https://github.com/astral-sh/ruff-pre-commit
