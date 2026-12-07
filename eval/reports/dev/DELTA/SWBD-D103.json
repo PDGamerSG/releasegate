@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GSBYS2JPHYYB7HT1FX8DW",
+  "run_id": "run_01M97ZGHTHZ0AM9WFHS2RM5XQD",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWBD-D103",
@@ -25,7 +25,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 1 of PO-DEL-2309 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 1 of PO-DEL-2309 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -63,6 +63,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_6ae963ffbb85338e4152bb0f",
+      "sha256": "6ae963ffbb85338e4152bb0f52b1c19a6dbae7c14715090103561a85adf9668d",
+      "page": 1,
+      "bbox": [
+       136.89093017578125,
+       127.09968566894531,
+       180.3599395751953,
+       138.7786865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2026-07-04",
       "source": null,
       "method": "native_text"
      }
@@ -1617,7 +1636,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 1 of PO-DEL-2309 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 1 of PO-DEL-2309 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1654,6 +1673,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_6ae963ffbb85338e4152bb0f",
+         "sha256": "6ae963ffbb85338e4152bb0f52b1c19a6dbae7c14715090103561a85adf9668d",
+         "page": 1,
+         "bbox": [
+          136.89093017578125,
+          127.09968566894531,
+          180.3599395751953,
+          138.7786865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2026-07-04",
          "source": null,
          "method": "native_text"
         }
@@ -3645,11 +3683,11 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "native_text",
-     "spreadsheet"
+     "spreadsheet",
+     "native_text"
     ],
     "unknown_methods": 0,
-    "document_citations": 49,
+    "document_citations": 50,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
@@ -3662,17 +3700,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "6ed0e3b913c2197c0a7b6e0ba07d4f1b46c98147b1ece1a243c311c4e6eb8404",
+   "input_hash": "7ea6753991ac59a00c359e8483bd270c99522437bcdc5982c56bc0a74ded1699",
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 12,
+  "timing_ms": 14,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GSBZ36K76M4TD3Z8KZY5W",
+  "run_id": "run_01M97ZGHTWWXQ0HH9X48J4TS91",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWBD-D103",
@@ -6052,19 +6090,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GSBZ4YQ89MN1A1H6P712T",
+  "run_id": "run_01M97ZGHV6DTVGE4TPC388CH15",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWBD-D103",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for SWBD-D103 is 13 May 2027, 157 days after 7 December 2026.",
+  "summary": "Provisional deadline 13 May 2027 for SWBD-D103. Quote QT-4821 was valid until 8 June 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -6285,19 +6324,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote QT-4821 was valid until 8 June 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 26-32 week lead time in quote QT-4821 still valid?",
-   "rule": null,
-   "due_date": "2027-05-11"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote QT-4821 was valid until 8 June 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 26-32 week lead time in quote QT-4821 still valid?",
-    "rule": null,
-    "due_date": "2027-05-11"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -6356,6 +6395,27 @@
    "factory_calendar": "Delta factory (synthetic)",
    "site_calendar": "Delta site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "7ea6753991ac59a00c359e8483bd270c99522437bcdc5982c56bc0a74ded1699",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "7ea6753991ac59a00c359e8483bd270c99522437bcdc5982c56bc0a74ded1699",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-01-17",
@@ -6547,7 +6607,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 10,
   "warnings": [
    "Quote QT-4821 was valid until 8 June 2026, so its lead time is no longer confirmed."
   ]

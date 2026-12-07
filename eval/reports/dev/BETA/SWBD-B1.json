@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GRXGJ8B4HNPBH4PVD2HFD",
+  "run_id": "run_01M97ZG26P1BHFV41HC2MWF4NJ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "SWBD-B1",
@@ -26,7 +26,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of PO-BETA-2001 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of PO-BETA-2001 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -64,6 +64,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_04171d591c1658ad897edfa3",
+      "sha256": "04171d591c1658ad897edfa3f244704287ea3e0f5531eeb03b6d1e4007f16578",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       231.76327514648438,
+       240.81427001953125,
+       245.103271484375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "May 26, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -1554,7 +1573,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of PO-BETA-2001 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of PO-BETA-2001 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1591,6 +1610,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_04171d591c1658ad897edfa3",
+         "sha256": "04171d591c1658ad897edfa3f244704287ea3e0f5531eeb03b6d1e4007f16578",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          231.76327514648438,
+          240.81427001953125,
+          245.103271484375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "May 26, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -3493,12 +3531,12 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "native_text",
      "spreadsheet",
-     "email"
+     "email",
+     "native_text"
     ],
     "unknown_methods": 0,
-    "document_citations": 46,
+    "document_citations": 47,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
@@ -3511,17 +3549,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "537766fd409a7f92db6867cd1d143e89aefcf5867064cebd0eae01180f4dda3c",
+   "input_hash": "28510cbffdaef4c1557beb9bd883e9e5084a28566ac37d0a9108b9bcaa2b436d",
    "policy_source": "policies/beta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 7,
+  "timing_ms": 8,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GRXGRCCJVWSGE6W8THFKK",
+  "run_id": "run_01M97ZG26XSXGV8XE7Z2C191WP",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "SWBD-B1",
@@ -5745,19 +5783,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GRXGRCCJVWSGE6W8THFKM",
+  "run_id": "run_01M97ZG272A9JWMVA7PVA8KTGJ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "SWBD-B1",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "The lead-time clock for SWBD-B1 started on 26 May 2026. At the longest lead time it ships 10 November 2026, 200 days before the latest ship date, 29 May 2027.",
+  "summary": "Provisional expected ship date 10 November 2026 for SWBD-B1. Quote SB-24-0611 was valid until 4 August 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -6024,18 +6063,18 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote SB-24-0611 was valid until 4 August 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 20-24 week lead time in quote SB-24-0611 still valid?",
-   "rule": null,
+   "rule": "quote_validity",
    "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote SB-24-0611 was valid until 4 August 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 20-24 week lead time in quote SB-24-0611 still valid?",
-    "rule": null,
+    "rule": "quote_validity",
     "due_date": "2026-12-07"
    }
   ],
@@ -6095,6 +6134,27 @@
    "factory_calendar": "Beta factory (synthetic)",
    "site_calendar": "Beta site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "28510cbffdaef4c1557beb9bd883e9e5084a28566ac37d0a9108b9bcaa2b436d",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "28510cbffdaef4c1557beb9bd883e9e5084a28566ac37d0a9108b9bcaa2b436d",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2027-06-14",
@@ -6331,7 +6391,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 4,
   "warnings": [
    "Quote SB-24-0611 was valid until 4 August 2026, so its lead time is no longer confirmed."
   ]

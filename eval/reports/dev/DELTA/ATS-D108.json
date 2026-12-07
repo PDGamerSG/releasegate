@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GS4TX5KBBX19K9Q19JG3M",
+  "run_id": "run_01M97ZGA7GYAEN9J4TXSK0JAFK",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "ATS-D108",
@@ -26,7 +26,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of PO-DEL-2324 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of PO-DEL-2324 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -64,6 +64,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_e02bf9589b55ea834b2f543d",
+      "sha256": "e02bf9589b55ea834b2f543d0b9173bb1b126cf4e874053b66717b123d34fc19",
+      "page": 1,
+      "bbox": [
+       136.89093017578125,
+       127.09968566894531,
+       180.3599395751953,
+       138.7786865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2026-05-04",
       "source": null,
       "method": "native_text"
      }
@@ -1382,7 +1401,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of PO-DEL-2324 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of PO-DEL-2324 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1419,6 +1438,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_e02bf9589b55ea834b2f543d",
+         "sha256": "e02bf9589b55ea834b2f543d0b9173bb1b126cf4e874053b66717b123d34fc19",
+         "page": 1,
+         "bbox": [
+          136.89093017578125,
+          127.09968566894531,
+          180.3599395751953,
+          138.7786865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2026-05-04",
          "source": null,
          "method": "native_text"
         }
@@ -3042,8 +3080,8 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "native_text",
-     "email"
+     "email",
+     "native_text"
     ],
     "unknown_methods": 0,
     "document_citations": 14,
@@ -3059,17 +3097,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "c4d51c880ab3edae6eb7e95e914aa9ab78c0e31a58e9daa7d4c595a80e831168",
+   "input_hash": "6785e2eba581b78c809b69e9d79d0dcc7bb80c76022c37b45639f7bd96684f85",
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 12,
+  "timing_ms": 13,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GS4V70TGAM6MRTJNK0H53",
+  "run_id": "run_01M97ZGA7TB9BJEEBP3YDZ7161",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "ATS-D108",
@@ -4413,19 +4451,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GS4V70TGAM6MRTJNK0H54",
+  "run_id": "run_01M97ZGA83J5431J7C1G0Q5MH5",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "ATS-D108",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for ATS-D108 is 28 June 2027, 203 days after 7 December 2026.",
+  "summary": "Provisional deadline 28 June 2027 for ATS-D108. Quote Q-4856 was valid until 13 July 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -4646,19 +4685,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote Q-4856 was valid until 13 July 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 26-30 week lead time in quote Q-4856 still valid?",
-   "rule": null,
-   "due_date": "2027-06-24"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote Q-4856 was valid until 13 July 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 26-30 week lead time in quote Q-4856 still valid?",
-    "rule": null,
-    "due_date": "2027-06-24"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -4717,6 +4756,27 @@
    "factory_calendar": "Delta factory (synthetic)",
    "site_calendar": "Delta site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "6785e2eba581b78c809b69e9d79d0dcc7bb80c76022c37b45639f7bd96684f85",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "6785e2eba581b78c809b69e9d79d0dcc7bb80c76022c37b45639f7bd96684f85",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-02-21",
@@ -4908,7 +4968,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 9,
   "warnings": [
    "Quote Q-4856 was valid until 13 July 2026, so its lead time is no longer confirmed."
   ]

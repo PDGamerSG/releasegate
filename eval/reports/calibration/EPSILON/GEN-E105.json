@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GT6ZNN4FY5GTXQ6XWBHKE",
+  "run_id": "run_01M97ZHEB3QP7CVHTTYZNPRPRA",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "GEN-E105",
@@ -26,7 +26,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 1 of EPO-2316 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 1 of EPO-2316 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -64,6 +64,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "ocr"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_6de309f226322a720090125b",
+      "sha256": "6de309f226322a720090125bd0a0877153bb1c2817bc5fa9e25c8857a1d7c7b5",
+      "page": 2,
+      "bbox": [
+       186.48,
+       234.23999999999998,
+       240.23999999999998,
+       243.35999999999999
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "July 18, 2026",
       "source": null,
       "method": "ocr"
      }
@@ -1459,7 +1478,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 1 of EPO-2316 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 1 of EPO-2316 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1496,6 +1515,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "ocr"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_6de309f226322a720090125b",
+         "sha256": "6de309f226322a720090125bd0a0877153bb1c2817bc5fa9e25c8857a1d7c7b5",
+         "page": 2,
+         "bbox": [
+          186.48,
+          234.23999999999998,
+          240.23999999999998,
+          243.35999999999999
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "July 18, 2026",
          "source": null,
          "method": "ocr"
         }
@@ -3261,12 +3299,12 @@
    "confidence_signals": {
     "reading": 0.88568092,
     "methods": [
-     "ocr",
      "native_text",
-     "spreadsheet"
+     "spreadsheet",
+     "ocr"
     ],
     "unknown_methods": 0,
-    "document_citations": 37,
+    "document_citations": 38,
     "ungrounded": 0,
     "dropped": 2,
     "assumptions": 0,
@@ -3279,17 +3317,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "fc55dfc9e9f16804e4c1be6830951a12d7fa8d1068948c65947b540cbbe46b09",
+   "input_hash": "fd24bd99ab213404181f809cbba656940e241472aea12a139641a8a4fb3b19c0",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 11,
+  "timing_ms": 12,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GT6ZY60B7FMBWW5Z5QC6G",
+  "run_id": "run_01M97ZHEBC1G8KD6X0Z5PKQ82V",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "GEN-E105",
@@ -5179,19 +5217,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GT6ZY60B7FMBWW5Z5QC6H",
+  "run_id": "run_01M97ZHEBNFN7MMK2BWWBFS4B1",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "GEN-E105",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for GEN-E105 is 30 April 2027, 144 days after 7 December 2026.",
+  "summary": "Provisional deadline 30 April 2027 for GEN-E105. Quote QTN-4836 was valid until 11 June 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -5412,19 +5451,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote QTN-4836 was valid until 11 June 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 28-34 week lead time in quote QTN-4836 still valid?",
-   "rule": null,
-   "due_date": "2027-04-28"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote QTN-4836 was valid until 11 June 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 28-34 week lead time in quote QTN-4836 still valid?",
-    "rule": null,
-    "due_date": "2027-04-28"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -5483,6 +5522,27 @@
    "factory_calendar": "Epsilon factory (synthetic)",
    "site_calendar": "Epsilon site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "fd24bd99ab213404181f809cbba656940e241472aea12a139641a8a4fb3b19c0",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "fd24bd99ab213404181f809cbba656940e241472aea12a139641a8a4fb3b19c0",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-01-19",
@@ -5674,7 +5734,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 8,
   "warnings": [
    "Quote QTN-4836 was valid until 11 June 2026, so its lead time is no longer confirmed."
   ]

@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GT3Q1XHBVRY83C9SJKTC4",
+  "run_id": "run_01M97ZHB1R8V0FJ8MM2KHDEAER",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "ATS-E108",
@@ -25,7 +25,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of EPO-2325 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of EPO-2325 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -63,6 +63,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+      "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       96.16287231445312,
+       240.81427001953125,
+       109.50286865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "May 21, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -1054,7 +1073,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of EPO-2325 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of EPO-2325 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1091,6 +1110,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_efe40edf6cb2a481ba64d0ff",
+         "sha256": "efe40edf6cb2a481ba64d0ff7fb030ce7532976d69a7f432d2f1cace9f879022",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          96.16287231445312,
+          240.81427001953125,
+          109.50286865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "May 21, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -2394,7 +2432,7 @@
      "spreadsheet"
     ],
     "unknown_methods": 0,
-    "document_citations": 30,
+    "document_citations": 31,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
@@ -2407,17 +2445,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "a20b599c0e0272bd170b35314be11d4b0ceda30c49f7051d3f762b153a93c8f1",
+   "input_hash": "e032ea5d37bcd10e5a994c15ccad852fb094b4c9f18b48750f7c04e5e396fb34",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 11,
+  "timing_ms": 10,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GT3QA6DZMF3HFV05XXGVN",
+  "run_id": "run_01M97ZHB204R0TZF9G86TETJRT",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "ATS-E108",
@@ -3761,7 +3799,7 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GT3QBMEK8KNS40CBPTY6Y",
+  "run_id": "run_01M97ZHB28P81T76YJRKZZ4EHQ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "ATS-E108",
@@ -3909,6 +3947,25 @@
       "quote": "PQ-4857/0",
       "source": null,
       "method": "ocr"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_ed9d7890c394507f50ffa633",
+      "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+      "page": 1,
+      "bbox": [
+       163.68,
+       267.12,
+       219.35999999999999,
+       276.96
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "30 July 2026",
+      "source": null,
+      "method": "ocr"
      }
     ]
    },
@@ -4001,6 +4058,33 @@
       "method": null
      }
     ]
+   },
+   {
+    "rule": "quote_validity",
+    "status": "unresolved",
+    "detail": "Quote PQ-4857 was valid until 30 July 2026, so its lead time is no longer confirmed.",
+    "code": "quote_expired",
+    "evidence": [
+     {
+      "kind": "document",
+      "doc_id": "doc_ed9d7890c394507f50ffa633",
+      "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+      "page": 1,
+      "bbox": [
+       163.68,
+       267.12,
+       219.35999999999999,
+       276.96
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "30 July 2026",
+      "source": null,
+      "method": "ocr"
+     }
+    ]
    }
   ],
   "handoff": {
@@ -4019,6 +4103,14 @@
     "question": "For quote PQ-4857, please confirm in writing which event starts the lead time of 32 to 40 business weeks.: receipt of the purchase order (ARO), approval of the shop drawings, or release to manufacture.",
     "rule": null,
     "due_date": null
+   },
+   {
+    "role": "buyer",
+    "reason": "Quote PQ-4857 was valid until 30 July 2026, so its lead time is no longer confirmed",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
+    "question": "Is the 32-40 week lead time in quote PQ-4857 still valid?",
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -4077,6 +4169,27 @@
    "factory_calendar": "Epsilon factory (synthetic)",
    "site_calendar": "Epsilon site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "e032ea5d37bcd10e5a994c15ccad852fb094b4c9f18b48750f7c04e5e396fb34",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "e032ea5d37bcd10e5a994c15ccad852fb094b4c9f18b48750f7c04e5e396fb34",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-03-08",
@@ -4206,6 +4319,25 @@
        "quote": "PQ-4857/0",
        "source": null,
        "method": "ocr"
+      },
+      {
+       "kind": "document",
+       "doc_id": "doc_ed9d7890c394507f50ffa633",
+       "sha256": "ed9d7890c394507f50ffa6338c78791b476743298a6d9388266daa8d825ce20c",
+       "page": 1,
+       "bbox": [
+        163.68,
+        267.12,
+        219.35999999999999,
+        276.96
+       ],
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "30 July 2026",
+       "source": null,
+       "method": "ocr"
       }
      ]
     },
@@ -4306,8 +4438,10 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
-  "warnings": []
+  "timing_ms": 7,
+  "warnings": [
+   "Quote PQ-4857 was valid until 30 July 2026, so its lead time is no longer confirmed."
+  ]
  },
  "window_error": null
 }

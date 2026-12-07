@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GSFV5G9Q5ZFJKYSXWVJT9",
+  "run_id": "run_01M97ZGP25GN3H3A0WPMGJ4A55",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWGR-D107",
@@ -24,7 +24,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 1 of PO-DEL-2321 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 1 of PO-DEL-2321 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -62,6 +62,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_042e975e0dec94e66b258e49",
+      "sha256": "042e975e0dec94e66b258e496ffd7c7dee735d045b9579caabca982c18b0f55b",
+      "page": 1,
+      "bbox": [
+       136.89093017578125,
+       127.09968566894531,
+       180.3599395751953,
+       138.7786865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "2026-07-04",
       "source": null,
       "method": "native_text"
      }
@@ -1717,7 +1736,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 1 of PO-DEL-2321 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 1 of PO-DEL-2321 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1754,6 +1773,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_042e975e0dec94e66b258e49",
+         "sha256": "042e975e0dec94e66b258e496ffd7c7dee735d045b9579caabca982c18b0f55b",
+         "page": 1,
+         "bbox": [
+          136.89093017578125,
+          127.09968566894531,
+          180.3599395751953,
+          138.7786865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "2026-07-04",
          "source": null,
          "method": "native_text"
         }
@@ -3831,7 +3869,7 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "f0f8040970cfd77c9b3825a27a0334dbb865ec6f017db331f61d3f1c10fffa11",
+   "input_hash": "1e303f4af84aa40fca4a8e57c6e76b234ae720bf61bcb01e2eb870ee8ac4c53d",
    "policy_source": "policies/delta.yaml"
   },
   "model_usage": [],
@@ -3841,7 +3879,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GSFVGX492YHFMHYPVCJKS",
+  "run_id": "run_01M97ZGP2FWSQ6QM0GNMPBMFE7",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWGR-D107",
@@ -6527,19 +6565,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GSFVGX492YHFMHYPVCJKT",
+  "run_id": "run_01M97ZGP2RCB5FG8V0GR5FJC7V",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "DELTA",
   "package_id": "SWGR-D107",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for SWGR-D107 is 4 June 2027, 179 days after 7 December 2026.",
+  "summary": "Provisional deadline 4 June 2027 for SWGR-D107. Quote Q-4849 was valid until 1 June 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -6760,19 +6799,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote Q-4849 was valid until 1 June 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 24-28 week lead time in quote Q-4849 still valid?",
-   "rule": null,
-   "due_date": "2027-06-02"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote Q-4849 was valid until 1 June 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 24-28 week lead time in quote Q-4849 still valid?",
-    "rule": null,
-    "due_date": "2027-06-02"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -6831,6 +6870,27 @@
    "factory_calendar": "Delta factory (synthetic)",
    "site_calendar": "Delta site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "1e303f4af84aa40fca4a8e57c6e76b234ae720bf61bcb01e2eb870ee8ac4c53d",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "1e303f4af84aa40fca4a8e57c6e76b234ae720bf61bcb01e2eb870ee8ac4c53d",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-01-10",
@@ -7022,7 +7082,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 9,
   "warnings": [
    "Quote Q-4849 was valid until 1 June 2026, so its lead time is no longer confirmed."
   ]

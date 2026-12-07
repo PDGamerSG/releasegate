@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GTPJBZS1TE4WWYQHGHFM8",
+  "run_id": "run_01M97ZHZVKX3EHV9ESCDBNX10G",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWGR-E101",
@@ -25,7 +25,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of EPO-2304 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of EPO-2304 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -63,6 +63,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_a7802efe6a3816f9a19b2649",
+      "sha256": "a7802efe6a3816f9a19b26498b0395fe6d138e34797a15fd961c222f9e3fa5d1",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       282.9365539550781,
+       238.59426879882812,
+       296.27655029296875
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "April 9, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -1715,7 +1734,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of EPO-2304 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of EPO-2304 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1752,6 +1771,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_a7802efe6a3816f9a19b2649",
+         "sha256": "a7802efe6a3816f9a19b26498b0395fe6d138e34797a15fd961c222f9e3fa5d1",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          282.9365539550781,
+          238.59426879882812,
+          296.27655029296875
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "April 9, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -3805,17 +3843,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "3efb2122fa9acf3dd911ef8158b2101cd39ac180d07f2abf13d1a9962180e3b0",
+   "input_hash": "49ef9cc176838bd7e2662bf1aebc20a8275fa69d17064d4d49501c1001853362",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 12,
+  "timing_ms": 14,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GTPJNVFFE64VHEYCZK2PW",
+  "run_id": "run_01M97ZHZVYGX8TQ2P8J3ZBRWJH",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWGR-E101",
@@ -6134,19 +6172,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GTPJNVFFE64VHEYCZK2PX",
+  "run_id": "run_01M97ZHZW82M1BG0HESZVBY418",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "SWGR-E101",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for SWGR-E101 is 6 April 2027, 120 days after 7 December 2026.",
+  "summary": "Provisional deadline 6 April 2027 for SWGR-E101. Quote PQ-4808 was valid until 18 June 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -6367,19 +6406,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote PQ-4808 was valid until 18 June 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 30-38 week lead time in quote PQ-4808 still valid?",
-   "rule": null,
-   "due_date": "2027-04-03"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote PQ-4808 was valid until 18 June 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 30-38 week lead time in quote PQ-4808 still valid?",
-    "rule": null,
-    "due_date": "2027-04-03"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -6438,6 +6477,27 @@
    "factory_calendar": "Epsilon factory (synthetic)",
    "site_calendar": "Epsilon site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "49ef9cc176838bd7e2662bf1aebc20a8275fa69d17064d4d49501c1001853362",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "49ef9cc176838bd7e2662bf1aebc20a8275fa69d17064d4d49501c1001853362",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-01-26",
@@ -6629,7 +6689,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 9,
   "warnings": [
    "Quote PQ-4808 was valid until 18 June 2026, so its lead time is no longer confirmed."
   ]

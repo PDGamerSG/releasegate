@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GSQJ6P884N4E15ZDCZH7R",
+  "run_id": "run_01M97ZGYCR5ZCNXFGYQSSS9ZDN",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "ATS-G1",
@@ -26,7 +26,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of OPO-G-0427 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of OPO-G-0427 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -64,6 +64,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_64d83a68e2c25414fec9df75",
+      "sha256": "64d83a68e2c25414fec9df7511b9c6bb66eadef6186ef6c546272d10d133b72d",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       134.34005737304688,
+       240.81427001953125,
+       147.6800537109375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "June 15, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -1553,7 +1572,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of OPO-G-0427 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of OPO-G-0427 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1590,6 +1609,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_64d83a68e2c25414fec9df75",
+         "sha256": "64d83a68e2c25414fec9df7511b9c6bb66eadef6186ef6c546272d10d133b72d",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          134.34005737304688,
+          240.81427001953125,
+          147.6800537109375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "June 15, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -3428,7 +3466,7 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "12202fcd51f575ea4f315b6fe9a403eedccb0f9d9a061ddd8e2b6dff70e57763",
+   "input_hash": "65c08798abe1b530f0f219737b343a5b08acbbc4336f1b99ac380455a926bc50",
    "policy_source": "policies/gamma.yaml"
   },
   "model_usage": [],
@@ -3438,7 +3476,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GSQJBA5ZV49WC1P43SX1A",
+  "run_id": "run_01M97ZGYCY7WB1565WFVR7EMSW",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "ATS-G1",
@@ -4782,19 +4820,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GSQJCWF2WVYKQ70JMXM8Y",
+  "run_id": "run_01M97ZGYD2EXD7S9D0ZDV0BASV",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "ATS-G1",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "The lead-time clock for ATS-G1 started on 15 June 2026. At the longest lead time it ships 2 November 2026, 172 days before the latest ship date, 23 April 2027.",
+  "summary": "Provisional expected ship date 2 November 2026 for ATS-G1. Quote AQ-1187 was valid until 11 August 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -5061,18 +5100,18 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote AQ-1187 was valid until 11 August 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 16-20 week lead time in quote AQ-1187 still valid?",
-   "rule": null,
+   "rule": "quote_validity",
    "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote AQ-1187 was valid until 11 August 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 16-20 week lead time in quote AQ-1187 still valid?",
-    "rule": null,
+    "rule": "quote_validity",
     "due_date": "2026-12-07"
    }
   ],
@@ -5132,6 +5171,27 @@
    "factory_calendar": "Gamma factory (synthetic)",
    "site_calendar": "Gamma site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "65c08798abe1b530f0f219737b343a5b08acbbc4336f1b99ac380455a926bc50",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "65c08798abe1b530f0f219737b343a5b08acbbc4336f1b99ac380455a926bc50",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2027-05-24",
@@ -5368,7 +5428,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 4,
   "warnings": [
    "Release is still gated by drawings (readiness: blocked). The order-based ship date holds only if the supplier's lead time already allows for the open approval.",
    "Quote AQ-1187 was valid until 11 August 2026, so its lead time is no longer confirmed."

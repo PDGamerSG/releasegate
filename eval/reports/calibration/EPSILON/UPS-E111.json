@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GTYA4G6WZYFMFYYAMA4B9",
+  "run_id": "run_01M97ZJ8CBT55TCV2425T6SSTN",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E111",
@@ -25,7 +25,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of EPO-2334 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of EPO-2334 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -63,6 +63,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_2e691bdac4387d38fdcf7426",
+      "sha256": "2e691bdac4387d38fdcf7426a16e7a4c2b17aabe273504599e274580616219ad",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       77.66287231445312,
+       243.59426879882812,
+       91.00286865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "April 23, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -346,7 +365,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of EPO-2334 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of EPO-2334 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -383,6 +402,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_2e691bdac4387d38fdcf7426",
+         "sha256": "2e691bdac4387d38fdcf7426a16e7a4c2b17aabe273504599e274580616219ad",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          77.66287231445312,
+          243.59426879882812,
+          91.00286865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "April 23, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -808,11 +846,11 @@
    "confidence_signals": {
     "reading": 0.95402344,
     "methods": [
-     "ocr",
-     "native_text"
+     "native_text",
+     "ocr"
     ],
     "unknown_methods": 0,
-    "document_citations": 4,
+    "document_citations": 5,
     "ungrounded": 0,
     "dropped": 4,
     "assumptions": 0,
@@ -825,17 +863,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "2d944779bdad76e5f573a8bf1b1c1057401ebe2031a3b5b2838d762560328e63",
+   "input_hash": "be93cc1c6500fc17dda0a0e207b657aafdfa516105ff2067ea061dcd22affe5f",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
-  "timing_ms": 11,
+  "timing_ms": 10,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GTYADEXTZ63NKGBRN0QJP",
+  "run_id": "run_01M97ZJ8CMZBP7HRSHA5E3GDYZ",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E111",
@@ -921,19 +959,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GTYAE84FHVD9N08E9FVNF",
+  "run_id": "run_01M97ZJ8CWZ0QHKZR9TXCJHM72",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "UPS-E111",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for UPS-E111 is 12 April 2027, 126 days after 7 December 2026.",
+  "summary": "Provisional deadline 12 April 2027 for UPS-E111. Quote QTN-4878 was valid until 2 July 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -1154,19 +1193,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote QTN-4878 was valid until 2 July 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 34-40 week lead time in quote QTN-4878 still valid?",
-   "rule": null,
-   "due_date": "2027-04-09"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote QTN-4878 was valid until 2 July 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 34-40 week lead time in quote QTN-4878 still valid?",
-    "rule": null,
-    "due_date": "2027-04-09"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -1225,6 +1264,27 @@
    "factory_calendar": "Epsilon factory (synthetic)",
    "site_calendar": "Epsilon site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "be93cc1c6500fc17dda0a0e207b657aafdfa516105ff2067ea061dcd22affe5f",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "be93cc1c6500fc17dda0a0e207b657aafdfa516105ff2067ea061dcd22affe5f",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-02-09",
@@ -1416,7 +1476,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 8,
   "warnings": [
    "Quote QTN-4878 was valid until 2 July 2026, so its lead time is no longer confirmed."
   ]

@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GSYAV6RYHWT53XTKSPTYW",
+  "run_id": "run_01M97ZH5D1E91WKBS847N9FEMR",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "GEN-G1",
@@ -24,7 +24,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of OPO-G-0422 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of OPO-G-0422 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -62,6 +62,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_9a9778bed68f833c3b9e5f30",
+      "sha256": "9a9778bed68f833c3b9e5f30884d6c0b2e12fbb24beded1590ebbd89eb4171b6",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       168.09005737304688,
+       240.81427001953125,
+       181.4300537109375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "May 25, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -269,8 +288,8 @@
    },
    {
     "role": "document_controller",
-    "reason": "263213-030_RevA_reviewed_scanned.pdf could not be read.",
-    "evidence_needed": "A native PDF or a legible rescan of 263213-030_RevA_reviewed_scanned.pdf, or a note saying what the document is.",
+    "reason": "263213-030_RevA_reviewed_scanned.pdf could not be read (cues are weak (confidence 0.00) and no model fallback is set).",
+    "evidence_needed": "A native PDF or a legible rescan of 263213-030_RevA_reviewed_scanned.pdf, or a note saying what it is.",
     "question": "Evidence completeness: Which documents support each prerequisite of GEN-G1?",
     "rule": "R10",
     "due_date": null
@@ -306,7 +325,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of OPO-G-0422 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of OPO-G-0422 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -343,6 +362,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_9a9778bed68f833c3b9e5f30",
+         "sha256": "9a9778bed68f833c3b9e5f30884d6c0b2e12fbb24beded1590ebbd89eb4171b6",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          168.09005737304688,
+          240.81427001953125,
+          181.4300537109375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "May 25, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -640,8 +678,8 @@
        },
        "handoff": {
         "role": "document_controller",
-        "reason": "263213-030_RevA_reviewed_scanned.pdf could not be read.",
-        "evidence_needed": "A native PDF or a legible rescan of 263213-030_RevA_reviewed_scanned.pdf, or a note saying what the document is.",
+        "reason": "263213-030_RevA_reviewed_scanned.pdf could not be read (cues are weak (confidence 0.00) and no model fallback is set).",
+        "evidence_needed": "A native PDF or a legible rescan of 263213-030_RevA_reviewed_scanned.pdf, or a note saying what it is.",
         "question": null
        }
       }
@@ -725,7 +763,7 @@
      "native_text"
     ],
     "unknown_methods": 0,
-    "document_citations": 2,
+    "document_citations": 3,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
@@ -738,7 +776,7 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "8e2c69607880c6b8649a97a71d7bb9dcf98690e8610889ae8d528b25b31556b8",
+   "input_hash": "0e63bd681be9da1a9fddc3f443854e404acc3b6815fcb66b1c6d66ba68cf5add",
    "policy_source": "policies/gamma.yaml"
   },
   "model_usage": [],
@@ -748,7 +786,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GSYAZ1FBAVWCAV5S3DT7W",
+  "run_id": "run_01M97ZH5D6CAESD5M7BFY28WQN",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "GEN-G1",
@@ -834,19 +872,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GSYAZ1FBAVWCAV5S3DT7X",
+  "run_id": "run_01M97ZH5DA6PBFFYBRXQDBTEEY",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "GEN-G1",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "The conservative window for GEN-G1 closed on 17 November 2026, 20 days before 7 December 2026. The optimistic latest safe release, 15 December 2026, is still open.",
+  "summary": "Provisional deadline 17 November 2026 for GEN-G1. Quote GQ-2208 was valid until 1 August 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -1066,27 +1105,19 @@
   ],
   "handoff": {
    "role": "buyer",
-   "reason": "The conservative window closed: the latest safe release was 17 November 2026, 20 days before 7 December 2026; the shortest quoted lead time still works if the latest safe release is 15 December 2026 or earlier",
-   "evidence_needed": "Written confirmation from the supplier that GEN-G1 can leave the factory by 2027-09-07, or a revised required-on-site date",
-   "question": "Can GEN-G1 still leave your factory by 2027-09-07 if we act today (quote GQ-2208)?",
-   "rule": null,
+   "reason": "Quote GQ-2208 was valid until 1 August 2026, so its lead time is no longer confirmed",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
+   "question": "Is the 38-42 week lead time in quote GQ-2208 still valid?",
+   "rule": "quote_validity",
    "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
-    "reason": "The conservative window closed: the latest safe release was 17 November 2026, 20 days before 7 December 2026; the shortest quoted lead time still works if the latest safe release is 15 December 2026 or earlier",
-    "evidence_needed": "Written confirmation from the supplier that GEN-G1 can leave the factory by 2027-09-07, or a revised required-on-site date",
-    "question": "Can GEN-G1 still leave your factory by 2027-09-07 if we act today (quote GQ-2208)?",
-    "rule": null,
-    "due_date": "2026-12-07"
-   },
-   {
-    "role": "buyer",
     "reason": "Quote GQ-2208 was valid until 1 August 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 38-42 week lead time in quote GQ-2208 still valid?",
-    "rule": null,
+    "rule": "quote_validity",
     "due_date": "2026-12-07"
    }
   ],
@@ -1146,6 +1177,27 @@
    "factory_calendar": "Gamma factory (synthetic)",
    "site_calendar": "Gamma site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "0e63bd681be9da1a9fddc3f443854e404acc3b6815fcb66b1c6d66ba68cf5add",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "0e63bd681be9da1a9fddc3f443854e404acc3b6815fcb66b1c6d66ba68cf5add",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2027-10-18",
@@ -1337,7 +1389,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 4,
   "warnings": [
    "Quote GQ-2208 was valid until 1 August 2026, so its lead time is no longer confirmed."
   ]

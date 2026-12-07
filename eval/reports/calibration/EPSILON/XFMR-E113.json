@@ -5,13 +5,13 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GV88SJ1E8P65VT35KHY8D",
+  "run_id": "run_01M97ZJJZND0T708EZ8REB0A9B",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E113",
   "synthetic_data": true,
   "status": "blocked",
-  "confidence": 0.7,
+  "confidence": 0.74,
   "confidence_basis": [
    "dropped_values",
    "native_text_layer",
@@ -25,7 +25,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 1 of EPO-2340 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 1 of EPO-2340 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -53,16 +53,35 @@
       "sha256": "67b3f34532265f53ab4abb2de3baa39a0af32b34252ccefd9f631a26b7f45698",
       "page": 2,
       "bbox": [
-       185.76,
-       281.52,
-       261.59999999999997,
-       289.92
+       455.76,
+       148.32,
+       492.47999999999996,
+       155.28
       ],
       "sheet": null,
       "row": null,
       "column": null,
       "locator": null,
-      "quote": "/s/ Kofi Pemberton",
+      "quote": "Executed",
+      "source": null,
+      "method": "ocr"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_67b3f34532265f53ab4abb2d",
+      "sha256": "67b3f34532265f53ab4abb2de3baa39a0af32b34252ccefd9f631a26b7f45698",
+      "page": 2,
+      "bbox": [
+       186.0,
+       318.24,
+       239.76,
+       327.59999999999997
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "July 16, 2026",
       "source": null,
       "method": "ocr"
      }
@@ -1296,16 +1315,16 @@
       "sha256": "67b3f34532265f53ab4abb2de3baa39a0af32b34252ccefd9f631a26b7f45698",
       "page": 2,
       "bbox": [
-       185.76,
-       281.52,
-       261.59999999999997,
-       289.92
+       455.76,
+       148.32,
+       492.47999999999996,
+       155.28
       ],
       "sheet": null,
       "row": null,
       "column": null,
       "locator": null,
-      "quote": "/s/ Kofi Pemberton",
+      "quote": "Executed",
       "source": null,
       "method": "ocr"
      },
@@ -1550,7 +1569,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 1 of EPO-2340 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 1 of EPO-2340 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1577,16 +1596,35 @@
          "sha256": "67b3f34532265f53ab4abb2de3baa39a0af32b34252ccefd9f631a26b7f45698",
          "page": 2,
          "bbox": [
-          185.76,
-          281.52,
-          261.59999999999997,
-          289.92
+          455.76,
+          148.32,
+          492.47999999999996,
+          155.28
          ],
          "sheet": null,
          "row": null,
          "column": null,
          "locator": null,
-         "quote": "/s/ Kofi Pemberton",
+         "quote": "Executed",
+         "source": null,
+         "method": "ocr"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_67b3f34532265f53ab4abb2d",
+         "sha256": "67b3f34532265f53ab4abb2de3baa39a0af32b34252ccefd9f631a26b7f45698",
+         "page": 2,
+         "bbox": [
+          186.0,
+          318.24,
+          239.76,
+          327.59999999999997
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "July 16, 2026",
          "source": null,
          "method": "ocr"
         }
@@ -3170,16 +3208,16 @@
          "sha256": "67b3f34532265f53ab4abb2de3baa39a0af32b34252ccefd9f631a26b7f45698",
          "page": 2,
          "bbox": [
-          185.76,
-          281.52,
-          261.59999999999997,
-          289.92
+          455.76,
+          148.32,
+          492.47999999999996,
+          155.28
          ],
          "sheet": null,
          "row": null,
          "column": null,
          "locator": null,
-         "quote": "/s/ Kofi Pemberton",
+         "quote": "Executed",
          "source": null,
          "method": "ocr"
         },
@@ -3363,7 +3401,7 @@
    "specialists": {
     "resolve_controlling_records": {
      "status": "ok",
-     "confidence": 0.92513565,
+     "confidence": 0.91416603,
      "confidence_basis": [
       "deterministic_revision_order",
       "grounding_floor"
@@ -3436,13 +3474,13 @@
    "confidence_signals": {
     "reading": 0.86955978,
     "methods": [
-     "ocr",
-     "native_text"
+     "native_text",
+     "ocr"
     ],
     "unknown_methods": 0,
     "document_citations": 4,
     "ungrounded": 0,
-    "dropped": 3,
+    "dropped": 2,
     "assumptions": 0,
     "policy_citations": 0,
     "input_citations": 0,
@@ -3453,7 +3491,7 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "657ee1b344af7ecad5e275060b25a388d92d30fdbf75a81067368804819954db",
+   "input_hash": "6226f860cba2de10028cef1f2fb15634509fbda9c5f67bfee00cd58ed9792166",
    "policy_source": "policies/epsilon.yaml"
   },
   "model_usage": [],
@@ -3463,7 +3501,7 @@
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GV8939HWS7M89PPRPWG3J",
+  "run_id": "run_01M97ZJJZYCCQ4ZT7JDB5XHVK8",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E113",
@@ -5727,19 +5765,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GV8939HWS7M89PPRPWG3K",
+  "run_id": "run_01M97ZJK076AYM99398YGQKJQF",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "EPSILON",
   "package_id": "XFMR-E113",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for XFMR-E113 is 24 May 2027, 168 days after 7 December 2026.",
+  "summary": "Provisional deadline 24 May 2027 for XFMR-E113. Quote OFFER-4892 was valid until 4 June 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -5960,19 +5999,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote OFFER-4892 was valid until 4 June 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 26-30 week lead time in quote OFFER-4892 still valid?",
-   "rule": null,
-   "due_date": "2027-05-21"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote OFFER-4892 was valid until 4 June 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 26-30 week lead time in quote OFFER-4892 still valid?",
-    "rule": null,
-    "due_date": "2027-05-21"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -6031,6 +6070,27 @@
    "factory_calendar": "Epsilon factory (synthetic)",
    "site_calendar": "Epsilon site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "6226f860cba2de10028cef1f2fb15634509fbda9c5f67bfee00cd58ed9792166",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "6226f860cba2de10028cef1f2fb15634509fbda9c5f67bfee00cd58ed9792166",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2028-01-12",
@@ -6222,7 +6282,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 8,
   "warnings": [
    "Quote OFFER-4892 was valid until 4 June 2026, so its lead time is no longer confirmed."
   ]

@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GS2A9XRS6750BZPQHJDR8",
+  "run_id": "run_01M97ZG7EE6DXE0H48XZ365RCH",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "UPS-B1",
@@ -26,7 +26,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of PO-BETA-2008 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of PO-BETA-2008 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -64,6 +64,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_813cd1214b1b500ba050f03b",
+      "sha256": "813cd1214b1b500ba050f03b8de17370b15b36afe1092e19b71be3c9ee14c3b0",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       77.66287231445312,
+       240.81427001953125,
+       91.00286865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "June 15, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -1592,7 +1611,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of PO-BETA-2008 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of PO-BETA-2008 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1629,6 +1648,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_813cd1214b1b500ba050f03b",
+         "sha256": "813cd1214b1b500ba050f03b8de17370b15b36afe1092e19b71be3c9ee14c3b0",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          77.66287231445312,
+          240.81427001953125,
+          91.00286865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "June 15, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -3341,12 +3379,12 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "native_text",
      "spreadsheet",
-     "email"
+     "email",
+     "native_text"
     ],
     "unknown_methods": 0,
-    "document_citations": 45,
+    "document_citations": 46,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
@@ -3359,17 +3397,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "552d655f04fb3022de73acf4a99a88b0bc3175ca1310a172bf7a3e89ebb781e1",
+   "input_hash": "c37a170d44e9f84efc5f12cb3c66483fd2787e964d02b4b3cc5ccd7d66e60e4f",
    "policy_source": "policies/beta.yaml"
   },
   "model_usage": [],
-  "timing_ms": 7,
+  "timing_ms": 8,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GS2AEB471QAXFCE542V5H",
+  "run_id": "run_01M97ZG7EM1GEJSEX7KQ20H6BM",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "UPS-B1",
@@ -4777,19 +4815,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GS2AFK9HQ4Q54X4P7CE08",
+  "run_id": "run_01M97ZG7ETBPGH9B0HAPYFY3N8",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "BETA",
   "package_id": "UPS-B1",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "Latest safe release for UPS-B1 is 16 January 2027, 40 days after 7 December 2026.",
+  "summary": "Provisional deadline 16 January 2027 for UPS-B1. Quote UQ-3390 was valid until 22 August 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -5010,19 +5049,19 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote UQ-3390 was valid until 22 August 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 22-26 week lead time in quote UQ-3390 still valid?",
-   "rule": null,
-   "due_date": "2027-01-13"
+   "rule": "quote_validity",
+   "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote UQ-3390 was valid until 22 August 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 22-26 week lead time in quote UQ-3390 still valid?",
-    "rule": null,
-    "due_date": "2027-01-13"
+    "rule": "quote_validity",
+    "due_date": "2026-12-07"
    }
   ],
   "result": {
@@ -5081,6 +5120,27 @@
    "factory_calendar": "Beta factory (synthetic)",
    "site_calendar": "Beta site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "c37a170d44e9f84efc5f12cb3c66483fd2787e964d02b4b3cc5ccd7d66e60e4f",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "c37a170d44e9f84efc5f12cb3c66483fd2787e964d02b4b3cc5ccd7d66e60e4f",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2027-08-02",
@@ -5272,7 +5332,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 5,
   "warnings": [
    "Quote UQ-3390 was valid until 22 August 2026, so its lead time is no longer confirmed."
   ]

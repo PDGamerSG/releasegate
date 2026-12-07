@@ -5,7 +5,7 @@
  "readiness": {
   "schema": "releasegate/1.0",
   "tool": "check_release_readiness",
-  "run_id": "run_01M95GSZPQP4X442MVB92RQ6J1",
+  "run_id": "run_01M97ZH6V77X61ZWRSGQKHDW4A",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "UPS-G1",
@@ -26,7 +26,7 @@
    {
     "rule": "R1",
     "status": "pass",
-    "detail": "Revision 0 of OPO-G-0419 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+    "detail": "Revision 0 of OPO-G-0419 is the latest on file. Execution is established by execution status ('Executed').",
     "code": "R1.latest_executed",
     "evidence": [
      {
@@ -64,6 +64,25 @@
       "column": null,
       "locator": null,
       "quote": "Executed",
+      "source": null,
+      "method": "native_text"
+     },
+     {
+      "kind": "document",
+      "doc_id": "doc_bb69ff8207e5aa80e9fdecfe",
+      "sha256": "bb69ff8207e5aa80e9fdecfe9c4412b30689bc2917db2a6fe682c5cba2b09a2b",
+      "page": 2,
+      "bbox": [
+       184.98426818847656,
+       96.16287231445312,
+       240.81427001953125,
+       109.50286865234375
+      ],
+      "sheet": null,
+      "row": null,
+      "column": null,
+      "locator": null,
+      "quote": "May 18, 2026",
       "source": null,
       "method": "native_text"
      }
@@ -1605,7 +1624,7 @@
        "rule": "R1",
        "status": "pass",
        "code": "R1.latest_executed",
-       "detail": "Revision 0 of OPO-G-0419 is the latest on file and is signed by both parties; no hold or cancellation is recorded.",
+       "detail": "Revision 0 of OPO-G-0419 is the latest on file. Execution is established by execution status ('Executed').",
        "evidence": [
         {
          "kind": "document",
@@ -1642,6 +1661,25 @@
          "column": null,
          "locator": null,
          "quote": "Executed",
+         "source": null,
+         "method": "native_text"
+        },
+        {
+         "kind": "document",
+         "doc_id": "doc_bb69ff8207e5aa80e9fdecfe",
+         "sha256": "bb69ff8207e5aa80e9fdecfe9c4412b30689bc2917db2a6fe682c5cba2b09a2b",
+         "page": 2,
+         "bbox": [
+          184.98426818847656,
+          96.16287231445312,
+          240.81427001953125,
+          109.50286865234375
+         ],
+         "sheet": null,
+         "row": null,
+         "column": null,
+         "locator": null,
+         "quote": "May 18, 2026",
          "source": null,
          "method": "native_text"
         }
@@ -3548,12 +3586,12 @@
    "confidence_signals": {
     "reading": 1.0,
     "methods": [
-     "native_text",
      "email",
+     "native_text",
      "spreadsheet"
     ],
     "unknown_methods": 0,
-    "document_citations": 44,
+    "document_citations": 45,
     "ungrounded": 0,
     "dropped": 0,
     "assumptions": 0,
@@ -3566,17 +3604,17 @@
     "not_registered": 0,
     "below_ocr_threshold": false
    },
-   "input_hash": "b5a5ebc84d6985395893a18f7e502c3fe3dde3fc04c8d0b4c444d5309f81492b",
+   "input_hash": "fc166fe452ab8ce932b8c4269d37a887f31aa3fa1b04b749d0cc1fb1d8a7bd3f",
    "policy_source": "policies/gamma.yaml"
   },
   "model_usage": [],
-  "timing_ms": 7,
+  "timing_ms": 8,
   "warnings": []
  },
  "configuration": {
   "schema": "releasegate/1.0",
   "tool": "match_configuration",
-  "run_id": "run_01M95GSZPWX554KDJQ2K9TJ80D",
+  "run_id": "run_01M97ZH6VCEYC9G0306ATH43HT",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "UPS-G1",
@@ -4984,19 +5022,20 @@
  "window": {
   "schema": "releasegate/1.0",
   "tool": "compute_release_window",
-  "run_id": "run_01M95GSZPXCJAFF720FTT1GQTE",
+  "run_id": "run_01M97ZH6VHRYFYK5B66BG6CFNW",
   "as_of": "2026-12-07T12:00:00Z",
   "project_id": "GAMMA",
   "package_id": "UPS-G1",
   "synthetic_data": true,
-  "status": "ok",
+  "status": "needs_human",
   "confidence": 1.0,
   "confidence_basis": [
    "deterministic_date_arithmetic",
    "grounding_floor",
-   "document_completeness"
+   "document_completeness",
+   "abstained"
   ],
-  "summary": "The lead-time clock for UPS-G1 started on 14 August 2026. At the longest lead time it ships 26 February 2027, 110 days before the latest ship date, 16 June 2027.",
+  "summary": "Provisional expected ship date 26 February 2027 for UPS-G1. Quote UP-4471 was valid until 20 July 2026, so its lead time is no longer confirmed.",
   "findings": [
    {
     "rule": "ros",
@@ -5203,7 +5242,7 @@
       "column": null,
       "locator": null,
       "quote": "status: ready",
-      "source": "check_release_readiness run_01M95GSZPQP4X442MVB92RQ6J1",
+      "source": "check_release_readiness run_01M97ZH6V77X61ZWRSGQKHDW4A",
       "method": null
      },
      {
@@ -5341,18 +5380,18 @@
   "handoff": {
    "role": "buyer",
    "reason": "Quote UP-4471 was valid until 20 July 2026, so its lead time is no longer confirmed",
-   "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+   "evidence_needed": "Written supplier confirmation of the current lead time and validity",
    "question": "Is the 24-28 week lead time in quote UP-4471 still valid?",
-   "rule": null,
+   "rule": "quote_validity",
    "due_date": "2026-12-07"
   },
   "handoffs": [
    {
     "role": "buyer",
     "reason": "Quote UP-4471 was valid until 20 July 2026, so its lead time is no longer confirmed",
-    "evidence_needed": "A written reconfirmation or revision of the quoted lead time",
+    "evidence_needed": "Written supplier confirmation of the current lead time and validity",
     "question": "Is the 24-28 week lead time in quote UP-4471 still valid?",
-    "rule": null,
+    "rule": "quote_validity",
     "due_date": "2026-12-07"
    }
   ],
@@ -5412,6 +5451,27 @@
    "factory_calendar": "Gamma factory (synthetic)",
    "site_calendar": "Gamma site (synthetic)",
    "inputs": [
+    {
+     "name": "assessment_input_hash",
+     "value": "fc166fe452ab8ce932b8c4269d37a887f31aa3fa1b04b749d0cc1fb1d8a7bd3f",
+     "source": "readiness",
+     "evidence": [
+      {
+       "kind": "input",
+       "doc_id": null,
+       "sha256": null,
+       "page": null,
+       "bbox": null,
+       "sheet": null,
+       "row": null,
+       "column": null,
+       "locator": null,
+       "quote": "fc166fe452ab8ce932b8c4269d37a887f31aa3fa1b04b749d0cc1fb1d8a7bd3f",
+       "source": "records and policy",
+       "method": null
+      }
+     ]
+    },
     {
      "name": "ros_date",
      "value": "2027-07-19",
@@ -5616,7 +5676,7 @@
        "column": null,
        "locator": null,
        "quote": "status: ready",
-       "source": "check_release_readiness run_01M95GSZPQP4X442MVB92RQ6J1",
+       "source": "check_release_readiness run_01M97ZH6V77X61ZWRSGQKHDW4A",
        "method": null
       },
       {
@@ -5725,7 +5785,7 @@
    ]
   },
   "model_usage": [],
-  "timing_ms": 0,
+  "timing_ms": 4,
   "warnings": [
    "Quote UP-4471 was valid until 20 July 2026, so its lead time is no longer confirmed."
   ]
