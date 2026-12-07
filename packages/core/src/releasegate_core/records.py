@@ -115,7 +115,8 @@ class ExtractionIssue(_Record):
     detail: str | None = None
     page: Annotated[int, Field(ge=1)] | None = None
     evidence: tuple[Evidence, ...] = Field(default=(), exclude_if=lambda evidence: not evidence)
-    """Source text that identifies the issue, when the extractor could cite it."""
+    """Source text that identifies the issue when the extractor could cite it, for example
+    the readings behind a reported conflict."""
 
 
 class PoLine(_Record):

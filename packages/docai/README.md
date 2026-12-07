@@ -154,9 +154,11 @@ Each reader below finds facts by their wording, keeps only what the document pri
 2. **Classify.** Rules only, unless a model client is passed. An `unknown` document is listed and reported, never forced into a type.
 3. **Route.** The readers registered for the type run (`readers.py`); an email also runs every email reader, and its attachments are queued as files of their own. A type with no reader gets a `no_reader` issue, so a missing reader is never mistaken for a document that says nothing.
 4. **Extract and ground.** Each reader keeps only values the document prints.
-5. **Assemble.** A purchase order or submittal that names another package is left out with an issue. A scan of a revision that a text-layer document also gives is set aside for the text-layer copy, with an issue naming it, and its stamp is dropped only when it reads the same disposition as the original's; a scan whose stamp differs keeps it, so the rules see both. A deposit confirmation for another order is dropped with an issue.
+5. **Assemble.** A purchase order or submittal with a different printed package tag is left out with an issue. Tag matching ignores case, whitespace, hyphens, and en dashes. A document with no readable tag stays in the package's records. A PO scan and a native copy of the same revision are both kept when their grounded status, execution, or configuration readings differ. Otherwise, the scan is set aside with an issue naming the native copy. For submittal copies, the scan's stamp is dropped only if the original reads the same disposition. A deposit confirmation for another order is dropped with an issue.
 
 The package type comes from the caller, else from the package tag, else from the attribute catalogs the orders and submittals matched; when none settles it, `PackageTypeError` is raised rather than a guess. Ingesting the same files twice gives identical records. Nothing here logs document contents.
+
+When schedule exports give an activity ID different required-on-site dates, ingestion keeps the earliest date for planning. Its unresolved finding cites the dates in the exports and asks the scheduler to confirm the governing date.
 
 ```bash
 uv run python -m releasegate_docai.ingest data/synthetic/ALPHA/SWGR-A \
