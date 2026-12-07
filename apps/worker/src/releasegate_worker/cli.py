@@ -82,7 +82,12 @@ def _print_assessment(result: PackageAssessment) -> None:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="releasegate")
     commands = parser.add_subparsers(dest="command", required=True)
-    check = commands.add_parser("check", help="assess a package from its files")
+    check = commands.add_parser(
+        "check",
+        help="assess a package from its files",
+        epilog="Exit 0 for ready with a firm release window, 1 for any other assessment "
+        "result (including a provisional window), or 2 for a usage error.",
+    )
     check.add_argument("folder", type=Path, help="package folder, with shared files in project/")
     check.add_argument("--project-id", required=True, help="project policy id, e.g. ALPHA")
     check.add_argument("--package-id", required=True, help="package tag, e.g. SWGR-A")
@@ -132,4 +137,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(result.model_dump_json(indent=2, by_alias=True))
     else:
         _print_assessment(result)
-    return 0 if result.decision is EnvelopeStatus.READY else 1
+    if (
+        result.decision is EnvelopeStatus.READY
+        and result.window is not None
+        and result.window.status is EnvelopeStatus.OK
+    ):
+        return 0
+    return 1

@@ -51,10 +51,12 @@ def test_switchgear_decisions(
     shutil.copyfile(ALPHA / "manifest.json", tmp_path / "manifest.json")
 
     result = _check(folder, "--as-of", AS_OF)
-    assert result.returncode == (0 if expected == "ready" else 1), (story, result.stderr)
+    assert result.returncode == 1, (story, result.stderr)
     assert f"Decision: {expected}" in result.stdout
     assert "Release window:" in result.stdout
     assert result.stdout.rstrip().endswith("SYNTHETIC DATA")
+    if variant == "approved":
+        assert "Provisional deadline" in result.stdout
     if variant == "changed":
         assert "R5 fail" in result.stdout
         assert 'PO-ALPHA-1001_rev3.pdf page 1: "4000 A"' in result.stdout
@@ -75,6 +77,48 @@ def test_partial_release_produces_json_and_exits_one() -> None:
     assert payload["readiness"]["schema"] == "releasegate/1.0"
     assert payload["window"] is not None
     assert payload["drafts"] is not None
+
+
+def test_ready_with_a_firm_window_exits_zero() -> None:
+    result = _check(ALPHA / "UPS-1", "--as-of", "2026-08-12", "--json")
+    assert result.returncode == 0, result.stderr
+    payload = json.loads(result.stdout)
+    assert payload["decision"] == "ready"
+    assert payload["window"]["status"] == "ok"
+
+
+@pytest.mark.parametrize("cause", ["quote_expired", "ros_date_conflict"])
+def test_ready_with_a_provisional_window_exits_one(tmp_path: Path, cause: str) -> None:
+    folder = ALPHA / "UPS-1"
+    as_of = "2026-12-07"
+    if cause == "ros_date_conflict":
+        folder = tmp_path / folder.name
+        shutil.copytree(ALPHA / folder.name, folder)
+        shutil.copytree(
+            ALPHA / "project", tmp_path / "project", ignore=shutil.ignore_patterns("*.xer", "*.xml")
+        )
+        for day in ("2027-03-01", "2027-04-01"):
+            (folder / f"schedule-{day}.xml").write_text(
+                f"""<!-- SYNTHETIC TEST DOCUMENT -->
+<Project xmlns="http://schemas.microsoft.com/project">
+ <Tasks><Task><UID>71</UID><ID>71</ID><Name>UPS-1 Required on site</Name>
+ <Milestone>1</Milestone><ConstraintType>7</ConstraintType>
+ <ConstraintDate>{day}T08:00:00</ConstraintDate>
+ </Task></Tasks>
+</Project>""",
+                encoding="utf-8",
+            )
+        as_of = "2026-08-12"
+
+    result = _check(folder, "--as-of", as_of, "--json", "--synthetic-data")
+
+    assert result.stdout, result.stderr
+    payload = json.loads(result.stdout)
+    assert payload["decision"] == "ready"
+    assert payload["window"]["status"] == "needs_human"
+    assert payload["window"]["summary"].startswith("Provisional")
+    assert any(f["code"] == cause for f in payload["window"]["findings"])
+    assert result.returncode == 1
 
 
 @pytest.mark.parametrize("explicit", [False, True])
