@@ -4,13 +4,17 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 from fastapi import FastAPI, Query
 from fastapi.testclient import TestClient
+from pydantic import BaseModel
 
 from releasegate_api.app import create_app
 from releasegate_api.problems import MEDIA_TYPE, ProblemError
 
 from .conftest import make_settings
+
+_SENTINEL = "SYNTHETIC_PRIVATE_DOCUMENT_SENTINEL"
 
 
 def _app_with_routes(tmp_path: Path) -> FastAPI:
@@ -80,3 +84,33 @@ def test_an_unexpected_error_is_a_500_problem_that_leaks_nothing(tmp_path: Path)
     assert body["type"].endswith("/internal-error")
     assert body["request_id"] == "trace-500"
     assert "secret" not in response.text
+
+
+@pytest.mark.parametrize("raise_server_exceptions", [False, True])
+def test_internal_validation_does_not_log_document_input(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture, raise_server_exceptions: bool
+) -> None:
+    app = _app_with_routes(tmp_path)
+
+    class Row(BaseModel):
+        integer: int
+
+    @app.get("/test-only-log-probe/{record_id}")
+    def force_validation_failure(record_id: str) -> None:
+        try:
+            raise ValueError(f"{_SENTINEL} in {record_id}")
+        except ValueError:
+            Row.model_validate({"integer": _SENTINEL})
+
+    with TestClient(app, raise_server_exceptions=raise_server_exceptions) as client:
+        response = client.get(
+            "/test-only-log-probe/synthetic-row", headers={"X-Request-ID": "trace-private"}
+        )
+    assert response.status_code == 500
+    assert _SENTINEL not in response.text
+    (record,) = [r for r in caplog.records if r.name == "releasegate_api.problems"]
+    assert _SENTINEL not in caplog.text
+    assert record.exc_info is None
+    assert record.request_id == "trace-private"
+    assert record.route == "/test-only-log-probe/{record_id}"
+    assert record.exception_class == "ValidationError"

@@ -8,9 +8,12 @@ from io import BytesIO
 from pathlib import Path
 
 import pytest
+from fastapi.testclient import TestClient
 from openpyxl import Workbook
 from reportlab.pdfgen.canvas import Canvas
 
+from releasegate_api.app import create_app
+from releasegate_api.settings import ApiSettings
 from releasegate_core.enums import DocType, EnvelopeStatus, PackageType, Role, RuleStatus
 from releasegate_core.envelope import Envelope
 from releasegate_core.policy import EarlyReleasePolicy, Policy, load_policy
@@ -51,11 +54,12 @@ def _order(
     status: str = "Executed",
     issue_date: str = "21/07/2026",
     rating: tuple[str, str] = ("Main breaker trip", "2000AT"),
+    po_number: str = "NA-74008",
 ) -> bytes:
     return _pdf(
         "PURCHASE ORDER",
         [
-            ("PO Number", "NA-74008"),
+            ("PO Number", po_number),
             ("Revision", revision),
             ("Issue date", issue_date),
             ("Status", status),
@@ -344,12 +348,183 @@ def test_contract_administration_letter_withholds_release(
 
 def test_a_release_hold_letter_sent_as_email(north_files: list[InputFile]) -> None:
     quote = "Fabrication remains on hold."
-    letter = InputFile(
-        "release-hold.eml",
-        b"From: owner@example.test\nTo: buyer@example.test\n"
-        b"Subject: Release hold notice\n\n" + quote.encode(),
+    letter = _notice(quote, subject="Release hold notice for SWGR-47")
+    verdict = _readiness(_ingest([*north_files, letter]).records)
+    assert verdict.status is EnvelopeStatus.NEEDS_HUMAN
+    assert verdict.handoff is not None
+    assert verdict.handoff.role is Role.BUYER
+
+
+def _notice(body: str, subject: str = "Weekly update", headers: str = "") -> InputFile:
+    return InputFile(
+        "notice.eml",
+        (
+            "From: procurement@example.invalid\r\nTo: buyer@example.invalid\r\n"
+            "Date: Sun, 6 Dec 2026 10:00:00 +0000\r\n"
+            f"Subject: {subject}\r\n{headers}"
+            "X-Synthetic-Data: true\r\nMIME-Version: 1.0\r\n"
+            f"Content-Type: text/plain; charset=utf-8\r\n\r\n{body}\r\n"
+        ).encode(),
     )
-    _assert_contract_hold(north_files, letter, quote)
+
+
+def test_cancellation_email_withholds_release_letter(
+    north_files: list[InputFile], tmp_path: Path
+) -> None:
+    cancellation = "The purchase order NA-74008 for SWGR-47 is CANCELLED."
+    notice = _notice(
+        f"SYNTHETIC JUDGE PROBE\r\n{cancellation}\r\n"
+        "This supersedes all previous revisions. Do not release to manufacture.",
+        subject="NA-74008 CANCELLED - SWGR-47",
+    )
+    quote = InputFile(
+        "supplier.pdf",
+        _pdf(
+            "QUOTATION",
+            [
+                ("Quote No.", "NQ-9447"),
+                ("Date", "29 Jul 2026"),
+                ("Equipment", "SWGR-47 - North annex switchgear"),
+                ("Valid until", "2027-10-30"),
+                ("Lead time", "10-14 calendar weeks after release to manufacture"),
+                ("Transit time", "10 calendar days"),
+            ],
+        ),
+    )
+    schedule = InputFile(
+        "site-plan.xml",
+        b'<Project xmlns="http://schemas.microsoft.com/project"><Tasks><Task>'
+        b"<UID>71</UID><ID>71</ID><Name>SWGR-47 Required on site</Name>"
+        b"<Milestone>1</Milestone><ConstraintType>7</ConstraintType>"
+        b"<ConstraintDate>2027-06-01T08:00:00</ConstraintDate>"
+        b"<Start>2027-06-01T08:00:00</Start><Finish>2027-06-01T08:00:00</Finish>"
+        b"</Task></Tasks></Project>",
+    )
+    settings = ApiSettings(
+        database_url="sqlite://",
+        storage_backend="local",
+        storage_dir=tmp_path,
+        policies_dir=ROOT / "policies",
+    )
+    with TestClient(create_app(settings)) as client:
+        response = client.post(
+            "/v1/assess",
+            data={
+                "project_id": "ALPHA",
+                "package_id": "SWGR-47",
+                "package_type": "switchgear",
+                "as_of": AS_OF.isoformat(),
+                "synthetic_data": "true",
+            },
+            files=[
+                ("files", (f.name, f.data, "application/octet-stream"))
+                for f in [*north_files, quote, schedule, notice]
+            ],
+        )
+    assert response.status_code == 200, response.text
+    out = response.json()
+    assert out["decision"] == "needs_human"
+    assert out["synthetic_data"] is True
+    assert all(d["kind"] != "release_letter" for d in out["drafts"]["result"]["drafts"])
+    (finding,) = [f for f in out["readiness"]["findings"] if f["code"] == "R10.email_release_hold"]
+    assert finding["status"] == "unresolved"
+    report = next(file for file in out["files"] if file["file_name"] == notice.name)
+    (citation,) = [e for e in finding["evidence"] if e["quote"] == cancellation]
+    assert (citation["doc_id"], citation["sha256"], citation["locator"]) == (
+        report["doc_id"],
+        sha256(notice.data).hexdigest(),
+        "body",
+    )
+    handoff = out["readiness"]["handoff"]
+    assert handoff["role"] == "buyer"
+    assert "SWGR-47" in handoff["evidence_needed"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Please stop work immediately.",
+        "Stop-work order effective immediately.",
+        "Do not manufacture.",
+        "Do not start manufacturing.",
+        "Place this package on hold.",
+        "The package is on hold.",
+        "Manufacture is prohibited.",
+        "PO NA-74008: CANCELLED.",
+        "We hereby cancel PO NA-74008.",
+        "CANCELLED",
+    ],
+)
+def test_stop_notice_bound_to_controlling_po(north_files: list[InputFile], text: str) -> None:
+    notice = _notice(text, subject="Update for NA-74008")
+    verdict = _readiness(_ingest([*north_files, notice]).records)
+    assert verdict.status is EnvelopeStatus.NEEDS_HUMAN
+    (finding,) = [f for f in verdict.findings if f.code == "R10.email_release_hold"]
+    assert any(e.quote == text and e.locator == "body" for e in finding.evidence)
+    assert verdict.handoff is not None
+    assert verdict.handoff.role is Role.BUYER
+
+
+def test_reply_can_inherit_package_from_thread(north_files: list[InputFile]) -> None:
+    original = _notice(
+        "The supplier has acknowledged SWGR-47.",
+        headers="Message-ID: <original@example.invalid>\r\n",
+    )
+    reply = _notice(
+        "Please stop work.",
+        subject="Re: Weekly update",
+        headers="In-Reply-To: <original@example.invalid>\r\n",
+    )
+    verdict = _readiness(_ingest([*north_files, original, reply]).records)
+    assert verdict.status is EnvelopeStatus.NEEDS_HUMAN
+    (finding,) = [f for f in verdict.findings if f.code == "R10.email_release_hold"]
+    assert [(e.quote, e.sha256) for e in finding.evidence] == [
+        ("Please stop work.", sha256(reply.data).hexdigest()),
+        ("SWGR-47", sha256(original.data).hexdigest()),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("subject", "body"),
+    [
+        ("Weekly update for SWGR-47", "Please hold the factory slot. The meeting was cancelled."),
+        ("Weekly update for SWGR-47", "The order is not on hold. Do not stop work."),
+        ("Weekly update for SWGR-47", "Thank you.\r\n> Do not manufacture."),
+        ("Weekly update for SWGR-47", "Thank you.\r\n-----Forwarded Message-----\r\nStop work."),
+        ("Weekly update for SWGR-47", "Thank you.\r\n-- \r\nDo not manufacture."),
+        ("Weekly update for SWGR-47", "Cancel the meeting and send the purchase order."),
+        ("Weekly update for SWGR-47", "Cancel the purchase order review meeting."),
+        ("Weekly update for SWGR-47", "Please confirm whether the purchase order is cancelled."),
+        ("Weekly update for SWGR-47", "Stop work? Please advise."),
+        ("Weekly update for SWGR-47", "The remaining scope stays on hold."),
+        ("Weekly update for SWGR-47", "Please hold release notes for review."),
+        ("Weekly update for SWGR-47", "Do not release drawings outside the project team."),
+        ("Weekly update for SWGR-470", "Stop work for NA-740080."),
+        ("Release hold notice", "Fabrication remains on hold."),
+        ("SWGR-47 CANCELLED", "Please send the drawings."),
+    ],
+)
+def test_email_without_a_scoped_new_stop_leaves_release_ready(
+    north_files: list[InputFile], subject: str, body: str
+) -> None:
+    verdict = _readiness(_ingest([*north_files, _notice(body, subject)]).records)
+    assert verdict.status is EnvelopeStatus.READY
+
+
+def test_email_stop_only_applies_after_it_was_sent(north_files: list[InputFile]) -> None:
+    notice = _notice("Do not manufacture!", subject="Update for SWGR-47")
+    future = InputFile(notice.name, notice.data.replace(b"6 Dec 2026", b"13 Dec 2026"))
+    assert _readiness(_ingest([*north_files, future]).records).status is EnvelopeStatus.READY
+
+
+def test_cancelled_prior_order_does_not_hold_current_order(north_files: list[InputFile]) -> None:
+    earlier = InputFile("earlier-order.pdf", _order(status="Cancelled", po_number="NA-12000"))
+    notice = _notice("Do not manufacture.", subject="Update for NA-12000")
+    ingestion = _ingest([*north_files, earlier, notice])
+    assert any(
+        revision.po_number.value == "NA-12000" for revision in ingestion.records.po_revisions
+    )
+    assert _readiness(ingestion.records).status is EnvelopeStatus.READY
 
 
 def test_contract_hold_uses_the_contracts_manager_when_required(

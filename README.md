@@ -237,8 +237,8 @@ The engine's decisions are scored against 43 frozen answer keys: every case of t
 
 | Split | Cases | Decision accuracy | False `ready` | Sent to a person | Hand-off to the right role | Citations found where they point |
 |---|---:|---:|---:|---:|---:|---:|
-| [dev](eval/reports/dev.md) | 25 | **100.0%** (25/25) | **0** | 3 (12%) | 100% | 2,359 / 2,359 |
-| [calibration](eval/reports/calibration.md) | 18 | **72.2%** (13/18) | **0** | 7 (39%) | 100% | 1,519 / 1,519 |
+| [dev](eval/reports/dev.md) | 25 | **100.0%** (25/25) | **0** | 3 (12.0%) | 100.0% | 2,391 / 2,391 |
+| [calibration](eval/reports/calibration.md) | 18 | **72.2%** (13/18) | **0** | 7 (38.9%) | 100.0% | 1,540 / 1,540 |
 
 **976/976 tampered values stopped** in a separate Project Alpha benchmark. The verifier also found all 976 original citations at their cited locations. Rerun it with `uv run python -m eval.tamper`. [Citation tamper report](eval/reports/tamper.md)
 
@@ -260,7 +260,7 @@ With `RG_LLM_MODE=live`, ingestion asks `claude-sonnet-5-5` for purchase order, 
 
 Measured on the demo path (`just demo` on a developer Mac): each SWGR-A variant is decided in under 2 s, and the whole demo, including the MCP server start, takes about 6 s. With the scanned copy of submittal Rev B included, OCR adds about 15 s the first time that page is read; on a heavily loaded machine Tesseract can hit its 60 s page limit, and the engine then answers `needs_human` for the unread page rather than guessing.
 
-Per-case latency in the dev run was 313 ms at p50 and 5,347 ms at p95; scanned and faxed calibration cases took 2,397 ms at p50 and 6,460 ms at p95. See [Accuracy](#accuracy) for the scores.
+Per-case latency in the dev run was 374 ms at p50 and 5,536 ms at p95. The calibration run took 2,696 ms at p50 and 6,682 ms at p95. See [Accuracy](#accuracy) for the scores.
 
 ## Data
 

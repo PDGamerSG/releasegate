@@ -74,7 +74,7 @@ def _reply_parent(message: MailMessage, by_id: dict[str, int]) -> int | None:
 
 def _order(
     members: list[int], messages: Sequence[MailMessage], parent: dict[int, int]
-) -> list[int]:
+) -> tuple[list[int], list[int]]:
     """Replies after their parents; otherwise by sent time, then input order."""
     children: dict[int, list[int]] = {m: [] for m in members}
     waiting = dict.fromkeys(members, 0)
@@ -97,7 +97,8 @@ def _order(
             waiting[child] -= 1
             if waiting[child] == 0:
                 heapq.heappush(ready, (key(child), child))
-    return order
+    stuck = sorted((m for m in members if waiting[m]), key=key)
+    return order + stuck, stuck
 
 
 def build_threads(messages: Sequence[MailMessage]) -> list[Thread]:
@@ -136,10 +137,20 @@ def build_threads(messages: Sequence[MailMessage]) -> list[Thread]:
 
     threads: list[Thread] = []
     for indices in members.values():
-        order = _order(indices, messages, parent)
+        order, stuck = _order(indices, messages, parent)
+        uncertain = set(stuck)
         issues: list[ExtractionIssue] = []
         for index in order:
             message = messages[index]
+            if index in uncertain:
+                issues.append(
+                    ExtractionIssue(
+                        doc_id=message.doc_id,
+                        field="thread_order",
+                        reason="reply_cycle",
+                        detail="a reply cycle prevents ordering this message by its parent",
+                    )
+                )
             if message.sent is None:
                 issues.append(
                     ExtractionIssue(
@@ -151,7 +162,7 @@ def build_threads(messages: Sequence[MailMessage]) -> list[Thread]:
                     )
                 )
             above = parent.get(index)
-            if above is None:
+            if above is None or index in uncertain:
                 continue
             sent, parent_sent = message.sent, messages[above].sent
             if sent is not None and parent_sent is not None and sent < parent_sent:
@@ -168,7 +179,9 @@ def build_threads(messages: Sequence[MailMessage]) -> list[Thread]:
             Thread(
                 messages=tuple(messages[i] for i in order),
                 parents={
-                    messages[i].doc_id: messages[parent[i]].doc_id for i in order if i in parent
+                    messages[i].doc_id: messages[parent[i]].doc_id
+                    for i in order
+                    if i in parent and i not in uncertain
                 },
                 issues=tuple(issues),
             )

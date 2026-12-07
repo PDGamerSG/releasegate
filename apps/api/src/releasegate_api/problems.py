@@ -2,8 +2,8 @@
 
 Every error the API returns has the same shape: ``type``, ``title``, ``status``,
 ``detail`` and ``instance``, plus the ``request_id`` of the request and, for invalid
-input, the list of ``errors``. An unexpected failure answers 500 with a generic detail;
-the exception itself is logged with the request id and never sent to the caller.
+input, the list of ``errors``. An unexpected failure answers 500 with a generic detail
+and logs the request id, route template and exception class.
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from releasegate_api.request_id import HEADER, request_id_of
 
@@ -134,27 +135,61 @@ async def _api_problem(request: Request, exc: Exception) -> JSONResponse:
     return problem_response(request, exc.status, slug=exc.slug, title=exc.title, detail=exc.detail)
 
 
-async def _unexpected(request: Request, exc: Exception) -> JSONResponse:
-    log.exception(
-        "unhandled error",
-        extra={"request_id": request_id_of(request), "path": request.url.path},
-        exc_info=exc,
+def _unexpected(request: Request, exc: Exception) -> JSONResponse:
+    request_id = request_id_of(request)
+    route = getattr(request.scope.get("route"), "path", "<unmatched>")
+    exception_class = type(exc).__name__
+    log.error(
+        "unhandled error request_id=%s route=%s exception_class=%s",
+        request_id,
+        route,
+        exception_class,
+        extra={"request_id": request_id, "route": route, "exception_class": exception_class},
     )
-    # Starlette serves this handler outside every middleware, so the id header is set here.
     return problem_response(
         request,
         500,
         slug="internal-error",
         detail="The server failed to handle this request. Quote the request id when reporting it.",
-        headers={HEADER: request_id_of(request)},
+        headers={HEADER: request_id},
     )
+
+
+class _UnexpectedErrors:
+    """Handle request failures before Starlette can re-raise them to the server logger."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        started = False
+
+        async def track_start(message: Message) -> None:
+            nonlocal started
+            if message["type"] == "http.response.start":
+                started = True
+            await send(message)
+
+        try:
+            await self.app(scope, receive, track_start)
+            return
+        except Exception as exc:
+            response = _unexpected(Request(scope), exc)
+        if started:
+            # Signal a truncated response without exposing the underlying exception.
+            raise RuntimeError("Response failed after it started")
+        await response(scope, receive, send)
 
 
 def install_problem_handlers(app: FastAPI) -> None:
     app.add_exception_handler(StarletteHTTPException, _http_error)
     app.add_exception_handler(RequestValidationError, _validation_error)
     app.add_exception_handler(ProblemError, _api_problem)
-    app.add_exception_handler(Exception, _unexpected)
+    app.add_middleware(_UnexpectedErrors)
 
 
 PROBLEM_RESPONSES: dict[int | str, dict[str, Any]] = {

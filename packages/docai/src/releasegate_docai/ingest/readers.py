@@ -294,6 +294,9 @@ def _addendum(data: bytes, context: ReadContext) -> Extracted:
 
 
 def _contract_release(data: bytes, context: ReadContext) -> Extracted:
+    if context.file_name.lower().endswith((".eml", ".msg")):
+        # Email notices are read with their thread and the package's order numbers.
+        return Extracted()
     return Extracted(
         issues=read_release_withholding(
             data, doc_id=context.doc_id, sha256=context.sha256, file_name=context.file_name

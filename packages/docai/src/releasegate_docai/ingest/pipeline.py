@@ -68,6 +68,7 @@ from releasegate_core.records import (
     SubmittalRevision,
 )
 from releasegate_docai.classify import Classification, Classifier
+from releasegate_docai.extract.contract_release import read_email_release_notices
 from releasegate_docai.extract.deposit import DepositConfirmation
 from releasegate_docai.extract.fallback import ExtractionFallback
 from releasegate_docai.ingest.readers import (
@@ -78,7 +79,7 @@ from releasegate_docai.ingest.readers import (
     ReaderRegistry,
 )
 from releasegate_docai.llm.client import ModelClient
-from releasegate_docai.mail import MailError, parse_mail
+from releasegate_docai.mail import MailError, MailMessage, parse_mail
 
 log = logging.getLogger(__name__)
 
@@ -249,6 +250,7 @@ class _Run:
     files: list[FileReport] = field(default_factory=list[FileReport])
     unknown: list[UnknownDocument] = field(default_factory=list[UnknownDocument])
     issues: list[ExtractionIssue] = field(default_factory=list[ExtractionIssue])
+    messages: list[MailMessage] = field(default_factory=list[MailMessage])
     extracted: Extracted = field(default_factory=Extracted)
     usage: list[ModelUsage] = field(default_factory=list[ModelUsage])
 
@@ -366,6 +368,8 @@ class _Run:
             self.issues.append(_issue(doc_id, "email", "unreadable", str(error)))
             return None
         self.issues.extend(message.issues)
+        if item.parent_doc_id is None:
+            self.messages.append(message)
         for number, attachment in enumerate(message.attachments, start=1):
             name = attachment.file_name or f"attachment-{number}"
             self.queue.append(InputFile(name=name, data=attachment.data, parent_doc_id=doc_id))
@@ -732,6 +736,12 @@ def ingest_package(
         lambda r: f"revision {r.revision.value} of {r.po_number.value}",
         "po_revision",
         issues,
+    )
+    issues.extend(
+        read_email_release_notices(
+            [m for m in run.messages if m.sent is None or m.sent <= as_of],
+            identifiers=[package_id, *(po.po_number.value for po in po_revisions)],
+        )
     )
     commercial = _commercial(
         [*found.commercial, *_own_deposits(found.deposits, po_revisions, issues)], issues

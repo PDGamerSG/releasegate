@@ -144,6 +144,7 @@ Each reader below finds facts by their wording, keeps only what the document pri
 | `deposit` | Deposit confirmations naming the purchase order, amount and date. | Counts a request, a reminder or a deposit still owed; ingestion drops a confirmation for another package's order. |
 | `addendum` | Addendum number, issue date, the package types it applies to, and its table of changed requirements mapped to catalog attributes. | Guesses the package types: an unknown word leaves them unstated, and R7 decides relevance from the changes. |
 | `written_approval` | An owner's or engineer's written approval of a submittal revision, read as a stamp with `method = email`, so R6 checks the signer's authority on that date. | Counts an approval that is withheld, conditioned or deferred, or a question. |
+| `contract_release` | Explicit withholding in contracts and stop, hold or cancellation notices in new email text. R10 asks the buyer for confirmation when the notice or its thread names the package or controlling PO. | Ignores email directives in quoted replies, forwarded text and signatures identified by the mail parser. |
 | `schedule` | P6 XER and Microsoft Project XML schedules into the same activity records, with every value citing the field it was read from. | Keeps a conversion or a lag that is not whole days: it is dropped with an issue. |
 
 ## Ingestion pipeline (`releasegate_docai.ingest`)
