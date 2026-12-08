@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   // self-contained server. Render and local builds leave it unset and run `next start`.
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   cacheComponents: true,
+  // The dev badge sits over the sidebar footer in screen recordings of the app.
+  devIndicators: false,
   partialPrefetching: true,
   turbopack: {
     rules: {
