@@ -39,26 +39,26 @@ export default function PriorityPage() {
           Ranking
         </h2>
         <div className="overflow-x-auto card">
-          <table className="w-full min-w-[1080px] text-left text-[14px]">
+          <table className="w-full min-w-[860px] table-fixed text-left text-[14px] [&_td]:px-3.5 [&_th]:px-3.5 2xl:[&_td]:px-4 2xl:[&_th]:px-4">
             <caption className="sr-only">Packages in priority order with the keys that ranked them</caption>
             <thead>
               <tr className="border-b border-line bg-surface-2/50 text-[12.5px] text-text-3">
-                <th scope="col" className="w-14 px-4 py-3 font-medium">
+                <th scope="col" className="w-12 px-4 py-3 font-medium">
                   Rank
                 </th>
-                <th scope="col" className="px-4 py-3 font-medium">
+                <th scope="col" className="w-[10rem] px-4 py-3 font-medium">
                   Package
                 </th>
-                <th scope="col" className="px-4 py-3 font-medium">
+                <th scope="col" className="w-[8.5rem] px-4 py-3 font-medium">
                   1. Urgency
                 </th>
-                <th scope="col" className="px-4 py-3 font-medium">
+                <th scope="col" className="w-[6.75rem] px-4 py-3 font-medium">
                   2. Slack
                 </th>
-                <th scope="col" className="px-4 py-3 font-medium">
+                <th scope="col" className="w-[7.5rem] px-4 py-3 font-medium">
                   3. Schedule float
                 </th>
-                <th scope="col" className="px-4 py-3 font-medium">
+                <th scope="col" className="w-[9.5rem] px-4 py-3 font-medium">
                   4. Cost of delay
                 </th>
                 <th scope="col" className="px-4 py-3 font-medium">
@@ -78,7 +78,7 @@ export default function PriorityPage() {
                     <td className="px-4 py-4">
                       <Link href={`/packages/${p.tag.toLowerCase()}`} className="group block">
                         <Nameplate tag={p.tag} size="sm" />
-                        <span className="mt-1.5 block max-w-[28ch] text-[13.5px] leading-snug text-text-2 group-hover:text-text">{p.description}</span>
+                        <span className="mt-1.5 block text-[13.5px] leading-snug text-text-2 group-hover:text-text">{p.description}</span>
                       </Link>
                     </td>
                     <td className="px-4 py-4">
@@ -92,13 +92,13 @@ export default function PriorityPage() {
                       ) : (
                         <>
                           {link.total_float_days} days{link.critical ? ", critical" : ""}
-                          <span className="mt-0.5 block font-mono text-[11px] font-normal text-text-3">{link.activity_code}</span>
+                          <span className="mt-0.5 block whitespace-nowrap font-mono text-[11px] font-normal text-text-3">{link.activity_code}</span>
                         </>
                       )}
                     </td>
                     <td className="px-4 py-4">
                       <span className="whitespace-nowrap font-medium tabular">USD {cod.usd.toLocaleString("en-US")}/day</span>
-                      <span className="mt-0.5 block max-w-[30ch] break-all font-mono text-[11px] leading-snug text-text-3" title={`${POLICY_PATH}, ${cod.source}`}>
+                      <span className="mt-0.5 block break-all font-mono text-[11px] leading-snug text-text-3" title={`${POLICY_PATH}, ${cod.source}`}>
                         {cod.source}
                       </span>
                     </td>
