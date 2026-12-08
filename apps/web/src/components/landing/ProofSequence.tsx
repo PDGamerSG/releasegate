@@ -111,17 +111,17 @@ export function ProofSequence({ pkg }: { pkg: PackageView }) {
   const done = step === STEPS.length - 1;
 
   return (
-    <section ref={root} id="proof" className="relative bg-paper text-[#17150f]" aria-labelledby="proof-title">
+    <section ref={root} id="proof" className="relative bg-paper text-[#15191c]" aria-labelledby="proof-title">
       <div className="mx-auto grid min-h-[100svh] max-w-[1400px] gap-10 px-5 py-20 md:px-10 lg:grid-cols-[minmax(0,30rem)_1fr] lg:items-center lg:gap-16 lg:pb-8 lg:pt-24">
         <div>
           <h2 id="proof-title" className="type-display text-[clamp(2rem,3.3vw,3.3rem)]">
             Ten rules. One answer you can check.
           </h2>
-          <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-[#57524a]">
-            A language model reads the documents. Code decides. Each rule passes, fails or stays unresolved, and each result points at the page it came from.
+          <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-[#4a5257]">
+            A model reads. Code decides. Every result points to its page.
           </p>
 
-          <ol className="mt-6 divide-y divide-[#d9d1c0] border-y border-[#d9d1c0]" aria-label="SWGR-A proof trace">
+          <ol className="mt-6 divide-y divide-[#cdd2d0] border-y border-[#cdd2d0]" aria-label="SWGR-A proof trace">
             {RULES.map((r, i) => {
               const fs = findingsByRule.get(r.id);
               const resolved = i <= s.upTo;
@@ -129,11 +129,11 @@ export function ProofSequence({ pkg }: { pkg: PackageView }) {
               const st = status ? RULE_STATUS[status] : null;
               return (
                 <li key={r.id} className="flex items-center gap-3 py-2 text-[15px]">
-                  <span className="type-index w-8 shrink-0 font-semibold tabular text-[#7a7468]">{r.id}</span>
-                  <span className={cn("flex-1 transition-colors duration-500", resolved ? "text-[#17150f]" : "text-[#aaa190]")}>{r.name}</span>
+                  <span className="type-index w-8 shrink-0 font-semibold tabular text-[#6d757a]">{r.id}</span>
+                  <span className={cn("flex-1 transition-colors duration-500", resolved ? "text-[#15191c]" : "text-[#9da4a2]")}>{r.name}</span>
                   <span
                     className={cn("min-w-[5.5rem] rounded-full px-2.5 py-0.5 text-center text-[12px] font-semibold transition-all duration-500", resolved ? "opacity-100" : "opacity-0")}
-                    style={st ? { color: st.color, background: st.tint } : { color: "#7a7468", background: "#e8e1d2" }}
+                    style={st ? { color: st.color, background: st.tint } : { color: "#6d757a", background: "#e3e6e4" }}
                   >
                     {st ? st.label : "Not used"}
                   </span>
@@ -161,13 +161,13 @@ export function ProofSequence({ pkg }: { pkg: PackageView }) {
           >
             <Stamp />
           </div>
-          <p className="mt-5 min-h-[3.2em] max-w-[60ch] text-[17px] leading-relaxed text-[#17150f]" aria-live="polite">
-            <span className="mr-2 font-mono text-[13px] text-[#7a7468]">{doc.file}, page {s.page}</span>
+          <p className="mt-5 min-h-[3.2em] max-w-[60ch] text-[17px] leading-relaxed text-[#15191c]" aria-live="polite">
+            <span className="mr-2 font-mono text-[13px] text-[#6d757a]">{doc.file}, page {s.page}</span>
             {s.caption}
           </p>
           <div className="mt-3 flex gap-1.5" aria-hidden>
             {STEPS.map((_, i) => (
-              <span key={i} className={cn("h-1 flex-1 rounded-full transition-colors duration-500", i <= step ? "bg-[#17150f]" : "bg-[#d9d1c0]")} />
+              <span key={i} className={cn("h-1 flex-1 rounded-full transition-colors duration-500", i <= step ? "bg-[#15191c]" : "bg-[#cdd2d0]")} />
             ))}
           </div>
         </div>

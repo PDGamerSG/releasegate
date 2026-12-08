@@ -165,21 +165,21 @@ function Highlighted({ text, quotes }: { text: string; quotes: string[] }) {
 function EmailView({ doc, quotes }: { doc: EmailDocument; quotes: Cited[] }) {
   const qs = quotes.map((c) => c.evidence.quote);
   return (
-    <article className="rounded-lg bg-[#faf7f0] p-5 text-[#17150f] ring-1 ring-line">
-      <dl className="grid grid-cols-[4.5rem_1fr] gap-y-1 border-b border-[#d9d1c0] pb-3 text-[13px]">
-        <dt className="text-[#7a7468]">From</dt>
+    <article className="rounded-lg bg-[#f8f9f8] p-5 text-[#15191c] ring-1 ring-line">
+      <dl className="grid grid-cols-[4.5rem_1fr] gap-y-1 border-b border-[#cdd2d0] pb-3 text-[13px]">
+        <dt className="text-[#6d757a]">From</dt>
         <dd className="font-medium">{doc.from}</dd>
-        <dt className="text-[#7a7468]">To</dt>
+        <dt className="text-[#6d757a]">To</dt>
         <dd>{doc.to}</dd>
         {doc.cc && (
           <>
-            <dt className="text-[#7a7468]">Cc</dt>
+            <dt className="text-[#6d757a]">Cc</dt>
             <dd>{doc.cc}</dd>
           </>
         )}
-        <dt className="text-[#7a7468]">Date</dt>
+        <dt className="text-[#6d757a]">Date</dt>
         <dd className="tabular">{doc.date}</dd>
-        <dt className="text-[#7a7468]">Subject</dt>
+        <dt className="text-[#6d757a]">Subject</dt>
         <dd className="font-medium">{doc.subject}</dd>
       </dl>
       <div className="mt-4 space-y-3 text-[15px] leading-relaxed">
@@ -190,7 +190,7 @@ function EmailView({ doc, quotes }: { doc: EmailDocument; quotes: Cited[] }) {
         ))}
       </div>
       {doc.quoted.length > 0 && (
-        <blockquote className="mt-4 space-y-2 border-l-2 border-[#d9d1c0] pl-4 text-[14px] leading-relaxed text-[#57524a]">
+        <blockquote className="mt-4 space-y-2 border-l-2 border-[#cdd2d0] pl-4 text-[14px] leading-relaxed text-[#4a5257]">
           {doc.quoted.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
@@ -205,15 +205,15 @@ function SheetView({ doc, location, quotes }: { doc: SheetDocument; location: Lo
   const citedCol = new Map(quotes.map((c) => [c.evidence.row, c.evidence.column]));
   return (
     <div className="overflow-x-auto rounded-lg ring-1 ring-line">
-      <table className="w-full min-w-[720px] border-collapse bg-[#faf7f0] text-left text-[12.5px] text-[#17150f]">
-        <caption className="bg-[#e8e1d2] px-3 py-1.5 text-left text-[12px] font-medium text-[#57524a]">Sheet: {doc.sheet}</caption>
+      <table className="w-full min-w-[720px] border-collapse bg-[#f8f9f8] text-left text-[12.5px] text-[#15191c]">
+        <caption className="bg-[#e3e6e4] px-3 py-1.5 text-left text-[12px] font-medium text-[#4a5257]">Sheet: {doc.sheet}</caption>
         <thead>
-          <tr className="bg-[#f3eee3]">
-            <th scope="col" className="w-10 border border-[#d9d1c0] px-2 py-1.5 text-center font-medium text-[#7a7468]">
+          <tr className="bg-[#eef0ee]">
+            <th scope="col" className="w-10 border border-[#cdd2d0] px-2 py-1.5 text-center font-medium text-[#6d757a]">
               #
             </th>
             {doc.header.map((h) => (
-              <th key={h} scope="col" className="border border-[#d9d1c0] px-2 py-1.5 font-semibold">
+              <th key={h} scope="col" className="border border-[#cdd2d0] px-2 py-1.5 font-semibold">
                 {h}
               </th>
             ))}
@@ -224,13 +224,13 @@ function SheetView({ doc, location, quotes }: { doc: SheetDocument; location: Lo
             const on = citedRows.has(r.row) || sameLocation(location, { doc_id: doc.doc_id, row: r.row });
             return (
               <tr key={r.row} className={on ? "bg-[rgb(255_214_64/0.28)]" : undefined}>
-                <th scope="row" className="border border-[#d9d1c0] px-2 py-1.5 text-center font-normal tabular text-[#7a7468]">
+                <th scope="row" className="border border-[#cdd2d0] px-2 py-1.5 text-center font-normal tabular text-[#6d757a]">
                   {r.row}
                 </th>
                 {r.cells.map((cell, i) => (
                   <td
                     key={i}
-                    className={cn("border border-[#d9d1c0] px-2 py-1.5", on && citedCol.get(r.row) === doc.header[i] && "font-semibold shadow-[inset_0_-2px_0_#d39b00]")}
+                    className={cn("border border-[#cdd2d0] px-2 py-1.5", on && citedCol.get(r.row) === doc.header[i] && "font-semibold shadow-[inset_0_-2px_0_#d39b00]")}
                   >
                     {cell}
                   </td>

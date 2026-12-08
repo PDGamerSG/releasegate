@@ -41,7 +41,7 @@ export function JsonBlock({ value, className }: { value: unknown; className?: st
   out.push(text.slice(last));
   return (
     <pre className={className}>
-      <code className="font-mono text-[12.5px] leading-[1.65] text-[#c4bdb0]">{out}</code>
+      <code className="font-mono text-[12.5px] leading-[1.65] text-[#b8bec1]">{out}</code>
     </pre>
   );
 }

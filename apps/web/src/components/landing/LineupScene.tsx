@@ -24,19 +24,19 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
   3200 A against the 4000 A on PO Rev 3, the red lamp lights and the main bus behind the
   open auxiliary door glows red.
 
-  It is drawn as a scale model on a drafting floor: warm white clay with ink edge lines,
+  It is drawn as a scale model on a drafting floor: light gray clay with ink edge lines,
   dark breakers and trim, a grid underfoot and a baseline naming each section, so the hero
   reads as the drawing the reviewer checked rather than as a product shot.
 */
 
 const MODEL_URL = "/models/swgr-a.glb";
-const BG = "#0f0e0c";
+const BG = "#1c2024";
 
 const GREEN = new THREE.Color("#3fcf8e");
 const RED = new THREE.Color("#ff4a43");
 const AMBER = new THREE.Color("#f2a93b");
-const LENS_OFF = new THREE.Color("#2a2620");
-const INK = "#17150f";
+const LENS_OFF = new THREE.Color("#25292c");
+const INK = "#15191c";
 
 // Lineup geometry in scene units (metres), from the Blender script.
 const HALF_WIDTH = 1.956; // the lineup spans x = -1.956 .. 1.956, main at +x
@@ -261,10 +261,10 @@ function tuneMaterial(mat: THREE.MeshStandardMaterial): THREE.Material {
   let out: THREE.Material = mat;
   switch (mat.name) {
     case "PaintANSI61": {
-      // Model clay: warm white, matte, with a faint sheen so the doors still read.
+      // Model clay: light gray, matte, with a faint sheen so the doors still read.
       out = new THREE.MeshPhysicalMaterial({
         name: mat.name,
-        color: "#ece5d6",
+        color: "#d5d9dc",
         roughness: 0.72,
         metalness: 0,
         clearcoat: 0.12,
@@ -274,18 +274,18 @@ function tuneMaterial(mat: THREE.MeshStandardMaterial): THREE.Material {
       break;
     }
     case "PaintInterior":
-      mat.color.set("#a69d8c");
+      mat.color.set("#959ca1");
       break;
     case "BaseChannel":
-      mat.color.set("#1c1a16");
+      mat.color.set("#1a1d20");
       mat.metalness = 0;
       break;
     case "WarningOrange":
     case "FloorTape":
-      mat.color.set("#e8592a");
+      mat.color.set("#e0b43a");
       break;
     case "Zinc":
-      mat.color.set("#8f877a");
+      mat.color.set("#8d9498");
       break;
     case "Display":
       mat.emissiveIntensity = 1.4;
@@ -508,12 +508,12 @@ function Lineup({ progress, reduced, placeCallout, shift, onReady }: SceneProps)
       <pointLight ref={busLight} position={[-1.7, 1.65, 0.1]} color="#ff3b30" intensity={0} distance={0.9} decay={2} />
       {/* The baseline under the lineup; the section names are DOM labels placed on it. */}
       <lineSegments geometry={baseline}>
-        <lineBasicMaterial color="#8a8274" transparent opacity={0.65} />
+        <lineBasicMaterial color="#7d858a" transparent opacity={0.65} />
       </lineSegments>
-      {/* The scan: a thin sheet of signal-orange light. */}
+      {/* The scan: a thin sheet of cool blue light. */}
       <mesh ref={scan} position={[0, 1.2, 0.2]} rotation={[0, Math.PI / 2, 0]}>
         <planeGeometry args={[1.9, 2.7]} />
-        <meshBasicMaterial ref={scanMat} color="#ff7a45" transparent opacity={0} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
+        <meshBasicMaterial ref={scanMat} color="#7d8cff" transparent opacity={0} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
       </mesh>
     </group>
   );
@@ -529,7 +529,7 @@ function KeyLight() {
   return (
     <>
       <primitive object={target} />
-      <spotLight position={[4.8, 6.2, 5.6]} angle={0.3} penumbra={1} intensity={190} decay={2} color="#fff1df" target={target} />
+      <spotLight position={[4.8, 6.2, 5.6]} angle={0.3} penumbra={1} intensity={190} decay={2} color="#f4f7fa" target={target} />
     </>
   );
 }
@@ -540,17 +540,17 @@ function Floor() {
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.002, 0]} receiveShadow>
         <planeGeometry args={[60, 60]} />
-        <meshStandardMaterial color="#14120f" roughness={0.95} metalness={0} />
+        <meshStandardMaterial color="#171a1d" roughness={0.95} metalness={0} />
       </mesh>
       <Grid
         position={[0, 0.001, 0]}
         args={[40, 40]}
         cellSize={0.25}
         cellThickness={0.6}
-        cellColor="#2c2821"
+        cellColor="#293035"
         sectionSize={1}
         sectionThickness={1}
-        sectionColor="#4a4336"
+        sectionColor="#414950"
         fadeDistance={16}
         fadeStrength={1.6}
         infiniteGrid
@@ -589,9 +589,9 @@ function Studio() {
     <Environment resolution={256} frames={1} background={false} environmentIntensity={0.42}>
       {/* Overhead softbox, a warm key from the right, a cool rim from the left. */}
       <Lightformer form="rect" intensity={2.2} position={[0, 6, 3]} scale={[12, 3, 1]} target={[0, 0, 0]} />
-      <Lightformer form="rect" intensity={3} position={[7, 2.5, 5]} scale={[2.5, 7, 1]} color="#fff4e6" target={[0, 1, 0]} />
-      <Lightformer form="rect" intensity={1.6} position={[-7, 2.5, 2]} scale={[2, 7, 1]} color="#ffd2b0" target={[0, 1, 0]} />
-      <Lightformer form="rect" intensity={0.5} position={[0, 2, -8]} scale={[14, 4, 1]} color="#f3e4cf" target={[0, 1, 0]} />
+      <Lightformer form="rect" intensity={3} position={[7, 2.5, 5]} scale={[2.5, 7, 1]} color="#f5f7fa" target={[0, 1, 0]} />
+      <Lightformer form="rect" intensity={1.6} position={[-7, 2.5, 2]} scale={[2, 7, 1]} color="#dde5ef" target={[0, 1, 0]} />
+      <Lightformer form="rect" intensity={0.5} position={[0, 2, -8]} scale={[14, 4, 1]} color="#e6ebf0" target={[0, 1, 0]} />
       <Lightformer form="ring" intensity={1.2} position={[3, 4, 7]} scale={2.5} target={[0, 1, 0]} />
     </Environment>
   );
@@ -623,7 +623,7 @@ export default function LineupScene({ active, ...props }: SceneProps & { active:
       <fog attach="fog" args={[BG, 9, 21]} />
       <PerformanceMonitor onDecline={() => setQuality("low")} flipflops={2} onFallback={() => setQuality("low")} />
       <ambientLight intensity={0.05} />
-      <directionalLight position={[4, 7, 5]} intensity={0.35} color="#f6f1e8" />
+      <directionalLight position={[4, 7, 5]} intensity={0.35} color="#f2f5f7" />
       <KeyLight />
       <Studio />
       <Suspense fallback={null}>
