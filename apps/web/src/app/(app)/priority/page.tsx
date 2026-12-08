@@ -42,7 +42,7 @@ export default function PriorityPage() {
           <table className="w-full min-w-[1080px] text-left text-[14px]">
             <caption className="sr-only">Packages in priority order with the keys that ranked them</caption>
             <thead>
-              <tr className="border-b border-line text-[12px] text-text-3">
+              <tr className="border-b border-line bg-surface-2/50 text-[12.5px] text-text-3">
                 <th scope="col" className="w-14 px-4 py-3 font-medium">
                   Rank
                 </th>
@@ -74,18 +74,18 @@ export default function PriorityPage() {
                 const due = dueOf(p);
                 return (
                   <tr key={p.tag} className="align-top">
-                    <td className="type-index px-4 py-4 text-[22px] font-semibold tabular text-text-3">{String(p.priority.rank).padStart(2, "0")}</td>
+                    <td className="px-4 py-4 text-[14px] font-medium tabular text-text-3">{String(p.priority.rank).padStart(2, "0")}</td>
                     <td className="px-4 py-4">
                       <Link href={`/packages/${p.tag.toLowerCase()}`} className="group block">
                         <Nameplate tag={p.tag} size="sm" />
-                        <span className="mt-1.5 block max-w-[22ch] text-[13px] text-text-2 group-hover:text-text">{p.description}</span>
+                        <span className="mt-1.5 block max-w-[28ch] text-[13.5px] leading-snug text-text-2 group-hover:text-text">{p.description}</span>
                       </Link>
                     </td>
                     <td className="px-4 py-4">
                       <DecisionBadge decision={p.readiness.status} size="sm" />
-                      <span className="mt-1 block text-[12px] text-text-3">{severity(p)}</span>
+                      {severity(p) !== DECISION[p.readiness.status].label && <span className="mt-1.5 block text-[12px] text-text-3">{severity(p)}</span>}
                     </td>
-                    <td className={cn("px-4 py-4 font-medium tabular", slack === null ? "text-st-human" : slack < 0 ? "text-st-blocked" : "")}>{slackLabel(slack)}</td>
+                    <td className={cn("whitespace-nowrap px-4 py-4 font-medium tabular", slack === null ? "text-st-human" : slack < 0 ? "text-st-blocked" : "")}>{slackLabel(slack)}</td>
                     <td className={cn("px-4 py-4 tabular", link?.critical ? "font-semibold text-st-blocked" : "font-medium")}>
                       {link?.total_float_days == null ? (
                         <span className="text-text-3">Not linked</span>
@@ -97,13 +97,13 @@ export default function PriorityPage() {
                       )}
                     </td>
                     <td className="px-4 py-4">
-                      <span className="font-medium tabular">USD {cod.usd.toLocaleString("en-US")}/day</span>
-                      <span className="mt-0.5 block font-mono text-[11px] text-text-3" title={`${POLICY_PATH}, ${cod.source}`}>
+                      <span className="whitespace-nowrap font-medium tabular">USD {cod.usd.toLocaleString("en-US")}/day</span>
+                      <span className="mt-0.5 block max-w-[30ch] break-all font-mono text-[11px] leading-snug text-text-3" title={`${POLICY_PATH}, ${cod.source}`}>
                         {cod.source}
                       </span>
                     </td>
                     <td className="px-4 py-4">
-                      <span className="block max-w-[34ch] leading-snug">{p.priority.next_action}</span>
+                      <span className="block max-w-[44ch] text-[13.5px] leading-snug">{p.priority.next_action}</span>
                       <span className="mt-1 block text-[12px] text-text-3">
                         {ROLE_LABEL[p.priority.owner_role]}
                         {due ? `, by ${shortDate(due)}` : ""}

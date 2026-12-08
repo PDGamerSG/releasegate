@@ -414,6 +414,46 @@
     cursor: pointer;
   }
 
+  /* A segmented control: a recessed track with the chosen option raised on it. */
+  .segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface-2);
+  }
+
+  .segmented > button {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 7px;
+    color: var(--text-2);
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .segmented > button:hover {
+      color: var(--text);
+    }
+  }
+
+  .segmented > button[aria-pressed="true"],
+  .segmented > button[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow:
+      0 1px 2px rgb(16 24 40 / 0.08),
+      inset 0 0 0 1px var(--line);
+  }
+
   /* A white card on the app background. */
   .card {
     border: 1px solid var(--line);
