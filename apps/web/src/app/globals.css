@@ -3,22 +3,22 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
-  ReleaseGate tokens: the drawing office.
-  Warm vellum paper and carbon ink, the way submittals and purchase orders look on a
-  reviewer's desk; one safety-orange signal, the color of the barrier-gate arm; and the
-  four pilot-light colors that carry release status, warmed to sit on paper.
+  ReleaseGate tokens.
+  The palette comes from the equipment itself: switch-room graphite, ANSI 61 enclosure
+  gray, drawing paper, the reviewer's stamp ink, and the four pilot-light colors that
+  carry release status.
 */
 :root,
 [data-theme="light"] {
-  --switchroom: #0f0e0c;
-  --enclosure: #1a1814;
-  --enclosure-2: #24211b;
-  --ansi61: #a39c8f;
-  --paper: #f3eee3;
-  --paper-2: #e8e1d2;
-  --vellum: #faf7f0;
-  --ink: #17150f;
-  --stamp: #e8592a;
+  --switchroom: #1c2024;
+  --enclosure: #262b30;
+  --enclosure-2: #30363c;
+  --ansi61: #a9aeb1;
+  --paper: #eef0ee;
+  --paper-2: #e3e6e4;
+  --vellum: #f8f9f8;
+  --ink: #15191c;
+  --stamp: #3346d8;
   --copper: #c4875c;
 
   --pilot-green: #3fcf8e;
@@ -36,8 +36,8 @@
   --text-2: #55524b;
   --text-3: #8a867d;
   --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.03);
-  --accent: #d24a1c;
-  --accent-text: #b23d14;
+  --accent: var(--stamp);
+  --accent-text: #2b3cc0;
   --highlight: rgb(255 196 64 / 0.4);
   --highlight-line: #d39b00;
 
@@ -80,13 +80,13 @@
   --bg: var(--switchroom);
   --surface: var(--enclosure);
   --surface-2: var(--enclosure-2);
-  --line: #2e2a23;
-  --line-strong: #4d473c;
+  --line: #3a4147;
+  --line-strong: #59626a;
   --text: var(--paper);
-  --text-2: #c4bdb0;
-  --text-3: #928b7e;
-  --accent: #ff7a45;
-  --accent-text: #ff9466;
+  --text-2: #b8bec1;
+  --text-3: #8b9398;
+  --accent: #7d8cff;
+  --accent-text: #9aa6ff;
   --highlight: rgb(255 214 64 / 0.3);
   --highlight-line: #ffd640;
 
@@ -114,7 +114,7 @@
   --series-3: #00a888;
   --series-4: #d28e05;
   --series-5: #e24d8b;
-  --grid: #2f2b24;
+  --grid: #343b41;
 
   color-scheme: dark;
 }
@@ -158,7 +158,6 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -222,7 +221,7 @@
 
   ::selection {
     background: var(--stamp);
-    color: var(--ink);
+    color: #fff;
   }
 
   :focus-visible {
@@ -239,11 +238,9 @@
 @layer components {
   /* Headlines: the serif display cut, set solid, one weight. */
   .type-display {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-optical-sizing: auto;
-    letter-spacing: -0.025em;
-    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
     text-wrap: balance;
     overflow-wrap: break-word;
     min-width: 0;
@@ -357,9 +354,7 @@
 
   /* Big serif numerals for counts and ranks. */
   .type-figure {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-optical-sizing: auto;
+    font-weight: 600;
     font-variant-numeric: lining-nums tabular-nums;
     letter-spacing: -0.04em;
     line-height: 0.9;
@@ -367,9 +362,8 @@
 
   /* Section and panel titles. */
   .type-title {
-    font-family: var(--font-serif);
-    font-weight: 500;
-    letter-spacing: -0.015em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
   /* Supporting copy under a headline: larger, quieter, set a touch tight. */
@@ -394,8 +388,8 @@
     display: inline-flex;
     align-items: center;
     border-radius: 3px;
-    background: linear-gradient(180deg, #26231d 0%, #0f0e0c 100%);
-    color: #f5f1e8;
+    background: linear-gradient(180deg, #23272b 0%, #1c2024 100%);
+    color: #f2f3f1;
     font-weight: 600;
     letter-spacing: 0.01em;
     box-shadow:
@@ -565,7 +559,7 @@
   }
 
   .btn-secondary {
-    background: rgb(255 248 236 / 0.1);
+    background: rgb(255 255 255 / 0.1);
     color: var(--paper);
     backdrop-filter: blur(8px);
   }
@@ -573,7 +567,7 @@
   /* The one signal button: safety orange, like the gate arm. */
   .btn-signal {
     background: var(--stamp);
-    color: var(--ink);
+    color: #fff;
   }
 
   /* Ink on paper, for light sections. */
@@ -596,7 +590,7 @@
     }
 
     .btn-secondary:hover {
-      background: rgb(255 248 236 / 0.16);
+      background: rgb(255 255 255 / 0.16);
     }
 
     .btn-signal:hover {
@@ -747,7 +741,7 @@
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 600;
-    color: rgb(243 238 227 / 0.45);
+    color: rgb(238 240 238 / 0.45);
     white-space: nowrap;
     transition: color 300ms ease;
   }
@@ -804,10 +798,10 @@
     padding: 10px 12px 11px;
     border-radius: 8px;
     border: 1px solid rgb(255 255 255 / 0.1);
-    background: rgb(17 16 13 / 0.72);
+    background: rgb(20 23 26 / 0.72);
     backdrop-filter: blur(12px) saturate(140%);
     box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.8);
-    color: #a39c8f;
+    color: #a9aeb1;
     font-size: 12.5px;
     line-height: 1.4;
     white-space: nowrap;
@@ -815,14 +809,14 @@
 
   .lineup-callout-title {
     margin-bottom: 2px;
-    color: #f3eee3;
+    color: #eef0ee;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
 
   .lineup-callout-text b {
     margin-left: 4px;
-    color: #f3eee3;
+    color: #eef0ee;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
