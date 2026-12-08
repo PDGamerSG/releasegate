@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ButtonArrow } from "@/components/ui/ButtonArrow";
 import { gsap, ScrollTrigger, SplitText, useGSAP, prefersReducedMotion } from "@/components/motion/gsap";
+import type { PackageView } from "@/lib/releasegate/view";
+import { DECISION, ROLE_LABEL } from "@/lib/status";
 
 const LineupScene = dynamic(() => import("./LineupScene"), { ssr: false });
 
@@ -17,8 +19,20 @@ function hasWebGL(): boolean {
   }
 }
 
-export function Hero() {
+/** The facts under the stage, all read from the engine's SWGR-A envelopes. */
+function useFacts(pkg: PackageView) {
+  const mismatch = pkg.config.find((c) => c.critical && (c.state === "mismatch" || c.state === "changed_after_approval"));
+  return {
+    mismatch,
+    handoff: pkg.readiness.handoffs?.[0],
+    decision: DECISION[pkg.readiness.status],
+    daysLeft: pkg.window.result.slack_days,
+  };
+}
+
+export function Hero({ pkg }: { pkg: PackageView }) {
   const root = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
   const callout = useRef<HTMLDivElement>(null);
   const [canRender, setCanRender] = useState(false);
@@ -27,6 +41,7 @@ export function Hero() {
   const [ready, setReady] = useState(false);
   const [shift, setShift] = useState(0);
   const onReady = useCallback(() => setReady(true), []);
+  const facts = useFacts(pkg);
 
   const placeCallout = useCallback((x: number, y: number, baseY: number, visible: boolean) => {
     const el = callout.current;
@@ -48,7 +63,7 @@ export function Hero() {
     onWide();
     wide.addEventListener("change", onWide);
     const io = new IntersectionObserver(([entry]) => setActive(entry.isIntersecting), { threshold: 0 });
-    if (root.current) io.observe(root.current);
+    if (stage.current) io.observe(stage.current);
     return () => {
       io.disconnect();
       wide.removeEventListener("change", onWide);
@@ -57,6 +72,7 @@ export function Hero() {
 
   useGSAP(
     () => {
+      // The camera moves in on the main section as the hero scrolls away.
       ScrollTrigger.create({
         trigger: root.current,
         start: "top top",
@@ -69,104 +85,126 @@ export function Hero() {
 
       if (prefersReducedMotion()) return;
 
-      const question = SplitText.create("[data-hero-question]", { type: "lines", mask: "lines" });
-      const answer = SplitText.create("[data-hero-answer]", { type: "lines", mask: "lines" });
-      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-      tl.from(question.lines, { yPercent: 110, duration: 1.2, stagger: 0.08 }, 0.15)
-        .from("[data-hero-meta]", { autoAlpha: 0, duration: 0.8 }, 0.5)
-        .from(answer.lines, { yPercent: 110, duration: 1, stagger: 0.07 }, 3.0)
-        .from("[data-hero-cite]", { autoAlpha: 0, y: 8, duration: 0.6, stagger: 0.08 }, 3.4)
-        .from("[data-hero-cta]", { autoAlpha: 0, y: 10, duration: 0.7, stagger: 0.08 }, 3.6)
-        // Give the text back its natural line breaks so it reflows on resize.
-        .eventCallback("onComplete", () => {
-          question.revert();
-          answer.revert();
-        });
+      // No line masks: they clip the descenders of a tightly set headline.
+      const title = SplitText.create("[data-hero-title]", { type: "lines" });
+      gsap
+        .timeline({ defaults: { ease: "expo.out" } })
+        .from(title.lines, { autoAlpha: 0, yPercent: 30, duration: 1.1, stagger: 0.08 }, 0.1)
+        .from("[data-hero-fade]", { autoAlpha: 0, y: 12, duration: 0.8, stagger: 0.07 }, 0.4)
+        .eventCallback("onComplete", () => title.revert());
 
-      gsap.to("[data-hero-copy]", {
-        yPercent: -18,
-        autoAlpha: 0.15,
-        ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
+      gsap.from("[data-hero-step]", {
+        autoAlpha: 0,
+        y: 16,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: "expo.out",
+        scrollTrigger: { trigger: "[data-hero-steps]", start: "top 85%" },
       });
     },
     { scope: root },
   );
 
   return (
-    <section ref={root} className="grain relative isolate overflow-hidden bg-switchroom text-paper lg:min-h-[100svh]">
-      {/* The scene. Full-bleed behind the copy on wide screens, a stage above it on narrow ones. */}
-      <div className="relative h-[58svh] min-h-[340px] lg:absolute lg:inset-0 lg:h-auto">
-        <div className={`absolute inset-0 transition-opacity duration-[1400ms] ease-gate ${ready ? "opacity-100" : "opacity-0"}`}>
-          {canRender && (
-            <LineupScene progress={progress} reduced={reduced} active={active} placeCallout={placeCallout} shift={shift} onReady={onReady} />
-          )}
-        </div>
-        <div ref={callout} data-on="false" className="lineup-callout pointer-events-none absolute left-0 top-0 max-lg:hidden" aria-hidden>
-          <span className="lineup-callout-line" />
-          <span className="lineup-callout-text">
-            <span className="lineup-callout-title">Main breaker 52-M</span>
-            <span>
-              Approved Rev B <b>3200AF</b>
+    <section ref={root} className="relative isolate overflow-hidden bg-switchroom text-paper">
+      <div className="relative lg:min-h-[100svh]">
+        {/* The lineup. Full-bleed behind the copy on wide screens, a stage above it on narrow ones. */}
+        <div ref={stage} className="relative h-[54svh] min-h-[320px] lg:absolute lg:inset-0 lg:h-auto">
+          <div className={`absolute inset-0 transition-opacity duration-[1400ms] ease-gate ${ready ? "opacity-100" : "opacity-0"}`}>
+            {canRender && (
+              <LineupScene progress={progress} reduced={reduced} active={active} placeCallout={placeCallout} shift={shift} onReady={onReady} />
+            )}
+          </div>
+          <div ref={callout} data-on="false" className="lineup-callout pointer-events-none absolute left-0 top-0 max-lg:hidden" aria-hidden>
+            <span className="lineup-callout-line" />
+            <span className="lineup-callout-text">
+              <span className="lineup-callout-title">Main breaker 52-M</span>
+              <span>
+                Approved Rev B <b>3200AF</b>
+              </span>
+              <span>
+                PO Rev 3 <b className="text-[#ff8a87]">4000AF</b>
+              </span>
             </span>
-            <span>
-              PO Rev 3 <b className="text-[#ff8a87]">4000AF</b>
-            </span>
-          </span>
+          </div>
+          {/* Blend the stage into the copy below it on narrow screens. */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-switchroom to-transparent lg:hidden" />
         </div>
-        {/* Blend the stage into the copy below it on narrow screens. */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-switchroom to-transparent lg:hidden" />
-      </div>
-      {/* Keep the copy readable where it sits over the scene. */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[58%] bg-gradient-to-r from-switchroom via-switchroom/75 to-transparent lg:block" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-switchroom to-transparent lg:block" />
+        {/* Keep the copy readable where it sits over the scene. */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[56%] bg-gradient-to-r from-switchroom via-switchroom/80 to-transparent lg:block" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-switchroom to-transparent lg:block" />
 
-      <div data-hero-copy className="relative z-10 mx-auto -mt-12 flex max-w-[1400px] flex-col px-5 pb-16 md:px-10 lg:mt-0 lg:min-h-[100svh] lg:justify-center lg:pb-16 lg:pt-24">
-        <div className="max-w-[40rem] lg:max-w-[42%]">
-          <p data-hero-meta className="mb-6 text-[14px] text-ansi61">
-            Project Alpha, a synthetic 96 MW campus. Board as of 7 December 2026.
-          </p>
-          <h1 data-hero-question className="type-display text-[clamp(2.9rem,5.2vw,5.25rem)]">
-            Can <span className="whitespace-nowrap">SWGR-A</span> go to the factory today?
-          </h1>
-          <p data-hero-answer className="type-lead mt-7 max-w-[30rem] text-[clamp(1.05rem,1.35vw,1.25rem)] leading-[1.5] text-paper/70">
-            <strong className="font-semibold text-pilot-red">No.</strong> PO Rev 3 raised the main bus and main breaker to 4000&nbsp;A after Rev&nbsp;B of the drawings was approved at 3200&nbsp;A. The Engineer of Record must approve a resubmittal, and the release window closes in 9&nbsp;days.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <CiteChip href="/packages/swgr-a?evidence=doc_a15bd2d8c1befb3afc548c5d:1" label="PO-ALPHA-1001 Rev 3" where="page 1" />
-            <CiteChip href="/packages/swgr-a?evidence=doc_57e1507e61fc984da4ba1472:2" label="26 23 00-003 Rev B" where="page 2" />
-          </div>
-          <div className="mt-9 flex flex-wrap gap-2.5">
-            <Link data-hero-cta href="/board" className="btn btn-signal">
-              Open the release board
-              <ButtonArrow />
-            </Link>
-            <Link data-hero-cta href="/try" className="btn btn-secondary">
-              Try your own package
-            </Link>
-            <a data-hero-cta href="#proof" className="btn btn-secondary">
-              See how it decided
-            </a>
+        {/* What it is, who it is for, what to do next, and the answer for one package. */}
+        <div className="relative z-10 mx-auto -mt-10 flex max-w-[1400px] flex-col px-5 pb-6 md:px-10 lg:mt-0 lg:min-h-[100svh] lg:justify-center lg:pb-16 lg:pt-28">
+          <div className="max-w-[38rem] lg:max-w-[44%]">
+            <h1 data-hero-title className="type-display text-[clamp(2.4rem,4.4vw,4rem)]">
+              Catch the wrong equipment order before the factory builds it.
+            </h1>
+            <p data-hero-fade className="type-lead mt-6 max-w-[32rem] text-[clamp(1.05rem,1.25vw,1.15rem)] leading-[1.55] text-paper/65">
+              ReleaseGate checks purchase orders against approved drawings and tells you what can go to the factory today.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-2.5">
+              <Link data-hero-fade href="/try" className="btn btn-primary btn-lg">
+                Try it on a sample package
+                <ButtonArrow />
+              </Link>
+              <Link data-hero-fade href="/board" className="btn btn-secondary btn-lg">
+                Open the release board
+              </Link>
+            </div>
+
+            {/* The answer for the package on the right, read from its envelopes. */}
+            <div data-hero-fade className="mt-10 max-w-[30rem] rounded-xl border border-white/10 bg-switchroom/60 p-4 backdrop-blur-md md:p-5">
+              <div className="flex items-center justify-between gap-4 text-[13px] text-ansi61">
+                <span className="font-mono text-paper">{pkg.tag}</span>
+                <span className="shrink-0">Synthetic</span>
+              </div>
+              <p className="mt-3 flex items-center gap-2.5 text-[17px] font-medium tracking-[-0.01em]">
+                <span className="h-2 w-2 rounded-full" style={{ background: facts.decision.lamp, boxShadow: `0 0 10px ${facts.decision.lamp}` }} aria-hidden />
+                {facts.decision.label}
+              </p>
+              {facts.mismatch && (
+                <p className="mt-1.5 text-[14px] text-paper/70">
+                  PO {facts.mismatch.po.value}, approved {facts.mismatch.submittal.value}
+                </p>
+              )}
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 border-t border-white/10 pt-3 text-[13px] text-ansi61">
+                {facts.handoff && <span className="text-paper">{ROLE_LABEL[facts.handoff.role]}</span>}
+                {facts.daysLeft !== null && <span>{facts.daysLeft} days left</span>}
+                <Link href={`/packages/${pkg.tag.toLowerCase()}`} className="link-quiet ml-auto text-paper/80 hover:text-paper">
+                  See the proof
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+
+      {/* How it works, in three plain steps. */}
+      <div className="relative z-10 mx-auto max-w-[1400px] px-5 pb-16 pt-12 md:px-10 md:pb-20 lg:pt-4">
+        <ol data-hero-steps className="grid gap-x-10 gap-y-8 border-t border-white/10 pt-10 md:grid-cols-3">
+          <Step n="01" title="Reads">
+            POs, drawings and sign-offs.
+          </Step>
+          <Step n="02" title="Checks">
+            Ten release rules, in code.
+          </Step>
+          <Step n="03" title="Decides">
+            Who must act, and by when.
+          </Step>
+        </ol>
+
       </div>
     </section>
   );
 }
 
-function CiteChip({ href, label, where }: { href: string; label: string; where: string }) {
+function Step({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
   return (
-    <Link
-      data-hero-cite
-      href={href}
-      className="inline-flex items-center gap-2 rounded-md border border-paper/15 bg-paper/[0.04] px-2.5 py-1.5 text-[13px] text-paper/85 backdrop-blur-sm transition-colors hover:border-stamp hover:text-paper"
-    >
-      <svg width="11" height="13" viewBox="0 0 11 13" aria-hidden className="text-ansi61">
-        <path d="M1 .5h6l3.5 3.5v8.5H1z" fill="none" stroke="currentColor" />
-        <path d="M3 7h5M3 9.5h5" stroke="#ffd640" strokeWidth="1.4" />
-      </svg>
-      <span className="font-mono text-[12px]">{label}</span>
-      <span className="text-ansi61">{where}</span>
-    </Link>
+    <li data-hero-step>
+      <p className="font-mono text-[12px] text-ansi61">{n}</p>
+      <h2 className="mt-2 text-[17px] font-medium tracking-[-0.015em]">{title}</h2>
+      <p className="mt-1.5 text-[14.5px] text-paper/60">{children}</p>
+    </li>
   );
 }

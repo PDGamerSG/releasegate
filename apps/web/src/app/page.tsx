@@ -18,7 +18,7 @@ export default function Home() {
       <SmoothScroll />
       <LandingNav />
       <main>
-        <Hero />
+        <Hero pkg={getPackage("SWGR-A")!} />
 
         <section id="board" data-theme="light" className="rails rails-ink bg-paper text-ink" aria-labelledby="board-title">
           <div className="relative z-10 mx-auto max-w-[1400px] px-5 pb-24 pt-24 md:px-10 md:pb-36 md:pt-32">
