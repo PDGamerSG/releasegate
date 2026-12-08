@@ -35,13 +35,13 @@ export function WindowSection({ packages, asOf }: { packages: PackageView[]; asO
   ];
 
   return (
-    <section id="window" className="bg-switchroom text-paper" aria-labelledby="window-title">
-      <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
+    <section id="window" className="grain rails relative isolate bg-switchroom text-paper" aria-labelledby="window-title">
+      <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
         {/* Two rows on wide screens: the argument beside the SWGR-A ruler, then the meter beside every package's slack. */}
         <div className="grid gap-12 lg:grid-cols-[minmax(0,28rem)_1fr] lg:gap-x-16 lg:gap-y-14">
           <div>
             <h2 id="window-title" className="type-display text-[clamp(2.2rem,4.2vw,4rem)]">Count back from the day it must be on site.</h2>
-            <p className="mt-5 max-w-[46ch] type-lead text-[17px] leading-relaxed text-white/60">
+            <p className="mt-5 max-w-[46ch] type-lead text-[17px] leading-relaxed text-paper/60">
               Required-on-site date, minus site buffer, minus transit, minus the longest quoted lead time. Each input carries its source, and a policy default is labeled as an assumption. When a quote does not say what starts the clock, there is no date, only a question.
             </p>
           </div>
@@ -74,16 +74,16 @@ export function HandoffSection({ packages }: { packages: PackageView[] }) {
   const leadBox = leadCite?.bbox && leadCite.bbox.length === 4 ? (leadCite.bbox as [number, number, number, number]) : null;
 
   return (
-    <section id="handoffs" className="bg-paper text-[#15191c]" aria-labelledby="handoffs-title">
-      <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
+    <section id="handoffs" data-theme="light" className="rails rails-ink relative bg-paper text-ink" aria-labelledby="handoffs-title">
+      <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
         <h2 id="handoffs-title" className="type-display max-w-[18ch] text-[clamp(2.2rem,4.2vw,4rem)]">
           When the evidence runs out, it asks the right person.
         </h2>
-        <p className="type-lead mt-5 max-w-[60ch] text-[17px] leading-relaxed text-[#4a5257]">
+        <p className="type-lead mt-5 max-w-[60ch] text-[17px] leading-relaxed text-[#57524a]">
           A wrong “ready” is the worst mistake a release tool can make. So nothing defaults to ready. Missing, unreadable or ambiguous evidence becomes a hand-off that names the role, the reason and the exact document that would settle it.
         </p>
 
-        <div className="mt-16 divide-y divide-[#cdd2d0] border-y border-[#cdd2d0]">
+        <div className="mt-16 divide-y divide-[#d9d1c0] border-y border-[#d9d1c0]">
           <HandoffRow
             pkg={xfmr}
             evidence={
@@ -101,8 +101,8 @@ export function HandoffSection({ packages }: { packages: PackageView[] }) {
           <HandoffRow
             pkg={swbd}
             evidence={
-              <div className="rounded-md bg-white p-5 text-[15px] leading-relaxed shadow-[0_1px_0_#cdd2d0]">
-                <p className="text-[13px] text-[#6d757a]">From Bram Zielinski, Engineer of Record. 24 August 2026.</p>
+              <div className="rounded-md bg-white p-5 text-[15px] leading-relaxed shadow-[0_1px_0_#d9d1c0]">
+                <p className="text-[13px] text-[#7a7468]">From Bram Zielinski, Engineer of Record. 24 August 2026.</p>
                 <p className="mt-2">
                   Sheet E-101 does not yet address comment 1 on 26 24 13-001 Rev A. <mark className="evidence-mark rounded-[2px] px-0.5 text-inherit">The comment remains open.</mark>
                 </p>
@@ -113,12 +113,12 @@ export function HandoffSection({ packages }: { packages: PackageView[] }) {
           <HandoffRow
             pkg={swgrB}
             evidence={
-              <div className="rounded-md bg-white p-5 shadow-[0_1px_0_#cdd2d0]">
+              <div className="rounded-md bg-white p-5 shadow-[0_1px_0_#d9d1c0]">
                 <div className="grid grid-cols-5 gap-1.5" role="img" aria-label="Sections 1 and 2 released; sections 3 to 5 on hold">
                   {[1, 2, 3, 4, 5].map((n) => (
-                    <div key={n} className="flex aspect-[3/5] flex-col justify-between rounded-[3px] border border-[#9da4a2] bg-[#e3e6e4] p-1.5">
+                    <div key={n} className="flex aspect-[3/5] flex-col justify-between rounded-[3px] border border-[#aaa190] bg-[#e8e1d2] p-1.5">
                       <span className="h-2 w-2 rounded-full" style={{ background: n <= 2 ? "#3fcf8e" : "#f0524f", boxShadow: `0 0 8px ${n <= 2 ? "#3fcf8e" : "#f0524f"}` }} />
-                      <span className="type-index text-[12px] font-semibold text-[#4a5257]">Sec {n}</span>
+                      <span className="type-index text-[12px] font-semibold text-[#57524a]">Sec {n}</span>
                     </div>
                   ))}
                 </div>
@@ -144,7 +144,7 @@ function HandoffRow({ pkg, evidence, source }: { pkg: PackageView; evidence: Rea
         <Link href={`/packages/${pkg.tag.toLowerCase()}`} className="nameplate h-9 px-3 text-[16px]">
           {pkg.tag}
         </Link>
-        <p className="mt-3 text-[15px] text-[#4a5257]">{pkg.description}</p>
+        <p className="mt-3 text-[15px] text-[#57524a]">{pkg.description}</p>
         <p className="mt-3 inline-flex items-center gap-2 text-[14px] font-semibold" style={{ color: d.color }}>
           <span className="lamp lamp-sm" style={{ "--lamp": d.lamp } as React.CSSProperties} aria-hidden />
           {d.label}
@@ -152,14 +152,14 @@ function HandoffRow({ pkg, evidence, source }: { pkg: PackageView; evidence: Rea
       </div>
       <div>
         {evidence}
-        <p className="mt-2 font-mono text-[12px] text-[#6d757a]">{source}</p>
+        <p className="mt-2 font-mono text-[12px] text-[#7a7468]">{source}</p>
       </div>
       {h && (
         <div className="text-[15px] leading-relaxed">
-          <p className="text-[13px] text-[#6d757a]">Goes to</p>
-          <p className="text-[18px] font-semibold">{ROLE_LABEL[h.role]}</p>
-          <p className="mt-3 text-[#15191c]">{h.question ?? h.evidence_needed}</p>
-          {h.due_date && <p className="mt-3 text-[13px] text-[#6d757a]">Needed by {longDate(h.due_date)}</p>}
+          <p className="text-[13px] text-[#7a7468]">Goes to</p>
+          <p className="type-display text-[28px]">{ROLE_LABEL[h.role]}</p>
+          <p className="mt-3 text-[#17150f]">{h.question ?? h.evidence_needed}</p>
+          {h.due_date && <p className="mt-3 text-[13px] text-[#7a7468]">Needed by {longDate(h.due_date)}</p>}
         </div>
       )}
     </article>
@@ -201,11 +201,11 @@ function Node({ lit }: { lit?: boolean }) {
   return (
     <span
       aria-hidden
-      className="relative z-10 mt-[5px] block h-[11px] w-[11px] rounded-[2px] border bg-[#15181b]"
+      className="relative z-10 mt-[5px] block h-[11px] w-[11px] rounded-[2px] border bg-[#11100d]"
       style={
         lit
           ? { borderColor: "#f0524f", background: "#f0524f", boxShadow: "0 0 0 3px rgb(240 82 79 / 0.18), 0 1px 10px rgb(240 82 79 / 0.7)" }
-          : { borderColor: "#8b9398" }
+          : { borderColor: "#958e81" }
       }
     />
   );
@@ -259,19 +259,19 @@ export function AmberSection({ packages }: { packages: PackageView[] }) {
   };
 
   return (
-    <section id="amber" className="bg-[#15181b] text-paper" aria-labelledby="amber-title">
-      <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
+    <section id="amber" className="grain relative isolate bg-[#11100d] text-paper" aria-labelledby="amber-title">
+      <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,30rem)_1fr]">
           <div>
             <h2 id="amber-title" className="type-display text-[clamp(2.2rem,4.2vw,4rem)]">Eight specialists Amber can call.</h2>
-            <p className="mt-5 max-w-[48ch] type-lead text-[17px] leading-relaxed text-white/60">
+            <p className="mt-5 max-w-[48ch] type-lead text-[17px] leading-relaxed text-paper/60">
               Each specialist is an MCP tool. Amber can call one, or chain them. Every one returns the same <span className="font-mono text-[15px]">releasegate/1.0</span> envelope: a status, findings with evidence, a confidence built from that evidence, and a hand-off when a person must act.
             </p>
             <ToolChain />
           </div>
           {/* The envelope stays in view while the tool chain beside it is read. */}
           <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
-            <div className="rounded-xl border border-white/10 bg-[#1c2024]">
+            <div className="rounded-xl border border-white/10 bg-[#181612]">
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-3 text-[13px] text-ansi61">
                 <span className="font-mono">assess_package(project_id=&quot;ALPHA&quot;, package_id=&quot;SWGR-A&quot;, as_of=…, files=[…]).readiness</span>
               </div>
@@ -295,13 +295,13 @@ const PRINCIPLES = [
 
 export function Principles() {
   return (
-    <section className="bg-paper text-[#15191c]" aria-label="How ReleaseGate decides">
-      <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
+    <section data-theme="light" className="rails rails-ink relative bg-paper text-ink" aria-label="How ReleaseGate decides">
+      <div className="relative z-10 mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
         <div className="grid gap-y-14 md:grid-cols-3 md:gap-x-10">
           {PRINCIPLES.map((p) => (
-            <div key={p.head} className="border-t-2 border-[#15191c] pt-6">
-              <h3 className="type-title text-[clamp(1.5rem,2.2vw,2rem)] leading-[1.1]">{p.head}</h3>
-              <p className="mt-4 max-w-[38ch] text-[16px] leading-relaxed text-[#4a5257]">{p.body}</p>
+            <div key={p.head} className="border-t border-ink pt-6">
+              <h3 className="type-display text-[clamp(1.9rem,2.8vw,2.6rem)]">{p.head}</h3>
+              <p className="mt-4 max-w-[38ch] text-[16px] leading-relaxed text-[#57524a]">{p.body}</p>
             </div>
           ))}
         </div>
@@ -309,7 +309,7 @@ export function Principles() {
         <div className="gate relative mt-28 grid overflow-hidden rounded-[20px] bg-switchroom text-paper shadow-[0_30px_60px_-30px_rgb(21_25_28/0.6)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
           <div className="relative z-10 flex flex-col items-start justify-between gap-10 p-8 md:p-14">
             <h2 className="type-display max-w-[14ch] text-[clamp(2rem,4vw,3.6rem)]">See all six Alpha packages with their proof.</h2>
-            <Link href="/board" className="gate-cta btn btn-primary btn-lg">
+            <Link href="/board" className="gate-cta btn btn-signal btn-lg">
               Open the release board
               <ButtonArrow />
             </Link>
@@ -333,18 +333,18 @@ function BarrierGate() {
           </filter>
         </defs>
         <line x1="0" y1="290.5" x2="440" y2="290.5" stroke="rgb(255 255 255 / 0.14)" strokeDasharray="2 6" />
-        <rect x="404" y="226" width="8" height="64" rx="2" fill="#2c3237" />
-        <rect x="398" y="222" width="20" height="8" rx="2" fill="#3a4147" />
+        <rect x="404" y="226" width="8" height="64" rx="2" fill="#2b2720" />
+        <rect x="398" y="222" width="20" height="8" rx="2" fill="#3a352c" />
         <g className="gate-arm">
-          <rect x="52" y="212" width="370" height="16" rx="8" fill="#eef0ee" />
+          <rect x="52" y="212" width="370" height="16" rx="8" fill="#f3eee3" />
           {stripes.map((i) => (
             <rect key={i} x={118 + i * 50} y="212" width="24" height="16" fill="#f0524f" />
           ))}
           <rect x="52" y="212" width="370" height="16" rx="8" fill="none" stroke="rgb(0 0 0 / 0.25)" />
         </g>
-        <rect x="26" y="208" width="68" height="82" rx="12" fill="#2c3237" stroke="#434b52" />
-        <circle cx="60" cy="220" r="11" fill="#434b52" />
-        <circle cx="60" cy="252" r="10" fill="#15181b" />
+        <rect x="26" y="208" width="68" height="82" rx="12" fill="#2b2720" stroke="#4a443a" />
+        <circle cx="60" cy="220" r="11" fill="#4a443a" />
+        <circle cx="60" cy="252" r="10" fill="#11100d" />
         <g>
           <circle cx="60" cy="252" r="13" fill="#f0524f" opacity="0.55" filter="url(#lamp-glow)" />
           <circle cx="60" cy="252" r="7" fill="#f0524f" />
@@ -361,7 +361,7 @@ function BarrierGate() {
 
 export function Footer() {
   return (
-    <footer className="bg-[#15181b] text-white/60">
+    <footer className="bg-[#11100d] text-paper/60">
       <div className="mx-auto grid max-w-[1400px] gap-10 px-5 py-14 md:grid-cols-[1fr_auto] md:px-10">
         <div className="max-w-[62ch] space-y-3 text-[14px] leading-relaxed">
           <Brand tone="light" />
@@ -376,6 +376,11 @@ export function Footer() {
           <li><Link className="link-quiet" href="/policy">Policy</Link></li>
           <li><a className="link-quiet" href="https://github.com/PDGamerSG/releasegate">GitHub</a></li>
         </ul>
+      </div>
+      <div className="mx-auto max-w-[1400px] overflow-hidden px-5 md:px-10" aria-hidden>
+        <p className="type-display translate-y-[0.18em] select-none whitespace-nowrap text-[clamp(4rem,15.5vw,14.5rem)] leading-none text-paper/[0.07]">
+          ReleaseGate
+        </p>
       </div>
     </footer>
   );
