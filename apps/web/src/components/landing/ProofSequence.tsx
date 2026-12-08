@@ -118,7 +118,7 @@ export function ProofSequence({ pkg }: { pkg: PackageView }) {
             Ten rules. One answer you can check.
           </h2>
           <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-[#4a5257]">
-            A language model reads the documents. Code decides. Each rule passes, fails or stays unresolved, and each result points at the page it came from.
+            A model reads. Code decides. Every result points to its page.
           </p>
 
           <ol className="mt-6 divide-y divide-[#cdd2d0] border-y border-[#cdd2d0]" aria-label="SWGR-A proof trace">

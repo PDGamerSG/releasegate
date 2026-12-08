@@ -28,7 +28,7 @@ export default function Home() {
                   This morning&apos;s board.
                 </h2>
                 <p className="type-lead mt-6 max-w-[46ch] text-[18px] leading-relaxed text-ink/70">
-                  Six long-lead packages on Project Alpha, ranked by what must move first. Each decision is stamped only after every rule has its page.
+                  Six packages, ranked by what must move first.
                 </p>
               </div>
               <dl className="grid grid-cols-4 border-l border-ink/15">

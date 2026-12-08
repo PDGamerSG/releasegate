@@ -42,7 +42,7 @@ export function WindowSection({ packages, asOf }: { packages: PackageView[]; asO
           <div>
             <h2 id="window-title" className="type-display text-[clamp(2.2rem,4.2vw,4rem)]">Count back from the day it must be on site.</h2>
             <p className="mt-5 max-w-[46ch] type-lead text-[17px] leading-relaxed text-paper/60">
-              Required-on-site date, minus site buffer, minus transit, minus the longest quoted lead time. Each input carries its source, and a policy default is labeled as an assumption. When a quote does not say what starts the clock, there is no date, only a question.
+              Site date, minus buffer, transit and lead time. Every input is cited.
             </p>
           </div>
           <div className="lg:self-end">
@@ -80,7 +80,7 @@ export function HandoffSection({ packages }: { packages: PackageView[] }) {
           When the evidence runs out, it asks the right person.
         </h2>
         <p className="type-lead mt-5 max-w-[60ch] text-[17px] leading-relaxed text-[#4a5257]">
-          A wrong “ready” is the worst mistake a release tool can make. So nothing defaults to ready. Missing, unreadable or ambiguous evidence becomes a hand-off that names the role, the reason and the exact document that would settle it.
+          Nothing defaults to ready. Missing evidence goes to the person who can settle it.
         </p>
 
         <div className="mt-16 divide-y divide-[#cdd2d0] border-y border-[#cdd2d0]">
@@ -265,7 +265,7 @@ export function AmberSection({ packages }: { packages: PackageView[] }) {
           <div>
             <h2 id="amber-title" className="type-display text-[clamp(2.2rem,4.2vw,4rem)]">Eight specialists Amber can call.</h2>
             <p className="mt-5 max-w-[48ch] type-lead text-[17px] leading-relaxed text-paper/60">
-              Each specialist is an MCP tool. Amber can call one, or chain them. Every one returns the same <span className="font-mono text-[15px]">releasegate/1.0</span> envelope: a status, findings with evidence, a confidence built from that evidence, and a hand-off when a person must act.
+              Each one is an MCP tool. All return the same cited <span className="font-mono text-[15px]">releasegate/1.0</span> envelope.
             </p>
             <ToolChain />
           </div>
@@ -288,9 +288,9 @@ export function AmberSection({ packages }: { packages: PackageView[] }) {
 /* ------------------------------------------------------------- Principles */
 
 const PRINCIPLES = [
-  { head: "The model reads. The code decides.", body: "Language models classify documents and extract fields. Rules, unit conversion, date arithmetic and ranking are deterministic code with tests." },
-  { head: "Nothing defaults to ready.", body: "Missing, unreadable or ambiguous evidence gives “needs a person”, never “ready”. A false ready is tracked as the primary safety metric." },
-  { head: "Every reason has a page.", body: "Each finding carries the document hash, the page, the region and the exact words. A value that is not in the source is dropped." },
+  { head: "The model reads. The code decides.", body: "Models extract. Tested code applies the rules." },
+  { head: "Nothing defaults to ready.", body: "Unclear evidence means “needs a person”." },
+  { head: "Every reason has a page.", body: "Each finding cites the page and the exact words." },
 ];
 
 export function Principles() {
