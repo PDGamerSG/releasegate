@@ -291,10 +291,9 @@ export function GraphCanvas({
           <g>
             {nodes.map(({ id, node, r }) => {
               const at = positions.get(id);
-              if (!at) return null;
+              if (!at || node.label === "Package") return null;
               const on = !lit || lit.has(id);
               const isSelected = id === selected;
-              const decision = node.label === "Package" ? decisions[node.name] : undefined;
               const sha = node.label === "Document" ? (node.props.sha256 as string | undefined) : undefined;
               return (
                 <g
@@ -306,20 +305,11 @@ export function GraphCanvas({
                   onPointerEnter={() => setHover(id)}
                   onPointerLeave={() => setHover((h) => (h === id ? null : h))}
                 >
-                  {isSelected && <circle r={node.label === "Package" ? 22 : r + 6} fill="none" stroke="var(--accent)" strokeWidth={2.5} vectorEffect="non-scaling-stroke" />}
+                  {isSelected && <circle r={r + 6} fill="none" stroke="var(--accent)" strokeWidth={2.5} vectorEffect="non-scaling-stroke" />}
                   {node.label === "Project" && (
                     <>
                       <circle r={r} fill="var(--surface)" stroke="var(--text)" strokeWidth={2} />
                       <circle r={5} fill="var(--text)" />
-                    </>
-                  )}
-                  {node.label === "Package" && (
-                    <>
-                      <rect x={-plateWidth(node.name) / 2} y={-11} width={plateWidth(node.name)} height={22} rx={6} fill="var(--surface)" stroke="var(--line-strong)" />
-                      {decision && <circle cx={-plateWidth(node.name) / 2 - 8} cy={0} r={4.5} fill={decision.lamp} stroke="var(--surface)" strokeWidth={2} />}
-                      <text textAnchor="middle" dy="0.35em" fontSize={11} fontWeight={600} fill="var(--text)" fontFamily="var(--font-mono)">
-                        {node.name}
-                      </text>
                     </>
                   )}
                   {node.label === "PurchaseOrder" && <rect x={-r} y={-r} width={r * 2} height={r * 2} transform="rotate(45)" rx={1.5} fill="var(--copper)" stroke="var(--surface)" strokeWidth={2} />}
@@ -331,20 +321,60 @@ export function GraphCanvas({
                       <circle r={r} fill={FAMILY_COLOR[familyOf(node)]} stroke="var(--surface)" strokeWidth={1.5} />
                     </>
                   )}
-                  {node.label !== "Package" && showName(node) && (
-                    <text
-                      x={r + 6}
-                      dy="0.35em"
-                      fontSize={11}
-                      fill="var(--text)"
-                      stroke="var(--surface)"
-                      strokeWidth={3}
-                      paintOrder="stroke"
-                      fontWeight={node.label === "Project" ? 600 : 500}
-                    >
-                      {node.name.length > 42 ? `${node.name.slice(0, 40)}…` : node.name}
-                    </text>
-                  )}
+                </g>
+              );
+            })}
+          </g>
+          {/* Names sit on their own layer above every node, so a later node never covers an earlier name. */}
+          <g pointerEvents="none">
+            {nodes.map(({ id, node, r }) => {
+              const at = positions.get(id);
+              if (!at || node.label === "Package" || !showName(node)) return null;
+              const on = !lit || lit.has(id);
+              return (
+                <text
+                  key={id}
+                  x={at.x + r + 6}
+                  y={at.y}
+                  dy="0.35em"
+                  fontSize={11}
+                  fill="var(--text)"
+                  stroke="var(--surface)"
+                  strokeWidth={3.5}
+                  strokeLinejoin="round"
+                  paintOrder="stroke"
+                  opacity={on ? 1 : 0.14}
+                  fontWeight={node.label === "Project" ? 600 : 500}
+                >
+                  {node.name.length > 42 ? `${node.name.slice(0, 40)}…` : node.name}
+                </text>
+              );
+            })}
+          </g>
+          {/* Package plates last of all: they are the nodes people look for first. */}
+          <g>
+            {nodes.map(({ id, node }) => {
+              const at = positions.get(id);
+              if (!at || node.label !== "Package") return null;
+              const on = !lit || lit.has(id);
+              const isSelected = id === selected;
+              const decision = decisions[node.name];
+              return (
+                <g
+                  key={id}
+                  transform={`translate(${at.x},${at.y})`}
+                  opacity={on ? 1 : 0.14}
+                  className="cursor-pointer"
+                  onPointerDown={(e) => onPointerDown(e, id)}
+                  onPointerEnter={() => setHover(id)}
+                  onPointerLeave={() => setHover((h) => (h === id ? null : h))}
+                >
+                  {isSelected && <circle r={22} fill="none" stroke="var(--accent)" strokeWidth={2.5} vectorEffect="non-scaling-stroke" />}
+                  <rect x={-plateWidth(node.name) / 2} y={-11} width={plateWidth(node.name)} height={22} rx={6} fill="var(--surface)" stroke="var(--line-strong)" />
+                  {decision && <circle cx={-plateWidth(node.name) / 2 - 8} cy={0} r={4.5} fill={decision.lamp} stroke="var(--surface)" strokeWidth={2} />}
+                  <text textAnchor="middle" dy="0.35em" fontSize={11} fontWeight={600} fill="var(--text)" fontFamily="var(--font-mono)">
+                    {node.name}
+                  </text>
                 </g>
               );
             })}
