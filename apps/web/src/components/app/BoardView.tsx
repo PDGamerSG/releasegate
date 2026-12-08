@@ -11,7 +11,7 @@ import { DecisionBadge, Nameplate } from "@/components/app/Status";
 
 type Filter = Decision | "all";
 
-const COLUMNS = "xl:grid-cols-[2rem_minmax(0,1.6fr)_8.25rem_10rem_minmax(0,1.4fr)_11.5rem_1rem]";
+const COLUMNS = "xl:grid-cols-[1.75rem_minmax(0,1.5fr)_7.75rem_9.25rem_minmax(0,1.5fr)_9rem_1rem] xl:gap-4 2xl:grid-cols-[2rem_minmax(0,1.6fr)_8.25rem_10rem_minmax(0,1.4fr)_11.5rem_1rem] 2xl:gap-5";
 
 /** Initials for a role, for the owner avatar: "Engineer of Record" gives "ER". */
 function initials(label: string) {
@@ -93,7 +93,7 @@ export function BoardView({ packages, projectId, asOf }: { packages: PackageView
           </button>
         </div>
 
-        <div className={cn("hidden gap-5 border-b border-line bg-surface-2/50 px-5 py-2.5 text-[12.5px] font-medium text-text-3 xl:grid", COLUMNS)} aria-hidden>
+        <div className={cn("hidden border-b border-line bg-surface-2/50 px-5 py-2.5 text-[12.5px] font-medium text-text-3 xl:grid", COLUMNS)} aria-hidden>
           <span>Rank</span>
           <span>Package</span>
           <span>Decision</span>
@@ -190,7 +190,7 @@ function BoardRow({ pkg: p }: { pkg: PackageView }) {
       <Link
         href={`/packages/${p.tag.toLowerCase()}`}
         className={cn(
-          "group grid grid-cols-[2rem_1fr] gap-x-4 gap-y-3 px-5 py-4 transition-colors duration-150 hover:bg-surface-2/60 focus-visible:bg-surface-2/60 xl:items-center xl:gap-5",
+          "group grid grid-cols-[2rem_1fr] gap-x-4 gap-y-3 px-5 py-4 transition-colors duration-150 hover:bg-surface-2/60 focus-visible:bg-surface-2/60 xl:items-center",
           COLUMNS,
         )}
       >
@@ -217,7 +217,7 @@ function BoardRow({ pkg: p }: { pkg: PackageView }) {
         <span className="col-start-2 text-[13.5px] leading-snug text-text-2 xl:col-start-auto">{blockerFor(p)}</span>
 
         <span className="col-start-2 flex items-center gap-2.5 xl:col-start-auto">
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-surface-2 text-[11.5px] font-semibold text-text-2" aria-hidden>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-surface-2 text-[11.5px] font-semibold text-text-2 xl:hidden 2xl:grid" aria-hidden>
             {initials(role)}
           </span>
           <span className="min-w-0 leading-tight">
