@@ -476,7 +476,7 @@ function AssessmentView({ result, manualNames }: AssessmentRun) {
       </div>
 
       <details className="card p-4 text-[13.5px]">
-        <summary className="cursor-pointer font-medium">
+        <summary className="disclosure font-medium">
           Files read ({result.files.length}){result.unknown.length ? `, ${result.unknown.length} not recognised` : ""}
         </summary>
         <ul className="mt-3 space-y-1">

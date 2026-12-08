@@ -32,7 +32,7 @@ export function Panel({
         <p className="max-w-[60ch] leading-relaxed">{source}</p>
         {table && (
           <details className="group w-full">
-            <summary className="cursor-pointer select-none font-medium text-text-2 hover:text-text">Show the numbers</summary>
+            <summary className="disclosure font-medium text-text-2 hover:text-text">Show the numbers</summary>
             <div className="mt-3 overflow-x-auto">{table}</div>
           </details>
         )}

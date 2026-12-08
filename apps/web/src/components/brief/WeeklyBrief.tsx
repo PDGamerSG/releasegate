@@ -136,7 +136,7 @@ export function WeeklyBrief({ snapshot }: { snapshot: BriefSnapshot }) {
       </ul>
 
       <details className="card p-5">
-        <summary className="cursor-pointer text-[14px] font-semibold">Email-ready text</summary>
+        <summary className="disclosure text-[14px] font-semibold">Email-ready text</summary>
         <pre className="mt-3 overflow-x-auto whitespace-pre-wrap font-mono text-[12.5px] leading-relaxed text-text-2">{text}</pre>
       </details>
     </div>
