@@ -10,9 +10,9 @@ const MAIL_FIELDS = [
   { name: "date", label: "Date (day only)", type: "date" },
 ] as const;
 
-const LABEL = "grid min-w-0 gap-1.5 text-[13px] text-text-2";
-const INPUT = "min-w-0 rounded-lg border border-line bg-bg px-3 text-[14px] text-text";
-const BUTTON = "btn btn-sm border border-line bg-surface text-text-2 hover:border-line-strong hover:text-text";
+const LABEL = "field-label";
+const INPUT = "field";
+const BUTTON = "btn btn-sm btn-secondary";
 
 export function ManualEntries({
   entries,
@@ -67,7 +67,7 @@ export function ManualEntries({
                         type={type}
                         value={entry[name]}
                         onChange={(event) => update({ ...entry, [name]: event.target.value })}
-                        className={INPUT + " h-10"}
+                        className={INPUT}
                       />
                     </label>
                   ))}
@@ -77,7 +77,7 @@ export function ManualEntries({
                       rows={4}
                       value={entry.body}
                       onChange={(event) => update({ ...entry, body: event.target.value })}
-                      className={INPUT + " py-2"}
+                      className={INPUT}
                     />
                   </label>
                 </div>
@@ -90,7 +90,7 @@ export function ManualEntries({
                       value={entry.text}
                       aria-describedby={helpId}
                       onChange={(event) => update({ ...entry, text: event.target.value })}
-                      className={INPUT + " py-2 font-mono"}
+                      className={INPUT + " font-mono text-[13px]"}
                     />
                   </label>
                   <p id={helpId} className="text-[13px] text-text-3">

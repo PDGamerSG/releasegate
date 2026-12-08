@@ -37,7 +37,7 @@ export function HandoffTranslation({ handoff, className }: { handoff: Handoff; c
           id={`${id}-lang`}
           value={target}
           onChange={(e) => setTarget(e.target.value as Language["code"])}
-          className="h-8 rounded-full border border-line bg-surface px-2.5 text-[13px] text-text"
+          className="field field-sm w-auto"
         >
           {LANGUAGES.map((l) => (
             <option key={l.code} value={l.code}>
@@ -49,7 +49,7 @@ export function HandoffTranslation({ handoff, className }: { handoff: Handoff; c
           type="button"
           onClick={run}
           disabled={busy}
-          className="inline-flex h-8 items-center rounded-full border border-line-strong px-3.5 text-[13px] font-medium text-text transition-colors hover:bg-surface-2 disabled:opacity-60"
+          className="btn btn-sm btn-secondary disabled:opacity-60"
         >
           {busy ? "Translating…" : shown ? "Translate again" : "Translate"}
         </button>

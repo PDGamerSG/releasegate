@@ -82,10 +82,10 @@ export function BoardView({ packages, projectId, asOf }: { packages: PackageView
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Tag, equipment or supplier"
-              className="h-9 w-full rounded-lg border border-line bg-surface pl-9 pr-3 text-[14px] text-text placeholder:text-text-3 focus:border-line-strong focus:outline-none focus-visible:outline-2 focus-visible:outline-accent"
+              className="field field-sm pl-9"
             />
           </label>
-          <button type="button" onClick={downloadCsv} disabled={shown.length === 0} className="btn btn-sm btn-outline h-9 text-text disabled:cursor-not-allowed disabled:opacity-40">
+          <button type="button" onClick={downloadCsv} disabled={shown.length === 0} className="btn btn-sm btn-secondary disabled:cursor-not-allowed disabled:opacity-40">
             <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
               <path d="M8 2v8m-3-3 3 3 3-3M2.5 11v2.5h11V11" />
             </svg>

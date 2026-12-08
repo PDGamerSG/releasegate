@@ -227,9 +227,9 @@ export function TryPackage() {
   return (
     <div className="space-y-8">
       <form onSubmit={submit} className="grid gap-5 card p-5 md:grid-cols-[repeat(4,minmax(0,1fr))]">
-        <label className="grid gap-1.5 text-[13px] text-text-2">
+        <label className="field-label">
           Project policy
-          <select value={project} onChange={(e) => setProject(e.target.value)} className="h-10 rounded-lg border border-line bg-bg px-3 text-[14px] text-text">
+          <select value={project} onChange={(e) => setProject(e.target.value)} className="field">
             {PROJECTS.map((p) => (
               <option key={p} value={p}>
                 {p}
@@ -237,13 +237,13 @@ export function TryPackage() {
             ))}
           </select>
         </label>
-        <label className="grid gap-1.5 text-[13px] text-text-2">
+        <label className="field-label">
           Package tag
-          <input value={pkg} onChange={(e) => setPkg(e.target.value)} placeholder="e.g. SWGR-A" className="h-10 rounded-lg border border-line bg-bg px-3 font-mono text-[14px] text-text" />
+          <input value={pkg} onChange={(e) => setPkg(e.target.value)} placeholder="e.g. SWGR-A" className="field font-mono" />
         </label>
-        <label className="grid gap-1.5 text-[13px] text-text-2">
+        <label className="field-label">
           Package type
-          <select value={packageType} onChange={(e) => setPackageType(e.target.value)} className="h-10 rounded-lg border border-line bg-bg px-3 text-[14px] text-text">
+          <select value={packageType} onChange={(e) => setPackageType(e.target.value)} className="field">
             <option value="">From the tag or files</option>
             {PACKAGE_TYPES.map(([value, label]) => (
               <option key={value} value={value}>
@@ -252,12 +252,12 @@ export function TryPackage() {
             ))}
           </select>
         </label>
-        <label className="grid gap-1.5 text-[13px] text-text-2">
+        <label className="field-label">
           Decide as of (today when empty)
-          <input type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} className="h-10 rounded-lg border border-line bg-bg px-3 text-[14px] text-text" />
+          <input type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} className="field" />
         </label>
         <SamplePicker disabled={busy} onLoad={loadSample} />
-        <label className="grid gap-1.5 text-[13px] text-text-2 md:col-span-4">
+        <label className="field-label md:col-span-4">
           Files: PDF, .eml or .msg, .xlsx or .csv, .xer or .xml. Choosing more adds to the list.
           <input
             type="file"
@@ -268,7 +268,7 @@ export function TryPackage() {
               setFiles((current) => mergeFiles(current, picked));
               e.target.value = "";
             }}
-            className="rounded-lg border border-dashed border-line bg-bg p-4 text-[14px] text-text file:mr-4 file:rounded-full file:border-0 file:bg-surface file:px-4 file:py-1.5 file:text-text"
+            className="field border-dashed"
           />
         </label>
         {files.length > 0 && (

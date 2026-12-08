@@ -80,9 +80,9 @@ export function SamplePicker({ disabled, onLoad }: { disabled: boolean; onLoad: 
         Each sample is a package from the repository&apos;s synthetic projects with its project&apos;s contract, authority matrix and schedule. Remove or add files afterwards and decide again to see what changes the answer. A sample with a scanned copy takes about half a minute, because OCR reads each scanned page twice.
       </p>
       <div className="mt-3 flex flex-wrap items-end gap-3">
-        <label className="grid gap-1.5 text-[13px] text-text-2">
+        <label className="field-label">
           Sample package
-          <select value={choice} onChange={(e) => setChoice(e.target.value)} className="h-10 min-w-[220px] rounded-lg border border-line bg-surface px-3 font-mono text-[14px] text-text">
+          <select value={choice} onChange={(e) => setChoice(e.target.value)} className="field min-w-[240px] font-mono">
             {projects.map((project) => (
               <optgroup key={project} label={`Project ${project}`}>
                 {samples

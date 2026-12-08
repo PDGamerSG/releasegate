@@ -6,7 +6,7 @@ import { Nameplate, RulePill } from "@/components/app/Status";
 import { DOCUMENT_KIND, filterEvidenceRegister, type EvidenceRegisterEntry } from "@/lib/evidence-register";
 
 type Kind = EvidenceRegisterEntry["kind"];
-const control = "mt-1.5 h-11 w-full rounded-lg border border-line bg-bg px-3 text-[14px] text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const control = "field";
 
 export function EvidenceRegister({ entries }: { entries: EvidenceRegisterEntry[] }) {
   const [query, setQuery] = useState("");
@@ -24,18 +24,18 @@ export function EvidenceRegister({ entries }: { entries: EvidenceRegisterEntry[]
   return (
     <section aria-label="Project evidence" className="space-y-4">
       <div className="grid gap-4 card p-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] md:p-5">
-        <label className="text-[13px] font-medium text-text-2">
+        <label className="field-label">
           Search evidence
           <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="e.g. 4000AF or R5" className={control} />
         </label>
-        <label className="text-[13px] font-medium text-text-2">
+        <label className="field-label">
           Package
           <select value={tag} onChange={(event) => setTag(event.target.value)} className={control}>
             <option value="">All packages</option>
             {packages.map((item) => <option key={item}>{item}</option>)}
           </select>
         </label>
-        <label className="text-[13px] font-medium text-text-2">
+        <label className="field-label">
           Format
           <select value={kind} onChange={(event) => setKind(event.target.value as Kind | "")} className={control}>
             <option value="">All formats</option>

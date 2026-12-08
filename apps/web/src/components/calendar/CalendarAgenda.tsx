@@ -68,12 +68,12 @@ function FeedControls() {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <a href={FEED_PATH} download="releasegate-alpha.ics" className="inline-flex h-10 items-center rounded-lg bg-text px-4 text-[13.5px] font-semibold text-bg hover:opacity-90">
+      <a href={FEED_PATH} download="releasegate-alpha.ics" className="btn btn-primary">
         Download .ics
       </a>
       <a
         href={origin ? webcalUrl(origin) : FEED_PATH}
-        className="inline-flex h-10 items-center rounded-lg border border-line-strong px-4 text-[13.5px] font-semibold text-text hover:bg-surface-2"
+        className="btn btn-secondary"
       >
         Subscribe
       </a>
