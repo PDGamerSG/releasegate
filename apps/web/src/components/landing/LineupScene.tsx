@@ -26,12 +26,12 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 */
 
 const MODEL_URL = "/models/swgr-a.glb";
-const BG = "#14171a";
+const BG = "#0f0e0c";
 
 const GREEN = new THREE.Color("#3fcf8e");
 const RED = new THREE.Color("#ff4a43");
 const AMBER = new THREE.Color("#f2a93b");
-const LENS_OFF = new THREE.Color("#22272b");
+const LENS_OFF = new THREE.Color("#1f1c17");
 
 // Lineup geometry in scene units (metres), from the Blender script.
 const HALF_WIDTH = 1.956; // the lineup spans x = -1.956 .. 1.956, main at +x
@@ -434,7 +434,7 @@ function Lineup({ progress, reduced, placeCallout, shift, onReady }: SceneProps)
       {/* The scan: a thin sheet of stamp-blue light. */}
       <mesh ref={scan} position={[0, 1.2, 0.2]} rotation={[0, Math.PI / 2, 0]}>
         <planeGeometry args={[1.9, 2.7]} />
-        <meshBasicMaterial ref={scanMat} color="#6f80ff" transparent opacity={0} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
+        <meshBasicMaterial ref={scanMat} color="#ff7a45" transparent opacity={0} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
       </mesh>
     </group>
   );
@@ -469,7 +469,7 @@ function Floor() {
         depthScale={0.6}
         minDepthThreshold={0.4}
         maxDepthThreshold={1.3}
-        color="#1a1d20"
+        color="#1b1915"
         metalness={0.35}
         roughness={0.85}
       />
@@ -483,8 +483,8 @@ function Studio() {
       {/* Overhead softbox, a warm key from the right, a cool rim from the left. */}
       <Lightformer form="rect" intensity={2.2} position={[0, 6, 3]} scale={[12, 3, 1]} target={[0, 0, 0]} />
       <Lightformer form="rect" intensity={3} position={[7, 2.5, 5]} scale={[2.5, 7, 1]} color="#fff4e6" target={[0, 1, 0]} />
-      <Lightformer form="rect" intensity={1.6} position={[-7, 2.5, 2]} scale={[2, 7, 1]} color="#9fb0ff" target={[0, 1, 0]} />
-      <Lightformer form="rect" intensity={0.5} position={[0, 2, -8]} scale={[14, 4, 1]} color="#c9d2ff" target={[0, 1, 0]} />
+      <Lightformer form="rect" intensity={1.6} position={[-7, 2.5, 2]} scale={[2, 7, 1]} color="#ffd2b0" target={[0, 1, 0]} />
+      <Lightformer form="rect" intensity={0.5} position={[0, 2, -8]} scale={[14, 4, 1]} color="#f3e4cf" target={[0, 1, 0]} />
       <Lightformer form="ring" intensity={1.2} position={[3, 4, 7]} scale={2.5} target={[0, 1, 0]} />
     </Environment>
   );

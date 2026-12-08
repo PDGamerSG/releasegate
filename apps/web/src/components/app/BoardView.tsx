@@ -7,8 +7,7 @@ import { DECISION, DECISION_ORDER, ROLE_LABEL } from "@/lib/status";
 import { cn, shortDate, slackLabel } from "@/lib/format";
 import { blockerFor } from "@/lib/summary";
 import { boardCsv } from "@/lib/boardCsv";
-import { DecisionBadge, Nameplate } from "@/components/app/Status";
-import { AnnunciatorButton } from "@/components/ui/Annunciator";
+import { Stamp } from "@/components/ui/Stamp";
 
 type Filter = Decision | "all";
 
@@ -30,19 +29,18 @@ export function BoardView({ packages, projectId, asOf }: { packages: PackageView
 
   return (
     <div>
-      <div role="group" aria-label="Filter by decision" className="mb-6 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
-        <AnnunciatorButton pressed={filter === "all"} onClick={() => setFilter("all")} label="All packages" count={packages.length} className="col-span-2 sm:col-span-1" />
-        {DECISION_ORDER.map((d) => (
-          <AnnunciatorButton key={d} pressed={filter === d} onClick={() => setFilter(d)} label={DECISION[d].label} count={count(d)} lamp={DECISION[d].lamp} />
-        ))}
-      </div>
-
-      <div className="mb-4 flex justify-end">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-line">
+        <div role="group" aria-label="Filter by decision" className="-mb-px flex flex-wrap">
+          <FilterTab pressed={filter === "all"} onClick={() => setFilter("all")} label="All packages" count={packages.length} />
+          {DECISION_ORDER.map((d) => (
+            <FilterTab key={d} pressed={filter === d} onClick={() => setFilter(d)} label={DECISION[d].label} count={count(d)} color={DECISION[d].color} />
+          ))}
+        </div>
         <button
           type="button"
           onClick={downloadCsv}
           disabled={shown.length === 0}
-          className="inline-flex h-10 items-center gap-2 rounded-lg bg-text px-4 text-[14px] font-semibold text-bg hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="btn btn-sm btn-outline mb-3 text-text disabled:cursor-not-allowed disabled:opacity-40"
         >
           <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
             <path d="M8 2v8m-3-3 3 3 3-3M2.5 11v2.5h11V11" />
@@ -51,7 +49,7 @@ export function BoardView({ packages, projectId, asOf }: { packages: PackageView
         </button>
       </div>
 
-      <div className="hidden grid-cols-[3rem_minmax(0,1.5fr)_10rem_9rem_minmax(0,1.6fr)_11rem] gap-4 px-5 pb-2 text-[12px] font-medium text-text-3 xl:grid" aria-hidden>
+      <div className="hidden grid-cols-[3.5rem_minmax(0,1.4fr)_10rem_8rem_minmax(0,1.6fr)_11rem] gap-5 px-2 pb-3 text-[12.5px] text-text-3 xl:grid" aria-hidden>
         <span>Rank</span>
         <span>Package</span>
         <span>Decision</span>
@@ -60,13 +58,13 @@ export function BoardView({ packages, projectId, asOf }: { packages: PackageView
         <span>Who acts</span>
       </div>
 
-      <ol className="space-y-2" aria-label="Packages ranked by release priority">
-        {shown.map((p) => (
-          <BoardRow key={p.tag} pkg={p} />
+      <ol className="border-t border-text" aria-label="Packages ranked by release priority">
+        {shown.map((p, i) => (
+          <BoardRow key={p.tag} pkg={p} tilt={TILTS[i % TILTS.length]} />
         ))}
       </ol>
       {shown.length === 0 && (
-        <p className="rounded-lg border border-dashed border-line-strong p-8 text-center text-text-2">
+        <p className="border-b border-line p-10 text-center text-text-2">
           No package has this decision today.{" "}
           <button type="button" className="font-medium text-accent-text underline" onClick={() => setFilter("all")}>
             Show all packages
@@ -77,49 +75,73 @@ export function BoardView({ packages, projectId, asOf }: { packages: PackageView
   );
 }
 
-function BoardRow({ pkg: p }: { pkg: PackageView }) {
+const TILTS = [-4, -2, -5, -3, -1.5, -3.5];
+
+function FilterTab({ label, count, color, pressed, onClick }: { label: string; count: number; color?: string; pressed: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      onClick={onClick}
+      className={cn(
+        "group flex min-w-[7.5rem] flex-col items-start gap-2 border-b-2 px-4 pb-3 pt-1 text-left transition-colors duration-150",
+        pressed ? "border-text text-text" : "border-transparent text-text-3 hover:text-text-2",
+      )}
+    >
+      <span className="text-[13px] font-medium leading-tight">{label}</span>
+      <span className="type-figure text-[40px]" style={{ color: count > 0 && color ? color : undefined }}>
+        {count}
+      </span>
+    </button>
+  );
+}
+
+function BoardRow({ pkg: p, tilt }: { pkg: PackageView; tilt: number }) {
   const w = p.window.result;
   const slack = w.slack_days;
   const late = slack !== null && slack < 0;
   const handoff = p.readiness.handoff;
 
   return (
-    <li>
+    <li className="border-b border-line">
       <Link
         href={`/packages/${p.tag.toLowerCase()}`}
-        className="group grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-3 rounded-xl border border-line bg-surface px-5 py-4 transition-[border-color,transform] duration-300 ease-gate hover:-translate-y-px hover:border-line-strong xl:grid-cols-[3rem_minmax(0,1.5fr)_10rem_9rem_minmax(0,1.6fr)_11rem] xl:items-center xl:gap-4"
+        className="ledger-row group grid grid-cols-[3rem_1fr] gap-x-4 gap-y-3 px-2 py-6 xl:grid-cols-[3.5rem_minmax(0,1.4fr)_10rem_8rem_minmax(0,1.6fr)_11rem] xl:items-center xl:gap-5"
       >
-        <span className="type-index row-span-2 pt-1 text-[22px] font-semibold tabular text-text-3 xl:row-span-1 xl:pt-0">
+        <span className="type-figure row-span-2 text-[40px] text-text-3/60 xl:row-span-1 xl:text-[52px]">
           {String(p.priority.rank).padStart(2, "0")}
         </span>
         <span className="min-w-0">
-          <span className="flex flex-wrap items-center gap-2.5">
-            <Nameplate tag={p.tag} />
-            <span className="text-[15px] font-medium">{p.description}</span>
-          </span>
-          <span className="mt-1.5 block truncate text-[13px] text-text-3">
+          <span className="block font-mono text-[14.5px] font-semibold tracking-[-0.01em]">{p.tag}</span>
+          <span className="mt-1 block text-[15px] leading-snug">{p.description}</span>
+          <span className="mt-1 block truncate text-[13px] text-text-3">
             {p.supplier}, spec section {p.spec_section}
           </span>
         </span>
 
-        <span className="col-start-2 flex flex-wrap items-center gap-x-6 gap-y-3 xl:contents">
+        <span className="col-start-2 flex flex-wrap items-center gap-x-8 gap-y-3 xl:contents">
           <span>
-            <DecisionBadge decision={p.readiness.status} />
+            <Stamp decision={p.readiness.status} tilt={tilt} className="text-[15px]" />
           </span>
           <span className="leading-tight">
-            <span className={cn("block text-[15px] font-semibold tabular", late ? "text-st-blocked" : slack === null ? "text-st-human" : "text-text")}>{slackLabel(slack)}</span>
-            <span className="text-[12px] text-text-3">{w.latest_release ? `Release by ${shortDate(w.latest_release)}` : "Lead-time basis unknown"}</span>
+            <span className={cn("type-figure block text-[34px]", late ? "text-st-blocked" : slack === null ? "text-st-human" : "text-text")}>
+              {slack === null ? "?" : Math.abs(slack)}
+            </span>
+            <span className="mt-1 block text-[12.5px] text-text-3">
+              {slack === null ? "Window unknown" : slackLabel(slack).replace(/^\d+\s/, "")}
+              <span className="block">{w.latest_release ? `Release by ${shortDate(w.latest_release)}` : "Lead-time basis unknown"}</span>
+            </span>
           </span>
         </span>
 
-        <span className="col-start-2 text-[14px] leading-snug text-text-2 xl:col-start-auto">{blockerFor(p)}</span>
-        <span className="col-start-2 flex items-center justify-between gap-3 text-[13px] leading-tight xl:col-start-auto">
+        <span className="col-start-2 text-[14.5px] leading-snug text-text-2 xl:col-start-auto">{blockerFor(p)}</span>
+        <span className="col-start-2 flex items-center justify-between gap-3 text-[13.5px] leading-tight xl:col-start-auto">
           <span>
             <span className="block font-medium text-text">{ROLE_LABEL[p.priority.owner_role]}</span>
             <span className="text-text-3">{handoff?.due_date ? `By ${shortDate(handoff.due_date)}` : p.priority.due_date ? `By ${shortDate(p.priority.due_date)}` : "No date"}</span>
           </span>
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden className="shrink-0 text-text-3 transition-transform duration-300 ease-gate group-hover:translate-x-0.5 group-hover:text-text">
-            <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden className="ledger-arrow shrink-0 text-text">
+            <path d="M4 10h11m-4-4.5L15.5 10 11 14.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
       </Link>

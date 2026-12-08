@@ -12,7 +12,7 @@ export function JsonBlock({ value, className }: { value: unknown; className?: st
     if (m.index > last) out.push(text.slice(last, m.index));
     if (m[1] && m[2]) {
       out.push(
-        <span key={k++} className="text-[#9aa6ff]">
+        <span key={k++} className="text-[#ffb38a]">
           {m[1]}
         </span>,
         m[2],
@@ -41,7 +41,7 @@ export function JsonBlock({ value, className }: { value: unknown; className?: st
   out.push(text.slice(last));
   return (
     <pre className={className}>
-      <code className="font-mono text-[12.5px] leading-[1.65] text-[#b8bec1]">{out}</code>
+      <code className="font-mono text-[12.5px] leading-[1.65] text-[#c4bdb0]">{out}</code>
     </pre>
   );
 }

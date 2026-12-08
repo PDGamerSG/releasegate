@@ -315,9 +315,9 @@ export function GraphCanvas({
                   )}
                   {node.label === "Package" && (
                     <>
-                      <rect x={-plateWidth(node.name) / 2} y={-11} width={plateWidth(node.name)} height={22} rx={3} fill="#15191c" stroke="#3a4147" />
+                      <rect x={-plateWidth(node.name) / 2} y={-11} width={plateWidth(node.name)} height={22} rx={3} fill="#17150f" stroke="#3a352c" />
                       {decision && <circle cx={-plateWidth(node.name) / 2 - 8} cy={0} r={4.5} fill={decision.lamp} stroke="var(--surface)" strokeWidth={2} />}
-                      <text textAnchor="middle" dy="0.35em" fontSize={11} fontWeight={600} fill="#f2f3f1" style={{ letterSpacing: "0.01em" }}>
+                      <text textAnchor="middle" dy="0.35em" fontSize={11} fontWeight={600} fill="#f5f1e8" style={{ letterSpacing: "0.01em" }}>
                         {node.name}
                       </text>
                     </>

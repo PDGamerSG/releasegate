@@ -343,11 +343,11 @@ export function EnvelopeBlock({ pkg: p }: { pkg: PackageView }) {
       />
       <div className="space-y-3">
         {[p.readiness, p.window].map((env) => (
-          <details key={env.run_id} className="group overflow-hidden rounded-xl border border-line bg-[#15181b]">
-            <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-[14px] text-[#eef0ee] [&::-webkit-details-marker]:hidden">
+          <details key={env.run_id} className="group overflow-hidden rounded-xl border border-line bg-[#11100d]">
+            <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-[14px] text-[#f3eee3] [&::-webkit-details-marker]:hidden">
               <span className="font-mono text-[13px]">{env.tool}</span>
-              <span className="text-[12px] text-[#8b9398] group-open:hidden">Show JSON</span>
-              <span className="hidden text-[12px] text-[#8b9398] group-open:inline">Hide JSON</span>
+              <span className="text-[12px] text-[#958e81] group-open:hidden">Show JSON</span>
+              <span className="hidden text-[12px] text-[#958e81] group-open:inline">Hide JSON</span>
             </summary>
             <JsonBlock value={env} className="max-h-[32rem] overflow-auto border-t border-white/10 px-4 py-3" />
           </details>

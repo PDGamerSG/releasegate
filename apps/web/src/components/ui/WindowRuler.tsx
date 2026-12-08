@@ -32,7 +32,7 @@ export function WindowRuler({ result, asOf, tone = "dark" }: { result: WindowRes
 
   const segments = [
     { key: "slack", from: asOf.slice(0, 10), to: result.latest_release, label: result.slack_days < 0 ? `${-result.slack_days} days late` : `${result.slack_days} days to release`, cls: result.slack_days < 0 ? "bg-[#f0524f]" : "bg-[#3fcf8e]" },
-    { key: "factory", from: result.latest_release, to: factoryEnd, label: `${lead} weeks in the factory`, cls: tone === "dark" ? "bg-[#59626a]" : "bg-line-strong" },
+    { key: "factory", from: result.latest_release, to: factoryEnd, label: `${lead} weeks in the factory`, cls: tone === "dark" ? "bg-[#6a6355]" : "bg-line-strong" },
     { key: "transit", from: factoryEnd, to: transitEnd, label: `${result.transit_days} days transit`, cls: "bg-[#6cb8f5]" },
     { key: "site", from: transitEnd, to: ros, label: `${result.site_buffer_days} days on site`, cls: "bg-[#f2a93b]" },
   ];

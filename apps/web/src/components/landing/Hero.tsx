@@ -94,7 +94,7 @@ export function Hero() {
   );
 
   return (
-    <section ref={root} className="relative isolate overflow-hidden bg-[#14171a] text-paper lg:min-h-[100svh]">
+    <section ref={root} className="grain relative isolate overflow-hidden bg-switchroom text-paper lg:min-h-[100svh]">
       {/* The scene. Full-bleed behind the copy on wide screens, a stage above it on narrow ones. */}
       <div className="relative h-[58svh] min-h-[340px] lg:absolute lg:inset-0 lg:h-auto">
         <div className={`absolute inset-0 transition-opacity duration-[1400ms] ease-gate ${ready ? "opacity-100" : "opacity-0"}`}>
@@ -115,29 +115,29 @@ export function Hero() {
           </span>
         </div>
         {/* Blend the stage into the copy below it on narrow screens. */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#14171a] to-transparent lg:hidden" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-switchroom to-transparent lg:hidden" />
       </div>
       {/* Keep the copy readable where it sits over the scene. */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[58%] bg-gradient-to-r from-[#14171a] via-[#14171a]/75 to-transparent lg:block" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[58%] bg-gradient-to-r from-switchroom via-switchroom/75 to-transparent lg:block" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-40 bg-gradient-to-t from-switchroom to-transparent lg:block" />
 
-      <div data-hero-copy className="relative mx-auto -mt-12 flex max-w-[1400px] flex-col px-5 pb-16 md:px-10 lg:mt-0 lg:min-h-[100svh] lg:justify-center lg:pb-16 lg:pt-24">
+      <div data-hero-copy className="relative z-10 mx-auto -mt-12 flex max-w-[1400px] flex-col px-5 pb-16 md:px-10 lg:mt-0 lg:min-h-[100svh] lg:justify-center lg:pb-16 lg:pt-24">
         <div className="max-w-[40rem] lg:max-w-[42%]">
-          <p data-hero-meta className="mb-5 text-[14px] text-ansi61">
+          <p data-hero-meta className="mb-6 text-[14px] text-ansi61">
             Project Alpha, a synthetic 96 MW campus. Board as of 7 December 2026.
           </p>
-          <h1 data-hero-question className="type-display text-[clamp(2.5rem,4.3vw,4.15rem)]">
+          <h1 data-hero-question className="type-display text-[clamp(2.9rem,5.2vw,5.25rem)]">
             Can <span className="whitespace-nowrap">SWGR-A</span> go to the factory today?
           </h1>
-          <p data-hero-answer className="type-lead mt-7 max-w-[30rem] text-[clamp(1.05rem,1.35vw,1.25rem)] leading-[1.5] text-white/70">
-            <strong className="font-semibold text-[#ff8a87]">No.</strong> PO Rev 3 raised the main bus and main breaker to 4000&nbsp;A after Rev&nbsp;B of the drawings was approved at 3200&nbsp;A. The Engineer of Record must approve a resubmittal, and the release window closes in 9&nbsp;days.
+          <p data-hero-answer className="type-lead mt-7 max-w-[30rem] text-[clamp(1.05rem,1.35vw,1.25rem)] leading-[1.5] text-paper/70">
+            <strong className="font-semibold text-pilot-red">No.</strong> PO Rev 3 raised the main bus and main breaker to 4000&nbsp;A after Rev&nbsp;B of the drawings was approved at 3200&nbsp;A. The Engineer of Record must approve a resubmittal, and the release window closes in 9&nbsp;days.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             <CiteChip href="/packages/swgr-a?evidence=doc_a15bd2d8c1befb3afc548c5d:1" label="PO-ALPHA-1001 Rev 3" where="page 1" />
             <CiteChip href="/packages/swgr-a?evidence=doc_57e1507e61fc984da4ba1472:2" label="26 23 00-003 Rev B" where="page 2" />
           </div>
           <div className="mt-9 flex flex-wrap gap-2.5">
-            <Link data-hero-cta href="/board" className="btn btn-primary">
+            <Link data-hero-cta href="/board" className="btn btn-signal">
               Open the release board
               <ButtonArrow />
             </Link>
@@ -159,7 +159,7 @@ function CiteChip({ href, label, where }: { href: string; label: string; where: 
     <Link
       data-hero-cite
       href={href}
-      className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-[13px] text-paper/85 backdrop-blur-sm transition-colors hover:border-[#7d8cff] hover:text-white"
+      className="inline-flex items-center gap-2 rounded-md border border-paper/15 bg-paper/[0.04] px-2.5 py-1.5 text-[13px] text-paper/85 backdrop-blur-sm transition-colors hover:border-stamp hover:text-paper"
     >
       <svg width="11" height="13" viewBox="0 0 11 13" aria-hidden className="text-ansi61">
         <path d="M1 .5h6l3.5 3.5v8.5H1z" fill="none" stroke="currentColor" />
