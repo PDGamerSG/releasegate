@@ -102,38 +102,106 @@ function Icon({ name }: { name: NavIcon }) {
   );
 }
 
-/** Section links: a vertical list in the sidebar, a sideways-scrolling row on narrow screens. */
-export function AppNav({ items, variant, className }: { items: NavItem[]; variant: "sidebar" | "strip"; className?: string }) {
+export interface NavGroup {
+  label: string;
+  items: NavItem[];
+}
+
+/** Section links: grouped in the sidebar, one sideways-scrolling row on narrow screens. */
+export function AppNav({ groups, variant, className }: { groups: NavGroup[]; variant: "sidebar" | "strip"; className?: string }) {
   const pathname = usePathname();
-  const strip = variant === "strip";
+
+  if (variant === "strip") {
+    return (
+      <nav aria-label="Sections" className={cn("overflow-x-auto", className)}>
+        <ul className="flex gap-1">
+          {groups.flatMap((g) => g.items).map((item) => {
+            const active = isActive(pathname, item.href);
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "flex h-8 items-center whitespace-nowrap rounded-lg px-3 text-[14px] transition-colors",
+                    active ? "bg-surface-2 font-medium text-text" : "text-text-2 hover:text-text",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    );
+  }
 
   return (
-    <nav aria-label="Sections" className={cn(strip && "overflow-x-auto", className)}>
-      <ul className={cn(strip ? "flex gap-1" : "space-y-0.5")}>
-        {items.map((item) => {
-          const active = isActive(pathname, item.href);
-          return (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex items-center gap-2.5 whitespace-nowrap transition-colors",
-                  strip ? "h-8 rounded-full px-3 text-[14px]" : "h-9 rounded-lg px-2.5 text-[14.5px]",
-                  active
-                    ? "bg-surface-2 font-medium text-text shadow-[inset_0_1px_0_rgb(255_255_255/0.04),0_1px_2px_rgb(0_0_0/0.12)]"
-                    : "text-text-2 hover:bg-surface-2/60 hover:text-text",
-                )}
-              >
-                <span className={cn("shrink-0", active ? "text-text" : "text-text-3", strip && "hidden")}>
-                  <Icon name={item.icon} />
-                </span>
-                {item.label}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+    <nav aria-label="Sections" className={cn("space-y-5", className)}>
+      {groups.map((group) => (
+        <div key={group.label}>
+          <p className="mb-1.5 px-3 text-[12.5px] font-medium text-text-3">{group.label}</p>
+          <ul className="space-y-0.5">
+            {group.items.map((item) => {
+              const active = isActive(pathname, item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "flex h-8 items-center gap-3 whitespace-nowrap rounded-lg px-3 text-[14px] transition-colors duration-150",
+                      active ? "bg-surface-2 font-medium text-text" : "text-text-2 hover:bg-surface-2/70 hover:text-text",
+                    )}
+                  >
+                    <span className={cn("shrink-0", active ? "text-text" : "text-text-3")}>
+                      <Icon name={item.icon} />
+                    </span>
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
     </nav>
+  );
+}
+
+/** The page's place in the app, for the top bar: "Release board", or "Release board / SWGR-A" on a package. */
+export function AppBreadcrumb({ groups }: { groups: NavGroup[] }) {
+  const pathname = usePathname();
+  const items = groups.flatMap((g) => g.items);
+  const pkg = pathname.match(/^\/packages\/([^/]+)/)?.[1];
+  const here = items.find((i) => isActive(pathname, i.href));
+  const group = groups.find((g) => g.items.some((i) => i === here));
+  return (
+    <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-[14px]">
+      {group && <span className="text-text-3">{group.label}</span>}
+      {group && <Chevron />}
+      {here && (pkg ? (
+        <Link href={here.href} className="text-text-3 transition-colors hover:text-text">
+          {here.label}
+        </Link>
+      ) : (
+        <span className="font-medium text-text">{here.label}</span>
+      ))}
+      {pkg && (
+        <>
+          <Chevron />
+          <span className="truncate font-mono text-[13.5px] font-medium text-text">{decodeURIComponent(pkg).toUpperCase()}</span>
+        </>
+      )}
+    </nav>
+  );
+}
+
+function Chevron() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden className="shrink-0 text-line-strong">
+      <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
