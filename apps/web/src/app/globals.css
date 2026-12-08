@@ -574,6 +574,30 @@
     stroke: var(--lcd-off);
   }
 
+  /* Section names on the drafting floor under the hero lineup. */
+  .scene-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    pointer-events: none;
+    will-change: transform;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: rgb(243 238 227 / 0.45);
+    white-space: nowrap;
+    transition: color 300ms ease;
+  }
+
+  .scene-label[data-state="pass"] {
+    color: var(--pilot-green);
+  }
+
+  .scene-label[data-state="fault"] {
+    color: #ff6d69;
+  }
+
   /* Callout pinned to the main breaker in the hero scene. */
   /* The leader runs down from the breaker to just below the lineup, then the label. */
   .lineup-callout {
