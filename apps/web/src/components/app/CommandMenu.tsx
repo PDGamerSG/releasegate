@@ -176,7 +176,7 @@ export function CommandMenu({ entries }: { entries: MenuEntry[] }) {
                     onClick={() => go(e)}
                   >
                     {e.tag ? (
-                      <span className="nameplate h-6 w-[4.75rem] shrink-0 justify-center text-[12px]">{e.tag}</span>
+                      <span className="tag h-6 w-[4.75rem] shrink-0 justify-center text-[12px]">{e.tag}</span>
                     ) : (
                       <span className="grid h-6 w-6 shrink-0 place-items-center text-text-3">
                         {e.group === "Documents" ? (

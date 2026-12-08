@@ -239,7 +239,7 @@ export function GraphCanvas({
     n.label === "Project" || n.label === "Package" || n.id === focus || (marked.has(n.id) && (marked.size <= 12 || n.label !== "Document")) || (shown.k > 1.1 && (n.label === "PurchaseOrder" || n.label === "Vendor"));
 
   return (
-    <div ref={frame} className="relative overflow-hidden rounded-xl border border-line bg-surface" style={{ height }}>
+    <div ref={frame} className="relative overflow-hidden card" style={{ height }}>
       <svg
         ref={svg}
         width={width}
@@ -315,9 +315,9 @@ export function GraphCanvas({
                   )}
                   {node.label === "Package" && (
                     <>
-                      <rect x={-plateWidth(node.name) / 2} y={-11} width={plateWidth(node.name)} height={22} rx={3} fill="#17150f" stroke="#3a352c" />
+                      <rect x={-plateWidth(node.name) / 2} y={-11} width={plateWidth(node.name)} height={22} rx={6} fill="var(--surface)" stroke="var(--line-strong)" />
                       {decision && <circle cx={-plateWidth(node.name) / 2 - 8} cy={0} r={4.5} fill={decision.lamp} stroke="var(--surface)" strokeWidth={2} />}
-                      <text textAnchor="middle" dy="0.35em" fontSize={11} fontWeight={600} fill="#f5f1e8" style={{ letterSpacing: "0.01em" }}>
+                      <text textAnchor="middle" dy="0.35em" fontSize={11} fontWeight={600} fill="var(--text)" fontFamily="var(--font-mono)">
                         {node.name}
                       </text>
                     </>

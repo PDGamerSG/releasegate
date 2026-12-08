@@ -146,7 +146,7 @@ export function TryPackage() {
 
   if (!API_URL) {
     return (
-      <p className="rounded-xl border border-line bg-surface p-5 text-[14.5px] text-text-2">
+      <p className="card p-5 text-[14.5px] text-text-2">
         This build has no API address, so package assessments are off. Set <code className="font-mono">NEXT_PUBLIC_RG_API_URL</code>, or run the whole stack with{" "}
         <code className="font-mono">docker compose -f deploy/docker-compose.yml up</code>, or call the MCP tool <code className="font-mono">assess_package</code>.
       </p>
@@ -226,7 +226,7 @@ export function TryPackage() {
 
   return (
     <div className="space-y-8">
-      <form onSubmit={submit} className="grid gap-5 rounded-2xl border border-line bg-surface p-5 md:grid-cols-[repeat(4,minmax(0,1fr))]">
+      <form onSubmit={submit} className="grid gap-5 card p-5 md:grid-cols-[repeat(4,minmax(0,1fr))]">
         <label className="grid gap-1.5 text-[13px] text-text-2">
           Project policy
           <select value={project} onChange={(e) => setProject(e.target.value)} className="h-10 rounded-lg border border-line bg-bg px-3 text-[14px] text-text">
@@ -364,7 +364,7 @@ function AssessmentView({ result, manualNames }: AssessmentRun) {
           <h2 className="type-title mb-3 text-[20px] font-semibold">What holds it, with cited evidence</h2>
           <ul className="space-y-3">
             {open.map((f, i) => (
-              <li key={`${f.rule}-${i}`} className="rounded-xl border border-line bg-surface p-4">
+              <li key={`${f.rule}-${i}`} className="card p-4">
                 <p className="text-[14.5px]">
                   <span className="mr-2 rounded-full px-2 py-0.5 font-mono text-[12px]" style={{ color: RULE_STATUS[f.status].color, background: RULE_STATUS[f.status].tint }}>
                     {f.rule} {RULE_STATUS[f.status].label}
@@ -396,7 +396,7 @@ function AssessmentView({ result, manualNames }: AssessmentRun) {
           <h2 className="type-title mb-3 text-[20px] font-semibold">Who must act</h2>
           <ul className="space-y-2">
             {result.readiness.handoffs.map((h, i) => (
-              <li key={i} className="rounded-xl border border-line bg-surface p-4 text-[14px]">
+              <li key={i} className="card p-4 text-[14px]">
                 <p className="font-medium">{ROLE_LABEL[h.role] ?? h.role}{h.due_date ? ` · due ${h.due_date}` : ""}</p>
                 <p className="mt-1 text-text-2">{h.reason}</p>
                 <p className="mt-1 text-text-2">
@@ -409,7 +409,7 @@ function AssessmentView({ result, manualNames }: AssessmentRun) {
       )}
 
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-line bg-surface p-4 text-[14px]">
+        <div className="card p-4 text-[14px]">
           <h2 className="type-title mb-2 text-[17px] font-semibold">Release window</h2>
           {result.window?.status === "ok" && window?.latest_release ? (
             <p>
@@ -421,7 +421,7 @@ function AssessmentView({ result, manualNames }: AssessmentRun) {
             <p className="text-text-2">{result.window?.summary ?? result.window_error ?? "No window could be computed."}</p>
           )}
         </div>
-        <div className="rounded-xl border border-line bg-surface p-4 text-[14px]">
+        <div className="card p-4 text-[14px]">
           <h2 className="type-title mb-2 text-[17px] font-semibold">Drafted for review (not sent)</h2>
           {drafts.length ? (
             <ul className="space-y-1 text-text-2">
@@ -437,7 +437,7 @@ function AssessmentView({ result, manualNames }: AssessmentRun) {
         </div>
       </div>
 
-      <details className="rounded-xl border border-line bg-surface p-4 text-[13.5px]">
+      <details className="card p-4 text-[13.5px]">
         <summary className="cursor-pointer font-medium">
           Files read ({result.files.length}){result.unknown.length ? `, ${result.unknown.length} not recognised` : ""}
         </summary>

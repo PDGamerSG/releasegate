@@ -235,7 +235,7 @@ export function GraphExplorer({ overlay }: { overlay: Overlay }) {
           {full ? (
             <GraphCanvas graph={graph} selected={selected} onSelect={select} marked={marked} decisions={decisions} cited={cited} />
           ) : (
-            <div className="flex h-[440px] items-center sm:h-[640px] justify-center rounded-xl border border-line bg-surface text-[14px] text-text-3">Projecting the graph…</div>
+            <div className="flex h-[440px] items-center sm:h-[640px] justify-center card text-[14px] text-text-3">Projecting the graph…</div>
           )}
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
             <Legend />
@@ -252,7 +252,7 @@ export function GraphExplorer({ overlay }: { overlay: Overlay }) {
       </div>
 
       {full && (
-        <details className="mt-4 rounded-xl border border-line bg-surface px-4 py-3">
+        <details className="mt-4 card px-4 py-3">
           <summary className="cursor-pointer text-[13px] font-medium text-text-2 hover:text-text">Browse the graph as a list</summary>
           <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {(["Package", "PurchaseOrder", "Vendor", "Person", "Document"] as const).map((label) => {

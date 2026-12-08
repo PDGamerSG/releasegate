@@ -107,7 +107,7 @@ function EventRow({ event, today }: { event: CalendarEvent; today: string }) {
   const what = event.kind === "handoff_due" && event.role ? `${ROLE_LABEL[event.role]} to act${event.sources[0]?.rule ? ` on ${event.sources[0].rule}` : ""}` : KIND_LABEL[event.kind];
 
   return (
-    <li className="rounded-xl border border-line bg-surface">
+    <li className="card">
       <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-left">
         <span className="w-[7.5rem] shrink-0">
           <span className="block text-[15px] font-semibold tabular text-text">{longDate(event.date)}</span>
@@ -160,7 +160,7 @@ export function CalendarAgenda({ calendar }: { calendar: CalendarResult }) {
 
   return (
     <div className="space-y-8">
-      <section aria-label="Add to your calendar" className="flex flex-wrap items-end justify-between gap-4 rounded-xl border border-line bg-surface px-5 py-4">
+      <section aria-label="Add to your calendar" className="flex flex-wrap items-end justify-between gap-4 card px-5 py-4">
         <div className="max-w-[60ch]">
           <h2 className="type-title text-[18px] font-semibold">{calendar.name}</h2>
           <p className="mt-1 text-[13.5px] leading-relaxed text-text-2">
@@ -176,7 +176,7 @@ export function CalendarAgenda({ calendar }: { calendar: CalendarResult }) {
           { label: "Dates in the next 7 days", value: counts.week },
           { label: "Latest release dates already passed", value: counts.closed },
         ].map((s) => (
-          <div key={s.label} className="rounded-xl border border-line bg-surface px-4 py-3">
+          <div key={s.label} className="card px-4 py-3">
             <dt className="text-[12.5px] text-text-2">{s.label}</dt>
             <dd className={cn("type-title mt-1 text-[26px] font-semibold tabular", s.value === 0 && "text-text-3")}>{s.value}</dd>
           </div>

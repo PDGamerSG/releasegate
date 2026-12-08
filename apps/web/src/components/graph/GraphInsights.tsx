@@ -4,7 +4,7 @@ import { list, text, type Graph, type GraphIndex, type GraphNode } from "@/lib/g
 
 function Panel({ id, title, lead, source, children }: { id: string; title: string; lead: string; source: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col rounded-xl border border-line bg-surface p-5">
+    <section aria-labelledby={id} className="flex flex-col card p-5">
       <h2 id={id} className="type-title text-[17px] font-semibold">
         {title}
       </h2>
