@@ -46,7 +46,7 @@ export function ManualEntries({
           const title = entry.kind === "note" ? "Note or email" : "Table";
           const helpId = groupId + "-help-" + entry.id;
           return (
-            <fieldset key={entry.id} className="min-w-0 rounded-xl border border-line bg-surface px-4 pb-4">
+            <fieldset key={entry.id} className="min-w-0 card px-4 pb-4">
               <legend className="px-1 text-[13px] font-medium">{title} {index + 1}</legend>
               <div className="mb-2 flex justify-end">
                 <button

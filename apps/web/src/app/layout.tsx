@@ -35,17 +35,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f0e0c",
+  themeColor: "#f4f4f1",
 };
 
 // Sets the saved theme before first paint, so the page never flashes the wrong one.
-const themeScript = `try{var t=localStorage.getItem("rg-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:"dark"}catch(e){document.documentElement.dataset.theme="dark"}`;
+// Light is the default; the key changed with the light redesign so earlier dark choices reset once.
+const themeScript = `try{var t=localStorage.getItem("rg-theme-2");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:"light"}catch(e){document.documentElement.dataset.theme="light"}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
       className={`${inter.variable} ${newsreader.variable} ${geistMono.variable} h-full`}
     >

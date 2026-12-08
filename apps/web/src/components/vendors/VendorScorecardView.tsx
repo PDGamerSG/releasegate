@@ -64,7 +64,7 @@ function Totals({ cards }: { cards: VendorScorecard[] }) {
         const total = cards.reduce((n, c) => n + countOf(c, s.key), 0);
         const vendors = cards.filter((c) => countOf(c, s.key) > 0).length;
         return (
-          <div key={s.key} className="rounded-xl border border-line bg-surface px-4 py-3">
+          <div key={s.key} className="card px-4 py-3">
             <dt className="text-[12.5px] text-text-2">{s.label}</dt>
             <dd className="mt-1 flex items-baseline gap-2">
               <span className={cn("type-title text-[26px] font-semibold tabular", total === 0 && "text-text-3")}>{total}</span>
@@ -114,7 +114,7 @@ function DocumentRow({ doc, quoteLabel }: { doc: CitedDocument; quoteLabel?: str
 
 function VendorDetail({ card }: { card: VendorScorecard }) {
   return (
-    <section id="vendor-detail" aria-labelledby="vendor-detail-title" className="scroll-mt-6 rounded-xl border border-line bg-surface p-5">
+    <section id="vendor-detail" aria-labelledby="vendor-detail-title" className="scroll-mt-6 card p-5">
       <h2 id="vendor-detail-title" className="type-title text-[20px] font-semibold">
         {card.name}
       </h2>
@@ -191,7 +191,7 @@ export function VendorScorecardView() {
     });
   };
 
-  if (error) return <p className="rounded-xl border border-line bg-surface p-5 text-[14px] text-text-2">{error}</p>;
+  if (error) return <p className="card p-5 text-[14px] text-text-2">{error}</p>;
   if (!data) return <p className="text-[14px] text-text-3">Loading the vendor scorecard…</p>;
 
   const card = data.cards.find((c) => c.vendor_id === selected) ?? null;
@@ -201,7 +201,7 @@ export function VendorScorecardView() {
       <Totals cards={data.cards} />
 
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 2xl:grid-cols-[minmax(0,1fr)_30rem]">
-        <section aria-labelledby="scorecard-title" className="rounded-xl border border-line bg-surface p-5">
+        <section aria-labelledby="scorecard-title" className="card p-5">
           <h2 id="scorecard-title" className="type-title text-[17px] font-semibold">
             Signals by vendor
           </h2>

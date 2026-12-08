@@ -34,7 +34,7 @@ function PackageCard({ pkg }: { pkg: BriefPackage }) {
   const packet = packetFor(pkg.project_id, pkg.package_id);
   const window = pkg.window;
   return (
-    <li className="rounded-xl border border-line bg-surface p-5">
+    <li className="card p-5">
       <div className="flex flex-wrap items-center gap-3">
         <Link href={`/packages/${pkg.package_id}`} className="hover:underline">
           <Nameplate tag={pkg.package_id} />
@@ -101,7 +101,7 @@ export function WeeklyBrief({ snapshot }: { snapshot: BriefSnapshot }) {
 
   return (
     <div className="space-y-6">
-      <section aria-labelledby="brief-week" className="rounded-xl border border-line bg-surface p-5">
+      <section aria-labelledby="brief-week" className="card p-5">
         <div className="flex flex-wrap items-center gap-3">
           <h2 id="brief-week" className="type-title text-[17px] font-semibold">
             Week of {longDate(brief.week_starts)} to {longDate(brief.week_ends)}
@@ -135,7 +135,7 @@ export function WeeklyBrief({ snapshot }: { snapshot: BriefSnapshot }) {
         ))}
       </ul>
 
-      <details className="rounded-xl border border-line bg-surface p-5">
+      <details className="card p-5">
         <summary className="cursor-pointer text-[14px] font-semibold">Email-ready text</summary>
         <pre className="mt-3 overflow-x-auto whitespace-pre-wrap font-mono text-[12.5px] leading-relaxed text-text-2">{text}</pre>
       </details>

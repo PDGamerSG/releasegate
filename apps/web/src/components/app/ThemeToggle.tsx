@@ -11,11 +11,11 @@ function subscribe(onChange: () => void) {
   return () => observer.disconnect();
 }
 
-const read = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
+const read = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 
-/** Switches between drawing paper (light) and switch room (dark), and remembers the choice. */
+/** Switches between the light and dark themes, and remembers the choice. */
 export function ThemeToggle({ className }: { className?: string }) {
-  const theme = useSyncExternalStore(subscribe, read, () => "dark" as Theme);
+  const theme = useSyncExternalStore(subscribe, read, () => "light" as Theme);
   const next: Theme = theme === "dark" ? "light" : "dark";
 
   return (
@@ -24,7 +24,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={() => {
         document.documentElement.dataset.theme = next;
         try {
-          localStorage.setItem("rg-theme", next);
+          localStorage.setItem("rg-theme-2", next);
         } catch {
           // Storage can be unavailable in private windows; the switch still applies.
         }

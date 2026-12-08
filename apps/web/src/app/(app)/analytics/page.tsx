@@ -24,7 +24,7 @@ export const metadata: Metadata = { title: "Analytics" };
 
 function Tile({ label, value, note, tone }: { label: string; value: React.ReactNode; note: React.ReactNode; tone?: string }) {
   return (
-    <div className="rounded-xl border border-line bg-surface px-5 py-4">
+    <div className="card px-5 py-4">
       <p className="text-[13px] text-text-2">{label}</p>
       <p className="mt-2 text-[30px] font-semibold leading-none tracking-[-0.03em] tabular" style={tone ? { color: tone } : undefined}>
         {value}

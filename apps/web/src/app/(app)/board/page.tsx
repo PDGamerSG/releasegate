@@ -24,7 +24,7 @@ export default function BoardPage() {
 
       <BoardView packages={packages} projectId={alpha.project_id} asOf={alpha.as_of} />
 
-      <section aria-labelledby="windows-title" className="mt-14 rounded-xl border border-line bg-surface p-5 md:p-7">
+      <section aria-labelledby="windows-title" className="card mt-6 p-5 md:p-6">
         <SectionTitle
           id="windows-title"
           title="Release windows"

@@ -110,7 +110,7 @@ function Scale({ range }: { range: LeadTimeRange }) {
 function RangeCard({ range }: { range: LeadTimeRange }) {
   const id = `range-${range.package_type}-${range.clock_basis}-${range.week_type}`;
   return (
-    <section aria-labelledby={id} className="rounded-xl border border-line bg-surface">
+    <section aria-labelledby={id} className="card">
       <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-3 px-5 pt-5">
         <div className="min-w-0">
           <h3 id={id} className="type-title text-[20px] font-semibold">
@@ -233,7 +233,7 @@ function Skipped({ skipped }: { skipped: SkippedQuote[] }) {
         Quotes left out
       </h2>
       <p className="mt-1 max-w-[70ch] text-[15px] leading-relaxed text-text-2">A quote with no clear basis is never pooled under a guess. Each one is listed with the reason.</p>
-      <ul className="mt-4 divide-y divide-line rounded-xl border border-line bg-surface px-5">
+      <ul className="mt-4 divide-y divide-line card px-5">
         {skipped.map((s) => (
           <li key={`${s.project_id}-${s.package_id}`} className="space-y-2 py-3.5">
             <p className="text-[14px] text-text">
@@ -274,7 +274,7 @@ export function LeadTimeRanges({ result }: { result: LeadTimeResult }) {
           { label: "Bases with too few quotes", value: tooFew.length },
           { label: "Quotes left out, with the reason", value: skipped.length },
         ].map((s) => (
-          <div key={s.label} className="rounded-xl border border-line bg-surface px-4 py-3">
+          <div key={s.label} className="card px-4 py-3">
             <dt className="text-[12.5px] text-text-2">{s.label}</dt>
             <dd className="type-title mt-1 text-[26px] font-semibold tabular">{s.value}</dd>
           </div>
@@ -292,7 +292,7 @@ export function LeadTimeRanges({ result }: { result: LeadTimeResult }) {
       {tooFew.length > 0 && <TooFew ranges={tooFew} />}
       {skipped.length > 0 && <Skipped skipped={skipped} />}
 
-      <section aria-label="Method" className="rounded-xl border border-line bg-surface px-5 py-4">
+      <section aria-label="Method" className="card px-5 py-4">
         <h2 className="text-[14px] font-semibold text-text">How the numbers are computed</h2>
         <p className="mt-1.5 max-w-[90ch] text-[13.5px] leading-relaxed text-text-2">{result.method}</p>
         <p className="mt-2 text-[12.5px] text-text-3">

@@ -12,7 +12,7 @@ const human = (s: string) => s.replaceAll("_", " ");
 
 function Panel({ title, keyPath, children, className }: { title: string; keyPath: string; children: React.ReactNode; className?: string }) {
   return (
-    <section className={cn("rounded-xl border border-line bg-surface p-5", className)} aria-label={title}>
+    <section className={cn("card p-5", className)} aria-label={title}>
       <div className="mb-4 flex items-baseline justify-between gap-3">
         <h3 className="text-[16px] font-semibold">{title}</h3>
         <code className="font-mono text-[11px] text-text-3">{keyPath}</code>
@@ -84,7 +84,7 @@ export default function PolicyPage() {
             </span>
           }
         />
-        <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+        <div className="overflow-x-auto card">
           <table className="w-full min-w-[860px] text-left text-[14px]">
             <caption className="sr-only">Approval authority for Project Alpha</caption>
             <thead>

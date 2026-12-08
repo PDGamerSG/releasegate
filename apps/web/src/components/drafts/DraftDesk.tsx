@@ -103,7 +103,7 @@ export function DraftDesk({ packages, initial }: { packages: DeskPackage[]; init
           const set = sets.find((s) => s.package_id === pkg.tag);
           const drafts = set ? draftsOf(set) : [];
           return (
-            <section key={pkg.tag} className="rounded-xl border border-line bg-surface">
+            <section key={pkg.tag} className="card">
               <header className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3">
                 <Nameplate tag={pkg.tag} size="sm" />
                 <DecisionBadge decision={pkg.decision} size="sm" />
@@ -198,7 +198,7 @@ function DraftEditor({
   }
 
   return (
-    <article id="draft-editor" className="min-w-0 scroll-mt-20 rounded-xl border border-line bg-surface" aria-labelledby="draft-title">
+    <article id="draft-editor" className="min-w-0 scroll-mt-20 card" aria-labelledby="draft-title">
       <div className="border-b border-line px-5 py-4 md:px-6">
         <p className="inline-flex items-center gap-2 rounded-md border border-line-strong px-2.5 py-1 text-[12px] font-semibold uppercase tracking-wide text-text-2">
           Draft · not sent

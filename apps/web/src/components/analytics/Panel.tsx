@@ -22,7 +22,7 @@ export function Panel({
   children: ReactNode;
 }) {
   return (
-    <section aria-labelledby={id} className={cn("flex flex-col rounded-xl border border-line bg-surface p-5 md:p-6", className)}>
+    <section aria-labelledby={id} className={cn("flex flex-col card p-5 md:p-6", className)}>
       <h2 id={id} className="type-title text-[18px] font-semibold">
         {title}
       </h2>

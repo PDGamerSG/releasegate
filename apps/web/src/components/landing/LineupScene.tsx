@@ -6,8 +6,8 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   AccumulativeShadows,
   Environment,
+  Grid,
   Lightformer,
-  MeshReflectorMaterial,
   PerformanceMonitor,
   RandomizedLight,
   useGLTF,
@@ -23,6 +23,10 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
   green as it is checked. At the main the scan stops: the main breaker's trip unit shows
   3200 A against the 4000 A on PO Rev 3, the red lamp lights and the main bus behind the
   open auxiliary door glows red.
+
+  It is drawn as a scale model on a drafting floor: warm white clay with ink edge lines,
+  dark breakers and trim, a grid underfoot and a baseline naming each section, so the hero
+  reads as the drawing the reviewer checked rather than as a product shot.
 */
 
 const MODEL_URL = "/models/swgr-a.glb";
@@ -31,11 +35,24 @@ const BG = "#0f0e0c";
 const GREEN = new THREE.Color("#3fcf8e");
 const RED = new THREE.Color("#ff4a43");
 const AMBER = new THREE.Color("#f2a93b");
-const LENS_OFF = new THREE.Color("#1f1c17");
+const LENS_OFF = new THREE.Color("#2a2620");
+const INK = "#17150f";
 
 // Lineup geometry in scene units (metres), from the Blender script.
 const HALF_WIDTH = 1.956; // the lineup spans x = -1.956 .. 1.956, main at +x
 const FRONT_Z = 0.762;
+const IN = 0.0254;
+/** Sections left to right with their widths, as in scripts/blender/switchgear.py. */
+const SECTIONS: [string, number][] = [
+  ["AUX", 22 * IN],
+  ["F4", 22 * IN],
+  ["F3", 22 * IN],
+  ["F2", 22 * IN],
+  ["F1", 22 * IN],
+  ["MAIN", 44 * IN],
+];
+/** The baseline in front of the lineup that names each section. */
+const BASELINE_Z = FRONT_Z + 0.42;
 
 const CAMERA_START = new THREE.Vector3(5.5, 2.05, 7.5);
 const CAMERA_END = new THREE.Vector3(3.0, 1.5, 3.6);
@@ -166,17 +183,21 @@ function buildRig(scene: THREE.Group, trip: TripDisplay, meter: THREE.Texture): 
     m.castShadow = true;
     m.receiveShadow = true;
     root.add(m);
+    if (INKED.has(mat.name)) root.add(inkEdges(merged));
   }
 
   // The auxiliary door keeps its hierarchy so the page can swing it on its hinge.
   if (door) {
     door.removeFromParent();
+    const inked: THREE.Mesh[] = [];
     door.traverse((o) => {
       if (o instanceof THREE.Mesh) {
+        if (INKED.has((o.material as THREE.Material).name)) inked.push(o);
         o.material = tuneMaterial(o.material as THREE.MeshStandardMaterial);
         o.castShadow = true;
       }
     });
+    for (const o of inked) o.add(inkEdges(o.geometry));
     root.add(door);
   }
 
@@ -221,6 +242,16 @@ function buildRig(scene: THREE.Group, trip: TripDisplay, meter: THREE.Texture): 
   return { root, lamps, mainRed, mainAmber, bus, door, trip, anchor };
 }
 
+/** Materials whose creases are drawn as ink lines, like a line drawing laid over the model. */
+const INKED = new Set(["PaintANSI61", "BaseChannel"]);
+const inkLine = new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0.7 });
+
+function inkEdges(geometry: THREE.BufferGeometry): THREE.LineSegments {
+  const lines = new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 40), inkLine);
+  lines.renderOrder = 1;
+  return lines;
+}
+
 const tuned = new Map<THREE.Material, THREE.Material>();
 
 /** Adjusts the exported materials for the studio lighting, once per material. */
@@ -230,20 +261,31 @@ function tuneMaterial(mat: THREE.MeshStandardMaterial): THREE.Material {
   let out: THREE.Material = mat;
   switch (mat.name) {
     case "PaintANSI61": {
-      // Powder coat: a dielectric base with a soft satin sheen.
+      // Model clay: warm white, matte, with a faint sheen so the doors still read.
       out = new THREE.MeshPhysicalMaterial({
         name: mat.name,
-        color: "#aeb3b6",
-        roughness: 0.46,
+        color: "#ece5d6",
+        roughness: 0.72,
         metalness: 0,
-        clearcoat: 0.35,
-        clearcoatRoughness: 0.42,
-        envMapIntensity: 1.05,
+        clearcoat: 0.12,
+        clearcoatRoughness: 0.6,
+        envMapIntensity: 0.9,
       });
       break;
     }
     case "PaintInterior":
-      mat.color.set("#6f7579");
+      mat.color.set("#a69d8c");
+      break;
+    case "BaseChannel":
+      mat.color.set("#1c1a16");
+      mat.metalness = 0;
+      break;
+    case "WarningOrange":
+    case "FloorTape":
+      mat.color.set("#e8592a");
+      break;
+    case "Zinc":
+      mat.color.set("#8f877a");
       break;
     case "Display":
       mat.emissiveIntensity = 1.4;
@@ -349,12 +391,34 @@ function Lineup({ progress, reduced, placeCallout, shift, onReady }: SceneProps)
   const scan = useRef<THREE.Mesh>(null);
   const scanMat = useRef<THREE.MeshBasicMaterial>(null);
   const start = useRef<number | null>(null);
+  const labels = useRef<HTMLSpanElement[]>([]);
+  const baseline = useMemo(() => baselineGeometry(), []);
   const size = useThree((s) => s.size);
   const get = useThree((s) => s.get);
 
   useEffect(() => {
     onReady?.();
   }, [onReady]);
+
+  // Section names are plain DOM over the canvas, placed each frame, so they stay crisp text.
+  useEffect(() => {
+    const host = get().gl.domElement.parentElement;
+    if (!host) return;
+    const els = SECTION_MARKS.labels.map((m) => {
+      const el = document.createElement("span");
+      el.className = "scene-label";
+      el.textContent = m.name;
+      el.dataset.state = "idle";
+      el.setAttribute("aria-hidden", "true");
+      host.appendChild(el);
+      return el;
+    });
+    labels.current = els;
+    return () => {
+      els.forEach((el) => el.remove());
+      labels.current = [];
+    };
+  }, [get]);
 
   // Push the lineup into the right-hand part of the frame on wide screens, and hold the
   // horizontal field of view so the lineup takes the same share of the width at any aspect.
@@ -396,6 +460,17 @@ function Lineup({ progress, reduced, placeCallout, shift, onReady }: SceneProps)
     }
     for (const l of rig.mainRed) setLamp(l, fault * pulse, 7);
     if (rig.mainAmber) setLamp(rig.mainAmber, smooth((t - 2.5) / 0.3) * (1 - fault), 5);
+
+    // The baseline labels follow the scan: checked sections turn green, the failed main red.
+    SECTION_MARKS.labels.forEach((m, i) => {
+      const el = labels.current[i];
+      if (!el) return;
+      const passAt = 0.6 + (i / (SECTIONS.length - 1)) * 2.0;
+      const next = m.name === "MAIN" ? (fault > 0.5 ? "fault" : "idle") : t > passAt ? "pass" : "idle";
+      if (el.dataset.state !== next) el.dataset.state = next;
+      const q = scratch.v.set(m.x, 0.004, BASELINE_Z + 0.2).project(state.camera);
+      el.style.transform = `translate3d(${((q.x * 0.5 + 0.5) * state.size.width).toFixed(1)}px, ${((-q.y * 0.5 + 0.5) * state.size.height).toFixed(1)}px, 0) translate(-50%, -50%)`;
+    });
     rig.bus.emissiveIntensity = fault * 0.35 * pulse;
     rig.trip.draw(fault, Math.floor(now * 1.6) % 2 === 0 || reduced);
     if (redLight.current) redLight.current.intensity = fault * 0.9 * pulse;
@@ -431,7 +506,11 @@ function Lineup({ progress, reduced, placeCallout, shift, onReady }: SceneProps)
       {/* Red spill from the failed main, and from the bus behind the open door. */}
       <pointLight ref={redLight} position={[1.2, 1.55, FRONT_Z + 0.25]} color="#ff3b30" intensity={0} distance={1.1} decay={2} />
       <pointLight ref={busLight} position={[-1.7, 1.65, 0.1]} color="#ff3b30" intensity={0} distance={0.9} decay={2} />
-      {/* The scan: a thin sheet of stamp-blue light. */}
+      {/* The baseline under the lineup; the section names are DOM labels placed on it. */}
+      <lineSegments geometry={baseline}>
+        <lineBasicMaterial color="#8a8274" transparent opacity={0.65} />
+      </lineSegments>
+      {/* The scan: a thin sheet of signal-orange light. */}
       <mesh ref={scan} position={[0, 1.2, 0.2]} rotation={[0, Math.PI / 2, 0]}>
         <planeGeometry args={[1.9, 2.7]} />
         <meshBasicMaterial ref={scanMat} color="#ff7a45" transparent opacity={0} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
@@ -455,31 +534,59 @@ function KeyLight() {
   );
 }
 
+/** A matte drafting floor with a fine grid that fades into the dark. */
 function Floor() {
   return (
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.001, 0]} receiveShadow>
-      <planeGeometry args={[60, 60]} />
-      <MeshReflectorMaterial
-        resolution={1024}
-        blur={[420, 120]}
-        mixBlur={1}
-        mixStrength={2.2}
-        mixContrast={1}
-        mirror={0}
-        depthScale={0.6}
-        minDepthThreshold={0.4}
-        maxDepthThreshold={1.3}
-        color="#1b1915"
-        metalness={0.35}
-        roughness={0.85}
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.002, 0]} receiveShadow>
+        <planeGeometry args={[60, 60]} />
+        <meshStandardMaterial color="#14120f" roughness={0.95} metalness={0} />
+      </mesh>
+      <Grid
+        position={[0, 0.001, 0]}
+        args={[40, 40]}
+        cellSize={0.25}
+        cellThickness={0.6}
+        cellColor="#2c2821"
+        sectionSize={1}
+        sectionThickness={1}
+        sectionColor="#4a4336"
+        fadeDistance={16}
+        fadeStrength={1.6}
+        infiniteGrid
       />
-    </mesh>
+    </group>
   );
+}
+
+/** Where each section's label sits, and where the ticks between sections fall. */
+const SECTION_MARKS = (() => {
+  let x = -HALF_WIDTH;
+  const labels: { name: string; x: number }[] = [];
+  const ticks: number[] = [x];
+  for (const [name, w] of SECTIONS) {
+    labels.push({ name, x: x + w / 2 });
+    x += w;
+    ticks.push(x);
+  }
+  return { labels, ticks };
+})();
+
+/** The baseline under the lineup: a ruled line with a tick at each section joint. */
+function baselineGeometry(): THREE.BufferGeometry {
+  const y = 0.004;
+  const pts: number[] = [-HALF_WIDTH - 0.25, y, BASELINE_Z, HALF_WIDTH + 0.25, y, BASELINE_Z];
+  for (const x of SECTION_MARKS.ticks) pts.push(x, y, BASELINE_Z - 0.07, x, y, BASELINE_Z + 0.07);
+  // Leaders from the baseline back to the front of the base at each end.
+  for (const x of [-HALF_WIDTH, HALF_WIDTH]) pts.push(x, y, FRONT_Z + 0.05, x, y, BASELINE_Z - 0.07);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+  return g;
 }
 
 function Studio() {
   return (
-    <Environment resolution={256} frames={1} background={false} environmentIntensity={0.38}>
+    <Environment resolution={256} frames={1} background={false} environmentIntensity={0.42}>
       {/* Overhead softbox, a warm key from the right, a cool rim from the left. */}
       <Lightformer form="rect" intensity={2.2} position={[0, 6, 3]} scale={[12, 3, 1]} target={[0, 0, 0]} />
       <Lightformer form="rect" intensity={3} position={[7, 2.5, 5]} scale={[2.5, 7, 1]} color="#fff4e6" target={[0, 1, 0]} />

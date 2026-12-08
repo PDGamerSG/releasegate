@@ -38,7 +38,7 @@ export default function PriorityPage() {
         <h2 id="ranking-title" className="sr-only">
           Ranking
         </h2>
-        <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+        <div className="overflow-x-auto card">
           <table className="w-full min-w-[1080px] text-left text-[14px]">
             <caption className="sr-only">Packages in priority order with the keys that ranked them</caption>
             <thead>
@@ -120,7 +120,7 @@ export default function PriorityPage() {
         </p>
       </section>
 
-      <section aria-labelledby="calendar-title" className="rounded-xl border border-line bg-surface p-5 md:p-7">
+      <section aria-labelledby="calendar-title" className="card p-5 md:p-7">
         <SectionTitle id="calendar-title" title="Next six weeks" lead="Each line runs from today to the latest safe release date. The diamond is when the next action is due." />
         <div className="overflow-x-auto">
           <div className="min-w-[720px]">

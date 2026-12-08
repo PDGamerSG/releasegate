@@ -23,7 +23,7 @@ export function EvidenceRegister({ entries }: { entries: EvidenceRegisterEntry[]
 
   return (
     <section aria-label="Project evidence" className="space-y-4">
-      <div className="grid gap-4 rounded-xl border border-line bg-surface p-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] md:p-5">
+      <div className="grid gap-4 card p-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] md:p-5">
         <label className="text-[13px] font-medium text-text-2">
           Search evidence
           <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="e.g. 4000AF or R5" className={control} />
@@ -73,7 +73,7 @@ function DocumentRow({ entry }: { entry: EvidenceRegisterEntry }) {
   const tags = [...new Set(entry.references.map(({ tag }) => tag))];
   return (
     <li>
-      <details className="group rounded-xl border border-line bg-surface">
+      <details className="group card">
         <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-4 gap-y-2 rounded-xl px-4 py-3.5 transition-colors hover:bg-surface-2/60 md:px-5 [&::-webkit-details-marker]:hidden">
           <span className="grid h-9 min-w-12 shrink-0 place-items-center rounded-md border border-line bg-bg px-2 font-mono text-[11px] text-text-2">
             {entry.kind === "sheet" ? "XLSX" : DOCUMENT_KIND[entry.kind]}

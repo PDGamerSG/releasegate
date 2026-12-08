@@ -35,7 +35,7 @@ export function ReviewQueue({ items, asOf }: { items: QueueItem[]; asOf: string 
 
   return (
     <div>
-      <div className="mb-6 rounded-xl border border-line bg-surface p-4 md:p-5">
+      <div className="mb-6 card p-4 md:p-5">
         <div className="flex flex-wrap items-end gap-4">
           <label className="min-w-0 flex-1 text-[13px] font-medium text-text-2 sm:flex-none">
             Owner role
@@ -92,7 +92,7 @@ export function ReviewQueue({ items, asOf }: { items: QueueItem[]; asOf: string 
           const left = h.due_date ? daysBetween(asOf, h.due_date) : null;
           const urgent = left !== null && left <= 2;
           return (
-            <li key={tag} className="grid overflow-hidden rounded-xl border border-line bg-surface md:grid-cols-[11rem_1fr]">
+            <li key={tag} className="grid overflow-hidden card md:grid-cols-[11rem_1fr]">
               <div className={cn("flex flex-row items-baseline justify-between gap-3 border-b border-line p-5 md:flex-col md:justify-start md:border-b-0 md:border-r", urgent && "bg-[var(--st-blocked-bg)]")}>
                 <div>
                   <p className="text-[12px] text-text-3">Due</p>

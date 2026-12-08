@@ -44,16 +44,7 @@ export function PackageHeader({ pkg: p }: { pkg: PackageView }) {
   ];
 
   return (
-    <header className="mb-10">
-      <nav aria-label="Breadcrumb" className="mb-5 text-[13px] text-text-3">
-        <Link href="/board" className="hover:text-text">
-          Release board
-        </Link>
-        <span className="px-2" aria-hidden>
-          /
-        </span>
-        <span className="text-text-2">{p.tag}</span>
-      </nav>
+    <header className="mb-8">
 
       <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]">
         <div>
@@ -115,7 +106,7 @@ export function HandoffPanel({ pkg: p, asOf }: { pkg: PackageView; asOf: string 
   const left = h.due_date ? daysBetween(asOf, h.due_date) : null;
 
   return (
-    <section aria-labelledby="handoff-title" className="mb-12 rounded-xl border border-line bg-surface">
+    <section aria-labelledby="handoff-title" className="mb-12 card">
       <div className="grid gap-6 p-5 md:grid-cols-[14rem_1fr] md:p-6">
         <div>
           <p className="text-[12px] text-text-3">Who must act</p>
@@ -175,7 +166,7 @@ export function WindowPanel({ pkg: p, asOf }: { pkg: PackageView; asOf: string }
   return (
     <section aria-labelledby="window-title" id="window" className="mb-12 scroll-mt-28">
       <SectionTitle id="window-title" title="Release window" lead={p.window.summary} aside={<span className="text-[12px] text-text-3">compute_release_window, SPEC §7.1</span>} />
-      <div className="rounded-xl border border-line bg-surface p-5 md:p-6">
+      <div className="card p-5 md:p-6">
         <WindowRuler result={w} asOf={asOf} tone="light" />
         <dl className="mt-6 grid gap-x-8 gap-y-3 border-t border-line pt-5 text-[14px] sm:grid-cols-2 lg:grid-cols-3">
           {facts.map(([k, v]) => (
@@ -227,7 +218,7 @@ export function ConfigDiff({ pkg: p }: { pkg: PackageView }) {
   return (
     <section aria-labelledby="config-title" id="configuration" className="mb-12 scroll-mt-28">
       <SectionTitle id="config-title" title="Configuration" lead={lead} aside={<span className="text-[12px] text-text-3">match_configuration</span>} />
-      <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+      <div className="overflow-x-auto card">
         <table className="w-full min-w-[760px] text-left text-[14px]">
           <caption className="sr-only">Controlling PO against the approved submittal, attribute by attribute</caption>
           <thead>
