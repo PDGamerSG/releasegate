@@ -89,13 +89,13 @@ export function DocumentPage({ doc, page, marks = [], frame, fill = 0.82, maxZoo
               }}
             >
               {m.label && (
-                <span className="absolute -top-[1.6em] left-0 whitespace-nowrap rounded-sm bg-[#15191c] px-1.5 py-0.5 text-[10px] font-medium text-white">{m.label}</span>
+                <span className="absolute -top-[1.6em] left-0 whitespace-nowrap rounded-sm bg-[#17150f] px-1.5 py-0.5 text-[10px] font-medium text-white">{m.label}</span>
               )}
             </span>
           ))}
         </div>
       ) : (
-        <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-[#4a5257]">
+        <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-[#57524a]">
           Page {page} of {doc.file} is not rendered in this preview. The quote and its location are listed with the finding.
         </div>
       )}

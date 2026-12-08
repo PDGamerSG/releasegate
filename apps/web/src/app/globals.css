@@ -3,19 +3,22 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
-  ReleaseGate tokens.
-  The palette comes from the equipment itself: switch-room graphite, ANSI 61 enclosure
-  gray, drawing paper, the reviewer's stamp ink, and the four pilot-light colors that
-  carry release status.
+  ReleaseGate tokens: the drawing office.
+  Warm vellum paper and carbon ink, the way submittals and purchase orders look on a
+  reviewer's desk; one safety-orange signal, the color of the barrier-gate arm; and the
+  four pilot-light colors that carry release status, warmed to sit on paper.
 */
-:root {
-  --switchroom: #1c2024;
-  --enclosure: #262b30;
-  --enclosure-2: #30363c;
-  --ansi61: #a9aeb1;
-  --paper: #eef0ee;
-  --paper-2: #e3e6e4;
-  --stamp: #3346d8;
+:root,
+[data-theme="light"] {
+  --switchroom: #0f0e0c;
+  --enclosure: #1a1814;
+  --enclosure-2: #24211b;
+  --ansi61: #a39c8f;
+  --paper: #f3eee3;
+  --paper-2: #e8e1d2;
+  --vellum: #faf7f0;
+  --ink: #17150f;
+  --stamp: #e8592a;
   --copper: #c4875c;
 
   --pilot-green: #3fcf8e;
@@ -23,35 +26,29 @@
   --pilot-amber: #f2a93b;
   --pilot-sky: #6cb8f5;
 
-  /* Light theme: drawing paper. */
+  /* Light theme: vellum. */
   --bg: var(--paper);
-  --surface: #f8f9f8;
+  --surface: var(--vellum);
   --surface-2: var(--paper-2);
-  --line: #cdd2d0;
-  --line-strong: #9da4a2;
-  --text: #15191c;
-  --text-2: #4a5257;
-  --text-3: #6d757a;
-  --accent: var(--stamp);
-  --accent-text: #2b3cc0;
-  --highlight: rgb(255 214 64 / 0.38);
+  --line: #d9d1c0;
+  --line-strong: #aaa190;
+  --text: var(--ink);
+  --text-2: #57524a;
+  --text-3: #7a7468;
+  --accent: #d24a1c;
+  --accent-text: #b23d14;
+  --highlight: rgb(255 196 64 / 0.4);
   --highlight-line: #d39b00;
 
-  --st-ready: #13794a;
-  --st-partial: #1b64a6;
-  --st-blocked: #c0302d;
-  --st-human: #9a5a00;
-  --st-ready-bg: rgb(63 207 142 / 0.14);
-  --st-partial-bg: rgb(108 184 245 / 0.16);
-  --st-blocked-bg: rgb(240 82 79 / 0.12);
-  --st-human-bg: rgb(242 169 59 / 0.16);
+  --st-ready: #1f7a4a;
+  --st-partial: #1f62a3;
+  --st-blocked: #c52f2b;
+  --st-human: #95560a;
+  --st-ready-bg: rgb(63 207 142 / 0.16);
+  --st-partial-bg: rgb(108 184 245 / 0.18);
+  --st-blocked-bg: rgb(240 82 79 / 0.13);
+  --st-human-bg: rgb(242 169 59 / 0.2);
 
-  --ann-face: linear-gradient(180deg, #fbfcfb 0%, #eef0ef 100%);
-  --ann-edge: #cdd2d0;
-  --ann-ink: #15191c;
-  --ann-lit-mix: 14%;
-  --ann-glow-mix: 22%;
-  --ann-ink-mix: 55%;
 
   /* Chart series: fixed categorical order, checked for colour-vision separation. */
   --series-1: #257de0;
@@ -59,7 +56,13 @@
   --series-3: #00b894;
   --series-4: #f2a600;
   --series-5: #ee7fac;
-  --grid: #e1e5e3;
+  --grid: #e6dfd0;
+
+  /* Film grain for dark grounds, as an SVG turbulence tile. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* Speckled ink for stamps: mostly solid, with the small gaps a real stamp leaves. */
+  --stamp-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
 
   color-scheme: light;
 }
@@ -68,13 +71,13 @@
   --bg: var(--switchroom);
   --surface: var(--enclosure);
   --surface-2: var(--enclosure-2);
-  --line: #3a4147;
-  --line-strong: #59626a;
-  --text: #eef0ee;
-  --text-2: #b8bec1;
-  --text-3: #8b9398;
-  --accent: #7d8cff;
-  --accent-text: #9aa6ff;
+  --line: #2e2a23;
+  --line-strong: #4d473c;
+  --text: var(--paper);
+  --text-2: #c4bdb0;
+  --text-3: #928b7e;
+  --accent: #ff7a45;
+  --accent-text: #ff9466;
   --highlight: rgb(255 214 64 / 0.3);
   --highlight-line: #ffd640;
 
@@ -87,19 +90,13 @@
   --st-blocked-bg: rgb(240 82 79 / 0.14);
   --st-human-bg: rgb(242 169 59 / 0.13);
 
-  --ann-face: linear-gradient(180deg, #252a2e 0%, #1b1f22 100%);
-  --ann-edge: rgb(255 255 255 / 0.07);
-  --ann-ink: #ffffff;
-  --ann-lit-mix: 24%;
-  --ann-glow-mix: 38%;
-  --ann-ink-mix: 70%;
 
   --series-1: #338ced;
   --series-2: #e76624;
   --series-3: #00a888;
   --series-4: #d28e05;
   --series-5: #e24d8b;
-  --grid: #343b41;
+  --grid: #2f2b24;
 
   color-scheme: dark;
 }
@@ -107,6 +104,7 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -123,6 +121,8 @@
   --color-enclosure-2: var(--enclosure-2);
   --color-ansi61: var(--ansi61);
   --color-paper: var(--paper);
+  --color-vellum: var(--vellum);
+  --color-ink: var(--ink);
   --color-stamp: var(--stamp);
   --color-copper: var(--copper);
   --color-pilot-green: var(--pilot-green);
@@ -139,6 +139,11 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   html {
     background: var(--bg);
     color: var(--text);
@@ -159,7 +164,7 @@
 
   ::selection {
     background: var(--stamp);
-    color: #fff;
+    color: var(--ink);
   }
 
   :focus-visible {
@@ -174,18 +179,33 @@
 }
 
 @layer components {
-  /* Headlines: tight, set solid, one weight. */
+  /* Headlines: the serif display cut, set solid, one weight. */
   .type-display {
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1.02;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    letter-spacing: -0.025em;
+    line-height: 1;
     text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  /* Big serif numerals for counts and ranks. */
+  .type-figure {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
   }
 
   /* Section and panel titles. */
   .type-title {
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.015em;
   }
 
   /* Supporting copy under a headline: larger, quieter, set a touch tight. */
@@ -210,8 +230,8 @@
     display: inline-flex;
     align-items: center;
     border-radius: 3px;
-    background: linear-gradient(180deg, #23272b 0%, #0f1113 100%);
-    color: #f2f3f1;
+    background: linear-gradient(180deg, #26231d 0%, #0f0e0c 100%);
+    color: #f5f1e8;
     font-weight: 600;
     letter-spacing: 0.01em;
     box-shadow:
@@ -227,6 +247,98 @@
   .evidence-mark {
     background: var(--highlight);
     box-shadow: inset 0 -2px 0 var(--highlight-line);
+  }
+
+  /* Film grain over a dark ground. The section sets position and isolation. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: var(--grain);
+    background-size: 160px 160px;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  /* Column rails: hairlines on the quarter columns of the container, as on a drawing sheet. */
+  .rails {
+    --rail: rgb(255 244 228 / 0.055);
+    position: relative;
+  }
+
+  .rails::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: linear-gradient(to right, var(--rail) 1px, transparent 1px);
+    background-size: 25% 100%;
+    border-right: 1px solid var(--rail);
+    pointer-events: none;
+  }
+
+  .rails-ink {
+    --rail: rgb(23 21 15 / 0.07);
+  }
+
+  @media (max-width: 767px) {
+    .rails::before {
+      display: none;
+    }
+  }
+
+  /* A reviewer's rubber stamp. Set --ink-c to the decision color. Real stamps are set in
+     inked capitals, so this label is the one place the page uses them. */
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.42em 0.75em 0.36em;
+    border: 2px solid var(--ink-c);
+    border-radius: 5px;
+    outline: 1px solid var(--ink-c);
+    outline-offset: 2px;
+    color: var(--ink-c);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    rotate: var(--tilt, -3deg);
+    -webkit-mask-image: var(--stamp-mask);
+    mask-image: var(--stamp-mask);
+    -webkit-mask-size: 120px 120px;
+    mask-size: 120px 120px;
+  }
+
+  /* The release ledger: one hairline row per package. */
+  .ledger-row {
+    position: relative;
+    transition: background-color 200ms ease;
+  }
+
+  .ledger-row .ledger-arrow {
+    transition: transform 260ms var(--ease-gate), opacity 200ms ease;
+    opacity: 0.35;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ledger-row:hover {
+      background-color: color-mix(in oklab, currentColor 5%, transparent);
+    }
+
+    .ledger-row:hover .ledger-arrow {
+      transform: translateX(4px);
+      opacity: 1;
+    }
+  }
+
+  .ledger-row:focus-visible {
+    outline-offset: -2px;
   }
 
   /* A panel pilot lamp. Set --lamp to its color. */
@@ -286,14 +398,30 @@
   }
 
   .btn-primary {
-    background: #fff;
-    color: #000;
+    background: var(--paper);
+    color: var(--ink);
   }
 
   .btn-secondary {
-    background: rgb(255 255 255 / 0.1);
-    color: #fff;
+    background: rgb(255 248 236 / 0.1);
+    color: var(--paper);
     backdrop-filter: blur(8px);
+  }
+
+  /* The one signal button: safety orange, like the gate arm. */
+  .btn-signal {
+    background: var(--stamp);
+    color: var(--ink);
+  }
+
+  /* Ink on paper, for light sections. */
+  .btn-ink {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn-outline {
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, currentColor 28%, transparent);
   }
 
   .btn-arrow {
@@ -306,7 +434,19 @@
     }
 
     .btn-secondary:hover {
-      background: rgb(255 255 255 / 0.16);
+      background: rgb(255 248 236 / 0.16);
+    }
+
+    .btn-signal:hover {
+      background: color-mix(in oklab, var(--stamp) 86%, white);
+    }
+
+    .btn-ink:hover {
+      background: color-mix(in oklab, var(--ink) 84%, white);
+    }
+
+    .btn-outline:hover {
+      box-shadow: inset 0 0 0 1px currentColor;
     }
 
     .btn:hover .btn-arrow {
@@ -316,7 +456,7 @@
 
   /* Quiet text links, as in a navigation bar: gray until pointed at. */
   .link-quiet {
-    color: #999;
+    color: #9a9384;
     font-weight: 500;
     letter-spacing: -0.01em;
     transition: color 150ms ease;
@@ -324,77 +464,7 @@
 
   .link-quiet:hover,
   .link-quiet:focus-visible {
-    color: #fff;
-  }
-
-  /* An annunciator window: an engraved legend that lights from behind in its status color. */
-  .annunciator {
-    --lamp: #8b9398;
-    position: relative;
-    display: grid;
-    align-content: space-between;
-    gap: 14px;
-    min-height: 88px;
-    padding: 12px 14px 11px;
-    border-radius: 7px;
-    border: 1px solid var(--ann-edge);
-    background: var(--ann-face);
-    color: var(--text-3);
-    text-align: left;
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.06),
-      inset 0 -12px 20px rgb(0 0 0 / 0.12),
-      0 1px 2px rgb(0 0 0 / 0.2);
-    transition:
-      transform 160ms var(--ease-gate),
-      border-color 300ms ease,
-      color 300ms ease,
-      box-shadow 300ms ease;
-  }
-
-  .annunciator[data-lit="true"] {
-    border-color: color-mix(in oklab, var(--lamp) 50%, transparent);
-    background:
-      radial-gradient(120% 130% at 50% -10%, color-mix(in oklab, var(--lamp) var(--ann-glow-mix), transparent) 0%, transparent 70%),
-      color-mix(in oklab, var(--lamp) var(--ann-lit-mix), var(--surface));
-    color: color-mix(in oklab, var(--lamp) var(--ann-ink-mix), var(--ann-ink));
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.14),
-      0 1px 2px rgb(0 0 0 / 0.25),
-      0 10px 28px -14px color-mix(in oklab, var(--lamp) 70%, transparent);
-  }
-
-  button.annunciator {
-    cursor: pointer;
-  }
-
-  button.annunciator:active {
-    transform: scale(0.98);
-  }
-
-  button.annunciator[aria-pressed="true"] {
-    outline: 2px solid var(--text);
-    outline-offset: 2px;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    button.annunciator[data-lit="false"]:hover {
-      border-color: var(--line-strong);
-      color: var(--text-2);
-    }
-  }
-
-  .annunciator-count {
-    font-family: var(--font-mono);
-    font-size: 30px;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .annunciator[data-lit="true"] .annunciator-count {
-    text-shadow: 0 0 18px color-mix(in oklab, var(--lamp) 60%, transparent);
+    color: var(--paper);
   }
 
   /* The barrier gate in the closing call to action: closed and red until the button is armed. */
@@ -504,49 +574,6 @@
     stroke: var(--lcd-off);
   }
 
-  /* Split-flap board characters. */
-  .flap-row {
-    display: inline-flex;
-    gap: 2px;
-  }
-
-  .flap-cell,
-  .flap-space {
-    display: inline-grid;
-    place-items: center;
-    width: 0.92em;
-    height: 1.42em;
-    font-family: var(--font-mono);
-    font-size: 16px;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .flap-cell {
-    position: relative;
-    border-radius: 3px;
-    background: linear-gradient(180deg, #2f353a 0 49%, #15181b 49% 51%, #2a3035 51% 100%);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.07),
-      0 1px 2px rgb(0 0 0 / 0.5);
-    transform-origin: 50% 50%;
-  }
-
-  .flap-cell.is-flipping {
-    animation: flap 110ms cubic-bezier(0.3, 0, 0.6, 1);
-  }
-
-  @keyframes flap {
-    0% {
-      transform: perspective(160px) rotateX(-70deg);
-      filter: brightness(0.6);
-    }
-    100% {
-      transform: perspective(160px) rotateX(0);
-      filter: brightness(1);
-    }
-  }
-
   /* Callout pinned to the main breaker in the hero scene. */
   /* The leader runs down from the breaker to just below the lineup, then the label. */
   .lineup-callout {
@@ -591,10 +618,10 @@
     padding: 10px 12px 11px;
     border-radius: 8px;
     border: 1px solid rgb(255 255 255 / 0.1);
-    background: rgb(16 18 20 / 0.72);
+    background: rgb(17 16 13 / 0.72);
     backdrop-filter: blur(12px) saturate(140%);
     box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.8);
-    color: #9aa2a6;
+    color: #a39c8f;
     font-size: 12.5px;
     line-height: 1.4;
     white-space: nowrap;
@@ -602,14 +629,14 @@
 
   .lineup-callout-title {
     margin-bottom: 2px;
-    color: #eef0ee;
+    color: #f3eee3;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
 
   .lineup-callout-text b {
     margin-left: 4px;
-    color: #eef0ee;
+    color: #f3eee3;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }

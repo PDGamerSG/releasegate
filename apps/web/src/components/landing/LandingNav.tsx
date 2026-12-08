@@ -7,7 +7,7 @@ export function LandingNav() {
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3">
       <nav
         aria-label="Main"
-        className="pointer-events-auto flex h-12 items-center rounded-[14px] border border-white/10 bg-[#1c2024]/80 py-1.5 pl-2 pr-1.5 shadow-[0_12px_32px_-14px_rgb(0_0_0/0.7)] backdrop-blur-xl"
+        className="pointer-events-auto flex h-12 items-center rounded-[14px] border border-white/10 bg-[#181612]/80 py-1.5 pl-2 pr-1.5 shadow-[0_12px_32px_-14px_rgb(0_0_0/0.7)] backdrop-blur-xl"
       >
         <Brand tone="light" size="sm" className="pl-0.5 pr-1 max-[480px]:[&>span]:hidden" />
         <span className="mx-2.5 h-5 w-px bg-white/12" aria-hidden />
