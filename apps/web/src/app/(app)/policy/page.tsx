@@ -121,7 +121,7 @@ export default function PolicyPage() {
                     <td className="px-4 py-3 font-mono text-[12px] text-text-3">{r.row}</td>
                     <td className="px-4 py-3">
                       <span className="font-medium">{name}</span>
-                      <span className="block text-[12px] capitalize text-text-3">{role}</span>
+                      <span className="block text-[12px] text-text-3">{role.charAt(0).toUpperCase() + role.slice(1)}</span>
                     </td>
                     {flags.map((f, i) => (
                       <td key={i} className="px-3 py-3 text-center">

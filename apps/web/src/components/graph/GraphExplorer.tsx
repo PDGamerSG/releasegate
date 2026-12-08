@@ -51,7 +51,7 @@ function Toggle({ on, onChange, children }: { on: boolean; onChange: (on: boolea
       type="button"
       aria-pressed={on}
       onClick={() => onChange(!on)}
-      className={cn("inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-[13px] font-medium transition-colors", on ? "border-line-strong bg-surface-2 text-text" : "border-line text-text-3 hover:text-text-2")}
+      className={cn("inline-flex h-[34px] items-center gap-2 rounded-lg border px-3 text-[13px] font-medium transition-colors duration-150", on ? "border-line-strong bg-surface text-text shadow-[var(--shadow-card)]" : "border-line border-dashed text-text-3 hover:text-text-2")}
     >
       <span aria-hidden className={cn("h-2 w-2 rounded-full", on ? "bg-accent" : "bg-line-strong")} />
       {children}
@@ -177,7 +177,7 @@ export function GraphExplorer({ overlay }: { overlay: Overlay }) {
             setPkg("all");
             setBlast(false);
           }}
-          className="h-9 rounded-full border border-line bg-surface px-3.5 text-[13.5px] font-medium text-text"
+          className="field field-sm w-auto font-medium"
         >
           {(index?.projects ?? [project]).map((p) => (
             <option key={p} value={p}>
@@ -188,7 +188,7 @@ export function GraphExplorer({ overlay }: { overlay: Overlay }) {
         <label className="sr-only" htmlFor="graph-package">
           Package
         </label>
-        <select id="graph-package" value={pkg} onChange={(e) => setPkg(e.target.value)} className="h-9 rounded-full border border-line bg-surface px-3.5 text-[13.5px] text-text">
+        <select id="graph-package" value={pkg} onChange={(e) => setPkg(e.target.value)} className="field field-sm w-auto">
           <option value="all">All packages</option>
           {packages.map((p) => (
             <option key={p} value={p}>
@@ -204,6 +204,10 @@ export function GraphExplorer({ overlay }: { overlay: Overlay }) {
         </Toggle>
         <label className="relative ml-auto min-w-[13rem] flex-1 sm:max-w-[18rem]">
           <span className="sr-only">Find in the graph</span>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-3">
+            <circle cx="7" cy="7" r="4.75" />
+            <path d="m10.5 10.5 3.25 3.25" />
+          </svg>
           <input
             type="search"
             value={query}
@@ -212,11 +216,11 @@ export function GraphExplorer({ overlay }: { overlay: Overlay }) {
               setBlast(false);
             }}
             placeholder="Find a file, order, vendor or person"
-            className="h-9 w-full rounded-full border border-line bg-surface px-3.5 text-[13.5px] text-text placeholder:text-text-3"
+            className="field field-sm pl-9"
           />
         </label>
         <span
-          className={cn("inline-flex h-9 items-center gap-2 rounded-full border px-3 text-[12.5px] font-medium", live ? "border-line text-text" : "border-dashed border-line-strong text-text-2")}
+          className={cn("inline-flex h-[34px] items-center gap-2 rounded-lg border px-3 text-[12.5px] font-medium", live ? "border-line text-text" : "border-dashed border-line-strong text-text-2")}
           title={live ? "Read from Neo4j through the ReleaseGate API" : "Read from the snapshot that the same projection code writes; the API or Neo4j did not answer"}
         >
           <span className="lamp lamp-sm" style={{ "--lamp": live ? "#3fcf8e" : "#f2a93b" } as React.CSSProperties} aria-hidden />
@@ -253,7 +257,7 @@ export function GraphExplorer({ overlay }: { overlay: Overlay }) {
 
       {full && (
         <details className="mt-4 card px-4 py-3">
-          <summary className="cursor-pointer text-[13px] font-medium text-text-2 hover:text-text">Browse the graph as a list</summary>
+          <summary className="disclosure text-[13px] font-medium text-text-2 hover:text-text">Browse the graph as a list</summary>
           <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {(["Package", "PurchaseOrder", "Vendor", "Person", "Document"] as const).map((label) => {
               const items = graph.nodes.filter((n) => n.label === label);

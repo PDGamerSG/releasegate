@@ -148,7 +148,7 @@ function RangeCard({ range }: { range: LeadTimeRange }) {
           ))}
         </ol>
         <details className="group">
-          <summary className="cursor-pointer text-[13.5px] font-medium text-text-2 underline underline-offset-4 hover:text-text">
+          <summary className="disclosure text-[13.5px] font-medium text-text-2 hover:text-text">
             The {range.sample_size} quotes behind this range
           </summary>
           <div className="mt-2">
@@ -207,7 +207,7 @@ function TooFew({ ranges }: { ranges: LeadTimeRange[] }) {
         {ranges.map((r) => (
           <li key={`${r.package_type}-${r.clock_basis}-${r.week_type}`} className="rounded-xl border border-dashed border-line-strong px-5 py-4">
             <details>
-              <summary className="cursor-pointer">
+              <summary className="disclosure flex-wrap">
                 <span className="text-[15px] font-semibold text-text">{EQUIPMENT_LABEL[r.package_type]}</span>
                 <span className="text-[13.5px] text-text-2">
                   {" "}

@@ -37,23 +37,23 @@ export function ReviewQueue({ items, asOf }: { items: QueueItem[]; asOf: string 
     <div>
       <div className="mb-6 card p-4 md:p-5">
         <div className="flex flex-wrap items-end gap-4">
-          <label className="min-w-0 flex-1 text-[13px] font-medium text-text-2 sm:flex-none">
+          <label className="field-label flex-1 sm:w-52 sm:flex-none">
             Owner role
             <select
               value={role}
               onChange={(event) => setRole(event.target.value as Role | "all")}
-              className={filterControl}
+              className="field"
             >
               <option value="all">Everyone</option>
               {roles.map((id) => <option key={id} value={id}>{ROLE_LABEL[id]}</option>)}
             </select>
           </label>
-          <label className="min-w-0 flex-1 text-[13px] font-medium text-text-2 sm:flex-none">
+          <label className="field-label flex-1 sm:w-52 sm:flex-none">
             Deadline
             <select
               value={deadline}
               onChange={(event) => setDeadline(event.target.value as DeadlineFilter)}
-              className={filterControl}
+              className="field"
             >
               {DEADLINE_FILTERS.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
             </select>
@@ -62,7 +62,7 @@ export function ReviewQueue({ items, asOf }: { items: QueueItem[]; asOf: string 
             type="button"
             onClick={download}
             disabled={shown.length === 0}
-            className="inline-flex h-11 items-center gap-2 rounded-lg bg-text px-4 text-[14px] font-semibold text-bg hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 sm:ml-auto"
+            className="btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-40 sm:ml-auto sm:w-auto"
           >
             <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
               <path d="M8 2v8m-3-3 3 3 3-3M2.5 11v2.5h11V11" />
@@ -126,13 +126,13 @@ export function ReviewQueue({ items, asOf }: { items: QueueItem[]; asOf: string 
                 </dl>
                 <HandoffTranslation handoff={h} className="mt-4" />
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <Link href={evidenceHref} className="inline-flex h-9 items-center rounded-full bg-text px-4 text-[13px] font-semibold text-bg transition-opacity hover:opacity-90">
+                  <Link href={evidenceHref} className="btn btn-sm btn-primary">
                     Open the evidence
                   </Link>
-                  <Link href={`/packages/${tag.toLowerCase()}`} className="inline-flex h-9 items-center rounded-full border border-line px-4 text-[13px] font-medium text-text-2 transition-colors hover:border-line-strong hover:text-text">
+                  <Link href={`/packages/${tag.toLowerCase()}`} className="btn btn-sm btn-secondary">
                     Full proof trace
                   </Link>
-                  <Link href={`/drafts?package=${tag.toLowerCase()}`} className="inline-flex h-9 items-center rounded-full border border-line px-4 text-[13px] font-medium text-text-2 transition-colors hover:border-line-strong hover:text-text">
+                  <Link href={`/drafts?package=${tag.toLowerCase()}`} className="btn btn-sm btn-secondary">
                     Drafts for this package
                   </Link>
                 </div>
@@ -144,5 +144,3 @@ export function ReviewQueue({ items, asOf }: { items: QueueItem[]; asOf: string 
     </div>
   );
 }
-
-const filterControl = "mt-1.5 block h-11 w-full rounded-lg border border-line bg-bg px-2.5 text-[14px] text-text sm:min-w-40";

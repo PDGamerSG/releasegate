@@ -22,7 +22,7 @@ export function Panel({
   children: ReactNode;
 }) {
   return (
-    <section aria-labelledby={id} className={cn("flex flex-col card p-5 md:p-6", className)}>
+    <section aria-labelledby={id} className={cn("flex min-w-0 flex-col card p-5 md:p-6", className)}>
       <h2 id={id} className="type-title text-[18px] font-semibold">
         {title}
       </h2>
@@ -32,7 +32,7 @@ export function Panel({
         <p className="max-w-[60ch] leading-relaxed">{source}</p>
         {table && (
           <details className="group w-full">
-            <summary className="cursor-pointer select-none font-medium text-text-2 hover:text-text">Show the numbers</summary>
+            <summary className="disclosure font-medium text-text-2 hover:text-text">Show the numbers</summary>
             <div className="mt-3 overflow-x-auto">{table}</div>
           </details>
         )}

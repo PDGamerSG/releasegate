@@ -11,7 +11,7 @@ import { DecisionBadge, Nameplate } from "@/components/app/Status";
 
 type Filter = Decision | "all";
 
-const COLUMNS = "xl:grid-cols-[2rem_minmax(0,1.75fr)_8.5rem_8.5rem_minmax(0,1.35fr)_11rem_1rem]";
+const COLUMNS = "xl:grid-cols-[1.75rem_minmax(0,1.5fr)_7.75rem_9.25rem_minmax(0,1.5fr)_9rem_1rem] xl:gap-4 2xl:grid-cols-[2rem_minmax(0,1.6fr)_8.25rem_10rem_minmax(0,1.4fr)_11.5rem_1rem] 2xl:gap-5";
 
 /** Initials for a role, for the owner avatar: "Engineer of Record" gives "ER". */
 function initials(label: string) {
@@ -82,10 +82,10 @@ export function BoardView({ packages, projectId, asOf }: { packages: PackageView
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Tag, equipment or supplier"
-              className="h-9 w-full rounded-lg border border-line bg-surface pl-9 pr-3 text-[14px] text-text placeholder:text-text-3 focus:border-line-strong focus:outline-none focus-visible:outline-2 focus-visible:outline-accent"
+              className="field field-sm pl-9"
             />
           </label>
-          <button type="button" onClick={downloadCsv} disabled={shown.length === 0} className="btn btn-sm btn-outline h-9 text-text disabled:cursor-not-allowed disabled:opacity-40">
+          <button type="button" onClick={downloadCsv} disabled={shown.length === 0} className="btn btn-sm btn-secondary disabled:cursor-not-allowed disabled:opacity-40">
             <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
               <path d="M8 2v8m-3-3 3 3 3-3M2.5 11v2.5h11V11" />
             </svg>
@@ -93,7 +93,7 @@ export function BoardView({ packages, projectId, asOf }: { packages: PackageView
           </button>
         </div>
 
-        <div className={cn("hidden gap-5 border-b border-line bg-surface-2/50 px-5 py-2.5 text-[12.5px] font-medium text-text-3 xl:grid", COLUMNS)} aria-hidden>
+        <div className={cn("hidden border-b border-line bg-surface-2/50 px-5 py-2.5 text-[12.5px] font-medium text-text-3 xl:grid", COLUMNS)} aria-hidden>
           <span>Rank</span>
           <span>Package</span>
           <span>Decision</span>
@@ -159,7 +159,7 @@ function StatCard({
       onClick={onClick}
       className={cn(
         "card flex flex-col items-start gap-4 p-4 text-left transition-[box-shadow,border-color] duration-150",
-        pressed ? "border-text shadow-[0_0_0_1px_var(--text)]" : "hover:border-line-strong",
+        pressed ? "border-text/80 shadow-[0_0_0_1px_var(--text),var(--shadow-card)]" : "hover:border-line-strong",
         className,
       )}
     >
@@ -190,14 +190,14 @@ function BoardRow({ pkg: p }: { pkg: PackageView }) {
       <Link
         href={`/packages/${p.tag.toLowerCase()}`}
         className={cn(
-          "group grid grid-cols-[2rem_1fr] gap-x-4 gap-y-3 px-5 py-4 transition-colors duration-150 hover:bg-surface-2/60 focus-visible:bg-surface-2/60 xl:items-center xl:gap-5",
+          "group grid grid-cols-[2rem_1fr] gap-x-4 gap-y-3 px-5 py-4 transition-colors duration-150 hover:bg-surface-2/60 focus-visible:bg-surface-2/60 xl:items-center",
           COLUMNS,
         )}
       >
         <span className="row-span-3 pt-0.5 text-[14px] font-medium tabular text-text-3 xl:row-span-1 xl:pt-0">{String(p.priority.rank).padStart(2, "0")}</span>
 
         <span className="min-w-0">
-          <span className="block truncate text-[14.5px] font-medium text-text">{p.description}</span>
+          <span className="line-clamp-2 block text-[14.5px] font-medium leading-snug text-text">{p.description}</span>
           <span className="mt-1.5 flex min-w-0 items-center gap-2">
             <Nameplate tag={p.tag} size="sm" />
             <span className="truncate text-[12.5px] text-text-3">{p.supplier}</span>
@@ -210,14 +210,14 @@ function BoardRow({ pkg: p }: { pkg: PackageView }) {
           </span>
           <span className="leading-tight">
             <span className={cn("block text-[14px] font-semibold tabular", late ? "text-st-blocked" : slack === null ? "text-st-human" : "text-text")}>{slackLabel(slack)}</span>
-            <span className="text-[12.5px] text-text-3">{w.latest_release ? `Release by ${shortDate(w.latest_release)}` : "Lead-time basis unknown"}</span>
+            <span className="block whitespace-nowrap text-[12.5px] text-text-3">{w.latest_release ? `Release by ${shortDate(w.latest_release)}` : "Lead-time basis unknown"}</span>
           </span>
         </span>
 
-        <span className="col-start-2 text-[14px] leading-snug text-text-2 xl:col-start-auto">{blockerFor(p)}</span>
+        <span className="col-start-2 text-[13.5px] leading-snug text-text-2 xl:col-start-auto">{blockerFor(p)}</span>
 
         <span className="col-start-2 flex items-center gap-2.5 xl:col-start-auto">
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-surface-2 text-[11.5px] font-semibold text-text-2" aria-hidden>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-surface-2 text-[11.5px] font-semibold text-text-2 xl:hidden 2xl:grid" aria-hidden>
             {initials(role)}
           </span>
           <span className="min-w-0 leading-tight">

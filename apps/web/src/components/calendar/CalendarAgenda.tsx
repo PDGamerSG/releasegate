@@ -5,7 +5,7 @@ import { EvidenceChip } from "@/components/app/EvidenceChip";
 import { Nameplate } from "@/components/app/Status";
 import { FEED_PATH, KIND_LABEL, byMonth, summaryLines, webcalUrl, type CalendarEvent, type CalendarEventKind, type CalendarResult } from "@/lib/calendar";
 import { cn, daysBetween, longDate, slackLabel } from "@/lib/format";
-import { ROLE_LABEL } from "@/lib/status";
+import { ROLE_LABEL, toneStyle, type Tone } from "@/lib/status";
 import type { Evidence } from "@/lib/releasegate/view";
 
 /*
@@ -22,10 +22,10 @@ const FILTERS: { key: Filter; label: string }[] = [
   { key: "release", label: "Release dates" },
 ];
 
-const KIND_TONE: Record<CalendarEventKind, string> = {
-  handoff_due: "border-[var(--st-human)] text-[var(--st-human)] bg-[var(--st-human-bg)]",
-  latest_release: "border-[var(--st-blocked)] text-[var(--st-blocked)] bg-[var(--st-blocked-bg)]",
-  optimistic_release: "border-[var(--st-partial)] text-[var(--st-partial)] bg-[var(--st-partial-bg)]",
+const KIND_TONE: Record<CalendarEventKind, Tone> = {
+  handoff_due: "human",
+  latest_release: "blocked",
+  optimistic_release: "partial",
 };
 
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -68,16 +68,16 @@ function FeedControls() {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <a href={FEED_PATH} download="releasegate-alpha.ics" className="inline-flex h-10 items-center rounded-lg bg-text px-4 text-[13.5px] font-semibold text-bg hover:opacity-90">
+      <a href={FEED_PATH} download="releasegate-alpha.ics" className="btn btn-primary">
         Download .ics
       </a>
       <a
         href={origin ? webcalUrl(origin) : FEED_PATH}
-        className="inline-flex h-10 items-center rounded-lg border border-line-strong px-4 text-[13.5px] font-semibold text-text hover:bg-surface-2"
+        className="btn btn-secondary"
       >
         Subscribe
       </a>
-      <button type="button" onClick={copy} className="inline-flex h-10 items-center rounded-lg px-3 text-[13.5px] font-medium text-text-2 underline underline-offset-4 hover:text-text">
+      <button type="button" onClick={copy} className="btn px-3 text-text-2 underline decoration-line-strong underline-offset-4 hover:text-text">
         {copied ? "Feed address copied" : "Copy feed address"}
       </button>
     </div>
@@ -108,18 +108,26 @@ function EventRow({ event, today }: { event: CalendarEvent; today: string }) {
 
   return (
     <li className="card">
-      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-left">
-        <span className="w-[7.5rem] shrink-0">
-          <span className="block text-[15px] font-semibold tabular text-text">{longDate(event.date)}</span>
+      <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className={cn("group flex w-full flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-left transition-colors duration-150 hover:bg-surface-2/50", open ? "rounded-t-2xl" : "rounded-2xl")}>
+        <span className="w-[9.5rem] shrink-0">
+          <span className="block whitespace-nowrap text-[14.5px] font-semibold tabular text-text">{longDate(event.date)}</span>
           <span className={cn("block text-[12.5px] tabular", days < 0 ? "text-[var(--st-blocked)]" : days <= 7 ? "text-[var(--st-human)]" : "text-text-3")}>
             {days < 0 ? `${-days} ${-days === 1 ? "day" : "days"} ago` : slackLabel(days)}
           </span>
         </span>
-        {event.package_id && <Nameplate tag={event.package_id} size="sm" />}
-        <span className={cn("rounded-full border px-2 py-0.5 text-[11.5px] font-medium", KIND_TONE[event.kind])}>{KIND_LABEL[event.kind]}</span>
+        <span className="w-16 shrink-0">{event.package_id && <Nameplate tag={event.package_id} size="sm" />}</span>
+        <span className="shrink-0 sm:w-[10.5rem]">
+          <span className="pill" style={toneStyle(KIND_TONE[event.kind])}>
+            <span className="pill-dot" aria-hidden />
+            {KIND_LABEL[event.kind]}
+          </span>
+        </span>
         <span className="min-w-0 flex-1 text-[14.5px] text-text">{what}</span>
-        <span aria-hidden className="text-[12px] text-text-3">
+        <span aria-hidden className="inline-flex items-center gap-1 text-[12.5px] text-text-3 group-hover:text-text-2">
           {open ? "Hide" : "Details"}
+          <svg width="14" height="14" viewBox="0 0 16 16" className={cn("transition-transform duration-200", open && "rotate-180")}>
+            <path d="m4.5 6.25 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </span>
       </button>
       {open && (
@@ -183,14 +191,13 @@ export function CalendarAgenda({ calendar }: { calendar: CalendarResult }) {
         ))}
       </dl>
 
-      <div role="group" aria-label="Show" className="flex flex-wrap gap-1">
+      <div role="group" aria-label="Show" className="segmented">
         {FILTERS.map((f) => (
           <button
             key={f.key}
             type="button"
             aria-pressed={filter === f.key}
             onClick={() => setFilter(f.key)}
-            className={cn("h-8 rounded-full px-3 text-[13.5px]", filter === f.key ? "bg-surface-2 font-medium text-text" : "text-text-2 hover:text-text")}
           >
             {f.label}
           </button>

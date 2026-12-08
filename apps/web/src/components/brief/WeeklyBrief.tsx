@@ -119,10 +119,10 @@ export function WeeklyBrief({ snapshot }: { snapshot: BriefSnapshot }) {
           ))}
         </dl>
         <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
-          <button type="button" onClick={copy} className="inline-flex h-10 items-center rounded-lg bg-text px-4 text-[13.5px] font-semibold text-bg hover:opacity-90">
+          <button type="button" onClick={copy} className="btn btn-primary">
             {copied ? "Copied" : "Copy email text"}
           </button>
-          <a href={download} download="releasegate-weekly-brief.txt" className="inline-flex h-10 items-center rounded-lg border border-line-strong px-4 text-[13.5px] font-semibold text-text hover:bg-surface-2">
+          <a href={download} download="releasegate-weekly-brief.txt" className="btn btn-secondary">
             Download .txt
           </a>
           <span className="text-[12.5px] text-text-3">ReleaseGate never sends it. Paste it into your own mail.</span>
@@ -136,7 +136,7 @@ export function WeeklyBrief({ snapshot }: { snapshot: BriefSnapshot }) {
       </ul>
 
       <details className="card p-5">
-        <summary className="cursor-pointer text-[14px] font-semibold">Email-ready text</summary>
+        <summary className="disclosure text-[14px] font-semibold">Email-ready text</summary>
         <pre className="mt-3 overflow-x-auto whitespace-pre-wrap font-mono text-[12.5px] leading-relaxed text-text-2">{text}</pre>
       </details>
     </div>

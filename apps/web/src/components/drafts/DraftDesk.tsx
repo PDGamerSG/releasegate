@@ -218,22 +218,22 @@ function DraftEditor({
       </div>
 
       <div className="space-y-4 px-5 py-5 md:px-6">
-        <label className="block text-[13px] font-medium text-text-2">
+        <label className="field-label">
           Subject
           <input
             value={subject}
             onChange={(event) => edit({ subject: event.target.value })}
-            className="mt-1.5 block h-11 w-full rounded-lg border border-line bg-bg px-3 text-[14.5px] text-text"
+            className="field text-[14.5px]"
           />
         </label>
-        <label className="block text-[13px] font-medium text-text-2">
+        <label className="field-label">
           Text
           <textarea
             value={body}
             onChange={(event) => edit({ body: event.target.value })}
             rows={20}
             spellCheck
-            className="mt-1.5 block w-full resize-y rounded-lg border border-line bg-bg px-3 py-2.5 font-mono text-[13px] leading-relaxed text-text"
+            className="field font-mono text-[13px]"
           />
         </label>
         {state !== "draft" && (
@@ -337,7 +337,7 @@ function Approval({
   }
 
   const action =
-    "inline-flex h-10 items-center gap-2 rounded-lg border border-line px-3.5 text-[13.5px] font-medium text-text-2 transition-colors hover:border-line-strong hover:text-text disabled:cursor-not-allowed disabled:opacity-40";
+    "btn btn-secondary disabled:cursor-not-allowed disabled:opacity-40";
 
   return (
     <section aria-labelledby="draft-approval" className="border-t border-line px-5 py-5 md:px-6">
@@ -360,20 +360,20 @@ function Approval({
               if (name.trim()) onApprove(name.trim());
             }}
           >
-            <label className="min-w-0 flex-1 text-[13px] font-medium text-text-2 sm:max-w-xs">
+            <label className="field-label flex-1 sm:max-w-xs">
               Your name
               <input
                 value={name}
                 onChange={(event) => setName(event.target.value)}
                 autoComplete="name"
                 placeholder="The person approving this text"
-                className="mt-1.5 block h-10 w-full rounded-lg border border-line bg-bg px-3 text-[14px] text-text"
+                className="field"
               />
             </label>
             <button
               type="submit"
               disabled={!name.trim()}
-              className="inline-flex h-10 items-center rounded-lg bg-text px-4 text-[13.5px] font-semibold text-bg hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn btn-primary disabled:cursor-not-allowed disabled:opacity-40"
             >
               Approve this text
             </button>

@@ -52,7 +52,7 @@ export function PackageHeader({ pkg: p }: { pkg: PackageView }) {
             <Nameplate tag={p.tag} size="lg" />
             <span className="text-[13px] text-text-3">Priority {p.priority.rank} of 6</span>
           </div>
-          <h1 className="type-display mt-4 max-w-[22ch] text-[clamp(1.9rem,3.2vw,2.9rem)]">{p.description}</h1>
+          <h1 className="type-display mt-4 max-w-[24ch] text-[clamp(1.75rem,2.6vw,2.4rem)]">{p.description}</h1>
           <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 text-[14px] sm:grid-cols-3">
             {meta.map(([k, v]) => (
               <div key={k}>
@@ -63,7 +63,7 @@ export function PackageHeader({ pkg: p }: { pkg: PackageView }) {
           </dl>
         </div>
 
-        <div className="relative overflow-hidden rounded-xl border p-5" style={{ borderColor: d.color, background: d.tint }}>
+        <div className="relative overflow-hidden rounded-2xl border p-5 md:p-6" style={{ borderColor: `var(--st-${d.tone}-edge)`, background: d.tint }}>
           <div className="flex items-center justify-between gap-3">
             <DecisionBadge decision={r.status} size="lg" className="bg-transparent px-0" />
             <span className="text-[12px] text-text-3">check_release_readiness</span>
@@ -88,7 +88,7 @@ export function PackageHeader({ pkg: p }: { pkg: PackageView }) {
             </div>
             <ul className="mt-3 flex flex-wrap gap-1.5">
               {(r.confidence_basis ?? []).map((b) => (
-                <li key={b} className="rounded-full border border-line px-2.5 py-0.5 text-[12px] text-text-2">
+                <li key={b} className="rounded-full border border-line bg-surface/70 px-2.5 py-0.5 text-[12px] text-text-2">
                   {BASIS[b] ?? b}
                 </li>
               ))}
