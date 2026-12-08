@@ -26,28 +26,37 @@
   --pilot-amber: #f2a93b;
   --pilot-sky: #6cb8f5;
 
-  /* Light theme: vellum. */
-  --bg: var(--paper);
-  --surface: var(--vellum);
-  --surface-2: var(--paper-2);
-  --line: #d9d1c0;
-  --line-strong: #aaa190;
-  --text: var(--ink);
-  --text-2: #57524a;
-  --text-3: #7a7468;
+  /* Light theme: white cards on a soft warm gray, the working default for the app. */
+  --bg: #f4f4f1;
+  --surface: #ffffff;
+  --surface-2: #f4f3ef;
+  --line: #e8e6e1;
+  --line-strong: #d3d0c8;
+  --text: #151411;
+  --text-2: #55524b;
+  --text-3: #8a867d;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.03);
   --accent: #d24a1c;
   --accent-text: #b23d14;
   --highlight: rgb(255 196 64 / 0.4);
   --highlight-line: #d39b00;
 
-  --st-ready: #1f7a4a;
-  --st-partial: #1f62a3;
-  --st-blocked: #c52f2b;
-  --st-human: #95560a;
-  --st-ready-bg: rgb(63 207 142 / 0.16);
-  --st-partial-bg: rgb(108 184 245 / 0.18);
-  --st-blocked-bg: rgb(240 82 79 / 0.13);
-  --st-human-bg: rgb(242 169 59 / 0.2);
+  --st-ready: #067647;
+  --st-partial: #175cd3;
+  --st-blocked: #b42318;
+  --st-human: #b54708;
+  --st-ready-bg: #ecfdf3;
+  --st-partial-bg: #eff8ff;
+  --st-blocked-bg: #fef3f2;
+  --st-human-bg: #fffaeb;
+  --st-ready-edge: #abefc6;
+  --st-partial-edge: #b2ddff;
+  --st-blocked-edge: #fecdca;
+  --st-human-edge: #fedf89;
+  --st-ready-dot: #17b26a;
+  --st-partial-dot: #2e90fa;
+  --st-blocked-dot: #f04438;
+  --st-human-dot: #f79009;
 
 
   /* Chart series: fixed categorical order, checked for colour-vision separation. */
@@ -56,7 +65,7 @@
   --series-3: #00b894;
   --series-4: #f2a600;
   --series-5: #ee7fac;
-  --grid: #e6dfd0;
+  --grid: #ecebe6;
 
   /* Film grain for dark grounds, as an SVG turbulence tile. */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -89,6 +98,15 @@
   --st-partial-bg: rgb(108 184 245 / 0.12);
   --st-blocked-bg: rgb(240 82 79 / 0.14);
   --st-human-bg: rgb(242 169 59 / 0.13);
+  --st-ready-edge: rgb(63 207 142 / 0.28);
+  --st-partial-edge: rgb(108 184 245 / 0.28);
+  --st-blocked-edge: rgb(240 82 79 / 0.3);
+  --st-human-edge: rgb(242 169 59 / 0.28);
+  --st-ready-dot: var(--pilot-green);
+  --st-partial-dot: var(--pilot-sky);
+  --st-blocked-dot: #ff6d69;
+  --st-human-dot: var(--pilot-amber);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
 
 
   --series-1: #338ced;
@@ -133,6 +151,10 @@
   --color-st-partial: var(--st-partial);
   --color-st-blocked: var(--st-blocked);
   --color-st-human: var(--st-human);
+  --color-st-ready-bg: var(--st-ready-bg);
+  --color-st-partial-bg: var(--st-partial-bg);
+  --color-st-blocked-bg: var(--st-blocked-bg);
+  --color-st-human-bg: var(--st-human-bg);
 
   --ease-gate: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-swing: cubic-bezier(0.77, 0, 0.175, 1);
@@ -189,6 +211,112 @@
     text-wrap: balance;
     overflow-wrap: break-word;
     min-width: 0;
+  }
+
+  /* Inside the app the serif stays on the overview: working screens use the sans face. */
+  .app .type-display {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  .app .type-title {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .app .type-figure {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  /* App buttons: ink primary, white secondary with a hairline. */
+  .app .btn-primary {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .app .btn-secondary,
+  .app .btn-outline {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--line), var(--shadow-card);
+    backdrop-filter: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .app .btn-primary:hover {
+      background: color-mix(in oklab, var(--text) 85%, var(--bg));
+    }
+
+    .app .btn-secondary:hover,
+    .app .btn-outline:hover {
+      background: var(--surface-2);
+      box-shadow: inset 0 0 0 1px var(--line-strong);
+    }
+  }
+
+  /* A white card on the app background. */
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* A status pill: tinted fill, hairline edge, a flat dot. Set --pill-fg, --pill-bg, --pill-edge, --pill-dot. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0 9px 0 8px;
+    border: 1px solid var(--pill-edge);
+    border-radius: 999px;
+    background: var(--pill-bg);
+    color: var(--pill-fg);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 999px;
+    background: var(--pill-dot);
+  }
+
+  .pill-lg {
+    height: 30px;
+    gap: 8px;
+    padding: 0 12px 0 10px;
+    font-size: 14px;
+  }
+
+  .pill-lg .pill-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  /* An equipment tag: a quiet chip, set in mono. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
   }
 
   /* Big serif numerals for counts and ranks. */
@@ -341,22 +469,20 @@
     outline-offset: -2px;
   }
 
-  /* A panel pilot lamp. Set --lamp to its color. */
+  /* A status dot. Set --lamp to its color. */
   .lamp {
     display: inline-block;
-    width: 12px;
-    height: 12px;
+    width: 8px;
+    height: 8px;
     flex: none;
     border-radius: 999px;
-    background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--lamp) 45%, color-mix(in oklab, var(--lamp) 55%, #000) 100%);
-    box-shadow:
-      0 0 0 2px color-mix(in oklab, var(--lamp) 25%, transparent),
-      0 0 14px color-mix(in oklab, var(--lamp) 70%, transparent);
+    background: var(--lamp);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--lamp) 18%, transparent);
   }
 
   .lamp-sm {
-    width: 9px;
-    height: 9px;
+    width: 7px;
+    height: 7px;
   }
 
   /* Buttons: small rounded rectangles with tight, medium-weight labels.
