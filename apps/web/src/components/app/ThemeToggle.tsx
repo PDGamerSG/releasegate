@@ -22,7 +22,12 @@ export function ThemeToggle({ className }: { className?: string }) {
     <button
       type="button"
       onClick={() => {
-        document.documentElement.dataset.theme = next;
+        // Switch every color at once: hover and state transitions would otherwise fade
+        // some surfaces a beat behind the rest.
+        const root = document.documentElement;
+        root.classList.add("theme-switching");
+        root.dataset.theme = next;
+        window.requestAnimationFrame(() => window.requestAnimationFrame(() => root.classList.remove("theme-switching")));
         try {
           localStorage.setItem("rg-theme-2", next);
         } catch {
