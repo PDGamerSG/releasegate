@@ -74,7 +74,7 @@ export function SamplePicker({ disabled, onLoad }: { disabled: boolean; onLoad: 
   }
 
   return (
-    <div className="rounded-xl border border-line bg-bg p-4 md:col-span-4">
+    <div className="rounded-xl border border-line bg-surface-2/40 p-4 md:col-span-4">
       <p className="text-[13.5px] font-medium text-text">No documents to hand? Load a synthetic sample package.</p>
       <p className="mt-1 max-w-[84ch] text-[12.5px] leading-relaxed text-text-3">
         Each sample is a package from the repository&apos;s synthetic projects with its project&apos;s contract, authority matrix and schedule. Remove or add files afterwards and decide again to see what changes the answer. A sample with a scanned copy takes about half a minute, because OCR reads each scanned page twice.

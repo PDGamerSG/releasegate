@@ -38,9 +38,17 @@ export function ManualEntries({
   }
 
   return (
-    <details className="rounded-xl border border-line bg-bg p-4 md:col-span-4">
-      <summary className="cursor-pointer text-[14px] font-medium">Type it in</summary>
-      <section className="mt-4 space-y-4">
+    <details className="group/details rounded-xl border border-line bg-surface-2/40 md:col-span-4">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-[14px] font-medium [&::-webkit-details-marker]:hidden">
+        <span>
+          Type it in
+          <span className="ml-2 font-normal text-text-3">Notes, emails or tables without a file</span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden className="shrink-0 text-text-3 transition-transform duration-200 group-open/details:rotate-180">
+          <path d="m4.5 6.25 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </summary>
+      <section className="space-y-4 border-t border-line px-4 pb-4 pt-4">
         <h2 className="type-title text-[17px] font-semibold">Add data by hand</h2>
         {entries.map((entry, index) => {
           const title = entry.kind === "note" ? "Note or email" : "Table";

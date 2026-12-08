@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ManualEntries, type EditableEntry } from "@/components/try/ManualEntries";
 import { SamplePicker, type SamplePackage } from "@/components/try/SamplePicker";
 import { ButtonArrow } from "@/components/ui/ButtonArrow";
@@ -111,6 +111,12 @@ function size(bytes: number): string {
 }
 
 /* Later picks replace an earlier file of the same name, so a corrected revision can be swapped in. */
+/** True when the engine reads files of this name's type. */
+function readable(file: File): boolean {
+  const name = file.name.toLowerCase();
+  return ACCEPT.split(",").some((ext) => name.endsWith(ext));
+}
+
 function mergeFiles(current: File[], added: File[]): File[] {
   const names = new Set(added.map((file) => file.name));
   return [...current.filter((file) => !names.has(file.name)), ...added];
@@ -130,6 +136,8 @@ export function TryPackage() {
   const [packageType, setPackageType] = useState("");
   const [asOf, setAsOf] = useState("");
   const [files, setFiles] = useState<File[]>([]);
+  const [dragging, setDragging] = useState(false);
+  const resultRef = useRef<HTMLDivElement>(null);
   const [sample, setSample] = useState<{ label: string; names: Set<string> } | null>(null);
   const [entries, setEntries] = useState<EditableEntry[]>([]);
   const [busy, setBusy] = useState(false);
@@ -207,6 +215,7 @@ export function TryPackage() {
         return;
       }
       setRun({ result: body as Assessment, manualNames });
+      window.requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
     } catch {
       setError("The API did not answer. The hosted API may be starting up; try again in a minute.");
     } finally {
@@ -257,8 +266,35 @@ export function TryPackage() {
           <input type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} className="field" />
         </label>
         <SamplePicker disabled={busy} onLoad={loadSample} />
-        <label className="field-label md:col-span-4">
-          Files: PDF, .eml or .msg, .xlsx or .csv, .xer or .xml. Choosing more adds to the list.
+        <label
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragging(true);
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragging(false);
+            const dropped = Array.from(e.dataTransfer.files);
+            const kept = dropped.filter(readable);
+            const skipped = dropped.filter((f) => !readable(f)).map((f) => f.name);
+            setFiles((current) => mergeFiles(current, kept));
+            setError(skipped.length ? `Left out ${skipped.join(", ")}: the engine reads PDF, .eml, .msg, .xlsx, .csv, .xer and .xml files.` : null);
+          }}
+          className={cn(
+            "group flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed px-6 py-8 text-center transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent md:col-span-4",
+            dragging ? "border-text bg-surface-2" : "border-line-strong bg-surface-2/40 hover:border-text-3 hover:bg-surface-2/70",
+          )}
+        >
+          <span className="mb-1 grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-text-2 shadow-[var(--shadow-card)]" aria-hidden>
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M8 10.5V2.5m-3 3 3-3 3 3M2.5 10.5v3h11v-3" />
+            </svg>
+          </span>
+          <span className="text-[14.5px] font-medium text-text">
+            {dragging ? "Drop to add these files" : <>Drop files here, or <span className="underline decoration-line-strong underline-offset-4 group-hover:decoration-text">browse</span></>}
+          </span>
+          <span className="text-[12.5px] text-text-3">PDF, .eml or .msg, .xlsx or .csv, .xer or .xml. More files add to the list.</span>
           <input
             type="file"
             multiple
@@ -268,7 +304,7 @@ export function TryPackage() {
               setFiles((current) => mergeFiles(current, picked));
               e.target.value = "";
             }}
-            className="field border-dashed"
+            className="sr-only"
           />
         </label>
         {files.length > 0 && (
@@ -329,7 +365,9 @@ export function TryPackage() {
         </p>
       )}
 
-      {run && <AssessmentView {...run} />}
+      <div ref={resultRef} className="scroll-mt-24">
+        {run && <AssessmentView {...run} />}
+      </div>
     </div>
   );
 }
@@ -345,7 +383,7 @@ function AssessmentView({ result, manualNames }: AssessmentRun) {
 
   return (
     <section aria-live="polite" className="space-y-6">
-      <div className="rounded-2xl border p-5" style={{ borderColor: style.color, background: style.tint }}>
+      <div className="rounded-2xl border p-5 md:p-6" style={{ borderColor: `var(--st-${style.tone}-edge)`, background: style.tint }}>
         <p className="text-[12.5px] uppercase tracking-wide text-text-3">
           {result.project_id} / {result.package_id} · {result.package_type.replace(/_/g, " ")}
           {result.synthetic_data ? " · Synthetic" : ""}
