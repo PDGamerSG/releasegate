@@ -78,7 +78,11 @@ export function EvidenceViewer({ tag, doc, location, box, cited }: Props) {
                 <span className="type-index w-14 shrink-0 pt-0.5 font-semibold tabular text-text-3">{c.rule.startsWith("R") ? c.rule : "Window"}</span>
                 <span className="min-w-0 flex-1">
                   <span className="evidence-mark rounded-[2px] px-0.5 font-mono text-[12.5px] text-text">{c.evidence.quote}</span>
-                  {b && <span className="ml-2 font-mono text-[11px] text-text-3">[{b.join(", ")}]</span>}
+                  {b && (
+                    <span className="ml-2 whitespace-nowrap font-mono text-[11px] text-text-3" title={`Box on the page (x0, y0, x1, y1): ${b.join(", ")}`}>
+                      box {b.map((n) => Math.round(n)).join(", ")}
+                    </span>
+                  )}
                 </span>
                 <RulePill status={c.status} className="min-w-0 shrink-0" />
               </li>
